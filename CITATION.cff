@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Посилаючись, укажіть автором Open Logic Project і зазначте видання, яким ви користувалися."
+title: "Open Logic Text українською"
+type: software
+authors:
+  - name: "Open Logic Project"
+repository-code: "https://github.com/KokunoYumeto/OpenLogic-uk"
+license: CC-BY-4.0
+abstract: >-
+  Український переклад Open Logic Text. Переклад виконав штучний інтелект; жодна людина його ще не перевіряла.
+preferred-citation:
+  type: book
+  title: "Open Logic Text українською"
+  authors:
+    - name: "Open Logic Project"
+  translators:
+    - name: "GPT-6.2 Sol (OpenAI)"
+  year: 2026
+  url: "https://github.com/KokunoYumeto/OpenLogic-uk"
+references:
+  - type: book
+    title: "Open Logic Text"
+    authors:
+      - name: "Open Logic Project"
+    url: "https://openlogicproject.org/"

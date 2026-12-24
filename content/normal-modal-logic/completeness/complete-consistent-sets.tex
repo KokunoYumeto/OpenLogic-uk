@@ -1,0 +1,158 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: complete-consistent-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{com}{ccs}
+
+\olsection{Повні $\Sigma$-несуперечливі множини}
+
+Припустімо, що $\Sigma$ є множиною модальних формул~--- уявімо собі,
+що це аксіоми або визначальні принципи нормальної модальної логіки.
+Множина $\Gamma$ є $\Sigma$-несуперечливою тоді й лише тоді, коли
+$\Gamma \Proves/[\Sigma] \lfalse$, тобто коли із $\Sigma$ не можна
+вивести формулу~$!A_1 \lif (!A_2 \lif \cdots (!A_n \lif
+\lfalse)\dots)$, де для кожного засновку маємо $!A_i \in \Gamma$.
+Побудуємо «канонічну» модель, у якій за кожен світ візьмемо
+$\Sigma$-несуперечливу множину особливого роду: не просто
+$\Sigma$-несуперечливу, а максимально несуперечливу в тому
+розумінні, що вона визначає значення істинності кожної модальної
+формули~--- для кожної формули $!A$ маємо або $!A
+\in \Gamma$, або $\lnot !A \in \Gamma$:
+
+\begin{defn}
+  Множину $\Gamma$ називаємо \emph{повною $\Sigma$-несуперечливою}
+  (complete $\Sigma$-consistent) тоді й лише тоді, коли вона
+  $\Sigma$-несуперечлива і для кожної формули~$!A$ маємо або
+  $!A \in \Gamma$, або $\lnot !A \in \Gamma$.
+\end{defn}
+
+Повні $\Sigma$-несуперечливі множини $\Gamma$ мають низку корисних
+властивостей. По-перше, вони дедуктивно замкнені, тобто якщо $\Gamma
+\Proves[\Sigma] !A$, то $!A \in \Gamma$. Зокрема, це означає,
+що кожен окремий випадок формули~$!A \in \Sigma$ теж $\in
+\Gamma$. До того ж належність до множини $\Gamma$ відтворює умови
+істинності для логічних зв’язок. Ця відповідність буде важлива,
+коли означатимемо «канонічну модель».
+
+\begin{prop}\ollabel{prop:ccs-properties}
+  Припустімо, що $\Gamma$~--- повна $\Sigma$-несуперечлива множина.
+  Справджуються такі твердження:
+  \begin{enumerate}
+  \item \ollabel{prop:ccs-closed}%
+    Множина $\Gamma$ дедуктивно замкнена відносно~$\Sigma$.
+  \item \ollabel{prop:ccs-sigma}%
+    $\Sigma \subseteq \Gamma$.
+  \tagitem{prvFalse}{\ollabel{prop:ccs-lfalse}%
+    $\lfalse \notin \Gamma$}{}
+  \tagitem{prvTrue}{\ollabel{prop:ccs-ltrue}%
+    $\ltrue \in \Gamma$}{}
+  \item \ollabel{prop:ccs-lnot}%
+    $\lnot!A \in \Gamma$ тоді й лише тоді, коли $!A \notin
+    \Gamma$.
+  \tagitem{prvAnd}{\ollabel{prop:ccs-land}%
+    $!A \land !B \in \Gamma$ тоді й лише тоді, коли $!A \in \Gamma$
+    і $!B \in \Gamma$}{}
+  \tagitem{prvOr}{\ollabel{prop:ccs-lor}%
+    $!A \lor !B \in \Gamma$ тоді й лише тоді, коли $!A \in \Gamma$
+    або $!B \in \Gamma$}{}
+  \tagitem{prvIf}{\ollabel{prop:ccs-lif}%
+    $!A \lif !B \in \Gamma$ тоді й лише тоді, коли $!A \notin \Gamma$
+    або $!B \in \Gamma$}{}
+  \tagitem{prvIff}{\ollabel{prop:ccs-liff}%
+    $!A \liff !B \in \Gamma$ тоді й лише тоді, коли або $!A \in \Gamma$
+    і $!B \in
+    \Gamma$, або $!A \notin \Gamma$ і $!B \notin \Gamma$}{}
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Припустімо, що $\Gamma \Proves[\Sigma] !A$, але $!A \notin
+    \Gamma$. Оскільки $\Gamma$~--- повна $\Sigma$-несуперечлива
+    множина, то $\lnot!A \in \Gamma$. Множина $\Gamma$ була б
+    суперечливою, бо $!A, \lnot !A \Proves[\Sigma] \lfalse$.
+
+  \item Якщо $!A \in \Sigma$, то $\Gamma \Proves[\Sigma] !A$,
+    а за дедуктивною замкненістю, тобто за пунктом~\olref{prop:ccs-closed},
+    маємо $!A
+    \in \Gamma$.
+
+  \tagitem{prvFalse}{Якщо $\lfalse \in \Gamma$, то $\Gamma
+    \Proves[\Sigma] \lfalse$, тож множина $\Gamma$ була б
+    $\Sigma$-суперечливою.}{}
+
+  \tagitem{prvTrue}{Маємо $\Gamma \Proves[\Sigma] \ltrue$, тож
+    $\ltrue \in
+    \Gamma$ за дедуктивною замкненістю, тобто за
+    пунктом~\olref{prop:ccs-closed}.}{}
+
+  \item Якщо $\lnot!A \in \Gamma$, то з несуперечливості випливає,
+    що $!A \notin
+    \Gamma$; якщо ж $!A \notin \Gamma$, то $\lnot !A \in \Gamma$,
+    оскільки $\Gamma$~--- повна $\Sigma$-несуперечлива множина.
+
+  \tagitem{prvAnd}{\iftag{probAnd}{Вправа.}{Припустімо, що
+      $!A \land !B \in
+      \Gamma$. Оскільки формула $(!A \land !B) \lif !A$ є окремим
+      випадком тавтології, то за дедуктивною замкненістю, тобто за
+      пунктом~\olref{prop:ccs-closed}, маємо $!A \in \Gamma$. Так
+      само дістаємо $!B \in \Gamma$. З іншого боку, припустімо, що
+      і $!A \in \Gamma$, і $!B \in
+      \Gamma$. З дедуктивної замкненості випливає, що $(!A \land !B) \in
+      \Gamma$, оскільки формула $!A \lif (!B \lif (!A \land !B))$
+      є окремим випадком тавтології.}}{}
+
+  \tagitem{prvOr}{\iftag{probOr}{Вправа.}{Припустімо, що $!A \lor !B \in
+      \Gamma$, а також $!A \notin \Gamma$ і $!B \notin \Gamma$.
+      Оскільки $\Gamma$~--- повна $\Sigma$-несуперечлива множина,
+      то $\lnot!A \in \Gamma$ і $\lnot !B \in \Gamma$. Звідси
+      $\lnot(!A \lor !B) \in \Gamma$, бо формула
+      $\lnot !A \lif (\lnot !B \lif \lnot (!A \lor !B))$ є окремим
+      випадком тавтології. Це означало б, що множина $\Gamma$
+      є $\Sigma$-суперечливою, а це суперечність.}}{}
+
+  \tagitem{prvIf}{\iftag{probIf}{Вправа.}{Припустімо, що $!A \lif !B \in
+      \Gamma$ і $!A \in \Gamma$. Звідси $\Gamma \Proves[\Sigma] !B$,
+      а за дедуктивною замкненістю маємо $!B \in \Gamma$. Навпаки,
+      якщо $!A
+      \lif !B \notin \Gamma$, то $\lnot (!A \lif !B) \in \Gamma$,
+      оскільки $\Gamma$~--- повна $\Sigma$-несуперечлива множина.
+      Оскільки формула $\lnot(!A \lif !B) \lif !A$ є окремим випадком
+      тавтології, то за дедуктивною замкненістю $!A \in
+      \Gamma$. Оскільки формула $\lnot(!A \lif !B) \lif
+      \lnot !B$ є окремим випадком тавтології, то $\lnot !B \in
+      \Gamma$. Звідси $!B \notin \Gamma$, бо множина $\Gamma$ є
+      $\Sigma$-несуперечливою.}}{}
+
+  \tagitem{prvIff}{\iftag{probIff}{Вправа.}{Припустімо, що $!A \liff !B \in
+      \Gamma$. Якщо $!A \in \Gamma$, то $!B \in \Gamma$, оскільки
+      формула $(!A
+      \liff !B) \lif (!A \lif !B)$ є окремим випадком тавтології.
+      Так само якщо $!B \in \Gamma$, то $!A \in \Gamma$.
+      Тож або і $!A \in \Gamma$, і $!B \in \Gamma$, або жодна з
+      умов $!A \in \Gamma$ і $!B \in \Gamma$ не справджується.
+
+      Навпаки, припустімо, що $!A \lif !B \notin \Gamma$. Оскільки
+      $\Gamma$~--- повна $\Sigma$-несуперечлива множина, то
+      $\lnot (!A \liff !B) \in
+      \Gamma$. Формула $\lnot(!A \liff !B) \lif (!A \lif \lnot !B)$
+      є окремим випадком тавтології, тож якщо $!A \in \Gamma$,
+      то $\lnot !B \in
+      \Gamma$, а з $\Sigma$-несуперечливості множини $\Gamma$
+      випливає, що $!B \notin
+      \Gamma$. Так само якщо $!B \in \Gamma$, то $!A \notin \Gamma$.
+      Отже, не справджується ні пара умов $!A \in \Gamma$ і $!B \in \Gamma$,
+      ні пара умов $!A \notin
+      \Gamma$ і $!B \notin \Gamma$.}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probAnd,probOr,probIf,probIff}
+  Завершіть доведення \refcase{g}\olref[nml][com][ccs]{prop:ccs-properties}.
+\end{probtag}
+
+\end{document}

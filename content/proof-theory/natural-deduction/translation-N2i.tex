@@ -1,0 +1,133 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: translation-N2i
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{nat}{tni}
+
+\olsection{Переклад із \Log{N2} у \Log{G2}}
+
+\begin{prop}\ollabel{prop:N2-to-G2}
+Якщо $\Log{N2c}\ (\Log{N2i}) \Proves
+\Gamma \Sequent !A$, то $\Log{G2c}\ (\Log{N2i}) + \Cut \Proves \Gamma'
+\Sequent \Delta$, де $\Gamma'$~--- мультимножина формул, яку
+дістаємо з множини $\Gamma$, прибравши мітки, а $\Delta = \{!A\}$,
+якщо формула $!A$ не є хибою~$\lfalse$, і $\Delta = \emptyset$, якщо є.
+\end{prop}
+
+\begin{proof}
+Знову доводимо індукцією за висотою виведення~$\delta$ секвенції
+$\Gamma \Sequent !A$. Якщо $\delta$~--- аксіома $x:!A \Sequent !A$,
+то $\pi$~--- відповідна аксіома $!A \Sequent !A$ або аксіома
+$\lfalse \Sequent \ $, якщо $!A \ident \lfalse$.
+
+Якщо виведення $\delta$ закінчується застосуванням правила
+виведення, то розрізняємо такі випадки:
+\begin{enumerate}
+  \item Якщо $R$~--- \Intro{\lif} із головною формулою $!B \lif !C$
+  і формула $x:!B$ є в контексті засновку, але не у висновку, то
+  виведення $\delta$ закінчується так:
+\[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  За індуктивним припущенням дістаємо виведення~$\pi_1$ секвенції
+  $!B, \Gamma'
+  \Sequent !C$ (або секвенції $!B, \Gamma'
+  \Sequent \ $, якщо $!C \ident \lfalse$). Із цього виведення
+  дістаємо $\pi$ за правилом~\RightR{\lif} (після застосування
+  правила \RightR{\Weakening}, якщо $!C \ident \lfalse$).
+  \item Якщо $R$~--- \Intro{\lif}, але формули $x:!B$ немає в
+  контексті засновку, то виведення $\delta$ закінчується так:
+\[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  За індуктивним припущенням дістаємо виведення~$\pi_1$ секвенції
+  $\Gamma'
+  \Sequent !C$, з якого дістаємо $\pi$, застосувавши правило
+  \LeftR{\Weakening} з формулою~$!B$, а далі правило~\RightR{\lif}.
+  \item Якщо $R$~--- \Elim{\lif}, то виведення $\delta$ закінчується так:
+\[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter !B \lif !A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$\Gamma_2 \fCenter !B$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  де $\Gamma = \Gamma_1 \cup \Gamma_2$. За індуктивним припущенням
+  маємо виведення $\pi_1$ секвенції $\Gamma_1' \Sequent !B \lif !A$
+  та виведення $\pi_2$ секвенції $\Gamma_2' \Sequent !B$.
+  Виведення~$\pi$ дістаємо так:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !B \lif !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma_2' \fCenter !B$
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!B \lif !A, \Gamma_2' \fCenter !A$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  Мультимножина $\Gamma_1' \cup \Gamma_2'$ може не дорівнювати
+  мультимножині $\Gamma' =
+  (\Gamma_1 \cup \Gamma_2)'$: наприклад, якщо обидві множини,
+  $\Gamma_1$ і $\Gamma_2$, містять формулу $x:!C$, то мультимножина
+  $\Gamma_1' \cup \Gamma_2'$ містить дві копії формули $!C$, а
+  мультимножина $(\Gamma_1 \cup \Gamma_2)'$~--- лише одну. Це можна
+  виправити, додавши відповідні кроки \LeftR{\Contraction}.
+
+  Якщо $!A \ident \lfalse$, то, застосувавши індуктивне припущення
+  до виведення $\delta_2$, дістанемо виведення секвенції
+  $\Gamma_2' \Sequent \ $, з якого можна дістати виведення~$\pi$,
+  додавши відповідні кроки \LeftR{\Weakening} і крок
+  \RightR{\Weakening} з формулою~$!A$.
+\item Якщо $R$~--- \FalseCl, то виведення $\delta$ закінчується так:
+\[
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x: \lnot !A, \Gamma \fCenter \lfalse$
+  \RightLabel{\FalseCl}
+  \UnaryInf$\Gamma \fCenter !A$
+  \DisplayProof
+  \]
+  За індуктивним припущенням є виведення $\pi_1$ секвенції
+  $\lnot !A,
+  \Gamma' \Sequent \ $. За виведення~$\pi$ візьмімо
+\[
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$x: \lnot !A, \Gamma' \fCenter $
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma' \fCenter !A$
+  \DisplayProof
+  \]
+\end{enumerate}
+Зауважте, що лише переклад правила \FalseCl{} дає виведення~$\pi$,
+у якому праворуч є більше ніж одна формула. Тобто переклад виведення
+в системі~\Log{N2i} дає виведення в системі \Log{G2i}.
+\end{proof}
+
+\end{document}

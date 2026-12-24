@@ -1,0 +1,296 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: proving-things
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{seq}{pro}}
+      {\olfileid[uk]{pl}{seq}{pro}}
+
+\olsection{Приклади виведень}
+
+\begin{ex}
+Побудуйте виведення в $\Log{LK}$ для секвенції $!A \land !B \Sequent !A$.
+
+Починаємо з того, що записуємо потрібну кінцеву секвенцію внизу виведення.
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$!A\land !B \fCenter !A$
+\end{prooftree}
+Далі треба з’ясувати, на якому кроці виведення могла б з’явитися нижня секвенція такого вигляду. Це може бути крок за структурним правилом, але варто почати з пошуку логічного правила. У нижній секвенції є лише одна логічна зв’язка, $\land$, тож шукаємо правило для $\land$. А оскільки символ $\land$ входить в антецедент, то потрібне правило \LeftR{\land}.
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A\land !B \fCenter !A$
+\end{prooftree}
+На кроці \LeftR{\land} верхня секвенція могла б бути однією з двох: секвенцією $!A
+\Sequent !A$ або секвенцією $!B \Sequent !A$. Ясно, що $!A \Sequent !A$~--- початкова секвенція (і це добре), тоді як секвенція $!B \Sequent !A$ у загальному випадку не є вивідною. Вписуємо верхню секвенцію:
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A\land !B \fCenter !A$
+\end{prooftree}
+Тепер маємо правильне виведення в $\Log{LK}$ для секвенції $!A
+\land !B \Sequent !A$.
+\end{ex}
+
+\begin{ex}
+Побудуйте виведення в $\Log{LK}$ для секвенції $\lnot !A \lor !B
+\Sequent !A \lif !B$.
+
+Спершу запишіть потрібну кінцеву секвенцію внизу виведення.
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A \lor !B \fCenter !A \lif !B$
+\end{prooftree}
+Щоб знайти логічне правило, за яким можна дістати цю кінцеву секвенцію, погляньмо на її логічні зв’язки: заперечення $\lnot$, диз’юнкцію $\lor$ та імплікацію $\lif$. Поки що нас цікавлять лише $\lor$ та $\lif$, бо це головні зв’язки речень у кінцевій секвенції. А символ $\lnot$ стоїть в області дії іншої зв’язки, тож до нього повернемося згодом. Отже, для останнього кроку виведення з логічних правил підходять правило \LeftR{\lor} і правило \RightR{\lif}. Власне, годиться кожне з цих двох правил, але візьмімо правило \RightR{\lif} (хоч би тому, що так можна відкласти розгалуження надвоє). Зі схеми кроку \RightR{\lif}, за яким можна дістати потрібну нижню секвенцію, випливає, що крок має такий вигляд:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}} \UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+
+Якщо переставимо формулу $\lnot !A \lor !B$ на край антецедента, то зможемо застосувати правило \LeftR{\lor}. За схемою виведення має розгалузитися на дві верхні секвенції ось так:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\AxiomC{}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$ \lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+Пам’ятаймо, що ми пробираємося вгору до початкових секвенцій; схоже, вже майже дісталися!{} У правій гілці до початкової секвенції лишилося лише одне послаблення й одна перестановка~--- і гілка готова:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\Axiom$!B \fCenter !B$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!A, !B \fCenter !B$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+
+Тепер погляньмо на ліву гілку. Єдина логічна зв’язка в її реченнях~--- символ $\lnot$ у реченнях антецедента, тож тут маємо окремий випадок правила \LeftR{\lnot}.
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ !A \fCenter !B, !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\Axiom$!B \fCenter !B$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!A, !B \fCenter !B$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+Як і з правою гілкою, до завершення лівої нам лишилося лише одне послаблення й одна перестановка.
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$ !A \fCenter !A, !B$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ !A \fCenter !B, !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A, !A \fCenter !B$
+\Axiom$!B \fCenter !B$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!A, !B \fCenter !B$
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!B, !A \fCenter !B$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor !B, !A \fCenter !B $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$ !A, \lnot !A \lor !B \fCenter !B $
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \lnot !A \lor !B \fCenter !A \lif !B $
+\end{prooftree}
+\end{ex}
+
+\begin{ex}
+Побудуйте виведення в $\Log{LK}$ для секвенції $\lnot !A \lor \lnot !B
+\Sequent \lnot (!A \land !B)$.
+
+Скористаймося тими самими прийомами, що й вище: спершу запишімо внизу потрібну кінцеву секвенцію.
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B) $
+\end{prooftree}
+Головні зв’язки речень у кінцевій секвенції~--- символ $\lor$ і символ $\lnot$. Тут підійде і правило \LeftR{\lor}, і правило \RightR{\lnot}, але почнімо з правила \RightR{\lnot}, бо тоді поки що не доведеться розгалужувати виведення надвоє:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+Тепер можемо звернутися до правила \LeftR{\land} або до правила \LeftR{\lor}. Погляньмо, що буде, якщо застосуємо правило \LeftR{\land}: маємо на вибір секвенцію $!A,
+\lnot !A \lor \lnot !B \Sequent \quad$ або секвенцію $!B, \lnot !A
+\lor \lnot !B \Sequent \quad$. Оскільки виведення симетричне щодо речень $!A$ і $!B$, то візьмімо першу:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$!A, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+Дописуємо виведення далі й бачимо, що натрапили на перешкоду:
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$ \lnot !A, !A \fCenter$
+\AxiomC{}
+\RightLabel{?}
+\UnaryInf$!A \fCenter !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$ \lnot !B, !A \fCenter$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor \lnot !B, !A \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!A, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+Найвищу секвенцію правої гілки далі розкласти не можна, а до початкової секвенції за допомогою структурних правил від неї не дістатися, тож ми пішли не тим шляхом. Отже, ясно, що вище ми помилилися, застосувавши правило \LeftR{\land}. Повернімося туди, де були перед цим, і застосуймо натомість правило \LeftR{\lor}. Дістанемо:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lnot !A, !A \land !B \fCenter $
+
+\AxiomC{}
+\UnaryInf$\lnot !B, !A \land !B \fCenter $
+
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor \lnot !B, !A \land !B \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+Завершивши кожну гілку так само, як і раніше, дістаємо:
+\begin{prooftree}
+\Axiom$ !A \fCenter!A$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B \fCenter !A$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A, !A \land !B \fCenter $
+
+\Axiom$ !B \fCenter !B$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!A \land !B \fCenter !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B, !A \land !B \fCenter $
+
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$\lnot !A \lor \lnot !B, !A \land !B \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$!A \land !B, \lnot !A \lor \lnot !B \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\lnot !A \lor \lnot !B \fCenter \lnot (!A \land !B)$
+\end{prooftree}
+(Можна було б на цих кроках застосувати правила для $\land$ нижче за правила для $\lnot$ і все одно дістати правильне виведення.)
+\end{ex}
+
+\begin{ex}
+Досі ми не застосовували правила скорочення, а іноді без нього не обійтися. Ось приклад. Припустімо, що хочемо вивести секвенцію $\quad \Sequent !A \lor \lnot !A$. Якщо застосувати правило $\RightR{\lor}$ у зворотному напрямі, то дістанемо одне з двох виведень:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \fCenter !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\DisplayProof\qquad\bottomAlignProof
+\AxiomC{}
+\UnaryInf$!A \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \fCenter \lnot !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\end{prooftree}
+Звісно, жодне з них не закінчується початковою секвенцією. Хитрість у тім, щоб помітити: правило скорочення дає змогу об’єднати дві копії речення в одну~--- а в пошуку виведення, тобто коли йдемо знизу вгору, можна залишити копію формули $!A \lor \lnot
+!A$ в засновку, наприклад:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Contraction}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\end{prooftree}
+Тепер можемо вдруге застосувати правило $\RightR{\lor}$ та дістати ще й формулу~$\lnot
+!A$, а це дає змогу завершити виведення.
+\begin{prooftree}
+\Axiom$!A \fCenter !A$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\fCenter !A, \lnot !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\fCenter !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$ \fCenter !A \lor \lnot !A, !A \lor \lnot !A$
+\RightLabel{\RightR{\Contraction}}
+\UnaryInf$ \fCenter !A \lor \lnot !A$
+\end{prooftree}
+\end{ex}
+
+\begin{prob}
+Побудуйте виведення для таких секвенцій:
+\begin{enumerate}
+\item $!A \land (!B \land !C) \Sequent (!A \land !B) \land !C$.
+\item $!A \lor (!B \lor !C) \Sequent (!A \lor !B) \lor !C$.
+\item $!A \lif (!B \lif !C) \Sequent !B \lif (!A \lif !C)$.
+\item $!A \Sequent \lnot\lnot !A$.
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+Побудуйте виведення для таких секвенцій:
+\begin{enumerate}
+\item $(!A \lor !B) \lif !C \Sequent !A \lif !C$.
+\item $(!A \lif !C) \land (!B \lif !C) \Sequent (!A \lor !B) \lif !C$.
+\item $\Sequent \lnot(!A \land \lnot !A)$.
+\item $!B \lif !A \Sequent \lnot !A \lif \lnot !B$.
+\item $\Sequent (!A \lif \lnot !A) \lif \lnot !A$.
+\item $\Sequent \lnot(!A \lif !B) \lif \lnot !B$.
+\item $!A \lif !C \Sequent \lnot (!A \land \lnot !C)$.
+\item $!A \land \lnot !C \Sequent \lnot (!A \lif !C)$.
+\item $!A \lor !B, \lnot !B \Sequent !A$.
+\item $\lnot !A \lor \lnot !B \Sequent \lnot(!A \land !B)$.
+\item $\Sequent (\lnot !A \land \lnot !B) \lif\lnot(!A \lor !B)$.
+\item $\Sequent \lnot(!A \lor !B) \lif (\lnot !A \land \lnot !B)$.
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+Побудуйте виведення для таких секвенцій:
+\begin{enumerate}
+\item $\lnot(!A \lif !B) \Sequent !A$.
+\item $\lnot(!A \land !B) \Sequent \lnot !A \lor \lnot !B$.
+\item $!A \lif !B \Sequent \lnot !A \lor !B$.
+\item $\Sequent \lnot \lnot !A \lif !A$.
+\item $!A \lif !B, \lnot !A \lif !B \Sequent !B$.
+\item $(!A \land !B) \lif !C \Sequent (!A \lif !C) \lor (!B \lif !C)$.
+\item $(!A \lif !B) \lif !A \Sequent !A$.
+\item $\Sequent (!A \lif !B) \lor (!B \lif !C)$.
+\end{enumerate}
+(У всіх випадках, крім першого, другого й четвертого, потрібне правило скорочення.)
+\end{prob}
+\end{document}

@@ -1,0 +1,169 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: derived-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{prf}{der}
+
+\olsection{Похідні правила}
+
+Шукати й записувати виведення, очевидно, важко й клопітно, до того ж
+раз у раз доводиться робити те саме. Наприклад, дуже часто ми хочемо
+перейти від формули $!A \lif !B$ до формули $\Box !A \lif \Box !B$,
+тобто застосувати правило~\RK{}. Для цього треба спочатку застосувати
+\Nec{}, потім записати потрібний окремий випадок~\Ax{K}, а далі
+застосувати~\MP. Щоб перейти від формул $!A \lif
+!B$ і $!B \lif !C$ до формули $!A \lif !C$, треба записати (довгий)
+окремий випадок тавтології
+\[
+(!A \lif !B) \lif ((!B \lif !C) \lif (!A \lif !C))
+\]
+і двічі застосувати \MP{}. Часто хочемо замінити підформулу формулою,
+про яку знаємо, що вона їй рівносильна: наприклад,
+\iftag{prvDiamond}{$\Diamond
+  !A$ на $\lnot\Box\lnot !A$}{$\Box !A$ на $\lnot\Diamond\lnot !A$}
+або $\lnot\lnot !A$ на $!A$. Тож замість виписувати саме виведення
+зручніше просто вказувати, чому формули на проміжних кроках вивідні.
+Для цього зберімо кілька фактів про вивідність.
+
+\begin{prop}
+  Якщо $\Log{K} \Proves !A_1$, \dots, $\Log{K} \Proves !A_n$ і з
+  формул $!A_1$, \dots, $!A_n$ за логікою висловлень випливає
+  формула $!B$, то $\Log{K} \Proves !B$.
+\end{prop}
+
+\begin{proof}
+  Якщо з формул $!A_1$, \dots,~$!A_n$ за логікою висловлень випливає
+  формула $!B$, то формула
+\[
+  !A_1 \lif (!A_2 \lif \cdots (!A_n \lif !B)\dots)
+  \]
+  є окремим випадком тавтології. Застосувавши \MP{} $n$ разів,
+  дістаємо виведення формули~$!B$.
+\end{proof}
+
+Застосування цього твердження позначатимемо через~\PL.
+
+\begin{prop}
+  Якщо $\Log{K} \Proves !A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif
+  !A_n)\dots)$, то $\Log{K} \Proves \Box !A_1 \lif (\Box !A_2 \lif
+  \cdots (\Box !A_{n-1} \lif \Box !A_n)\dots)$.
+\end{prop}
+
+\begin{proof}
+  Індукцією за $n$, так само, як у доведенні
+  \refcase{g}\olref[nor]{prop:rk}.
+\end{proof}
+
+Застосування цього твердження позначатимемо через~\RK. Подивімося,
+як ці результати допомагають простіше встановлювати вивідність формул.
+
+\begin{prop}
+  $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box (!A \land !B)$
+\end{prop}
+
+\begin{proof}
+\begin{derivation}
+    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\
+    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\
+    3. & $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \PL, 2
+  \end{derivation}
+\end{proof}
+
+\begin{prop}\ollabel{prop:rewriting}
+  Якщо $\Log{K} \Proves !A \liff !B$ і $\Log{K} \Proves
+  \Subst{!C}{!A}{q}$, то $\Log{K} \Proves \Subst{!C}{!B}{q}$.
+\end{prop}
+
+\begin{proof}
+  Вправа.
+\end{proof}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[nml][prf][der]{prop:rewriting}: доведіть
+  індукцією за складністю формули~$!C$, що якщо $\Log{K} \Proves !A \liff !B$,
+  то $\Log{K} \Proves \Subst{!C}{!A}{q} \liff \Subst{!C}{!B}{q}$.
+\end{prob}
+
+Це твердження особливо зручне, якщо хочемо перейти від $\Diamond$
+до $\Box$ (або навпаки) чи усунути подвійні заперечення всередині
+формули. Далі застосування \refcase{g}\olref{prop:rewriting}
+позначатимемо записом «$!A$ замість $!B$» щоразу, коли записуватимемо
+формулу~$!C(!B)$ замість формули~$!C(!A)$. Інакше кажучи,
+«$!A$ замість $!B$»~--- скорочений запис для такого виведення:
+\begin{derivation}
+    & $\Proves !C(!A)$ \\
+    & $\Proves !A \liff !B$\\
+    & $\Proves !C(!B)$ & за \refcase{i}\olref{prop:rewriting}
+  \end{derivation}
+Наприклад:
+
+\begin{prop}
+  $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$
+\end{prop}
+
+\begin{proof}
+  \iftag{prvDiamond}{%
+\begin{derivation}
+    1. & $\Log{K} \Proves \Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ &
+    \Dual\\
+    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\
+    3. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ замість $\lnot\lnot p$\\
+  \end{derivation}
+  }{%
+\begin{derivation}
+    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\
+    2. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ замість $\lnot\lnot p$\\
+  \end{derivation}
+  Формула в рядку~$1$ є окремим випадком формули $\lnot q \lif \lnot q$,
+  який дістаємо підстановкою $\Box\lnot\lnot p$ замість~$q$. Формули
+  $\Diamond\lnot p$ і $\lnot\Box\lnot\lnot p$ тотожні, оскільки
+  символ $\Diamond$ означено як~$\lnot\Box\lnot$.}
+\end{proof}
+
+У цьому виведенні останній крок «$p$ замість $\lnot\lnot p$»~---
+скорочений запис для такого виведення:
+\begin{derivation}
+    & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
+    p$\\
+    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
+    & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & за \refcase{i}\olref{prop:rewriting}
+  \end{derivation}
+Ролі формул $!C(q)$, $!A$ і $!B$ з \refcase{g}\olref{prop:rewriting}
+тут виконують відповідно формули $\lnot \Box q \lif \Diamond \lnot p$,
+$\lnot\lnot p$ і~$p$.
+
+Якщо формула містить підформулу $\lnot\Diamond !A$,
+то за \refcase{i}\olref{prop:rewriting} цю підформулу можна замінити
+на $\Box\lnot !A$, оскільки $\Log{K} \Proves \lnot\Diamond !A \liff \Box\lnot !A$.
+Таку й подібні заміни позначатимемо просто записом «$\Box\lnot$ замість
+$\lnot\Diamond$».
+
+Наступне твердження обґрунтовує, чому результати про вивідність можна
+встановлювати одразу для цілих схем. Наприклад, попереднє твердження
+встановлює не лише те, що $\Log{K} \Proves \lnot\Box p \lif
+\Diamond \lnot p$, а й те, що $\Log{K} \Proves \lnot\Box !A \lif \Diamond
+\lnot !A$ для довільної формули~$!A$.
+
+\begin{prop}
+  Якщо формула $!A$ є результатом підстановки у формулу $!B$
+  і $\Log{K} \Proves !B$, то $\Log{K} \Proves !A$.
+\end{prop}
+
+\begin{proof}
+  Перевірити (індукцією за довжиною виведення формули~$!B$), що
+  підстановка в усьому виведенні знову дає правильне виведення,
+  марудно, але тут усе робиться за звичною схемою. А саме: результати
+  підстановки в окремі випадки тавтологій самі є окремими випадками
+  тавтологій, результати підстановки в окремі випадки
+  \iftag{prvDiamond}{\Dual{} і~}{}\Ax{K} самі є окремими випадками
+  \iftag{prvDiamond}{\Dual{} і~}{}\Ax{K}, а застосування \MP{} і~\Nec{}
+  лишаються правильними, якщо підставити формули замість пропозиційних
+  змінних і в засновку (чи засновках), і у висновку.
+\end{proof}
+
+
+\end{document}

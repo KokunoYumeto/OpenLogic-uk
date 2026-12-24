@@ -1,0 +1,303 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: construction-of-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{com}{mod}}
+      {\olfileid[uk]{pl}{com}{mod}}
+
+\olsection{Побудова моделі}
+
+\begin{explain}
+\iftag{FOL}{Поки що нас не цікавить предикат $\eq$, тобто ми хочемо
+  лише показати, що несуперечлива множина~$\Gamma$ речень, які
+  не містять~$\eq$, виконувана. Спершу розширюємо~$\Gamma$ до
+  несуперечливої, повної й насиченої множини~$\Gamma^*$. У цьому
+  випадку означити модель~$\Struct{M(\Gamma^*)}$ просто: беремо за
+  носій множину замкнених термів мови~$\Lang{L'}$. Кожному символу
+  константи ставимо у відповідність його самого й дбаємо, щоб
+  загалом для кожного замкненого терма~$t$ було
+  $\Value{t}{M(\Gamma^*)} = t$. Предикатним символам ставимо у
+  відповідність такі відношення, щоб атомарне речення було істинним
+  у структурі $\Struct{M(\Gamma^*)}$ тоді й лише тоді, коли воно
+  належить до~$\Gamma^*$. Ясно, що всі атомарні речення з~$\Gamma^*$
+  будуть істинними в структурі $\Struct{M(\Gamma^*)}$. Решта речень
+  істинні за умови, що вихідна множина $\Gamma^*$ несуперечлива,
+  повна й насичена.}{Тепер можемо означити оцінку, за якої всі
+  формули $!A \in \Gamma$ істинні. Для цього спершу застосуємо
+  лему Лінденбаума: дістанемо повну несуперечливу множину
+  $\Gamma^* \supseteq
+  \Gamma$. Нехай оцінку~$\pAssign v(\Gamma^*)$ визначають
+  пропозиційні змінні з~$\Gamma^*$.}
+\end{explain}
+
+\iftag{FOL}{%
+\begin{defn}[Модель із термів]
+\ollabel{defn:termmodel}
+Нехай $\Gamma^*$~--- повна, несуперечлива й насичена множина
+речень мови~$\Lang L$. \emph{Модель із термів} (term model)~$\Struct M(\Gamma^*)$
+множини $\Gamma^*$~--- це структура, яку означаємо так:
+\begin{enumerate}
+\item Носій~$\Domain{M(\Gamma^*)}$~--- множина всіх замкнених
+  термів мови~$\Lang L$.
+\item Інтерпретація символу константи $c$~--- сам символ $c$:
+  $\Assign{c}{M(\Gamma^*)} = c$.
+\item Функціональному символу~$f$ ставимо у відповідність функцію,
+  яка на замкнених термах $t_1$, \dots, $t_n$ набуває значення,
+  яким є замкнений терм $f(t_1, \dots, t_n)$:
+\[
+\Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) = f(t_1,\dots, t_n)
+\]
+\item Якщо $R$~--- $n$-місний предикатний символ, то
+\[
+  \tuple{t_1, \dots,
+  t_n} \in \Assign{R}{M(\Gamma^*)} \text{ тоді й лише тоді, коли } \Atom{R}{t_1, \dots,
+    t_n} \in \Gamma^*.
+  \]
+\end{enumerate}
+\end{defn}
+}{%
+\begin{defn}
+\ollabel{defn:termmodel}
+Припустімо, що $\Gamma^*$~--- повна несуперечлива множина формул.
+Покладімо
+\[
+\pAssign v(\Gamma^*)(p) = \begin{cases}
+  \True & \text{якщо $p \in \Gamma^*$}\\
+  \False & \text{якщо $p \notin \Gamma^*$}
+  \end{cases}
+\]
+\end{defn}
+}
+
+\iftag{FOL}{%
+Тепер перевіримо, що справді $\Value{t}{M(\Gamma^*)} = t$.
+
+\begin{lem}
+\ollabel{lem:val-in-termmodel} Нехай $\Struct M(\Gamma^*)$~--- модель
+із термів, задана в \refcase{l}\olref{defn:termmodel}. Для цієї
+моделі маємо $\Value{t}{M(\Gamma^*)} = t$.
+\end{lem}
+\begin{proof}
+ Доведемо індукцією за побудовою терма $t$. У базі індукції терм $t$
+ є символом константи, і твердження випливає безпосередньо з
+ означення моделі із термів. Для кроку індукції припустімо, що
+ $t_1, \ldots, t_n$~--- замкнені терми, для яких $\Value{t_i}{M(\Gamma^*)} = t_i$,
+ і що $f$~--- $n$-місний функціональний символ. Маємо
+\begin{align*}
+\Value{f(t_1,\ldots,t_n)}{M(\Gamma^*)} &= \Assign{f}{M(\Gamma^*)}(\Value{t_1}
+ {M(\Gamma^*)}, 
+\ldots, \Value{t_n}{M(\Gamma^*)}) \\
+&= \Assign{f}{M(\Gamma^*)}(t_1, \dots, t_n) \\
+&= f(t_1,\dots, t_n),
+\end{align*}
+тож за індукцією це справджується для кожного замкненого терма~$t$.
+\end{proof}
+}
+
+\iftag{FOL}{%
+\begin{explain}
+  \iftag{prvEx}{Речення з квантором існування~$\lexists[x][!A(x)]$
+    може бути істинним у структурі~$\Struct{M}$, хоча в цій
+    структурі немає жодного істинного окремого випадку~$!A(t)$.}{}
+  \iftag{prvAll}{У структурі~$\Struct{M}$ можуть бути істинними всі
+    окремі випадки~$!A(t)$ речення з квантором
+    загальності~$\lforall[x][!A(x)]$, а саме
+    речення~$\lforall[x][!A(x)]$~--- ні.}{} Причина в тому, що загалом
+  не кожен елемент носія~$\Domain{M}$ є значенням замкненого терма
+  (структура $\Struct{M}$ може й не бути покритою). Саме тому
+  відношення виконання означено через присвоєння. Проте для нашої
+  моделі із термів~$\Struct{M(\Gamma^*)}$ у цьому не було б
+  потреби~--- вона покрита. Про це й ідеться в наступному твердженні.
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:quant-termmodel}
+Нехай $\Struct M(\Gamma^*)$~--- модель із термів, задана
+в \refcase{l}\olref{defn:termmodel}.
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ тоді й лише
+  тоді, коли $\Sat{M(\Gamma^*)}{!A(t)}$ принаймні для одного
+  замкненого терма~$t$.}{}
+\tagitem{prvAll}{$\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ тоді й лише
+  тоді, коли $\Sat{M(\Gamma^*)}{!A(t)}$ для всіх замкнених термів~$t$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{%
+  \iftag{probEx}{Вправа.}{За \refcase{i}\olref[syn][ass]{prop:sat-quant} маємо:
+$\Sat{M(\Gamma^*)}{\lexists[x][!A(x)]}$ тоді й лише тоді, коли
+    принаймні для одного присвоєння~$s$ маємо $\Sat{M(\Gamma^*)}{!A(x)}[s]$.
+    Оскільки носій $\Domain{M(\Gamma^*)}$ складається із замкнених
+    термів мови~$\Lang{L}$, то ця умова справджується тоді й
+    лише тоді, коли існує принаймні один замкнений терм~$t$,
+    для якого $s(x) = t$ і $\Sat{M(\Gamma^*)}{!A(x)}[s]$. За
+    \refcase{i}\olref[fol][syn][ext]{prop:ext-formulas} маємо:
+$\Sat{M(\Gamma^*)}{!A(x)}[s]$ тоді й лише тоді, коли
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$, де $s(x) = t$. За
+    \refcase{i}\olref[fol][syn][ass]{prop:sentence-sat-true} маємо:
+$\Sat{M(\Gamma^*)}{!A(t)}[s]$ тоді й лише тоді, коли
+    $\Sat{M(\Gamma^*)}{!A(t)}$, оскільки $!A(t)$~--- речення.}}{}
+\tagitem{prvAll}{%
+  \iftag{probAll}{Вправа.}{За \refcase{i}\olref[syn][ass]{prop:sat-quant} маємо:
+$\Sat{M(\Gamma^*)}{\lforall[x][!A(x)]}$ тоді й лише тоді, коли
+    для кожного присвоєння $s$ маємо $\Sat{M(\Gamma^*)}{!A(x)}[s]$.
+    Нагадаємо, що носій $\Domain{M(\Gamma^*)}$ складається із
+    замкнених термів мови~$\Lang{L}$, тож для кожного замкненого
+    терма~$t$ запис $s(x) = t$ є таким присвоєнням, а для
+    будь-якого присвоєння значення $s(x)$~--- деякий замкнений
+    терм~$t$. За \refcase{i}\olref[fol][syn][ext]{prop:ext-formulas} маємо:
+$\Sat{M(\Gamma^*)}{!A(x)}[s]$ тоді й лише тоді, коли
+    $\Sat{M(\Gamma^*)}{!A(t)}[s]$, де $s(x) = t$. За
+    \refcase{i}\olref[fol][syn][ass]{prop:sentence-sat-true} маємо:
+$\Sat{M(\Gamma^*)}{!A(t)}[s]$ тоді й лише тоді, коли
+    $\Sat{M(\Gamma^*)}{!A(t)}$, оскільки $!A(t)$~--- речення.}}{}
+\end{tagenumerate}
+\end{proof}
+}{}
+
+\tagprob[FOL]{probEx,probAll}
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[fol][com][mod]{prop:quant-termmodel}.
+\end{prob}
+\tagendprob
+
+\begin{lem}[Лема про істинність]
+\ollabel{lem:truth} \iftag{FOL}{Припустімо, що формула $!A$ не
+містить~$\eq$. Маємо}{}
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ тоді й
+лише тоді, коли $!A \in \Gamma^*$.
+\end{lem}
+
+\begin{proof}
+Доведемо обидва напрями одночасно індукцією за побудовою
+формули $!A$.
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}
+  {$\iftag{FOL}{\Sat/{M(\Gamma^*)}{\lfalse}}{\pSat/{v(\Gamma^*)}{\lfalse}}$
+    за означенням виконання. З іншого боку, $\lfalse \notin
+    \Gamma^*$, оскільки множина $\Gamma^*$ несуперечлива.}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}
+  {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\ltrue}$
+    за означенням виконання. З іншого боку, $\ltrue \in
+    \Gamma^*$, оскільки множина $\Gamma^*$ несуперечлива й повна,
+    а $\Gamma^* \Proves \ltrue$.}}{}
+
+\tagitem{FOL}{\indcase{!A}{R(t_1, \dots, t_n)}
+  {$\Sat{M(\Gamma^*)}{\Atom{R}{t_1, \dots, t_n}}$ тоді й лише тоді,
+    коли $\tuple{t_1,
+      \dots, t_n} \in \Assign{R}{M(\Gamma^*)}$ (за означенням
+    виконання), а ця умова справджується тоді й лише тоді, коли
+    $R(t_1, \dots, t_n) \in \Gamma^*$ (за побудовою структури
+    $\Struct
+    M(\Gamma^*)$).}}{\indcase{!A}{p}{$\pSat{v(\Gamma^*)}{p}$ тоді
+    й лише тоді, коли $\pAssign v(\Gamma^*)(p) = \True$ (за означенням
+    виконання), а ця умова справджується тоді й лише тоді, коли
+    $p \in \Gamma^*$ (за побудовою оцінки $\pAssign v(\Gamma^*)$).}}
+
+\tagitem{prvNot}{%
+  \indcase{!A}{\lnot !B}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$ тоді
+    й лише тоді, коли
+    $\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$ (за
+    означенням виконання). За індуктивним припущенням маємо:
+$\iftag{FOL}{\Sat/{M(\Gamma^*)}{!B}}{\pSat/{v(\Gamma^*)}{!B}}$ тоді
+    й лише тоді, коли $!B \notin \Gamma^*$. Оскільки множина
+    $\Gamma^*$ несуперечлива й повна, то $!B
+    \notin \Gamma^*$ тоді й лише тоді, коли $\lnot !B \in \Gamma^*$.}}{}
+
+\tagitem{prvAnd}{%
+\iftag{probAnd}{%
+  \indcase!{!A}{!B \land !C}{}}{%
+  \indcase{!A}{!B \land
+    !C}{$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
+    тоді й лише тоді, коли маємо і
+    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$, і
+    $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (за
+    означенням виконання), а ця умова справджується тоді й лише
+    тоді, коли і $!B \in \Gamma^*$, і $!C \in
+    \Gamma^*$ (за індуктивним припущенням). За пунктом~\olref[ccs]{prop:ccs-and}
+    \refcase{g}\olref[ccs]{prop:ccs} ця остання умова справджується
+    тоді й лише тоді, коли $(!B \land !C) \in \Gamma^*$.}}}{}
+
+\tagitem{prvOr}{%
+\iftag{probOr}{%
+  \indcase!{!A}{!B \lor !C}{}}{%
+  \indcase{!A}{!B \lor !C}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
+    тоді й лише тоді, коли $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!B}$
+    або $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (за
+    означенням виконання), а ця умова справджується тоді й лише тоді,
+    коли $!B \in \Gamma^*$ або $!C \in
+    \Gamma^*$ (за індуктивним припущенням). Остання умова справджується
+    тоді й лише тоді, коли $(!B
+    \lor !C) \in \Gamma^*$ (за пунктом~\olref[ccs]{prop:ccs-or}
+    \refcase{g}\olref[ccs]{prop:ccs}).}}}{}
+
+\tagitem{prvIf}{%
+\iftag{probIf}{%
+  \indcase!{!A}{!B \lif !C}{}}{%
+  \indcase{!A}{!B \lif !C}
+    {$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{\indfrm}$
+    тоді й лише тоді, коли $\iftag{FOL}{\Sat/{M(\Gamma^*)}}{\pSat/{v(\Gamma^*)}}{!B}$
+    або $\iftag{FOL}{\Sat{M (\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!C}$ (за
+    означенням виконання), а ця умова справджується тоді й лише тоді,
+    коли $!B \notin \Gamma^*$ або $!C \in
+    \Gamma^*$ (за індуктивним припущенням). Остання умова справджується
+    тоді й лише тоді, коли $(!B
+    \lif !C) \in \Gamma^*$ (за пунктом~\olref[ccs]{prop:ccs-if}
+    \refcase{g}\olref[ccs]{prop:ccs}).}}}{}
+
+\iftag{FOL}{%
+\tagitem{prvAll}{%
+  \iftag{probAll}{%
+    \indcase!{!A}{\lforall[x][!B(x)]}{}}{%
+    \indcase{!A}{\lforall[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$
+      тоді й лише тоді, коли $\Sat{M(\Gamma^*)}{!B(t)}$ для всіх
+      термів~$t$ (\olref{prop:quant-termmodel}). За індуктивним
+      припущенням ця умова справджується тоді й лише тоді, коли
+      $!B(t) \in \Gamma^*$ для всіх термів~$t$, а за
+      \refcase{i}\olref[hen]{prop:saturated-instances} остання умова
+      справджується тоді й лише тоді, коли
+      $\lforall[x][!A(x)] \in \Gamma^*$.}}}{}
+
+\tagitem{prvEx}{%
+  \iftag{probEx}{%
+    \indcase!{!A}{\lexists[x][!B(x)]}{}}{%
+    \indcase{!A}{\lexists[x][!B(x)]}{$\Sat{M(\Gamma^*)}{\indfrm}$
+      тоді й лише тоді, коли $\Sat{M(\Gamma^*)}{!B(t)}$ принаймні
+      для одного терма~$t$ (\olref{prop:quant-termmodel}). За індуктивним
+      припущенням ця умова справджується тоді й лише тоді, коли
+      $!B(t) \in \Gamma^*$ принаймні для одного терма~$t$. За
+      \refcase{i}\olref[hen]{prop:saturated-instances} остання умова
+      справджується тоді й лише тоді, коли
+      $\lexists[x][!B(x)] \in \Gamma^*$.}}}{}
+}{}
+\end{enumerate}
+\end{proof}
+
+
+\tagprob[FOL]{probOr,probAnd,probIf,probIff,probEx,probAll}
+
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[fol][com][mod]{lem:truth}.
+\end{prob}
+
+\tagendprob
+
+\tagprob[notFOL]{probOr,probAnd,probIf,probIff}
+
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[pl][com][mod]{lem:truth}.
+\end{prob}
+
+\tagendprob
+
+\end{document}

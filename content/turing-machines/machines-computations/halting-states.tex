@@ -1,0 +1,59 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: halting-states
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{tur}{mac}{hal}
+\olsection{Стани зупинки}
+
+\begin{explain}
+Хоча за нашим означенням машина зупиняється лише тоді, коли немає команди, яку можна виконати, у поширених описах машин Тюрінга для зупинки відводять окремий \emph{стан зупинки} (halting state)~$h$, причому $h \in Q$.
+
+Ідея стану зупинки проста: коли машина закінчила роботу (вона готова прийняти вхід або вже записала вихід), вона переходить у стан~$h$, у якому й зупиняється. Деякі машини мають два стани зупинки: в одному машина приймає вхід, а в другому відхиляє.
+\end{explain}
+
+\begin{ex}\emph{Стани зупинки}.
+Щоб прояснити це поняття, почнімо з того, що змінимо машину парності. Замість того щоб зупиняти машину в стані~$q_0$ на парному вході, можна додати команду, яка переводить її у стан зупинки.
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial, state]         (A)                     {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below of=A] {$h$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (B)
+  	    edge node {\TMtrans{\TMblank}{\TMblank}{N}} (C)
+        (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{R}} (B)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (A);
+\end{tikzpicture}
+\]
+
+Розвиньмо цей приклад. Якщо машина з’ясовує, що вхід непарний, то вона ніколи не зупиняється. Можемо додати машині стан \emph{відхилення} (reject state), замінивши команду, через яку машина зациклюється, командою переходу до стану відхилення~$r$.
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)                     {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below of=A] {$h$};
+  \node[state]         (D) [below of=B] {$r$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (B)
+  	    edge node {\TMtrans{\TMblank}{\TMblank}{N}} (C)
+        (B) edge node {\TMtrans{\TMblank}{\TMblank}{N}} (D)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{R}} (A);
+\end{tikzpicture}
+\]
+\end{ex}
+
+\begin{explain}
+Окремий стан зупинки може стати в пригоді в таких випадках, як цей: він явно показує, коли машина приймає, а коли відхиляє певні входи. Проте важливо пам’ятати, що додавання окремого стану зупинки не розширює обчислювальних можливостей машини. Так само й менш формальне поняття зупинки має свої переваги. З означенням зупинки, яким ми досі користувалися в цьому розділі, доведення \emph{проблеми зупинки} (halting problem) інтуїтивно зрозуміле, і його легко викласти. Тому й далі користуватимемося початковим означенням.
+\end{explain}
+
+\end{document}

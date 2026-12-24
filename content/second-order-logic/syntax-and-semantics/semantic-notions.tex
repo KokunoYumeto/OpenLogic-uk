@@ -1,0 +1,41 @@
+% Part: second-order-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sol}{syn}{sem}
+\olsection{Семантичні поняття}
+
+\begin{explain}
+Основні логічні поняття \emph{загальнозначущості},
+\emph{логічного наслідку} й \emph{виконуваності} означаємо
+в логіці другого порядку так само, як у логіці першого порядку,
+з тією лише різницею, що тепер за основу беремо відношення
+виконання для формул другого порядку. Речення другого порядку,
+звісно,~--- це формула, у якій усі змінні, зокрема предикатні
+змінні й змінні для функцій, зв’язані.
+\end{explain}
+
+\begin{defn}[Загальнозначущість]
+Речення $!A$ є \emph{загальнозначущим} (valid), $\Entails !A$,
+тоді й лише тоді, коли $\Sat{M}{!A}$ для кожної структури~$\Struct M$.
+\end{defn}
+
+\begin{defn}[Логічний наслідок]
+Речення~$!A$ є \emph{логічним наслідком} (entailment) множини
+речень~$\Gamma$, $\Gamma
+\Entails !A$, тоді й лише тоді, коли для кожної структури~$\Struct M$,
+у якій $\Sat{M}{\Gamma}$, маємо $\Sat{M}{!A}$.
+\end{defn}
+
+\begin{defn}[Виконуваність]
+Множина речень~$\Gamma$ \emph{виконувана} (satisfiable), якщо
+$\Sat{M}{\Gamma}$ для деякої структури~$\Struct M$. Якщо множина
+$\Gamma$ не виконувана, то її називаємо \emph{невиконуваною}
+(unsatisfiable).
+\end{defn}
+
+\end{document}

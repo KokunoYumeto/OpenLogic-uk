@@ -1,0 +1,320 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: provability
+
+% verification of properties of provability needed for maximally 
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{axd}{prv}}
+      {\olfileid[uk]{pl}{axd}{prv}}
+
+\olsection{Властивості вивідності}
+
+\begin{prop}[Монотонність] Якщо $\Gamma \subseteq \Delta$ і $\Gamma \Proves !A$,
+то й $\Delta \Proves !A$. \end{prop}
+
+\begin{proof} Кожна скінченна множина $\Gamma_0 \subseteq \Gamma$ є також
+скінченною підмножиною множини~$\Delta$, тож виведення, яке засвідчує
+$\Gamma_0 \Proves !A$, показує також, що $\Delta \Proves !A$. \end{proof}
+
+\begin{prop}\ollabel{prop:provability} Маємо $\Gamma \Proves !A$ тоді й лише
+тоді, коли множина $\Gamma\cup \{\lnot!A \}$ суперечлива. \end{prop}
+
+\begin{prop}\ollabel{prop:provability-properties} \begin{enumerate}
+\item \ollabel{prop:provability-contr} Якщо $\Gamma \Proves !A$ і $\Gamma
+\cup \{ !A\} \Proves \lfalse$, то множина $\Gamma$ суперечлива.
+
+\item \ollabel{prop:provability-lnot} Якщо $\Gamma \cup \{!A\}
+\Proves \lfalse$, то $\Gamma \Proves \lnot !A$.
+
+\item \ollabel{prop:provability-exhaustive} Якщо $\Gamma \cup \{!A\}
+\Proves \lfalse$ і $\Gamma \cup \{\lnot !A\} \Proves
+\lfalse$, то $\Gamma \Proves \lfalse$.
+
+\tagitem{prvOr}{\ollabel{prop:provability-lor-left} Якщо $\Gamma \cup \{!A\}
+\Proves \lfalse$ і $\Gamma \cup \{!B\} \Proves
+\lfalse$, то $\Gamma \cup \{!A \lor !B\} \Proves \lfalse$.}{}
+
+\tagitem{prvOr}{\ollabel{prop:provability-lor-right} Якщо $\Gamma
+\Proves !A$ або $\Gamma \Proves !B$, то $\Gamma
+\Proves !A \lor !B$.}{}
+
+\tagitem{prvAnd}{\ollabel{prop:provability-land-left} Якщо $\Gamma
+\Proves !A \land !B$, то $\Gamma \Proves !A$ і
+$\Gamma \Proves !B$.}{}
+
+\tagitem{prvAnd}{\ollabel{prop:provability-land-right} Якщо $\Gamma
+\Proves !A$ і $\Gamma \Proves !B$, то $\Gamma
+\Proves !A \land !B$.}{}
+
+\tagitem{prvIf}{\ollabel{prop:provability-mp} Якщо $\Gamma \Proves
+!A$ і $\Gamma \Proves !A \lif !B$, то $\Gamma
+\Proves !B$.}{}
+
+\tagitem{prvIf}{\ollabel{prop:provability-lif} Якщо $\Gamma \Proves
+\lnot !A$ або $\Gamma \Proves !B$, то $\Gamma \Proves
+!A \lif !B$.}{} \end{enumerate} \end{prop}
+
+\begin{proof}
+\begin{enumerate}
+\item Припустімо, що $\Gamma_0 \cup \{!A\} \Proves \lfalse$.
+
+\begin{derivation} 
+1. & $\Gamma_0 \cup \{!A\} \Proves \lfalse$ & hyp. \\
+2. & $\Gamma_1 \Proves !A$ & hyp.\\ 
+3. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & переріз \\ 
+\end{derivation}
+
+Оскільки $\Gamma_0 \subseteq \Gamma$ і $\Gamma_1 \subseteq \Gamma$,
+то $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, а отже, $\Gamma \Proves \lfalse$.
+
+\item Припустімо, що $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$.
+
+\begin{derivation} 
+1. & $\Gamma_0 \cup\{\lnot !A\} \Proves \lfalse$ & hyp. \\ 
+2. & $\Gamma_0 \Proves \lnot !A \lif \lfalse$ & теорема дедукції\\
+3. & $\Gamma_0 \Proves (\lnot !A \lif \lfalse) \lif !A$ & Ax0\\ 
+4. & $\Gamma_0 \Proves !A$ & MP 2, 3 \\ 
+\end{derivation}
+
+\item Припустімо, що $\Gamma \cup \{ !A \} \Proves \lfalse$ і що
+$\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$.
+
+\begin{derivation} 
+1. & $\Gamma_0 \cup\{!A\} \Proves \lfalse$ & hyp. \\
+2. & $\Gamma_0 \Proves !A \lif \lfalse$ & теорема дедукції \\ 
+3. & $\Gamma_1 \cup \{\lnot !A \} \Proves \lfalse$ & hyp\\ 
+4. & $\Gamma_0 \Proves (!A \lif \lfalse) \lif \lnot !A$ & Ax0\\ 
+5. & $\Gamma_0 \Proves \lnot !A$ & MP 2, 4\\ 
+6. & $\Gamma_0 \cup \Gamma_1 \Proves \lfalse$ & переріз 3, 5 \\
+\end{derivation}
+
+Оскільки $\Gamma_0 \subseteq \Gamma$ і $\Gamma_1 \subseteq \Gamma$,
+то $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$. Отже, $\Gamma \Proves \lfalse$.
+
+\tagitem{defOr}{}{
+\iftag{probOr}{Вправа.}{Вправа.}}
+
+\tagitem{defOr}{}{ \iftag{probOr}{Вправа.}{
+Припустімо, що $\Gamma_0 \Proves !A$.
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !A$ & hyp \\ 
+2. & $\Gamma_0 \Proves !A \lif (!A \lor !B)$ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+\end{derivation}
+
+Тому $\Gamma \Proves !A \lor !B$. Доведення для випадку, коли $\Gamma \Proves
+!B$, аналогічне.}}
+
+\tagitem{defAnd}{}{ \iftag{probAnd}{Вправа}{
+Припустімо, що $\Gamma_0 \Proves !A \land !B$.
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !A \land !B$ & hyp \\ 
+2. & $\Gamma_0 \Proves (!A\land !B) \lif !A $ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lor !B$ & MP 1, 2 \\
+\end{derivation}
+
+Отже, $\Gamma \Proves !A$. Почавши так само, дістанемо аналогічне
+виведення, яке показує, що $\Gamma \Proves !B$.}}
+
+\tagitem{defAnd}{}{\iftag{probAnd}{Вправа.}{Вправа.}}
+
+\tagitem{defIf}{}{ \iftag{probIf}{Вправа.}{
+Припустімо, що маємо обидва твердження: $\Gamma_0 \Proves !A$ і
+$\Gamma_0 \Proves !A \lif !B $.
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !A$ & hyp \\ 
+2. & $\Gamma_0 \Proves !A \lif !B $ & hyp\\ 
+3. & $\Gamma_0 \Proves !B$ & MP 1, 2\\
+\end{derivation}
+
+Оскільки $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, то звідси маємо
+$\Gamma
+\Proves !B$.}}
+
+\tagitem{defIf}{}{\iftag{probIf}{Вправа.}{
+Спершу припустімо, що $\Gamma \Proves \lnot !A$.
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves \lnot !A$ & hyp \\ 
+2. & $\Gamma_0 \Proves \lnot !A \lif (!A \lif !B) $ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1,
+2\\ \end{derivation}
+
+Доведення для випадку, коли $\Gamma \Proves !B$, аналогічне:
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves !B$ & hyp \\ 
+2. & $\Gamma_0 \Proves !B \lif (!A \lif !B) $ & Ax0\\ 
+3. & $\Gamma_0 \Proves !A \lif !B$ & MP 1, 2\\
+\end{derivation}
+}}
+
+\end{enumerate}
+\end{proof}
+
+\begin{probtag}{probOr,probAnd,probIf} Доповніть доведення
+\refcase{g}\olref[fol][axd][prv]{prop:provability-properties}.
+\end{probtag}
+
+\begin{thm}[Узагальнення] \ollabel{thm:Generalization} Якщо $\Gamma \Proves
+!A$ і змінна $x$ не входить вільно в жодну формулу множини $\Gamma$,
+то $\Gamma
+\Proves \lforall[x][!A]$.
+\end{thm}
+
+\begin{proof} Доведімо індукцією за $\mathsf{Thm}_\Gamma$: якщо формула
+$!A$ є аксіомою, то формула $\lforall[x][!A]$ також є аксіомою. Якщо
+$!A\in \Gamma$, то змінна $x$ не входить вільно у формулу $!A$, тож
+$!A \lif \lforall[x][!A]$~--- аксіома (\textbf{Ax3}), і за modus ponens
+маємо $\Gamma
+\Proves \lforall[x][!A]$. Тепер припустімо, що формулу $!A$ виведено
+за modus ponens, бо $\Gamma \Proves !B$ і $\Gamma \Proves !B \lif !A$.
+За індуктивним припущенням $\Gamma \Proves \lforall[x][!B]$ і $\Gamma \Proves
+\lforall[x][( !B \lif !A)]$. Але за \textbf{Ax2} маємо також
+\[ \Gamma \Proves
+\lforall[x][( !B \lif !A)] \lif (\lforall[x][ !B] \lif \lforall[x][!A]), \]
+і, двічі застосувавши modus ponens, дістаємо $\Gamma \Proves \lforall[x][!A]$,
+що й треба було довести. \end{proof}
+
+\begin{thm}\ollabel{thm:WeakGen} (\emph{Слабке узагальнення за константами})
+Якщо $\Gamma \Proves !A$, а символ константи $c$ не входить у жодну
+формулу множини $\Gamma$, то існує змінна $x$, яка не входить у формулу
+$!A$ і для якої $\Gamma
+\Proves \lforall[x][\Subst{!A}{x}{c}]$, причому у виведенні немає символу $c$.
+\end{thm}
+
+\begin{proof} Нехай $!A_1,\ldots,!A_n$~--- виведення формули $!A$ з
+множини $\Gamma$, тож $!A=!A_n$. Візьмімо змінну $x$, яка не входить
+у жодну з формул $!A_1,\ldots,!A_n$, і розгляньмо нову послідовність:
+$\Subst{!A_1}{x}{c},\ldots,\Subst{!A_n}{x}{c}.$ Ця послідовність є
+виведенням формули $\Subst{!A}{x}{c}$ із множини $\Gamma$. Справді,
+для кожного $i=1,\ldots,n$: \begin{itemize}
+\item якщо формула $!A$ є аксіомою, то формула $\Subst{!A_i}{x}{c}$
+також є аксіомою;
+\item якщо $!A_i \in \Gamma$, то, оскільки символ $c$ не входить у
+формули множини $\Gamma$, маємо $\Subst{!A_i}{x}{c} = !A_i \in \Gamma$;
+\item якщо формулу $!A_i$ отримано з формул $!A_j$ та $!A_j \lif !A_i$,
+то формула $\Subst{!A_i}{x}{c}$ випливає за modus ponens із формул
+$\Subst{!A_j}{x}{c}$ та $\Subst{(!A_j \lif !A_i)}{x}{c}
+= \Subst{!A_j}{x}{c} \lif \Subst{!A_i}{x}{c}$.
+\end{itemize} Ясно, що символ константи $c$ уже не входить у формули
+нової послідовності. Нехай тепер $\Gamma'$ складається з тих формул
+множини $\Gamma$, які входять у виведення формули $\Subst{!A}{x}{c}$;
+тож змінна $x$ не входить вільно в жодну формулу множини $\Gamma'$
+і $\Gamma' \Proves \Subst{!A}{x}{c}$. За узагальненням
+(\olref{thm:Generalization}) маємо $\Gamma'
+\Proves \lforall[x][\Subst{!A}{x}{c}]$, звідки за монотонністю $\Gamma \Proves
+\lforall[x][\Subst{!A}{x}{c}]$, що й треба було довести.
+\end{proof}
+
+\begin{explain}
+Ми хочемо замінити вимогу з \refcase{g}\olref{thm:WeakGen} про те,
+що змінна $x$ (зовсім) не входить у формулу $!A$, на слабші вимоги:
+змінна $x$ не входить вільно у формулу $!A$ і водночас вільна для
+$c$ у формулі $!A$. Ясно, що цього можна досягти перейменуванням
+зв’язаної змінної~--- саме це й доведемо спершу.
+\end{explain}
+
+\begin{lem}
+\ollabel{lem:free-for}
+Якщо змінна $x$ вільна для $c$ у формулі $!A$, а змінна $y$ не
+входить вільно у формулу $!A$, то $x$ вільна для $y$ у формулі
+$\Subst{!A}{y}{c}$.
+\end{lem}
+
+\begin{proof} Якщо змінна $x$ не вільна для $y$ у формулі $\Subst{!A}{y}{x}$,
+то деяке вільне входження змінної $y$ у формулу $\Subst{!A}{y}{c}$
+лежить в області дії квантора $\lforall[x]$. Але за припущенням змінна
+$y$ не входить вільно у формулу $!A$, тож усі такі входження дає
+підстановка $\Subst{}{y}{c}$. Отже, деяке входження символу $c$ лежить
+в області дії квантора $\lforall[x]$, і змінна $x$ не вільна для $c$
+у формулі $!A$.
+\end{proof}
+
+\begin{lem}[Перейменування зв’язаної змінної]
+\ollabel{lem:ChangeBdVar}
+Якщо змінні $x$ і $y$ не входять вільно у формулу $!A$ й обидві
+вільні для $c$ у формулі $!A$, то $\Proves \lforall[x][\Subst{!A}{x}{c}] \equiv
+\lforall[y][\Subst{!A}{y}{c}]$ (і у виведенні немає символу $c$).
+\end{lem}
+
+\begin{proof}
+За умовами леми змінна $y$ вільна для $c$ у формулі $!A$, а змінна
+$x$ не входить вільно у формулу $!A$, тож за попередньою
+\refcase{i}\olref{lem:free-for} змінна $y$ вільна для $x$ у формулі
+$\Subst{!A}{x}{c}$. Звідси випливає, що формула
+$\lforall[x][\Subst{!A}{x}{c}] \lif \Subst{!A}{x}{c} \Subst{}{y}{x}$
+є аксіомою (\textbf{Ax1}). Оскільки змінна $x$ не входить вільно
+у формулу $!A$, то маємо $\Subst{!A}{x}{c} \Subst{}{y}{x} = \Subst{!A}{y}{c}$,
+тож
+\[
+\Proves \lforall[x][\Subst{!A}{x}{c}] \lif \Subst{!A}{y}{c}, 
+\]
+а за теоремою дедукції $\lforall[x][\Subst{!A}{x}{c}] \Proves
+\Subst{!A}{y}{c}$. Оскільки змінна $y$ не входить вільно у формулу $!A$,
+то вона не входить вільно й у формулу $\lforall[x][\Subst{!A}{x}{c}]$,
+тож за узагальненням $\lforall[x][\Subst{!A}{x}{c}] \Proves \lforall[y][\Subst{!A}{y}{c}]$.
+За теоремою дедукції знову дістаємо $\Proves
+\lforall[x][\Subst{!A}{x}{c}] \lif \lforall[y][\Subst{!A}{y}{c}]$.
+Доведення твердження $\Proves \lforall[y][\Subst{!A}{y}{c}] \lif \lforall[x]
+[\Subst{!A}{x}{c}]$ цілком симетричне, тож висновок дістаємо за Taut.
+\end{proof}
+
+\begin{thm}[Сильне узагальнення за константами]
+\ollabel{thm:StrongGen}
+Якщо $\Gamma \Proves !A$, символ константи $c$ не входить у
+формули множини $\Gamma$, а змінна $x$ не входить вільно у формулу
+$!A$, проте вільна для $c$ у формулі $!A$, то
+$\Gamma \Proves \lforall[x][\Subst{!A}{x}{c}]$.
+\end{thm}
+
+\begin{proof}
+Оскільки $\Gamma \Proves !A$ і символ $c$ не входить у формули
+множини $\Gamma$, то за слабким узагальненням існує змінна $y$, яка
+не входить у формулу $!A$ і для якої
+$\Gamma \Proves \lforall[y][\Subst{!A}{y}{c}]$. Оскільки змінна $y$
+(зовсім) не входить у формулу $!A$, то вона не входить вільно у
+формулу $!A$ і до того ж вільна для $c$ у формулі $!A$. Якщо ж
+(за припущенням) змінна $x$ також не входить вільно у формулу $!A$
+і вільна для $c$ у формулі $!A$, то виконано умови, за яких можна
+перейменувати зв’язану змінну, тож
+$\Proves \lforall[x][\Subst{!A}{x}{c}] \equiv
+\lforall[y][\Subst{!A}{y}{c}]$, звідки $\Gamma \Proves
+\lforall[x][\Subst{!A}{x}{c}]$.
+\end{proof}
+
+\begin{thm}
+\ollabel{thm:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{Якщо $\Gamma \Proves !A(t)$, то $\Gamma \Proves
+  \lexists[x][!A(x)]$.}{}
+\tagitem{prvAll}{Якщо $\Gamma \Proves \lforall[x][!A(x)]$, то $\Gamma
+  \Proves !A(t)$.}{}
+\end{tagenumerate}
+\end{thm}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{Вправа.}{}
+\tagitem{prvAll} {Припустімо, що $\Gamma_0 \Proves \lforall[x][!A(x)]$.
+
+\begin{derivation} 
+1. & $\Gamma_0 \Proves \lforall[x][!A(x)]$ & hyp. \\
+2. & $\Gamma_0 \Proves \lforall[x][!A(x)] \lif \Subst{!A}{t}{x}$ & Ax1 \\ 
+3. & $\Gamma_0 \Proves \Subst{!A}{t}{x}$ & MP 1, 2 \\ 
+\end{derivation}
+}{}
+
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

@@ -1,0 +1,156 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{ord-arithmetic}{add}
+\olsection{Додавання ординалів}
+
+Припустімо, що хочемо додати ординали $\alpha$ і $\beta$. Можна просто поставити {копію} ординала $\beta$ відразу після копії ординала $\alpha$. (Нам треба взяти саме \emph{копії} (copy), бо з \refcase{g}\olref[ordinals][basic]{ordinalsaresubsets} знаємо, що або $\alpha
+\subseteq \beta$, або $\beta \subseteq \alpha$.) Інтуїтивно ми ніби проходимо послідовність кроків типу $\alpha$, \emph{а вже потім}~--- послідовність типу $\beta$. Одержана послідовність буде цілком упорядкована, тож за \refcase{i}\olref[ordinals][ordtype]{thmOrdinalRepresentation} вона ізоморфна деякому (єдиному) ординалу. Цей ординал можна вважати \emph{сумою} (sum) ординалів $\alpha$ і $\beta$.
+
+Така інтуїтивна ідея додавання ординалів. Щоб дати строге означення, почнімо з того, як брати \emph{копії} множин. Думка така: візьмімо довільні мітки $0$ і $1$, щоб не загубити, звідки взявся кожен об’єкт:
+
+\begin{defn}\ollabel{defdissum}
+\emph{Диз’юнктна сума} (disjoint sum) множин $A$ і $B$~--- це $A \disjointsum B = (A\times
+\{0\}) \cup (B \times \{1\})$.
+\end{defn}
+
+Далі означмо порядок на парах ординалів:
+
+\begin{defn}
+Для будь-яких ординалів $\alpha_1, \alpha_2, \beta_1, \beta_2$ кажемо, що:
+\begin{align*}
+	\tuple{\alpha_1, \alpha_2} \rlexless \tuple{\beta_1, \beta_2}\text{ тоді й лише тоді, коли }& 
+	\text{або $\alpha_2 \in \beta_2$}\\
+	& \text{або водночас $\alpha_2 = \beta_2$ і $\alpha_1 \in \beta_1$}
+\end{align*}
+\end{defn}
+
+Це \emph{обернений лексикографічний} порядок (reverse lexicographic order), бо спершу впорядковуємо за другим елементом, а потім за першим. Тепер нагадаймо, що ми хотіли означити $\alpha \ordplus \beta$ як порядковий тип копії ординала $\alpha$, за якою йде копія ординала $\beta$. Для цього скажемо так:
+
+\begin{defn}\ollabel{defordplus}
+Для будь-яких ординалів $\alpha$ і $\beta$ їхня сума~--- це $\alpha \ordplus
+\beta = \ordtype{\alpha \disjointsum \beta, \rlexless}$.
+\end{defn}
+\noindent
+Зауважте, що тут ми трохи зловживаємо позначеннями: строго кажучи, треба було б писати «$\Setabs{\tuple{x,y}\in (\alpha\disjointsum\beta)^2}{x \rlexless y}$» замість «$\rlexless$». Утім, задля стислості й далі зловживатимемо позначеннями в такий спосіб.
+
+Ось результат, який разом із \refcase{i}\olref[ordinals][ordtype]{thmOrdinalRepresentation} підтверджує, що наше означення коректне:
+
+\begin{lem}\ollabel{ordsumlessiswo}
+Пара $\tuple{\alpha \disjointsum \beta, \rlexless}$ є цілковим порядком для будь-яких ординалів $\alpha$ і $\beta$.
+\end{lem}
+
+\begin{proof}
+Очевидно, відношення $\rlexless$ зв’язне на множині $\alpha \disjointsum \beta$. Щоб показати, що воно фундоване, візьмімо довільну непорожню множину $X \subseteq \alpha
+\disjointsum \beta$. Нехай $Y$~--- підмножина множини $X$, що складається з пар із найменшою можливою другою координатою, тобто $Y = \Setabs{\tuple{\gamma, i} \in X}{(\forall \tuple{\delta, j} \in X)i \leq j}$. Тепер виберімо елемент множини $Y$ із найменшою першою координатою.
+\end{proof}
+\noindent
+Тож маємо гарне явне означення додавання ординалів. Ось факт, який не дивує (нагадаємо, що $1 = \{0\}$ за \refcase{i}\olref[z][infinity-again]{defnomega}):
+\begin{prop}
+Для будь-якого ординала $\alpha$ маємо $\alpha \ordplus  1 = \ordsucc{\alpha}$.
+\end{prop}
+
+\begin{proof}
+Розгляньмо ізоморфізм $f$ із множини $\ordsucc{\alpha} = \alpha \cup
+\{\alpha\}$ на множину $\alpha\disjointsum1 = (\alpha \times \{0\})
+\cup (\{0\} \times \{1\})$, заданий так: $f(\gamma) =
+\tuple{\gamma, 0}$ для $\gamma \in \alpha$, а $f(\alpha) = \tuple{0,
+1}$.
+\end{proof}
+\noindent
+До того ж легко показати, що додавання задовольняє певні рекурсивні умови:
+
+\begin{lem}\ollabel{ordadditionrecursion}
+Для будь-яких ординалів $\alpha, \beta$ маємо:
+\begin{align*}
+	\alpha\ordplus 0 &= \alpha\\
+	\alpha \ordplus  (\beta\ordplus 1) &= (\alpha \ordplus  \beta) \ordplus  1\\
+	\alpha  \ordplus  \beta &= \supstrict_{\delta < \beta}(\alpha \ordplus  \delta) && \text{якщо $\beta $ є граничним ординалом}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+Перевірмо випадок за випадком; спершу:
+\begin{align*}
+	\alpha \ordplus  0 
+	& = \ordtype{(\alpha \times \{0\}) \cup (0 \times \{1\}), \rlexless} \\
+	&= \ordtype{\alpha \times \{0\}, \rlexless}\\
+	&= \alpha\\
+	\alpha \ordplus (\beta \ordplus  1) 
+	&= \ordtype{(\alpha\times \{0\}) \cup (\ordsucc{\beta}\times \{1\}), \rlexless} \\
+	&= \ordtype{(\alpha\times \{0\}) \cup (\beta \times \{1\}), \rlexless} \ordplus 1\\
+	&= (\alpha \ordplus  \beta) \ordplus  1
+\end{align*}
+Тепер нехай $\beta \neq \emptyset$~--- граничний ординал. Якщо $\delta < \beta$, то й $\delta\ordplus 1 < \beta$, тож $\alpha \ordplus  \delta$~--- власний початковий відрізок ординала $\alpha \ordplus  \beta$. Отже, $\alpha
+\ordplus  \beta$~--- строга верхня межа множини $X = \Setabs{\alpha
+\ordplus  \delta}{\delta < \beta}$. До того ж якщо $\alpha \leq \gamma <
+\alpha \ordplus  \beta$, то ясно, що $\gamma = \alpha \ordplus
+\delta$ для деякого $\delta < \beta$. Тож $\alpha \ordplus  \beta =
+\supstrict_{\delta< \beta}(\alpha\ordplus \delta)$.
+\end{proof}
+
+Але ось разючий факт. Щоб означити додавання ординалів, можна було б \emph{натомість} просто застосувати теорему про трансфінітну рекурсію й задати рекурсивні рівняння достоту так, як у \refcase{l}\olref{ordadditionrecursion} (хоча й записавши «$\ordsucc{\beta}$» замість «$\beta \ordplus 1$»).
+
+Отже, є два різні способи означувати операції над ординалами. Можна означувати їх \emph{синтетично} (synthetically): явно побудувати цілком упорядковану множину й розглянути її порядковий тип. А можна означувати їх \emph{рекурсивно} (recursively), просто задавши рекурсивні рівняння. Утім, якщо зробити все правильно, результат буде той самий. Адже \olref[ordinals][ordtype]{thmOrdinalRepresentation} гарантує, що ці рекурсивні рівняння задають \emph{єдині} ординали.
+
+Арифметика ординалів багато в чому поводиться так само, як додавання натуральних чисел. Наприклад, можна довести таке:
+
+\begin{lem}\ollabel{ordinaladditionisnice}
+Якщо $\alpha, \beta, \gamma$~--- ординали, то:
+\begin{enumerate}
+	\item\ollabel{ordaddition1} якщо $\beta < \gamma$, то $\alpha
+	\ordplus  \beta < \alpha \ordplus  \gamma$
+	\item\ollabel{ordaddition2} якщо $\alpha \ordplus  \beta =
+	\alpha\ordplus \gamma$, то $\beta = \gamma$
+	\item\ollabel{ordaddition3} $\alpha \ordplus  (\beta \ordplus
+	\gamma) = (\alpha \ordplus  \beta) \ordplus  \gamma$, тобто додавання асоціативне
+	\item\ollabel{ordaddition4} якщо $\alpha \leq \beta$, то $\alpha
+	\ordplus  \gamma \leq \beta \ordplus \gamma$
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Доведемо пункт~\olref{ordaddition3}, а решту залишаємо як вправу. Доведемо простою трансфінітною індукцією за $\gamma$, застосовуючи \refcase{a}\olref{ordadditionrecursion}. Якщо $\gamma = 0$, то:
+\[
+(\alpha \ordplus  \beta) \ordplus  0 = \alpha \ordplus  \beta  = \alpha \ordplus  (\beta \ordplus  0)
+\]
+Якщо $\gamma = \delta\ordplus 1$, то припустімо для індукції, що $(\alpha
+\ordplus  \beta) \ordplus  \delta = \alpha \ordplus  (\beta \ordplus
+\delta)$; тепер тричі застосуємо \refcase{a}\olref{ordadditionrecursion}:
+\begin{align*}
+	(\alpha \ordplus  \beta) \ordplus  (\delta \ordplus  1) & = ((\alpha \ordplus  \beta) \ordplus  \delta)\ordplus 1\\
+	& = (\alpha \ordplus  (\beta \ordplus  \delta)) \ordplus  1\\
+	& = \alpha \ordplus  ((\beta \ordplus  \delta)\ordplus 1)\\
+	& = \alpha \ordplus  (\beta \ordplus  (\delta\ordplus 1))
+\end{align*}
+Якщо $\gamma$~--- граничний ординал, то припустімо для індукції, що якщо $\delta \in \gamma$, то $(\alpha \ordplus  \beta) \ordplus  \delta =
+\alpha \ordplus  (\beta \ordplus  \delta)$; тепер маємо:
+\begin{align*}
+	(\alpha \ordplus  \beta) \ordplus  \gamma & = \supstrict_{\delta < \gamma}((\alpha \ordplus  \beta) \ordplus  \delta) \\
+	&= \supstrict_{\delta < \gamma}(\alpha \ordplus  (\beta \ordplus  \delta))\\
+	&= \alpha \ordplus  \supstrict_{\delta < \gamma}(\beta \ordplus  \delta)\\
+	& = \alpha \ordplus  (\beta \ordplus  \gamma)
+\end{align*}
+\end{proof}
+
+\begin{prob}
+Доведіть решту пунктів \refcase{g}\olref[sth][ord-arithmetic][add]{ordinaladditionisnice}.
+\end{prob}
+
+У цих відношеннях додавання ординалів мало б видатися вам дуже знайомим. Але є одна істотна риса, якою додавання ординалів \emph{не} схоже на додавання натуральних чисел.
+
+\begin{prop}\ollabel{ordsumnotcommute}
+Додавання ординалів {не} комутативне; $1 \ordplus  \omega = \omega <
+\omega \ordplus  1$.
+\end{prop}
+
+\begin{proof}
+Зауважте, що $1 \ordplus  \omega = \supstrict_{n < \omega} (1 \ordplus n)
+= \omega \in \omega \cup \{\omega\} = \ordsucc{\omega} = \omega
+\ordplus  1$.
+\end{proof}
+\noindent
+Хоч спершу це може здивувати, \emph{дивуватися тут не варто}. З одного боку, коли ви розглядаєте $1 \ordplus  \omega$, то думаєте про порядковий тип, який дістаємо, поставивши ще один елемент \emph{перед} усіма натуральними числами. Якщо міркувати так само, як ми міркували про готель Гільберта в \refcase{l}\olref[sfr][infinite][hilbert]{sec}, то, інтуїтивно, цей додатковий перший елемент не мав би нічого змінити в порядковому типі загалом. З іншого боку, коли ви розглядаєте $\omega \ordplus  1$, то думаєте про порядковий тип, який дістаємо, поставивши ще один елемент \emph{після} всіх натуральних чисел. А це вже геть інший звір!
+
+\end{document}

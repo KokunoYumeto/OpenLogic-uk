@@ -1,0 +1,67 @@
+% Part: model-theory
+% Chapter: basics
+% Section: reducts-and-expansions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mod}{bas}{red}
+\section{Збіднення та збагачення}
+
+Часто корисно або потрібно порівнювати мови зі спільними символами,
+а також структури для цих мов. Найчастіше всі символи мови~$\Lang{L}$
+належать і мові~$\Lang{L'}$, тобто $\Lang{L} \subseteq
+\Lang{L'}$. Тоді структуру~$\Struct{M}$ для мови $\Lang{L}$ завжди
+можна збагатити до структури для мови $\Lang{L'}$: досить додати
+інтерпретації додаткових символів, не змінюючи інтерпретацій спільних.
+З іншого боку, зі структури~$\Struct{M'}$ для мови $\Lang{L'}$ можна
+дістати структуру для мови $\Lang{L}$, просто «забувши» інтерпретації
+символів, яких немає в мові~$\Lang{L}$.
+
+\begin{defn}
+\ollabel{defn:reduct}
+Припустімо, що $\Lang L \subseteq \Lang L'$, що $\Struct M$~--- структура
+для мови $\Lang L$, а $\Struct M'$~--- структура для мови $\Lang L'$.
+Структура $\Struct M$ є \emph{збідненням} (reduct) структури $\Struct M'$
+до мови $\Lang L$, а структура $\Struct M'$ є \emph{збагаченням}
+(expansion) структури $\Struct M$ до мови $\Lang L'$ тоді й лише тоді, коли:
+\begin{enumerate}
+\item $\Domain{M} = \Domain{M'}$.
+\item Для кожного символу константи~$c \in \Lang L$ маємо $\Assign{c}{M} =
+  \Assign{c}{M'}$.
+\item Для кожного функціонального символу~$f \in \Lang L$ маємо $\Assign{f}{M} =
+  \Assign{f}{M'}$.
+\item Для кожного предикатного символу~$P \in \Lang L$ маємо $\Assign{P}{M} =
+  \Assign{P}{M'}$.
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+\ollabel{prop:reduct}
+Якщо структура~$\Struct{M}$ для мови $\Lang{L}$ є збідненням
+структури~$\Struct{M'}$ для мови $\Lang{L'}$, то для всіх речень~$!A$
+мови $\Lang{L}$:
+\[
+\Sat{M}{!A} \text{ тоді й лише тоді, коли } \Sat{M'}{!A}.
+\]
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref[mod][bas][red]{prop:reduct}.
+\end{prob}
+
+\begin{defn}
+Нехай $\Struct{M}$~--- структура для мови $\Lang{L}$, а мова $\Lang{L'} =
+\Lang{L} \cup \{P\}$~--- збагачення мови $\Lang{L}$, яке дістали,
+додавши лише один $n$-місний предикатний символ~$P$, і нехай
+$R \subseteq \Domain{M}^n$~--- $n$-місне відношення. Тоді
+збагачення~$\Struct{M'}$ структури~$\Struct{M}$, для якого
+$\Assign{P}{M'} = R$, позначаємо через $\Expan{M}{R}$.
+\end{defn}
+
+\end{document}

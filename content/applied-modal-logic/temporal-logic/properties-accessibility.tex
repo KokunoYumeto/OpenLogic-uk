@@ -1,0 +1,63 @@
+% Part: applied-modal-logic
+% Chapter: temporal-logic
+% Section: properties-accessibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{aml}{tl}{acc}
+
+\olsection{Властивості темпоральних фреймів}
+
+Оскільки наші темпоральні моделі не накладають жодних умов на
+відношення~$\prec$, то з відомих нам аксіом у всіх моделях справджується
+лише аксіома~$K$ або її аналоги $K_{\Gtemp}$ і~$K_{\Htemp}$:
+\begin{align*}
+\tag{$K_{\Gtemp}$}  \Gtemp (p \to q) & \to (\Gtemp p \to \Gtemp q)\\
+\tag{$K_{\Htemp}$}  \Htemp (p \to q) & \to (\Htemp p \to \Htemp q)
+\end{align*}
+
+Однак якщо ми захочемо накласти строгіші умови на те, як наші моделі
+зображують час, наприклад вимагатимемо, щоб $\prec$ було лінійним
+порядком, то в наших моделях будуть загальнозначущими й інші формули.
+
+\begin{table}[t]
+\begin{tabular}{| p{.48\textwidth} || p{.48\textwidth} |}
+    \hline
+    {\emph{Якщо відношення $\prec$ є \dots}} & {\emph{то \dots істинна в~$\mModel{M}$:}} \\
+    \hline \hline
+    \emph{транзитивним}: \newline
+    $\forall u \forall v \forall w ((u \prec v \land v \prec w) \lif u \prec w)$ & 
+    $\Ftemp \Ftemp p \lif \Ftemp p$  \\
+    \hline 
+    \emph{лінійним}: \newline
+    $\forall w \forall v (w \prec v \lor w = v \lor v \prec w)$ &  
+    $(\Ftemp \Ptemp  p \lor \Ptemp \Ftemp p) \lif (\Ptemp p \lor p \lor \Ftemp p)$\\
+    \hline
+    \emph{щільним}: \newline
+    $\forall w \forall v (w \prec v \to \exists u(w \prec u \land u \prec v))$ &  
+    $\Ftemp p \lif \Ftemp \Ftemp p$ \\
+    \hline
+    \emph{необмеженим (у минулому)}: \newline
+    $\forall w \exists v( v \prec w)$ &  
+    $\Htemp p \to \Ptemp p$ \\
+    \hline
+    \emph{необмеженим (у майбутньому)}: \newline
+    $\forall w \exists v( w \prec v)$ &  
+    $\Gtemp p \to \Ftemp p$ \\
+    \hline
+  \end{tabular}
+  \caption{Деякі властивості темпоральних фреймів і відповідні формули.}
+  \ollabel{tab:correspondence}
+\end{table}
+
+Кілька властивостей із \refcase{g}\olref{tab:correspondence} можуть
+видатися бажаними для моделі, що має зображати час. Однак варто
+зауважити: хоч ми й можемо накладати на відношення $\prec$ які
+завгодно умови, не кожній умові відповідає формула, яку можна
+записати мовою темпоральної логіки. Наприклад, антирефлексивності
+(irreflexivity), тобто вимозі, щоб $\forall w \lnot (w \prec w)$,
+не відповідає жодна формула темпоральної логіки. 
+
+\end{document}

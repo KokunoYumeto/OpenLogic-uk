@@ -1,0 +1,37 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{ord-arithmetic}{expo}
+\olsection{Піднесення ординалів до степеня}
+
+Тепер перейдімо до піднесення ординалів до степеня. На жаль, \emph{гарного} синтетичного означення цієї операції немає.
+
+Звісно, явні синтетичні означення \emph{є}. Ось одне з них. Нехай $\text{finfun}(\alpha,\beta)$~--- множина всіх функцій $f
+\colon \alpha \to \beta$, для яких множина $\Setabs{\gamma \in
+\alpha}{f(\gamma) \neq 0}$ рівнопотужна з деяким натуральним числом. Означмо цілковий порядок на множині $\text{finfun}(\alpha,\beta)$: $f
+\sqsubset g$ тоді й лише тоді, коли $f \neq g$ і $f(\gamma_0) < g(\gamma_0)$, де $\gamma_0 = \text{max}\Setabs{\gamma \in \alpha}{f(\gamma) \neq
+g(\gamma)}$. Тоді можна означити $\ordexpo{\alpha}{\beta}$ як $\ordtype{\text{finfun}(\alpha, \beta), \sqsubset}$. Поттер використовує це явне означення й відразу пояснює:
+\begin{quote}
+	Цей порядок ми вибираємо лише тому, що хочемо дістати означення піднесення ординалів до степеня, яке задовольняє належну рекурсивну умову\ldots, а уявити його набагато важче, ніж упорядковану суму чи впорядкований добуток.
+	\citep[с.~199]{Potter2004}
+\end{quote}
+Авжеж. Додавання ми пояснили як «копію ординала $\alpha$, за якою йде копія ординала $\beta$», а множення~--- як «послідовність порядкового типу $\beta$ з копій ординала $\alpha$». Але про множину $\text{finfun}(\alpha, \gamma)$ нічого такого влучного сказати не можемо. Тож натомість дамо означення піднесення ординалів до степеня просто \emph{за допомогою} трансфінітної рекурсії, тобто:
+
+\begin{defn}\ollabel{ordexporecursion}
+\begin{align*}
+	\ordexpo{\alpha}{0} &= 1\\
+	\ordexpo{\alpha}{\beta\ordplus 1} &=\ordexpo{\alpha}{\beta} \ordtimes \alpha\\
+	\ordexpo{\alpha}{\beta} &= \bigcup_{\delta < \beta}\ordexpo{\alpha}{\delta}& & \text{якщо $\beta$ є граничним ординалом}
+\end{align*}
+\end{defn}
+
+Якби ми працювали \emph{як} фахівці з теорії множин, то, можливо, захотіли б дослідити деякі властивості піднесення ординалів до степеня. Але нам особливо нічого додати, крім хіба що того не дивного факту, що піднесення ординалів до степеня не комутативне. Отже, $\ordexpo{2}{\omega} =
+\bigcup_{\delta < \omega}\ordexpo{2}{\delta} = \omega$, тоді як $\ordexpo{\omega}{2} = \omega \ordtimes \omega$. Утім, ми й не мали б \emph{сподіватися}, що піднесення до степеня комутативне, бо воно не комутативне для натуральних чисел: $\ordexpo{2}{3} = 8 < 9 = \ordexpo{3}{2}$.
+
+\begin{prob}
+За допомогою трансфінітної індукції доведіть, що якщо означити $\ordexpo{\alpha}{\beta} = \ordtype{\text{finfun}(\alpha, \beta),
+\sqsubset}$, то дістанемо рекурсивні рівняння з \refcase{g}\olref[sth][ord-arithmetic][expo]{ordexporecursion}.
+\end{prob}
+
+\end{document}

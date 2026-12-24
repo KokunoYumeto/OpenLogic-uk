@@ -1,0 +1,68 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: canonical-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{sc}{mod}
+
+\olsection{Канонічна модель}
+
+Світами в нашій моделі будуть скінченні послідовності~$\sigma$
+натуральних чисел, тобто $\sigma \in \Nat^*$. Зауважте, що множину
+$\Nat^*$ означено індуктивно так:
+\begin{enumerate}
+\item $\emptyseq \in \Nat^*$.
+\item Якщо $\sigma \in \Nat^*$ і $n \in \Nat$, то $\sigma.n \in
+  \Nat^*$ (де $\sigma.n$~--- це $\sigma \concat \tuple{n}$, а
+  $\sigma \concat \sigma'$~--- конкатенація послідовностей $\sigma$ і $\sigma'$).
+\item У множині $\Nat^*$ немає нічого іншого.
+\end{enumerate}
+Тож за допомогою множини $\Nat^*$ можна давати індуктивні означення.
+
+Нехай $\tuple{!B_1, !C_1}$, $\tuple{!B_2, !C_2}$, \dots~--- перелік
+усіх пар формул. Для заданої множини формул~$\Delta$ означмо
+$\Delta(\sigma)$ індукцією так:
+\begin{enumerate}
+\item $\Delta(\emptyseq) = \Delta$
+\item $\Delta(\sigma.n) = {}$
+\[
+  \begin{cases}
+    (\Delta(\sigma) \cup \{!B_n\})^* &
+    \text{якщо $\Delta(\sigma) \cup \{!B_n\} \Proves/ !C_n$} \\
+    \Delta(\sigma) & \text{в іншому разі}
+  \end{cases}
+  \]
+\end{enumerate}
+Тут запис $(\Delta(\sigma) \cup \{!B_n\})^*$ позначає просту множину
+формул, що існує за \refcase{i}\olref[lin]{lem:lindenbaum}, застосованою
+до множини $\Delta(\sigma) \cup \{!B_n\}$ і формули~$!C_n$.
+Зауважте, що за цим означенням, якщо
+$\Delta(\sigma) \cup \{!B_n\} \Proves/ !C_n$, то $\Delta(\sigma.n)
+\Proves !B_n$ і $\Delta(\sigma.n) \Proves/ !C_n$. Зауважте також,
+що $\Delta(\sigma) \subseteq \Delta(\sigma.n)$ для будь-якого~$n$.
+Якщо множина $\Delta$ проста, то множина $\Delta(\sigma)$ проста
+для всіх~$\sigma$.
+
+\begin{defn}\ollabel{defn:canonical-model}
+  Припустімо, що множина $\Delta$ проста. Означмо \emph{канонічну модель}
+  (canonical model) $\mModel{M(\Delta)}$ для множини $\Delta$ так:
+  \begin{enumerate}
+  \item $W = \Nat^*$~--- множина скінченних послідовностей натуральних чисел.
+  \item $R$~--- частковий порядок, за яким $R\sigma\sigma'$ тоді й лише
+    тоді, коли послідовність $\sigma$ є початковим відрізком
+    послідовності~$\sigma'$ (тобто $\sigma' =
+    \sigma \concat \sigma''$ для деякої послідовності~$\sigma''$).
+  \item $V(p) = \Setabs{\sigma}{p \in \Delta(\sigma)}$.
+  \end{enumerate}
+\end{defn}
+
+Легко перевірити, що $R$ справді є частковим порядком. Оцінка~$V$
+також задовольняє умову монотонності. Оскільки $\Delta(\sigma)
+\subseteq \Delta(\sigma.n)$, то індукцією за~$\sigma$ дістаємо
+$\Delta(\sigma)
+\subseteq \Delta(\sigma')$ щоразу, коли $R\sigma\sigma'$.
+
+\end{document}

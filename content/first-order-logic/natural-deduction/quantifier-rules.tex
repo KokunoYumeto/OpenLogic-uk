@@ -1,0 +1,109 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{ntd}{qrl}
+
+\olsection{Правила для кванторів}
+
+\subsection{Правила для $\lforall$}
+
+\begin{defish}
+\AxiomC{$!A(a)$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][\Atom{!A}{x}]$}
+\DisplayProof
+\hfill
+\AxiomC{$\lforall[x][\Atom{!A}{x}]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(t)$}
+\DisplayProof
+\end{defish}
+
+У правилах для~$\lforall$ терм $t$ замкнений (тобто не містить жодної
+змінної), а $a$~--- символ константи, який не входить ані у
+висновок~$\lforall[x][!A(x)]$, ані в жодне незняте припущення
+виведення, що закінчується засновком~$!A(a)$. Називаємо $a$
+\emph{власною змінною} (eigenvariable) кроку за правилом
+\Intro{\lforall}.\footnote{Ми вживаємо термін «власна змінна»,
+хоча $a$ в наведеному вище правилі~--- константа. На це є історичні
+причини.}
+
+\subsection{Правила для $\lexists$}
+
+\begin{defish}
+\AxiomC{$\Atom{!A}{t}$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][\Atom{!A}{x}]$}
+\DisplayProof
+\hfill
+\AxiomC{$\lexists[x][\Atom{!A}{x}]$}
+\AxiomC{[$\Atom{!A}{a}$]$^n$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{n}
+\BinaryInfC{$!C$}
+\DisplayProof
+\end{defish}
+
+І тут терм $t$ замкнений, а $a$~--- символ константи, який не входить
+ані в засновок $\lexists[x][!A(x)]$, ані у висновок~$!C$, ані в жодне
+незняте припущення у виведеннях, що закінчуються цими двома засновками
+(крім припущень $!A(a)$). Називаємо $a$ \emph{власною змінною}
+кроку за правилом \Elim{\lexists}.
+
+Ці обмеження на~$a$ у кроках за правилами \Intro{\lforall} і
+\Elim{\lexists} називаємо \emph{умовою на власну змінну}
+(eigenvariable condition).
+
+\begin{explain}
+Нагадаємо домовленість: якщо у формулі $!A$ змінна~$x$ вільна, то
+позначаємо це записом~$!A(x)$. У тому самому контексті $!A(t)$~---
+скорочений запис для~$\Subst{!A}{t}{x}$. Тож правило $\Intro\lexists$
+можна також записати так:
+\begin{prooftree}
+\AxiomC{$\Subst{!A}{t}{x}$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A]$}
+\end{prooftree}
+Зауважте, що терм $t$ може вже входити у формулу~$!A$. Наприклад,
+$!A$ може бути формулою~$\Atom{\Obj P}{t,x}$. Отже, вивести
+$\lexists[x][\Atom{\Obj
+P}{t,x}]$ із~$\Atom{\Obj P}{t,t}$~--- це правильне застосування
+правила~$\Intro\lexists$: у засновку можна «замінити» одне або кілька
+входжень терма~$t$ зв’язаною змінною~$x$, і не обов’язково замінювати
+їх усі. Проте за умовами на власну змінну в правилах
+$\Intro\lforall$ і~$\Elim\lexists$ символ константи~$a$ не повинен
+входити у формулу~$!A$. Тож правильно вивести
+$\lforall[x][\Atom{\Obj P}{a,x}]$ із $\Atom{\Obj P}{a,a}$
+за правилом~$\Intro\lforall$ не можна.
+\end{explain}
+
+\begin{explain}
+У правилах \Intro{\lexists} і \Elim{\lforall} обмежень немає, і терм~$t$
+може бути будь-яким, тож зважати на якісь умови не доводиться. Натомість
+у правилах \Elim{\lexists} і \Intro{\lforall} умова на власну змінну
+вимагає, щоб символ константи~$a$ не входив ніде у висновок чи в незняте
+припущення. Ця умова потрібна, щоб система була коректною, тобто щоб у
+ній можна було вивести лише ті речення, які є логічними наслідками
+незнятих припущень. Без цієї умови був би дозволений такий крок:
+\begin{prooftree}
+  \AxiomC{$\lexists[x][!A(x)]$}
+  \AxiomC{$\Discharge{!A(a)}{1}$}
+  \RightLabel{*\Intro{\lforall}}
+  \UnaryInfC{$\lforall[x][!A(x)]$}
+  \DischargeRule{\Elim{\lexists}}{1}
+  \BinaryInfC{$\lforall[x][!A(x)]$}
+\end{prooftree}
+Проте $\lexists[x][!A(x)] \Entails/ \lforall[x][!A(x)]$.
+
+Правила усунення кванторів дають змогу підставляти замість змінних лише
+замкнені терми. Звідси випливає, що кожна формула, яку можна вивести з
+множини речень, сама є реченням.
+\end{explain}
+
+
+\end{document}

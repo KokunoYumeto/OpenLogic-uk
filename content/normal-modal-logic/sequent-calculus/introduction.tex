@@ -1,0 +1,49 @@
+% Part: normal-modal-logic
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{seq}{int}
+
+\olsection{Вступ}
+
+Секвенційне числення для логіки висловлень можна розширити, додавши
+правила для
+\iftag{prvBox}{$\Box$\iftag{prvDiamond}{ і~}{}}{}%
+\iftag{prvDiamond}{$\Diamond$}{}. Наприклад, для~$\Log{K}$ маємо
+\Log{LK} і ще:
+\[
+  \iftag{prvBox}{\iftag{prvDiamond}{%
+    \Axiom$\Gamma \fCenter \Delta, !A$
+    \RightLabel{$\Box$}
+    \UnaryInf$\Box\Gamma \fCenter \Diamond\Delta, \Box!A$
+    \DisplayProof  
+    \qquad
+    \Axiom$!A, \Gamma \fCenter \Delta$
+    \RightLabel{$\Diamond$}
+    \UnaryInf$\Diamond!A, \Box\Gamma \fCenter \Diamond\Delta$
+    \DisplayProof
+}{%
+\Axiom$\Gamma \fCenter !A$
+\RightLabel{$\Box$}
+\UnaryInf$\Box\Gamma \fCenter \Box!A$
+\DisplayProof
+}}{%
+  \Axiom$!A \fCenter \Delta$
+  \RightLabel{$\Diamond$}
+  \UnaryInf$\Diamond!A \fCenter \Diamond\Delta$
+  \DisplayProof
+}
+\]
+Для розширень логіки~$\Log{K}$ треба додавати й інші правила.
+
+Не кожна модальна логіка має таке секвенційне числення. Навіть для
+логіки $\Log{S5}$, семантично простої (її можна означити взагалі
+без відношень досяжності), невідомо, чи можна з~$\Log{LK}$ дістати
+секвенційне числення, повне без правила~\Cut. Проте для неї є повне
+\emph{гіперсеквенційне} числення (hypersequent calculus) без перерізів.
+
+\end{document}

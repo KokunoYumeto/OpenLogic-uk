@@ -1,0 +1,81 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{card-arithmetic}{expotough}
+
+\olsection[Деякі спрощення]{Деякі спрощення піднесення кардиналів до степеня}
+
+Хоч означити порядок $\canonord$ було трохи непросто, зате ми дістали корисний результат про додавання й множення кардиналів~--- \olref[simp]{cardplustimesmax}. Проте трансфінітне піднесення до степеня так легко не спростиш. Щоб пояснити чому, почнімо з результату, який узагальнює знайомий із фінітного випадку зразок (хоча його доведення потребує високого рівня абстракції):
+
+\begin{prop}\ollabel{simplecardexpo}
+$\cardexpo{\cardfont{a}}{\cardfont{b} \cardplus \cardfont{c}} =
+\cardexpo{\cardfont{a}}{\cardfont{b}} \cardtimes
+\cardexpo{\cardfont{a}}{\cardfont{c}}$ і $\cardexpo{(\cardexpo{\cardfont{a}}{\cardfont{b}})}{\cardfont{c}} =
+\cardexpo{\cardfont{a}}{\cardfont{b} \cardtimes \cardfont{c}}$ для будь-яких кардиналів $\cardfont{a}, \cardfont{b}, \cardfont{c}$.
+\end{prop}
+
+\begin{proof}
+Для першого твердження розгляньмо функцію $f \colon
+(\cardfont{b}\disjointsum\cardfont{c}) \to \cardfont{a}$. Тепер «розщепімо» її: покладімо $f_\cardfont{b}(\beta) = f(\beta, 0)$ для кожного $\beta \in \cardfont{b}$ та $f_\cardfont{c}(\gamma) = f(\gamma, 1)$ для кожного $\gamma \in \cardfont{c}$. Відображення $f \mapsto
+(f_{\cardfont{b}} \times f_\cardfont{c})$ є бієкцією $\funfromto{\cardfont{b} \disjointsum \cardfont{c}}{\cardfont{a}} \to
+(\funfromto{\cardfont{b}}{\cardfont{a}} \times
+\funfromto{\cardfont{c}}{\cardfont{a}})$.
+
+Для другого твердження розгляньмо функцію $f \colon \cardfont{c} \to
+(\funfromto{\cardfont{b}}{\cardfont{a}})$; тож для кожного $\gamma \in
+\cardfont{c}$ маємо деяку функцію $f(\gamma) \colon \cardfont{b} \to
+\cardfont{a}$. Тепер покладімо $f^*(\beta, \gamma) = (f(\gamma))(\beta)$ для кожної пари $\tuple{\beta, \gamma} \in \cardfont{b} \times \cardfont{c}$. Відображення $f \mapsto f^*$ є бієкцією $\funfromto{\cardfont{c}}{(\funfromto{\cardfont{b}}{\cardfont{a}})}
+\to \funfromto{\cardfont{b} \cardtimes \cardfont{c}}{\cardfont{a}}$.
+\end{proof}
+
+Нам же \emph{хотілося б} мати простий спосіб обчислювати $\cardexpo{\cardfont{a}}{\cardfont{b}}$, якщо йдеться про нескінченні кардинали. Ось вдалий крок у цьому напрямі:
+
+\begin{prop}\ollabel{cardexpo2reduct}
+Якщо $2 \leq \cardfont{a} \leq \cardfont{b}$ і кардинал $\cardfont{b}$ нескінченний, то $\cardexpo{\cardfont{a}}{\cardfont{b}} =
+\cardexpo{2}{\cardfont{b}}$.
+\end{prop}
+
+\begin{proof}
+\begin{align*}
+	\cardexpo{2}{\cardfont{b}} &\leq 
+	\cardexpo{\cardfont{a}}{\cardfont{b}}\text{, оскільки $2 \leq \cardfont{a}$}\\
+	&\leq \cardexpo{(2^\cardfont{a})}{\cardfont{b}}
+	\text{, за \refcase{i}\olref[opps]{lem:SizePowerset2Exp}}\\
+	&= \cardexpo{2}{\cardfont{a} \cardtimes \cardfont{b}}
+	\text{, за \refcase{i}\olref{simplecardexpo}} \\
+	&= \cardexpo{2}{\cardfont{b}}
+	\text{, за \refcase{i}\olref[simp]{cardplustimesmax}}
+\end{align*}
+\end{proof}
+
+Навряд чи варто сподіватися, що це можна спростити ще більше, оскільки за \refcase{i}\olref[card-arithmetic][opps]{cantorcor} маємо $\cardfont{b} < \cardexpo{2}{\cardfont{b}}$.
+Однак звідси не видно, що можна сказати про $\cardexpo{\cardfont{a}}{\cardfont{b}}$, якщо $\cardfont{b} <
+\cardfont{a}$. Звісно, якщо кардинал $\cardfont{b}$ \emph{скінченний}, то ми знаємо, що робити.
+
+\begin{prop}
+Якщо кардинал $\cardfont{a}$ нескінченний і $n \in \omega$, то $\cardexpo{\cardfont{a}}{n} = \cardfont{a}$.
+\end{prop}
+
+\begin{proof}
+Маємо $\cardexpo{\cardfont{a}}{n} = \cardfont{a} \cardtimes \cardfont{a}
+\cardtimes \ldots \cardtimes \cardfont{a} = \cardfont{a}$ за \refcase{i}\olref[simp]{cardplustimesmax}.
+\end{proof}
+\noindent
+Крім того, у деяких інших випадках ми можемо встановити розмір $\cardexpo{\cardfont{a}}{\cardfont{b}}$:
+
+\begin{prop}
+Якщо $2 \leq \cardfont{b} < \cardfont{a} \leq
+\cardexpo{2}{\cardfont{b}}$ і кардинал $\cardfont{b}$ нескінченний, то $\cardexpo{\cardfont{a}}{\cardfont{b}} = \cardexpo{2}{\cardfont{b}}$.
+\end{prop}
+
+\begin{proof}
+Маємо $\cardexpo{2}{\cardfont{b}}\leq \cardexpo{\cardfont{a}}{\cardfont{b}}
+\leq \cardexpo{(\cardexpo{2}{\cardfont{b}})}{\cardfont{b}} =
+\cardexpo{2}{\cardfont{b}\cardtimes\cardfont{b}} =
+\cardexpo{2}{\cardfont{b}}$, якщо міркувати так само, як у~\refcase{l}\olref{cardexpo2reduct}.
+\end{proof}
+\noindent
+А далі починаються значно тонші питання.
+
+\end{document}

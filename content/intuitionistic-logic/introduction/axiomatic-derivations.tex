@@ -1,0 +1,72 @@
+% part: intuitionistic-logic
+% chapter: introduction
+% section: axiomatic-derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{int}{axd}
+
+\olsection{Аксіоматичні виведення}
+
+Аксіоматичні виведення для інтуїціоністської логіки висловлень~---
+найпростіші за задумом і перші в історії системи виведення. Вони
+працюють так само, як у класичній логіці висловлень.
+
+\begin{defn}[Вивідність]
+Якщо $\Gamma$~--- множина формул мови $\Lang L$, то
+\emph{виведенням} (derivation) з множини $\Gamma$ є скінченна
+послідовність формул $!A_1$, \dots,~$!A_n$, у якій для кожного
+$i \le n$ справджується одна з таких умов:
+\begin{enumerate}
+\item $!A_i \in \Gamma$; або
+\item $!A_i$~--- аксіома; або
+\item формулу $!A_i$ виводимо з деяких формул $!A_j$ і $!A_k$,
+  де $j < i$ і $k <
+  i$, за правилом modus ponens, тобто $!A_k \ident !A_j \lif !A_i$.
+\end{enumerate}
+\end{defn}
+
+\begin{defn}[Аксіоми]
+Множина $\PAx$ \emph{аксіом} (axiom) інтуїціоністської логіки
+висловлень складається з усіх формул такого вигляду:
+\begin{align}
+  & (!A \land !B) \lif !A \ollabel{ax:land1}\\
+  & (!A \land !B) \lif !B \ollabel{ax:land2}\\
+  & !A \lif (!B \lif (!A \land !B)) \ollabel{ax:land3}\\
+  & !A \lif (!A \lor !B) \ollabel{ax:lor1}\\
+  & !A \lif (!B \lor !A) \ollabel{ax:lor2}\\
+  & (!A \lif !C) \lif ((!B \lif !C) \lif ((!A \lor !B) \lif !C)) \ollabel{ax:lor3}\\
+  & !A \lif (!B \lif !A) \ollabel{ax:lif1}\\
+  & (!A \lif (!B \lif !C)) \lif ((!A \lif !B) \lif (!A \lif !C)) \ollabel{ax:lif2}\\
+  & \lfalse \lif !A \ollabel{ax:lfalse1}
+\end{align}
+\end{defn}
+
+\begin{defn}[Вивідність]
+Формулу~$!A$ називаємо \emph{вивідною} (derivable) з множини $\Gamma$
+й пишемо $\Gamma \Proves !A$, якщо існує виведення з множини $\Gamma$,
+яке закінчується формулою $!A$.
+\end{defn}
+
+\begin{defn}[Теореми]
+Формулу~$!A$ називаємо \emph{теоремою} (theorem), якщо існує
+виведення формули~$!A$ з порожньої множини. Пишемо $\Proves !A$,
+якщо $!A$~--- теорема, і $\Proves/ !A$, якщо ні.
+\end{defn}
+
+\begin{prop}
+  Якщо $\Gamma \Proves !A$ в системі аксіоматичного виведення
+  для інтуїціоністської логіки, то $\Gamma \Proves !A$ і в
+  класичній логіці. Зокрема, якщо формула $!A$ є інтуїціоністською
+  теоремою, то вона є й класичною теоремою.
+\end{prop}
+
+\begin{proof}
+  Кожна інтуїціоністська аксіома є також класичною аксіомою, тож
+  кожне виведення в інтуїціоністській логіці є також виведенням у
+  класичній логіці.
+\end{proof}
+
+\end{document}

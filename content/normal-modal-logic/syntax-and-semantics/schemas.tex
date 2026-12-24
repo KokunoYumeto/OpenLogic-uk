@@ -1,0 +1,192 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: schemas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{syn}{sch}
+
+\olsection{Схеми й загальнозначущість}
+
+\begin{defn}
+  \emph{Схема} (schema)~--- це множина формул, що складається з усіх
+  результатів підстановки в деяку модальну формулу~$!C$ і лише з них,
+  тобто
+\[
+  \Setabs{!B}{\lexists[!D_1], \dots, \lexists[!D_n] \left(!B =
+  \SSubst{!C}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \right) }.
+  \]
+  Формула~$!C$~--- це \emph{характеристична} формула схеми
+  (characteristic formula); вона єдина з точністю до перейменування
+  пропозиційних змінних. Формула~$!A$ є \emph{окремим випадком}
+  (instance) схеми, якщо належить до цієї множини.
+\end{defn}
+
+Зручно позначати схему виразом метамови, який дістаємо, підставляючи
+«$!A$», «$!B$»,~\dots{} замість атомарних складників формули~$!C$.
+Наприклад, схеми позначають такі вирази: «$!A$», «$!A \lif \Box!A$»,
+«$!A \lif (!B \lif !A)$». Їм відповідають характеристичні формули
+$p$, $p \lif \Box p$ та $p \lif (q
+\lif p)$. Схема «$!A$» позначає множину \emph{всіх} формул.
+
+\begin{defn}
+  Схема \emph{істинна} в моделі (true in a model) тоді й лише тоді,
+  коли в цій моделі істинні всі її окремі випадки. Схема
+  \emph{загальнозначуща} (valid) тоді й лише тоді, коли вона істинна
+  в кожній моделі.
+\end{defn}
+
+\begin{prop}\ollabel{prop:Kvalid}
+  Така схема \Ax{K} загальнозначуща:
+\begin{equation*}
+  \Box(!A \lif !B) \lif (\Box !A \lif \Box !B). \tag{\Ax{K}}
+  \end{equation*}
+\end{prop}
+
+\begin{proof}
+  Треба показати, що всі окремі випадки схеми істинні в кожному світі
+  кожної моделі. Тож нехай модель $\mModel{M} = \tuple{W,R,V}$ і світ
+  $w \in
+  W$ довільні. Щоб показати, що імплікація істинна у світі, припускаємо,
+  що її антецедент істинний, і показуємо, що консеквент теж істинний.
+  У цьому випадку припустімо, що $\mSat{M}{\Box(!A \lif !B)}[w]$ і
+  $\mSat{M}{\Box !A}[w]$. Треба показати, що $\mSat{M}{\Box !B}[w]$.
+  Тож візьмімо довільний світ $w'$, для якого $Rww'$. За першим
+  припущенням маємо $\mSat{M}{!A \lif !B}[w']$, а за другим~---
+  $\mSat{M}{!A}[w']$. Звідси випливає, що $\mSat{M}{!B}[w']$.
+  Оскільки світ $w'$ був довільний, то $\mSat{M}{\Box !B}[w]$.
+\end{proof}
+
+\begin{prop}\ollabel{prop:Dual-valid}
+  Така схема \Dual{} загальнозначуща:
+\begin{equation*}
+  \Diamond !A \liff \lnot\Box\lnot !A. \tag{\Dual}
+  \end{equation*}
+\end{prop}
+
+\begin{proof}
+  Вправа.
+\end{proof}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[nml][syn][sch]{prop:Dual-valid}.
+\end{prob}
+
+\begin{prop}\ollabel{prop:soundMP}
+  Якщо формули $!A$ і $!A \lif !B$ істинні в деякому світі моделі,
+  то й формула $!B$ істинна в цьому світі. Отже, загальнозначущі
+  формули замкнені відносно правила modus ponens.
+\end{prop}
+
+\begin{prop}\ollabel{prop:valid-instances}
+  Формула~$!A$ загальнозначуща тоді й лише тоді, коли загальнозначущий
+  кожен результат підстановки в неї. Інакше кажучи, схема
+  загальнозначуща тоді й лише тоді, коли загальнозначуща її
+  характеристична формула.
+\end{prop}
+
+\begin{proof}
+  Напрям «якщо» очевидний, оскільки формулу $!A$ можна дістати
+  підстановкою в неї саму.
+
+  Щоб довести напрям «лише якщо», покажемо таке. Припустімо, що
+  $\mModel{M} = \tuple{W, R, V}$~--- модальна модель, а формула $!B \ident
+  \SSubst{!A}{\subst{!D_1}{p_1},\dots,\subst{!D_n}{p_n}}$~---
+  результат підстановки у формулу~$!A$. Означмо модель
+  $\mModel{M'} = \tuple{W, R,
+    V'}$, поклавши $V'(p_i) = \Setabs{w}{\mSat{M}{!D_i}[w]}$.
+  Маємо $\mSat{M}{!B}[w]$ тоді й лише тоді, коли $\mSat{M'}{!A}[w]$,
+  для будь-якого світу~$w \in W$. (Доведення залишаємо як вправу.)
+  Тепер припустімо, що формула $!A$ загальнозначуща, проте деякий
+  результат підстановки $!B$ у формулу~$!A$ незагальнозначущий.
+  Отже, для деякої моделі $\mModel{M} = \tuple{W, R, V}$ і деякого
+  світу $w \in W$ маємо $\mSat/{M}{!B}[w]$. Але за щойно наведеним
+  твердженням маємо $\mSat/{M'}{!A}[w]$, тож формула $!A$
+  незагальнозначуща. Дістали суперечність.
+\end{proof}
+
+\begin{prob}
+  Доведіть твердження з напряму «лише якщо» в доведенні
+  \refcase{g}\olref[nml][syn][sch]{prop:valid-instances}.
+  (Вказівка: скористайтеся індукцією за побудовою формули~$!A$.)
+\end{prob}
+
+Зауважте, однак: неправда, що схема істинна в моделі тоді й лише
+тоді, коли в цій моделі істинна характеристична формула схеми.
+Звісно, напрям «лише якщо» справджується: якщо кожен окремий випадок
+формули $!A$ істинний у моделі~$\mModel{M}$, то й сама формула
+$!A$ істинна в моделі~$\mModel{M}$. Але може статися, що формула
+$!A$ істинна в моделі~$\mModel{M}$, а деякий її окремий випадок
+хибний у деякому світі моделі~$\mModel{M}$. Зовсім простий
+контрприклад дає змінна~$p$ у моделі, де є лише один світ~$w$ і
+$V(p) = \{w\}$, тож змінна $p$ істинна у світі~$w$. Проте
+$\lfalse$~--- окремий випадок формули~$p$, і в світі~$w$ він не
+істинний.
+
+\begin{prob}
+  Покажіть, що жодна з наведених формул не є загальнозначущою:
+  \begin{enumerate}
+    \item[\Ax{D}:] \quad $\Box p \lif \Diamond p$;
+    \item[\Ax{T}:] \quad $\Box p \lif p$;
+    \item[\Ax{B}:] \quad $p \lif \Box\Diamond p$;
+    \item[\Ax{4}:] \quad $\Box p \lif \Box \Box p$;
+    \item[\Ax{5}:] \quad $\Diamond p \lif \Box \Diamond
+      p$.
+  \end{enumerate}
+\end{prob}
+
+\begin{table}[t]
+    \centering
+\begin{tabular}{| l || l |}
+      \hline
+      {\emph{Загальнозначущі схеми}} & {\emph{Незагальнозначущі схеми}} \\
+      \hline\hline
+      $\Box(!A \lif !B) \lif (\Diamond !A \lif \Diamond !B)$
+      & $\Box (!A \lor !B) \lif (\Box !A \lor \Box !B)$ \\
+      $\Diamond (!A \lif !B) \lif (\Box !A \lif \Diamond
+      !B)$
+      & $(\Diamond !A \land \Diamond !B) \lif \Diamond (!A
+      \land !B)$\\
+      $\Box (!A \land !B) \liff (\Box !A \land \Box !B)$
+      & $!A \lif \Box !A$ \\
+      $\Box !A \lif \Box (!B \lif !A)$
+      & $\Box \Diamond !A \lif !B$ \\
+      $\lnot \Diamond !A \lif \Box (!A \lif !B)$
+      & $\Box \Box !A \lif \Box !A$ \\
+      $\Diamond (!A \lor !B) \liff (\Diamond !A \lor
+      \Diamond !B)$
+      & $\Box \Diamond !A \lif \Diamond \Box !A$. \\
+      \hline
+    \end{tabular}
+    \caption{Загальнозначущі й (чи?) незагальнозначущі схеми.}
+    \ollabel{tab:valid-invalidSchemas}
+\end{table}
+
+\begin{prob}%
+  Доведіть, що схеми в першому стовпці
+  \refcase{g}\olref[nml][syn][sch]{tab:valid-invalidSchemas}
+  загальнозначущі, а в другому~--- незагальнозначущі.
+\end{prob}
+
+\begin{prob}
+  З’ясуйте для кожної з наведених схем, чи вона загальнозначуща,
+  чи незагальнозначуща:
+  \begin{enumerate}
+  \item $(\Diamond !A \lif \Box !B) \lif (\Box !A \lif \Box
+    !B)$;
+  \item $\Diamond(!A \lif !B) \lor \Box(!B \lif !A)$.
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+  Для кожної з наведених схем знайдіть модель $\mModel{M}$, у якій
+  кожен окремий випадок формули істинний:
+  \begin{enumerate}
+  \item $p \lif \Diamond\Diamond p$;
+  \item $\Diamond p \lif \Box p$.
+  \end{enumerate}
+\end{prob}
+
+\end{document}

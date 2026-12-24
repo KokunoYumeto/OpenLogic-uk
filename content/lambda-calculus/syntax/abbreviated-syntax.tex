@@ -1,0 +1,44 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: abbreviated-syntax
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{syn}{abb}
+\olsection{Скорочений синтаксис}
+
+Терми, означені в \refcase{l}\olref[trm]{defn:term}, іноді громіздко
+записувати, тож корисно запровадити стисліший синтаксис. Звісно,
+треба подбати, щоб терми в стислому записі теж можна було прочитати
+однозначно. Один із поширених варіантів, який називають
+\emph{скороченими термами} (abbreviated term), такий:
+
+\begin{enumerate}
+\item Якщо дужки опущено, то застосування виконуємо зліва направо.
+  Наприклад, якщо $M$, $N$, $P$ і~$Q$~--- терми, то $MNPQ$~---
+  скорочений запис для $(((MN)P)Q)$.
+\item Так само, якщо дужки опущено, то лямбда-абстракції відводимо
+  якнайширшу область дії. Наприклад, $\lambd[x][MNP]$ читається як
+  $(\lambd[x][MNP])$.
+\item За допомогою однієї лямбди можна виконати абстракцію за кількома
+  змінними. Наприклад, $\lambd[xyz][M]$~--- скорочений запис для
+  $\lambd[x][\lambd[y][\lambd[z][M]]]$.
+\end{enumerate}
+
+Наприклад, вираз
+\[
+\lambd[xy][xxyx \lambd[z][xz]]
+\]
+є скороченим записом для
+\[
+(\lambd[x][(\lambd[y][((((xx)y)x)(\lambd[z][(xz)]))])]).
+\]
+
+\begin{prob}
+Розгорніть скорочений терм $\lambd[g][(\lambd[x][g (x x)])
+  \lambd[x][g (x x)]]$.
+\end{prob}
+
+\end{document}

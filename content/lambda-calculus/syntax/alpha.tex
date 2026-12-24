@@ -1,0 +1,298 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: alpha
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{syn}{alp}
+\olsection{$\alpha$-конверсія}
+
+Як пов’язані терми $\lambd[x][x]$ і $\lambd[y][y]$? Обидва
+зображують тотожну функцію. Звісно, синтаксично це різні терми.
+Вони різняться лише назвою зв’язаної змінної, і один із них
+дістаємо, «перейменувавши» зв’язану змінну в іншому. Це називаємо
+\emph{$\alpha$-конверсією} (alpha-conversion).
+
+\begin{defn}[Перейменування зв’язаної змінної, $\aconvone$]
+  Якщо терм $M$ містить входження $\lambd[x][N]$, причому
+  $y \notin
+  \FV{N}$ і підстановку $\Subst{N}{y}{x}$ визначено, то заміну цього
+  входження на
+\begin{equation*}
+    \lambd[y][\Subst{N}{y}{x}]
+  \end{equation*}
+  з результатом $M'$ називаємо
+  \emph{перейменуванням зв’язаної змінної} (change of bound variable)
+  і записуємо як $M \redone[\alpha] M'$.
+\end{defn}
+
+\begin{defn}[Узгодженість відношення]
+  Відношення $R$ на термах називаємо \emph{узгодженим}
+  (compatible), якщо воно задовольняє такі умови:
+  \begin{enumerate}
+  \item Якщо $R N N'$, то $R \lambd[x][N] \lambd[x][N']$
+  \item Якщо $R P P'$, то $R (PQ) (P'Q)$
+  \item Якщо $R Q Q'$, то $R (PQ) (PQ')$
+  \end{enumerate}
+\end{defn}
+
+Тож переформулюймо означення:
+\begin{defn}[Перейменування зв’язаної змінної, $\aconvone$]
+  \emph{Перейменування зв’язаної змінної} ($\redone[\alpha]$)~---
+  найменше узгоджене відношення на термах, яке задовольняє таку умову:
+\begin{align*}
+    &\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}] && \text{якщо $x \neq y$, $y \notin \FV{N}$} \\
+    & &&\text{і підстановку $\Subst{N}{y}{x}$ визначено}
+  \end{align*}
+\end{defn}
+
+«Найменше» тут означає, що відношення містить тільки ті пари, яких
+вимагають узгодженість і додаткова умова, і більше нічого. Отже,
+це відношення можна означити й так:
+
+\begin{defn}[Перейменування зв’язаної змінної, $\aconvone$] \ollabel{defn:aconvone}
+  \emph{Перейменування зв’язаної змінної} ($\aconvone$) означаємо
+  індуктивно так:
+  \begin{enumerate}
+  \item Якщо $N \aconvone N'$, то $\lambd[x][N] \aconvone
+    \lambd[x][N']$ \ollabel{defn:aconvone1}
+  \item Якщо $P \aconvone P'$, то $(PQ) \aconvone (P'Q)$ \ollabel{defn:aconvone2}
+  \item Якщо $Q \aconvone Q'$, то $(PQ) \aconvone (PQ')$ \ollabel{defn:aconvone3}
+  \item Якщо $x \neq y$, $y \notin \FV{N}$ і підстановку
+    $\Subst{N}{y}{x}$ визначено, то
+    $\lambd[x][N] \redone[\alpha] \lambd[y][\Subst{N}{y}{x}]$.
+    \ollabel{defn:aconvone4}
+  \end{enumerate}
+\end{defn}
+
+Ці означення рівносильні, але доведення залишаємо як вправу.
+Відтепер користуватимемося індуктивним означенням.
+
+\begin{defn}[$\alpha$-конверсія, $\aconv$]
+  \emph{$\alpha$-конверсія} ($\aconv$)~--- найменше рефлексивне
+  й транзитивне відношення на термах, що містить $\aconvone$.
+\end{defn}
+
+Як і вище, «найменше» означає, що відношення містить лише ті
+пари, яких вимагають транзитивність і $\aconvone$. Звідси
+дістаємо таке рівносильне означення:
+
+\begin{defn}[$\alpha$-конверсія, $\aconv$] \ollabel{defn:aconv}
+  \emph{$\alpha$-конверсію} ($\aconv$) означаємо індуктивно так:
+  \begin{enumerate}
+  \item Якщо $P \aconv Q$ і $Q \aconv R$, то $P \aconv R$.
+    \ollabel{defn:aconv1}
+  \item Якщо $P \aconvone Q$, то $P \aconv Q$. \ollabel{defn:aconv2}
+  \item $P \aconv P$. \ollabel{defn:aconv3}
+  \end{enumerate}
+\end{defn}
+
+\begin{ex}
+  За $\alpha$-конверсією терм $\lambd[x][f x]$ переходить у
+  $\lambd[y][f
+  y]$, і навпаки. Неформально кажучи, обидва терми є функціями,
+  які приймають аргумент і видають результат застосування $f$
+  до цього аргументу, посилаючись на змінну середовища~$f$.
+
+  За $\alpha$-конверсією терм $\lambd[x][f x]$ не переходить у
+  $\lambd[x][g
+    x]$. Неформально кажучи, перший терм посилається на змінну
+  середовища $f$, а другий~--- на~$g$, і це робить їх різними
+  функціями: вони поводяться по-різному в середовищах, де $f$
+  і $g$ різні.
+\end{ex}
+
+\begin{prob}
+  Чи можна в кожній із цих пар перейти від одного терма до іншого
+  за $\alpha$-конверсією?
+  \begin{enumerate}
+  \item $\lambd[x][\lambd[y][x]]$ і $\lambd[y][\lambd[x][y]]$
+  \item $\lambd[x][\lambd[y][x]]$ і $\lambd[c][\lambd[b][a]]$
+  \item $\lambd[x][\lambd[y][x]]$ і $\lambd[c][\lambd[b][a]]$
+  \end{enumerate}
+\end{prob}
+
+\begin{lem}\ollabel{lem:fv-one}
+  Якщо $P \aconvone Q$, то $\FV{P} = \FV{Q}$.
+\end{lem}
+
+\begin{proof}
+  Індукцією за виведенням $P \aconvone Q$.
+  \begin{enumerate}
+  \item Якщо останнє правило записано в пункті~\olref{defn:aconvone4},
+    то $P$ має вигляд $\lambd[x][N]$, а $Q$~--- вигляд
+    $\lambd[y][\Subst{N}{y}{x}]$, причому $x \neq y$,
+    $y \notin \FV{N}$ і підстановку $\Subst{N}{y}{x}$ визначено.
+    Розрізнімо випадки залежно від того, чи справджується
+    $x \in \FV{N}$:
+    \begin{enumerate}
+    \item Якщо $x \in FV(N)$, то маємо:
+\begin{align*}
+        \FV{\lambd[y][\Subst{N}{y}{x}]} &=
+        \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = ((\FV{N} \setminus \{x\}) \cup \{y\}) \setminus \{y\}
+         && \text{ за \refcase{i}\olref[sub]{thm:infv}} \\
+        & = \FV{N} \setminus \{x\} \\
+        & = \FV{\lambd[x][N]}
+      \end{align*}
+    \item Якщо $x \notin FV(N)$, то маємо:
+\begin{align*}
+        \FV{\lambd[y][\Subst{N}{y}{x}]}
+        & = \FV{\Subst{N}{y}{x}} \setminus \{y\} \\
+        & = \FV{N} \setminus \{x\}
+         && \text{за \refcase{i}\olref[sub]{thm:notinfv}} \\
+        & = \FV{\lambd[x][N]}.
+      \end{align*}
+    \end{enumerate}
+  \item Решту трьох випадків залишаємо як вправи.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[lam][syn][alp]{lem:fv-one}.
+\end{prob}
+
+\begin{lem}\ollabel{lem:inv}
+  Якщо $P \aconvone Q$, то $Q \aconvone P$.
+\end{lem}
+
+\begin{proof}
+  Індукцією за виведенням $P \aconvone Q$.
+  \begin{enumerate}
+  \item Якщо останнє правило записано в пункті~\olref{defn:aconvone4},
+    то $P$ має вигляд $\lambd[x][N]$, а $Q$~--- вигляд
+    $\lambd[y][\Subst{N}{y}{x}]$, де $x \neq y$, $y \notin \FV{N}$
+    і підстановку $\Subst{N}{y}{x}$ визначено. Спершу за
+    \refcase{i}\olref[sub]{thm:clr} маємо $y \notin
+    \FV{\Subst{N}{y}{x}}$. За \refcase{i}\olref[sub]{thm:inv}
+    підстановку $\Subst{\Subst{N}{y}{x}}{x}{y}$ не лише визначено, а й
+    її результат дорівнює~$N$. Тож за пунктом~\olref{defn:aconvone4}
+    маємо $\lambd[y][\Subst{N}{y}{x}]
+    \aconvone \lambd[x][\Subst{\Subst{N}{y}{x}}{x}{y}] =
+    \lambd[x][N]$.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[lam][syn][alp]{lem:inv}.
+\end{prob}
+
+\begin{thm}
+  $\alpha$-конверсія є відношенням еквівалентності на термах,
+  тобто вона рефлексивна, симетрична й транзитивна.
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Для кожного терма $M$ можна перейти від $M$ до $M$ за
+    \emph{нуль} перейменувань зв’язаних змінних.
+  \item Якщо $\alpha$-конверсія переводить $P$ у $Q$ послідовністю
+    перейменувань зв’язаних змінних, то з $Q$ можна дістати~$P$,
+    просто обернувши ці перейменування (за \refcase{i}\olref{lem:inv})
+    та виконавши їх у зворотному порядку.
+  \item Якщо $\alpha$-конверсія переводить $P$ у $Q$ однією
+    послідовністю перейменувань зв’язаних змінних, а $Q$ у $R$~---
+    іншою, то можна перейти від $P$ до $R$, застосувавши спершу
+    першу послідовність, а потім другу.
+  \end{enumerate}
+\end{proof}
+
+Відтепер називатимемо терми $M$ і $N$
+\emph{$\alpha$-еквівалентними} (alpha-equivalent), тобто
+писатимемо $M
+\aeq N$, тоді й лише тоді, коли за $\alpha$-конверсією з $M$
+можна дістати $N$. Як ми щойно показали, це справджується тоді
+й лише тоді, коли за $\alpha$-конверсією з $N$ можна дістати~$M$.
+
+\begin{thm}\ollabel{thm:fv}
+  Якщо $M \aeq N$, то $\FV{M} = \FV{N}$.
+\end{thm}
+
+\begin{proof}
+  Безпосередньо випливає з \refcase{g}\olref{lem:fv-one}.
+\end{proof}
+
+\begin{lem}\ollabel{lem:sub:R}
+  Якщо $R \aeq R'$ і підстановку $\Subst{M}{R}{y}$ визначено,
+  то підстановку $\Subst{M}{R'}{y}$ теж визначено і її результат
+  $\alpha$-еквівалентний результатові $\Subst{M}{R}{y}$.
+\end{lem}
+
+\begin{proof}
+  Вправа.
+\end{proof}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[lam][syn][alp]{lem:sub:R}.
+\end{prob}
+
+Нагадаємо, що в \refcase{l}\olref[sub]{sec} підстановку в деяких
+випадках не визначено. Проте за допомогою $\alpha$-конверсії
+термів можна перейменовувати зв’язані змінні так, щоб підстановку
+завжди було визначено. Результат зберігає
+$\alpha$-еквівалентність, як показує ця теорема:
+
+\begin{thm}\ollabel{thm:sub}
+  Для будь-яких $M$, $R$ і~$y$ існує $M'$, такий, що $M \aeq M'$
+  і підстановку $\Subst{M'}{R}{y}$ визначено. До того ж якщо є
+  інша пара з $M'' \aeq M$ та $R''$, для якої підстановку
+  $\Subst{M''}{R''}{y}$ визначено і $R'' \aeq R$, то
+  $\Subst{M'}{R}{y} \aeq \Subst{M''}{R''}{y}$.
+\end{thm}
+
+\begin{proof}
+  Індукцією за побудовою $M$:
+  \begin{enumerate}
+  \item Терм $M$~--- змінна~$z$: вправа.
+  \item Припустімо, що $M$ має вигляд $\lambd[x][N]$. Виберімо
+    змінну $z$, відмінну від $x$ та $y$, таку, що $z \notin \FV{N}$
+    і $z
+    \notin \FV{R}$. За індуктивним припущенням існує терм $N'$,
+    такий, що $N' \aeq N$ і підстановку $\Subst{N'}{z}{x}$
+    визначено. Тож маємо також $\lambd[x][N] \aeq \lambd[x][N']$
+    за пунктом~\olref{defn:aconvone1} \refcase{g}\olref{defn:aconvone}.
+    Тепер $\lambd[x][N']
+    \aeq \lambd[z][\Subst{N'}{z}{x}]$ за пунктом~\olref{defn:aconvone4}
+    \refcase{g}\olref{defn:aconvone}. Це можна зробити, бо
+    $z \ne x$, $z \notin FV(N')$ і підстановку $\Subst{N'}{z}{x}$
+    визначено. Нарешті, підстановку
+    $\Subst{\lambd[z][\Subst{N'}{z}{x}]}{R}{y}$ визначено, бо
+    $z \neq y$ і $z \notin FV(R)$.
+
+    До того ж, якщо є інші $N''$ та $R''$, що задовольняють ті самі
+    умови, то
+\begin{multline*}
+      \Subst{(\lambd[z][\Subst{N''}{z}{x}])}{R''}{y} =\\
+    \begin{aligned}
+      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R''}{y}] \\
+      &= \lambd[z][\Subst{\Subst{N''}{z}{x}}{R}{y}] && \text{за \refcase{i}\olref{lem:sub:R}}\\
+      &=\lambd[z][\Subst{\Subst{N'}{z}{x}}{R}{y}]
+      && \text{за індуктивним припущенням}\\
+      &=\Subst{(\lambd[z][\Subst{N'}{z}{x}])}{R}{y}
+    \end{aligned}
+    \end{multline*}
+    \item Терм $M$ має вигляд $(PQ)$: вправа.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[lam][syn][alp]{thm:sub}.
+\end{prob}
+
+\begin{cor}\ollabel{cor:sub}
+  Для будь-яких $M$, $R$ і~$y$ існує пара з $M'$ та $R'$, для
+  якої $M' \aeq M$ і $R \aeq R'$, а підстановку
+  $\Subst{M'}{R'}{y}$ визначено. До того ж якщо є інша пара з
+  $M'' \aeq M$ та $R''$, для якої підстановку
+  $\Subst{M'}{R'}{y}$ визначено, то $\Subst{M'}{R'}{y} \aeq
+  \Subst{M''}{R''}{y}$.
+\end{cor}
+
+\begin{proof}
+  Безпосередньо випливає з \refcase{g}\olref{thm:sub}.
+\end{proof}
+
+\end{document}
+

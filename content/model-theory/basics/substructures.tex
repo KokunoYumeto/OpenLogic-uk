@@ -1,0 +1,51 @@
+% Part: model-theory
+% Chapter: basics
+% Section: substructures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mod}{bas}{sub}
+\olsection{Підструктури}
+
+Носій структури~$\Struct{M}$ може бути підмножиною носія іншої
+структури~$\Struct{M'}$. Але, очевидно, структуру $\Struct{M}$
+варто вважати «частиною» структури $\Struct{M'}$ лише тоді, коли
+не тільки $\Domain{M}
+\subseteq \Domain{M'}$, а й структури $\Struct{M}$ та $\Struct{M'}$
+«узгоджуються» в тому, як вони інтерпретують символи мови, принаймні
+на спільній частині~$\Domain{M}$.
+
+\begin{defn}
+\ollabel{defn:substructure}
+Нехай $\Struct M$ і $\Struct M'$~--- структури для тієї самої
+мови~$\Lang L$. Кажемо, що структура $\Struct M$ є \emph{підструктурою}
+(substructure) структури $\Struct M'$, а структура $\Struct M'$ є
+\emph{розширенням} (extension) структури $\Struct M$, і пишемо
+$\Struct M \substruct \Struct M'$ тоді й лише тоді, коли:
+\begin{enumerate}
+\item $\Domain{M} \subseteq \Domain{M'}$.
+\item Для кожного символу константи $c \in \Lang L$ маємо $\Assign{c}{M} =
+    \Assign{c}{M'}$.
+\item Для кожного $n$-місного функціонального символу $f \in \Lang L$
+  маємо $\Assign{f}{M}(a_1, \dots, a_n) = \Assign{f}{M'}(a_1, \dots, a_n)$
+  для всіх $a_1$, \dots, $a_n \in \Domain{M}$.
+\item Для кожного $n$-місного предикатного символу $R \in \Lang L$
+  маємо $\langle
+  a_1, \dots, a_n\rangle \in \Assign{R}{M}$ тоді й лише тоді, коли $\langle a_1, \dots,
+  a_n\rangle \in \Assign{R}{M'}$, для всіх $a_1$, \dots, $a_n \in
+  \Domain{M}$.
+\end{enumerate}
+\end{defn}
+
+\begin{rem}
+\ollabel{rem:substructure}
+Якщо мова не містить ні символів констант, ні функціональних символів,
+то будь-яка підмножина $N
+\subseteq \Domain{M}$ визначає підструктуру~$\Struct{N}$ структури
+$\Struct M$ з носієм~$\Domain{N} = N$: досить покласти $\Assign{R}{N} =
+\Assign{R}{M} \cap N^n$.
+\end{rem}
+
+\end{document}

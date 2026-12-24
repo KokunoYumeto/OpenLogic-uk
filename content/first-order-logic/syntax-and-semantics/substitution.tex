@@ -1,0 +1,100 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{syn}{sub}
+
+\olsection{Підстановка}
+
+\begin{defn}[Підстановка в термі]
+Означмо рекурсивно $\Subst{s}{t}{x}$~--- результат \emph{підстановки} (substitution) терма $t$ замість кожного входження змінної~$x$ у терм $s$:
+\begin{enumerate}
+\item \indcase{s}{c}{$\Subst{\indfrm}{t}{x}$~--- це просто терм $s$.}
+
+\item \indcase{s}{y}{$\Subst{\indfrm}{t}{x}$~--- це також просто терм~$s$,
+  за умови, що $y$~--- змінна і $y \not\ident x$.}
+
+\item \indcase{s}{x}{$\Subst{\indfrm}{t}{x}$~--- це терм~$t$.}
+
+\item\indcase{s}{\Atom{f}{t_1, \dots, t_n}}{$\Subst{\indfrmp}{t}{x}$~--- це терм
+  $\Atom{f}{\Subst{t_1}{t}{x}, \dots, \Subst{t_n}{t}{x}}$.}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+Терм~$t$ є \emph{вільним для} (free for) $x$ у формулі $!A$, якщо жодне з вільних входжень змінної~$x$ у формулу $!A$ не лежить в області дії квантора, що зв’язує змінну з терма~$t$.
+\end{defn}
+
+\begin{ex} ~
+\begin{enumerate}
+\item $\Obj v_8$ вільна для $\Obj v_1$ у формулі $\lexists[\Obj
+  v_3]\Atom{\Obj A^2_4}{\Obj v_3,\Obj v_1}$
+
+\item Терм $\Obj f^2_1(\Obj v_1, \Obj v_2)$ \emph{не} вільний для $\Obj
+  v_0$ у формулі $\lforall[\Obj v_2]\Atom{\Obj A^2_4}{\Obj v_0,\Obj v_2}$
+\end{enumerate}
+\end{ex}
+
+\begin{defn}[Підстановка у формулі]
+Якщо $!A$~--- формула, $x$~--- змінна, а $t$~--- терм, вільний для~$x$ у формулі~$!A$, то $\Subst{!A}{t}{x}$ є результатом підстановки терма $t$ замість усіх вільних входжень змінної~$x$ у формулу~$!A$.
+\begin{enumerate}
+\tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\Subst{\indfrm}{t}{x}$~--- це
+    $\lfalse$.}}{}
+
+\tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\Subst{\indfrm}{t}{x}$~--- це
+    $\ltrue$.}}{}
+
+\item \indcase{!A}{\Atom{P}{t_1,\dots,
+    t_n}}{$\Subst{\indfrm}{t}{x}$ є формулою $\Atom{P}{\Subst{t_1}{t}{x},
+    \dots, \Subst{t_n}{t}{x}}$.}
+
+\item \indcase{!A}{\eq[t_1][t_2]}{$\Subst{\indfrmp}{t}{x}$ є формулою
+  $\Subst{t_1}{t}{x} = \Subst{t_2}{t}{x}$.}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\Subst{\indfrmp}{t}{x}$ є формулою
+    $\lnot \Subst{!B}{t}{x}$.}}{}
+
+\tagitem{prvAnd}{\indcase{!A}{(!B \land
+    !C)}{$\Subst{\indfrmp}{t}{x}$ є формулою $(\Subst{!B}{t}{x} \land
+    \Subst{!C}{t}{x})$.}}{}
+
+\tagitem{prvOr}{\indcase{!A}{(!B \lor
+    !C)}{$\Subst{\indfrmp}{t}{x}$ є формулою $(\Subst{!B}{t}{x} \lor
+    \Subst{!C}{t}{x})$.}}{}
+
+\tagitem{prvIf}{\indcase{!A}{(!B \lif
+    !C)}{$\Subst{\indfrmp}{t}{x}$ є формулою $(\Subst{!B}{t}{x} \lif
+    \Subst{!C}{t}{x})$.}}{}
+
+\tagitem{prvIff}{\indcase{!A}{(!B \liff
+    !C)}{$\Subst{\indfrmp}{t}{x}$ є формулою $(\Subst{!B}{t}{x} \liff
+    \Subst{!C}{t}{x})$.}}{}
+
+\tagitem{prvAll}{
+\indcase{!A}{\lforall[y][!B]}{$\Subst{\indfrmp}{t}{x}$
+    є формулою $\lforall[y][\Subst{!B}{t}{x}]$, за умови, що $y$~--- змінна, відмінна від $x$; в іншому разі $\Subst{\indfrmp}{t}{x}$~--- це просто формула $\indfrm$.}}{}
+
+\tagitem{prvEx}{
+\indcase{!A}{\lexists[y][!B]}{$\Subst{\indfrmp}{t}{x}$
+    є формулою $\lexists[y][\Subst{!B}{t}{x}]$, за умови, що $y$~--- змінна, відмінна від $x$; в іншому разі $\Subst{\indfrmp}{t}{x}$~--- це просто формула $\indfrm$.}}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+Зауважте, що підстановка може нічого не змінити: якщо змінна $x$ взагалі не входить у формулу $!A$, то $\Subst{!A}{t}{x}$~--- це просто формула~$!A$.
+
+Вимога, щоб терм $t$ був вільним для~$x$ у формулі~$!A$, потрібна, щоб відсікти такі випадки. Якби $!A \ident \lexists[y][x < y]$
+і $t \ident y$, то $\Subst{!A}{t}{x}$ була б формулою $\lexists[y][y <
+  y]$. Під час такої підстановки квантор $\lexists[y]$ «захопив» би вільну змінну $y$, а це небажано.
+Наприклад, хотілося б, щоб формула $\Subst{!B}{t}{x}$ справджувалася щоразу, коли справджується формула $\lforall[x][!B]$. Але розгляньмо формулу
+$\lforall[x][\lexists[y][x < y]]$ (тут $!B$~--- це $\lexists[y][x <
+  y]$). Це речення істинне, наприклад, для натуральних чисел: для кожного числа~$x$ існує більше за нього число~$y$. Якби ми дозволили підставляти $y$ замість~$x$, то дістали б $\Subst{!B}{y}{x} \ident \lexists[y][y < y]$, а це хибне речення. Щоб такого не траплялося, вимагаємо, щоб жодна вільна змінна терма~$t$ після підстановки не стала зв’язаною квантором у формулі~$!A$.
+\end{explain}
+
+Щоб уникнути громіздких позначень, часто послуговуємося такою домовленістю: якщо формула $!A$ може містити вільну змінну~$x$, то на позначення цього пишемо також~$!A(x)$. Якщо ясно, про яку формулу $!A$ та яку змінну~$x$ йдеться, а $t$~--- терм (вважаємо, що він вільний для $x$ у формулі $!A(x)$), то пишемо $!A(t)$ як скорочений запис для $\Subst{!A}{t}{x}$. Тож можна сказати, наприклад: «Ми називаємо формулу $!A(t)$ окремим випадком формули~$\lforall[x][!A(x)]$». Маємо на увазі, що якщо $!A$~--- довільна формула, $x$~--- змінна, а $t$~--- терм, вільний для~$x$ у формулі~$!A$, то $\Subst{!A}{t}{x}$ є окремим випадком формули~$\lforall[x][!A]$.
+
+\end{document}

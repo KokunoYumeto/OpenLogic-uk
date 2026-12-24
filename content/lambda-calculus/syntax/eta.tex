@@ -1,0 +1,93 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: eta
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{syn}{eta}
+\olsection{$\eta$-конверсія}
+
+Є ще одне відношення на $\lambda$-термах. У
+\refcase{l}\olref[fv]{sec} ми розглядали приклад $\lambd[x][(fx)]$:
+цей терм приймає аргумент і застосовує до нього $f$. Інакше
+кажучи, це та сама функція, що й~$f$: обидва терми
+$\lambd[x][(fx)]N$ і $fN$ редукуються до~$fN$. Цю ідею передаємо
+за допомогою $\eta$-редукції (та $\eta$-розширення).
+
+\begin{defn}[$\eta$-стягування, $\eredone$]
+  \ollabel{defn:beredone}
+  \emph{$\eta$-стягування} (eta-contraction) ($\eredone$)~---
+  найменше узгоджене відношення на термах, яке задовольняє таку
+  умову:
+\[
+    \lambd[x][M x] \eredone M \text{ за умови, що } x \notin FV(M)
+  \]
+\end{defn}
+
+\begin{defn}[$\beta\eta$-редукція, $\bered$] \ollabel{defn:bered}
+  \emph{$\beta\eta$-редукція} (beta-eta-reduction) ($\bered$)~---
+  найменше рефлексивне й транзитивне відношення на термах, що
+  містить $\bredone$ і $\eredone$. Тобто маємо правила
+  рефлексивності й транзитивності та ще два правила:
+  \begin{enumerate}
+  \item Якщо $M \bredone N$, то $M \bered N$. \ollabel{defn:bered3}
+  \item Якщо $M \eredone N$, то $M \bered N$. \ollabel{defn:bered4}
+  \end{enumerate}
+
+\end{defn}
+
+\begin{defn}
+  Розширимо відношення еквівалентності $\equal$ правилом
+  $\eta$-конверсії (eta-conversion):
+\[
+  \lambd[x][f x] \equal f
+  \]
+  і позначимо розширене відношення через $\equal[\eta]$.
+\end{defn}
+
+$\eta$-еквівалентність важлива, бо вона пов’язана з
+екстенсіональністю (extensionality) лямбда-термів:
+
+\begin{defn}[Екстенсіональність]
+  Розширимо відношення еквівалентності $\equal$ правилом (\ext):
+  \begin{center}
+  Якщо $Mx \equal Nx$, то $M \equal N$, за умови, що $x \notin FV(MN)$.
+  \end{center}
+  і позначимо розширене відношення через $\equal[\ext]$.
+\end{defn}
+
+Грубо кажучи, за цим правилом два терми, які розглядаємо як
+функції, треба вважати рівними, якщо вони поводяться однаково
+на тому самому аргументі.
+
+Тепер доведемо, що правило $\eta$ дає саме екстенсіональність
+і нічого більше.
+
+\begin{thm}
+  Маємо $M \equal[\ext] N$ тоді й лише тоді, коли $M \equal[\eta] N$.
+\end{thm}
+
+\begin{proof}
+  Спершу доведемо, що відношення $\equal[\eta]$ замкнене відносно
+  правила екстенсіональності. Тобто правило $ext$ нічого не
+  додає до $\equal[\eta]$. Отже, відношення $\equal[\eta]$
+  містить $\equal[\ext]$, і якщо $M \equal[\ext] N$, то
+  $M \equal[\eta] N$.
+
+  Щоб довести замкненість $\equal[\eta]$ відносно правила \ext{},
+  зауважте, що для будь-якого $M
+  \equal N$, виведеного за правилом \ext{}, засновком є $Mx
+  \equal[\eta] Nx$. За одним із правил відношення $\equal$ звідси
+  дістаємо $\lambd[x][Mx]
+  \equal[\eta] \lambd[x][Nx]$. Застосувавши $\eta$ до обох частин,
+  дістаємо $M \equal[\eta] N$.
+
+  Так само доводимо, що відношення $\equal[ext]$ містить правило
+  $\eta$. Для будь-яких $\lambd[x][Mx]$ і $M$, для яких $x \notin
+  FV(M)$, маємо $(\lambd[x][Mx])x \equal[\ext] Mx$, звідки за
+  правилом \ext{} дістаємо $\lambd[x][Mx] \equal[\ext] M$.
+\end{proof}
+
+\end{document}

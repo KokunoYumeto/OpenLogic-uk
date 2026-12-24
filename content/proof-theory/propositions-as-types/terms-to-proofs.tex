@@ -1,0 +1,76 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: terms-to-proofs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{pty}{tp}
+
+\olsection{Відновлення виведень за термами доведення}
+
+Тепер розгляньмо обернений напрям: як за термом доведення~$N$ відновити виведення в \Log{N2i}. Загалом це можна зробити лише відносно контексту, у якому є пари $x : !A$ для кожної змінної~$x$, яка входить вільно до цього терма доведення. Але почнімо з прикладу без вільних змінних, а саме з терма
+\[
+\lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}]
+\]
+Цей терм має вигляд $\lambd[\typeof{x}{!A \land !B}][N_1]$. Оскільки єдине правило \Log{tN2i}, яке дає терм такого вигляду,~--- це~\Intro{\lif}, то знаємо, що виведення, яке кодує терм~$N$, мусить закінчуватися кроком~\Intro{\lif}, тобто закінчується так:
+\[
+  \Axiom$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif !C$
+  \DisplayProof
+  \]
+Ми ще не знаємо, яка формула $!C$, але вже знаємо, що антецедентом є формула $!A \land !B$ і що контекст засновку має містити $x:!A \land !B$.
+
+Тепер терм доведення, що відповідає засновку, уже визначено: $\pair{\proj{2}{x}}{\proj{1}{x}}$. Виведення, яке кодує \emph{цей терм}, мусить закінчуватися кроком \Intro{\land}. Ми й досі не знаємо, яка формула $!C$, але оскільки вона є висновком кроку~\Intro{\land}, то мусить бути кон’юнкцією, тобто $!C \ident (!C_1 \land !C_2)$. Продовжуємо відновлювати виведення:
+\[
+  \Axiom$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
+  \Axiom$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C_1 \land !C_2$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
+  \DisplayProof
+  \]
+Терм доведення $\pi_2(x)$ означає, що верхню секвенцію ліворуч дістали за правилом \Elim{\land}[2], тобто засновок має вигляд $!D
+\land !C_1$. Праворуч можемо встановити, що крок, який дає формулу $!C_2$, мусить бути кроком \Elim{\land}[1], а засновок має вигляд $!C_2 \land !E$.
+\[
+  \Axiom$x : !A\land !B \fCenter x: !D\land !C_1$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !C_1$
+  \Axiom$x : !A\land !B \fCenter x: !C_2\land !E$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !C_2$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !C_1 \land !C_2$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!C_1 \land !C_2)$
+  \DisplayProof
+  \]
+Оскільки терми доведення найвищих секвенцій тепер є змінними, то ці секвенції мусять бути аксіомами. Це визначає формули $!C_1$, $!C_2$, $!D$ та $!E$: маємо $!D \ident !A$ і $!C_1 \ident !B$, бо інакше ліва секвенція не була б аксіомою, та $!C_2 \ident !A$ і $!E \ident !B$, бо інакше права секвенція не була б аксіомою. Ми повністю відновили виведення:
+\[
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !B$
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+
+
+\end{document}

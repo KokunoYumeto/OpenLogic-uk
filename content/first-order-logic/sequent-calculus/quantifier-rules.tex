@@ -1,0 +1,78 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{seq}{qrl}
+
+\olsection{Правила для кванторів}
+
+\subsection{Правила для $\lforall$}
+
+\begin{defish}
+\Axiom$ !A(t), \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$ \lforall[x][!A(x)],\Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A(a) $
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+\DisplayProof
+\end{defish}
+
+У правилі \LeftR{\lforall} $t$~--- замкнений терм (closed term), тобто терм без змінних. У правилі \RightR{\lforall} беремо символ константи~$a$, якого не має бути ніде в нижній секвенції правила \RightR{\lforall}. Символ $a$ називаємо \emph{власною змінною} (eigenvariable) кроку виведення за правилом \RightR{\forall}.\footnote{Ми вживаємо термін «власна змінна», хоча $a$ у наведеному правилі~--- символ константи. На це є історичні причини.}
+
+\subsection{Правила для $\lexists$}
+
+\begin{defish}
+\Axiom$ !A(a), \Gamma \fCenter \Delta $
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][!A(x)], \Gamma \fCenter \Delta$
+\DisplayProof
+\hfill
+\Axiom$ \Gamma \fCenter \Delta, !A(t) $
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$ \Gamma \fCenter \Delta, \lexists[x][!A(x)]$
+\DisplayProof
+\end{defish}
+
+І тут терм~$t$ замкнений, а $a$~--- символ константи, який не входить у нижню секвенцію правила \LeftR{\lexists}. Символ $a$ називаємо \emph{власною змінною} кроку виведення за правилом \LeftR{\lexists}.
+
+Вимогу, щоб власна змінна не входила в нижню секвенцію кроку виведення за правилом \RightR{\lforall} або \LeftR{\lexists}, називаємо \emph{умовою на власну змінну} (eigenvariable condition).
+
+\begin{explain}
+Нагадаймо домовленість: якщо формула $!A$ містить вільну змінну~$x$, то позначаємо це записом~$!A(x)$. У тому самому контексті $!A(t)$~--- скорочений запис для~$\Subst{!A}{t}{x}$. Отже, правило \RightR{\lexists} можна було б записати й так:
+\begin{prooftree}
+  \Axiom$\Gamma \fCenter \Delta, \Subst{!A}{t}{x}$
+  \RightLabel{\RightR{\lexists}}
+  \UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!A]$
+\end{prooftree}
+Зауважте, що терм $t$ може вже входити у формулу~$!A$; наприклад, $!A$ може бути формулою~$\Atom{\Obj P}{t,x}$. Тож виведення секвенції $\Gamma \Sequent \Delta,
+\lexists[x][\Atom{\Obj P}{t,x}]$ із секвенції~$\Gamma \Sequent \Delta,
+\Atom{\Obj P}{t,t}$~--- правильне застосування правила~\RightR{\lexists}: у засновку можна «замінити» зв’язаною змінною~$x$ одне або кілька входжень терма~$t$, і не обов’язково всі. Проте умова на власну змінну в правилах \RightR{\lforall} та~\LeftR{\lexists} вимагає, щоб символ константи~$a$ не входив у формулу~$!A$. Тож правильно вивести секвенцію $\Gamma \Sequent \Delta, \lforall[x][\Atom{\Obj P}{a,x}]$ із секвенції $\Gamma \Sequent \Delta, \Atom{\Obj P}{a,a}$ за правилом~$\RightR{\lforall}$ не можна.
+\end{explain}
+
+\begin{explain}
+У правилах \RightR{\lexists} і \LeftR{\lforall} на терм~$t$ немає обмежень. Натомість у правилах \LeftR{\lexists} і \RightR{\lforall} умова на власну змінну вимагає, щоб символ константи~$a$ не входив у верхню секвенцію ніде поза формулою~$!A(a)$. Ця умова потрібна, щоб система була коректною, тобто виводила лише загальнозначущі секвенції. Без цієї умови можна було б зробити такі кроки:
+\begin{prooftree}
+  \Axiom$!A(a) \fCenter !A(a)$
+  \RightLabel{*\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter !A(a)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
+  \DisplayProof\bottomAlignProof
+  \qquad
+  \Axiom$!A(a) \fCenter !A(a)$
+  \RightLabel{*\RightR{\lforall}}
+  \UnaryInf$!A(a) \fCenter \lforall[x][!A(x)]$
+  \RightLabel{\LeftR{\lexists}}
+  \UnaryInf$\lexists[x][!A(x)] \fCenter \lforall[x][!A(x)]$
+\end{prooftree}
+Проте секвенція $\lexists[x][!A(x)] \Sequent \lforall[x][!A(x)]$ не є загальнозначущою.
+\end{explain}
+
+\end{document}

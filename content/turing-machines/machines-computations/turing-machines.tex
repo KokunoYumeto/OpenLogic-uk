@@ -1,0 +1,45 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: turing-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{tur}{mac}{tur}
+\olsection{Машини Тюрінга}
+
+\begin{explain}
+Формальне означення машини Тюрінга на вигляд абстрактне, але насправді просте: воно лише вміщує в одну математичну структуру всі відомості, потрібні, щоб описати роботу машини Тюрінга. А саме: (1) у яких станах машина може перебувати, (2) які символи можуть стояти на стрічці, (3) у якому стані машина має починати роботу та (4) який у неї набір команд.
+\end{explain}
+
+\begin{defn}[Машина Тюрінга]
+\emph{Машина Тюрінга} (Turing machine) $M$~--- це кортеж $\langle Q, \Sigma, q_0,
+\delta\rangle$, що складається з
+\begin{enumerate}
+\item скінченної множини \emph{станів} (state)~$Q$,
+\item скінченного \emph{алфавіту} (alphabet) $\Sigma$, який містить символи $\TMendtape$ і
+  $\TMblank$,
+\item \emph{початкового стану} (initial state)~$q_0 \in Q$,
+\item скінченного \emph{набору команд} (instruction set)~$\delta\colon Q \times \Sigma
+  \pto Q \times \Sigma \times \{\TMleft, \TMright, \TMstay\}$.
+\end{enumerate}
+Часткову функцію~$\delta$ називають також \emph{функцією переходів} (transition function) машини~$M$.
+\end{defn}
+
+\begin{explain}
+Ми вважаємо, що стрічка нескінченна лише в одному напрямі. Тому зручно взяти спеціальний символ~$\TMendtape$ як позначку лівого кінця стрічки. Так програмам машин Тюрінга легше помічати, коли вони «ризикують» вийти за край стрічки. Можна було б припустити, що цей символ ніколи не перезаписують, тобто що $\delta(q,\TMendtape) = \tuple{q', \TMendtape, x}$, якщо значення $\delta(q,\TMendtape)$ визначене. У деяких підручниках так і роблять, але ми~--- ні. Будуючи свою машину Тюрінга, можете просто подбати, щоб вона ніколи не перезаписувала символ~$\TMendtape$. До того ж іноді дозвіл на такий перезапис дає корисну свободу дій.
+\end{explain}
+
+\begin{ex}
+\emph{Машина парності:} формально машина парності~--- це впорядкована четвірка $\tuple{Q, \Sigma, q_0, \delta}$, де
+\begin{align*}
+Q & = \{ q_0, q_1 \} \\
+\Sigma & = \{ \TMendtape, \TMblank, \TMstroke \}, \\
+\delta(q_0, \TMstroke) & = \tuple{q_1, \TMstroke, \TMright},\\
+\delta(q_1, \TMstroke) & = \tuple{q_0, \TMstroke, \TMright},\\
+\delta(q_1, \TMblank)  & = \tuple{q_1, \TMblank, \TMright}.
+\end{align*}
+\end{ex}
+
+\end{document}

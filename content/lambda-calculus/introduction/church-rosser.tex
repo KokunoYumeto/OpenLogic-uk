@@ -1,0 +1,44 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: church-rosser
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{int}{cr}
+\olsection{Властивість Черча--Россера}
+
+\begin{thm}
+\ollabel{thm:church-rosser}
+Нехай $M$, $N_1$ і $N_2$~--- терми, для яких $M \red N_1$ і $M \red
+N_2$. Тоді існує терм $P$, такий, що $N_1 \red P$ і $N_2 \red P$.
+\end{thm}
+
+\begin{cor}
+Припустімо, що терм $M$ можна редукувати до нормальної форми.
+Тоді ця нормальна форма єдина.
+\end{cor}
+
+\begin{proof}
+Якщо $M \red N_1$ і $M \red N_2$, то за попередньою теоремою існує
+терм~$P$, до якого редукуються обидва терми, $N_1$ і $N_2$.
+Якщо $N_1$ і~$N_2$ обидва в нормальній формі, то це можливо лише
+тоді, коли $N_1 \ident P \ident
+N_2$.
+\end{proof}
+
+Нарешті, називатимемо два терми $M$ і~$N$
+\emph{$\beta$-еквівалентними} (beta-equivalent), або просто
+\emph{еквівалентними}, якщо вони редукуються до спільного терма.
+Інакше кажучи, якщо існує деякий $P$, такий, що $M
+\red P$ і $N \red P$. Це записуємо як $M \equal[\beta] N$. За
+\refcase{i}\olref{thm:church-rosser} можна перевірити, що
+$\equal[\beta]$~--- відношення еквівалентності з додатковою
+властивістю: для кожної пари термів $M$ і~$N$, якщо $M \red N$ або
+$N \red M$, то $M \equal[\beta] N$. (Насправді можна показати,
+що $\equal[\beta]$~--- \emph{найменше} відношення еквівалентності
+з цією властивістю.)
+
+\end{document}
+

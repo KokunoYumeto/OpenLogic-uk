@@ -1,0 +1,159 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: compactness-direct
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{com}{cpd}}
+      {\olfileid[uk]{pl}{com}{cpd}}
+
+\olsection{Безпосереднє доведення теореми про компактність}
+
+Теорему про компактність можна довести безпосередньо, не звертаючись
+до теореми про повноту, за допомогою тих самих ідей, що й у доведенні
+теореми про повноту. У доведенні теореми про повноту ми почали з
+несуперечливої множини~$\Gamma$ речень, розширили її до
+несуперечливої\iftag{FOL}{, насиченої}{} й повної множини~$\Gamma^*$ речень,
+а потім показали, що \iftag{FOL}{у моделі із термів~$\Struct{M(\Gamma^*)}$}{за
+оцінки~$\pAssign{v(\Gamma^*)}$}, яку побудували з множини $\Gamma^*$,
+істинні всі речення множини~$\Gamma$, тож множина $\Gamma$ виконувана.
+
+Тим самим методом можна показати, що скінченно виконувана множина речень
+виконувана. Треба лише довести відповідні версії результатів, що ведуть
+до леми про істинність: у цих версіях ми замінимо «несуперечливий» на
+«скінченно виконуваний».
+
+\begin{prop}
+\ollabel{prop:fsat-ccs}
+Припустімо, що множина $\Gamma$ повна й скінченно виконувана. Тоді:
+\begin{enumerate}
+\tagitem{prvAnd}{$(!A \land !B) \in \Gamma$
+  тоді й лише тоді, коли і $!A \in \Gamma$, і $!B \in \Gamma$.}{}
+
+\tagitem{prvOr}{$(!A \lor !B) \in \Gamma$ тоді й лише тоді, коли
+  $!A \in \Gamma$ або $!B \in \Gamma$.}{}
+
+\tagitem{prvIf}{$(!A \lif !B) \in \Gamma$ тоді й лише тоді, коли
+  $!A \notin \Gamma$ або $!B \in \Gamma$.}{}
+\end{enumerate}
+\end{prop}
+
+\tagprob{FOL}
+\begin{prob}
+Доведіть \refcase{a}\olref[fol][com][cpd]{prop:fsat-ccs}. Не використовуйте символу $\Proves$.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Доведіть \refcase{a}\olref[pl][com][cpd]{prop:fsat-ccs}. Не використовуйте символу $\Proves$.
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{%
+\begin{lem}
+\ollabel{lem:fsat-henkin} Кожну скінченно виконувану множину~$\Gamma$
+можна розширити до насиченої скінченно виконуваної множини~$\Gamma'$.
+\end{lem}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+Доведіть \refcase{a}\olref[fol][com][cpd]{lem:fsat-henkin}. (Вказівка:
+ключовий крок~--- показати, що якщо множина $\Gamma_n$ скінченно виконувана,
+то й множина $\Gamma_n
+\cup \{!D_n\}$ скінченно виконувана, і зробити це, зовсім не звертаючись
+до виведень чи несуперечливості.)
+\end{prob}
+\tagendprob
+
+\iftag{FOL}{
+\begin{prop}\ollabel{prop:fsat-instances}
+Припустімо, що множина $\Gamma$ повна, скінченно виконувана й насичена.
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ тоді й лише тоді, коли $!A(t) \in \Gamma$
+  принаймні для одного замкненого терма~$t$.}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \in \Gamma$ тоді й лише тоді, коли $!A(t) \in \Gamma$
+  для всіх замкнених термів~$t$.}{}
+\end{tagenumerate}
+\end{prop}
+}{}
+
+\tagprob{FOL}
+\begin{prob}
+Доведіть \refcase{a}\olref[fol][com][cpd]{prop:fsat-instances}.
+\end{prob}
+\tagendprob
+
+\begin{lem}
+\ollabel{lem:fsat-lindenbaum} Кожну скінченно виконувану множину~$\Gamma$
+можна розширити до повної скінченно виконуваної множини~$\Gamma^*$.
+\end{lem}
+
+\tagprob{FOL}
+\begin{prob}
+Доведіть \refcase{a}\olref[fol][com][cpd]{lem:fsat-lindenbaum}. (Вказівка:
+ключовий крок~--- показати, що якщо множина $\Gamma_n$ скінченно виконувана,
+то скінченно виконувана множина $\Gamma_n \cup \{!A_n\}$ або множина
+$\Gamma_n \cup \{\lnot !A_n\}$.)
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Доведіть \refcase{a}\olref[pl][com][cpd]{lem:fsat-lindenbaum}. (Вказівка:
+ключовий крок~--- показати, що якщо множина $\Gamma_n$ скінченно виконувана,
+то скінченно виконувана множина $\Gamma_n \cup \{!A_n\}$ або множина
+$\Gamma_n \cup \{\lnot !A_n\}$.)
+\end{prob}
+\tagendprob
+
+\begin{thm}[Компактність]
+\ollabel{thm:compactness-direct} Множина $\Gamma$ виконувана тоді й лише
+тоді, коли вона скінченно виконувана.
+\end{thm}
+
+\begin{proof}
+Якщо множина $\Gamma$ виконувана, то існує
+\iftag{FOL}{структура~$\Struct{M}$}{оцінка~$\pAssign{v}$}, для якої
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ для всіх $!A \in \Gamma$.
+Звісно, \iftag{FOL}{у цій структурі~$\Struct{M}$}{за цієї оцінки~$\pAssign{v}$}
+виконується й кожна скінченна підмножина множини~$\Gamma$, тож множина
+$\Gamma$ скінченно виконувана.
+
+Тепер припустімо, що множина $\Gamma$ скінченно виконувана.\iftag{FOL}{ За
+  \refcase{i}\olref{lem:fsat-henkin} існує скінченно виконувана насичена
+  множина $\Gamma' \supseteq \Gamma$.}{} За \refcase{i}\olref{lem:fsat-lindenbaum}
+множину $\iftag{FOL}{\Gamma'}{\Gamma}$ можна розширити до повної скінченно
+виконуваної множини~$\Gamma^*$\iftag{FOL}{, причому множина $\Gamma^*$ і
+  далі насичена}{}. Побудуймо \iftag{FOL}{модель із термів~$\Struct{M(\Gamma^*)}$}{оцінку~$\pAssign{v(\Gamma^*)}$},
+як у \refcase{l}\olref[mod]{defn:termmodel}.\iftag{FOL}{ Зауважте, що
+\olref[mod]{prop:quant-termmodel} не спиралося на те, що множина
+$\Gamma^*$ несуперечлива (чи, зрештою, повна або насичена), а лише на
+те, що модель $\Struct{M(\Gamma^*)}$ покрита.}{}
+Доведення леми про істинність (\olref[mod]{lem:truth}) діє й тут, якщо
+замінити посилання на \refcase{a}\olref[ccs]{prop:ccs}\iftag{FOL}{ і
+\refcase{a}\olref[hen]{prop:saturated-instances}}{} посиланнями на
+\refcase{a}\olref{prop:fsat-ccs}\iftag{FOL}{ і \refcase{a}\olref{prop:fsat-instances} відповідно}{}.
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+Випишіть повністю доведення леми про істинність
+(\olref[fol][com][mod]{lem:truth}) у тій версії, що потрібна для
+доведення \refcase{g}\olref[fol][com][cpd]{thm:compactness-direct}.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Випишіть повністю доведення леми про істинність
+(\olref[pl][com][mod]{lem:truth}) у тій версії, що потрібна для
+доведення \refcase{g}\olref[pl][com][cpd]{thm:compactness-direct}.
+\end{prob}
+\tagendprob
+
+\end{document}

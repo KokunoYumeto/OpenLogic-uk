@@ -1,0 +1,44 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mvl}{syn}{fml}
+
+\olsection{Формули}
+
+\begin{defn}[Формула]
+\ollabel{defn:formulas}
+Множину~$\Frm[L]$ \emph{формул} (formula) пропозиційної мови~$\Lang L$
+означаємо індуктивно так:
+\begin{enumerate}
+\item Кожна пропозиційна змінна~$\Obj p_i$~--- атомарна формула
+  (atomic formula).
+\item Кожна $0$-місна зв’язка (пропозиційна константа) мови~$\Lang L$~---
+  атомарна формула.
+\item Якщо в мові~$\Lang L$ символ $\star$ є $n$-місною зв’язкою,
+  а $!A_1$, \dots, $!A_n$~--- формули, то вираз
+  $\star(!A_1, \dots, !A_n)$ є формулою.
+\tagitem{limitClause}{Жоден інший вираз не є формулою.}{}
+\end{enumerate}
+Якщо зв’язка $\star$ є $1$-місною, то вираз $\star(!A_1)$ часто
+записуватимемо просто як $\star !A_1$. Якщо зв’язка $\star$ є
+$2$-місною, то вираз $\star(!A_1,!A_2)$ часто записуватимемо як
+$(!A_1 \star !A_2)$.
+\end{defn}
+
+Як звичайно, зовнішні дужки часто опускатимемо мовчки.
+
+\begin{ex}
+  У стандартній мові~$\Lang{L_0}$ вираз $\Obj p_1 \lif (\Obj p_1
+  \land \lnot \Obj p_2)$ є формулою. Мовою логіки добутку її натомість
+  записали б так: $\Obj p_1 \lif (\Obj p_1 \odot
+  \lnot \Obj p_2)$. Якщо додати до мови $1$-місну зв’язку $\triangle$,
+  то матимемо також формули на зразок $\triangle (\Obj p_1
+  \land \Obj p_2) \lif (\triangle \Obj p_1 \land \triangle \Obj p_2)$.
+\end{ex}
+
+\end{document}

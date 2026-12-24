@@ -1,0 +1,126 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: normal-logics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{prf}{nor}
+
+\olsection{Нормальні модальні логіки}
+
+Не кожну множину модальних формул легко охарактеризувати як множину
+формул, вивідних із множини аксіом. Ми хочемо, щоб модальні логіки
+добре поводилися. Насамперед усе, що можемо вивести в класичній
+логіці висловлень, має лишатися вивідним, звісно, з урахуванням
+того, що формули тепер можуть містити ще й
+\iftag{prvBox}{$\Box$\iftag{prvDiamond}{
+    і~}{}}{}\iftag{prvDiamond}{$\Diamond$}{}. Для цього вимагаємо,
+щоб модальна логіка містила всі окремі випадки тавтологій і була
+замкнена відносно правила modus ponens.
+
+\begin{defn}
+  \emph{Модальна логіка} (modal logic)~--- це множина~$\Sigma$
+  модальних формул, яка
+  \begin{enumerate}
+  \item містить усі тавтології;
+  \item замкнена відносно підстановки, тобто якщо $!A \in \Sigma$, а
+    $!D_1$, \dots, $!D_n$~--- формули, то
+\[
+    \SSubst{!A}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \in \Sigma,
+    \]
+  \item замкнена відносно правила \emph{modus ponens}, тобто якщо
+    $!A$ і $!A
+      \lif !B \in \Sigma$, то $!B \in \Sigma$.
+  \end{enumerate}
+\end{defn}
+
+Щоб користуватися реляційною семантикою для модальних логік,
+треба також вимагати, щоб модальна логіка містила всі формули,
+загальнозначущі в усіх модальних моделях. Виявляється, для цього
+досить, щоб були вивідні всі окремі випадки
+\Ax{K}\iftag{prvDiamond}{ і~\Dual{}}{} і щоб щоразу, коли вивідна
+формула~$!A$, була вивідною й формула~$\Box !A$. Модальну логіку,
+яка задовольняє ці умови, називаємо \emph{нормальною} (normal).
+(Звісно, є й ненормальні модальні логіки, але звичайні реляційні
+моделі для них не годяться.)
+
+\begin{defn}
+  Модальна логіка $\Sigma$ \emph{нормальна}, якщо вона містить
+\begin{align*}
+    \tag{\Ax{K}} & \Box(p \lif q) \lif (\Box p \lif \Box q),
+    \iftag{prvDiamond}{\\
+      \tag{\Dual} & \Diamond p \liff \lnot\Box\lnot p}{}
+  \end{align*}
+  і замкнена відносно \emph{правила необхідності} (necessitation),
+  тобто якщо $!A \in
+  \Sigma$, то $\Box !A \in \Sigma$.
+\end{defn}
+
+Зауважте: тавтологічний наслідок достатньо «тонкий», щоб зберігати
+\emph{істинність у світі} (truth at a world). Натомість правило
+\Nec{} зберігає лише \emph{істинність у моделі} (truth in a model),
+а отже, і загальнозначущість у фреймі або в класі фреймів.
+
+\begin{prop}\ollabel{prop:rk}
+  Кожна нормальна модальна логіка замкнена відносно правила \RK:
+\begin{prooftree}
+    \AxiomC{$!A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif !A_n)\cdots)$}
+    \RightLabel{\RK}
+    \UnaryInfC{$\Box!A_1 \lif (\Box!A_2 \lif \cdots (\Box!A_{n-1}
+      \lif \Box!A_n)\cdots).$}
+  \end{prooftree}
+\end{prop}
+
+\begin{proof}
+  Індукцією за~$n$: якщо $n = 1$, то маємо просто правило \Nec,
+  а кожна нормальна модальна логіка замкнена відносно \Nec.
+
+  Тепер припустімо, що твердження справджується для $n-1$.
+  Покажемо, що воно справджується й для~$n$.
+
+  Припустімо, що
+\begin{align*}
+  & !A_1 \lif (!A_2 \lif \cdots (!A_{n-1} \lif !A_n)\cdots) \in \Sigma
+  \intertext{За індуктивним припущенням маємо}
+  & \Box!A_1 \lif (\Box!A_2 \lif \cdots \Box(!A_{n-1} \lif !A_n)\cdots)
+  \in \Sigma
+  \intertext{Оскільки $\Sigma$~--- нормальна модальна логіка, то вона містить усі окремі випадки~$\Ax{K}$, зокрема}
+  & \Box(!A_{n-1} \lif !A_n) \lif (\Box!A_{n-1} \lif \Box!A_n) \in \Sigma
+  \intertext{За допомогою modus ponens і відповідних окремих випадків тавтологій дістаємо}
+  & \Box!A_1 \lif (\Box!A_2 \lif \cdots (\Box!A_{n-1}
+  \lif \Box!A_n)\cdots) \in \Sigma. 
+  \end{align*}
+\end{proof}
+
+\begin{prop}\ollabel{prop:notDiamondBot}
+  Кожна нормальна модальна логіка $\Sigma$ містить формулу~$\lnot\Diamond\lfalse$.
+\end{prop}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[nml][prf][nor]{prop:notDiamondBot}.
+\end{prob}
+
+\begin{prop}
+  Нехай $!A_1$, \dots, $!A_n$~--- формули. Існує найменша
+  модальна логіка $\Sigma$, що містить усі окремі випадки
+  формул $!A_1$, \dots, $!A_n$.
+\end{prop}
+
+\begin{proof}
+  Для формул $!A_1$, \dots, $!A_n$ означмо $\Sigma$ як перетин
+  усіх нормальних модальних логік, які містять усі окремі
+  випадки формул $!A_1$, \dots, $!A_n$. Перетин непорожній,
+  оскільки $\Frm[L]$, множина всіх формул, є такою модальною
+  логікою.
+\end{proof}
+
+\begin{defn}
+Найменшу нормальну модальну логіку, що містить формули $!A_1$,
+\dots, $!A_n$, називаємо \emph{модальною системою} (modal system)
+і позначаємо через $\Log{K} !A_1 \dots
+!A_n$. Найменшу нормальну модальну логіку позначаємо через~\Log{K}.
+\end{defn}
+
+\end{document}

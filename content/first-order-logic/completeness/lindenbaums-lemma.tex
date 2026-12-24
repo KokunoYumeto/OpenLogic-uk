@@ -1,0 +1,108 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: lindenbaums-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{com}{lin}}
+      {\olfileid[uk]{pl}{com}{lin}}
+
+\olsection{Лема Лінденбаума}
+
+\begin{explain}
+Тепер доведемо лему, яка показує, що будь-яка несуперечлива
+множина речень є підмножиною деякої множини речень, яка не лише
+несуперечлива, а й повна. У доведенні додаємо по одному реченню
+й на кожному кроці дбаємо, щоб множина лишалася несуперечливою.
+Робимо це так, щоб для кожного $!A$ на якомусь етапі додати
+або $!A$, або $\lnot
+!A$. Об’єднання множин з усіх етапів цієї побудови містить
+або $!A$, або його заперечення~$\lnot !A$, а отже, є повним.
+Воно й несуперечливе, бо на кожному етапі ми стежимо, щоб
+не внести суперечності.
+\end{explain}
+
+\begin{lem}[Лема Лінденбаума]
+\ollabel{lem:lindenbaum} Кожну несуперечливу множину~$\Gamma$
+в мові~$\Lang{L}$ можна розширити до повної й несуперечливої
+множини~$\Gamma^*$.
+\end{lem}
+
+\begin{proof}
+Нехай множина $\Gamma$ несуперечлива. Нехай $!A_0$, $!A_1$,
+\dots{}~--- перелік усіх речень мови~$\Lang L$.
+Покладімо $\Gamma_0 = \Gamma$, а далі означмо
+\[
+\Gamma_{n+1} =
+\begin{cases}
+\Gamma_n \cup \{ !A_n \} & \textrm{якщо $\Gamma_n \cup \{!A_n\}$ несуперечлива;} \\
+\Gamma_n \cup \{ \lnot !A_n \} & \textrm{в іншому разі.}
+\end{cases}
+\]
+Нехай $\Gamma^* = \bigcup_{n \geq 0} \Gamma_n$.
+
+Кожна множина $\Gamma_n$ несуперечлива: множина $\Gamma_0$
+несуперечлива за означенням. Якщо $\Gamma_{n+1} = \Gamma_n \cup \{!A_n\}$,
+то це тому, що множина праворуч несуперечлива. Якщо ж вона
+суперечлива, то $\Gamma_{n+1} = \Gamma_n \cup \{\lnot
+!A_n\}$. Треба перевірити, що множина $\Gamma_n \cup \{\lnot !A_n\}$
+несуперечлива. Припустімо супротивне. Отже, суперечливі \emph{обидві}
+множини: $\Gamma_n \cup
+\{!A_n\}$ і $\Gamma_n \cup \{\lnot !A_n\}$. Це означає, що й
+множина $\Gamma_n$ була б суперечливою за
+\iftag{FOL}{%
+  \refcase{i}\tagrefs{prfAX/{fol:axd:prv:prop:provability-exhaustive},
+    prfSC/{fol:seq:prv:prop:provability-exhaustive},
+    prfND/{fol:ntd:prv:prop:provability-exhaustive},
+    prfTab/{fol:tab:prv:prop:provability-exhaustive}}}{%
+  \refcase{i}\tagrefs{prfAX/{pl:axd:prv:prop:provability-exhaustive},
+    prfSC/{pl:seq:prv:prop:provability-exhaustive},
+    prfND/{pl:ntd:prv:prop:provability-exhaustive},
+    prfTab/{pl:tab:prv:prop:provability-exhaustive}}},
+а це суперечить індуктивному припущенню.
+
+Для кожного~$n$ і кожного $i < n$ маємо $\Gamma_i \subseteq \Gamma_n$.
+Це випливає з простої індукції за~$n$. Якщо $n=0$, то немає
+індексів $i < 0$, тож твердження справджується автоматично.
+Для кроку індукції припустімо, що воно справджується для~$n$.
+Покажемо, що якщо $i < n+1$, то $\Gamma_i \subseteq
+\Gamma_{n+1}$. За побудовою маємо $\Gamma_{n+1} = \Gamma_n \cup \{!A_n\}$
+або $=
+\Gamma_n \cup \{\lnot !A_n\}$. Тож $\Gamma_n \subseteq
+\Gamma_{n+1}$. Якщо $i < n+1$, то $\Gamma_i \subseteq \Gamma_n$ за
+індуктивним припущенням (якщо $i < n$) або за тривіальним фактом,
+що $\Gamma_n
+\subseteq \Gamma_n$ (якщо $i = n$). За транзитивністю
+відношення~$\subseteq$ дістаємо $\Gamma_i \subseteq
+\Gamma_{n+1}$.
+
+Звідси випливає, що множина $\Gamma^*$ несуперечлива. Ось чому:
+нехай $\Gamma' \subseteq \Gamma^*$~--- скінченна підмножина.
+Кожна формула $!B \in \Gamma'$ належить також до~$\Gamma_i$
+для деякого~$i$. Нехай $n$~--- найбільший із цих індексів.
+Оскільки $\Gamma_i \subseteq \Gamma_n$, якщо $i \le n$, то
+й кожна формула $!B \in \Gamma'$ також $\in \Gamma_n$,
+тобто $\Gamma' \subseteq \Gamma_n$, а множина $\Gamma_n$~несуперечлива.
+Тож кожна скінченна підмножина $\Gamma' \subseteq
+\Gamma^*$ несуперечлива. За \iftag{FOL}{%
+  \refcase{i}\tagrefs{prfAX/{fol:axd:ptn:prop:proves-compact},
+    prfSC/{fol:seq:ptn:prop:proves-compact},
+    prfND/{fol:ntd:ptn:prop:proves-compact},
+    prfTab/{fol:tab:ptn:prop:proves-compact}}}{%
+  \refcase{i}\tagrefs{prfAX/{pl:axd:ptn:prop:proves-compact},
+    prfSC/{pl:seq:ptn:prop:proves-compact},
+    prfND/{pl:ntd:ptn:prop:proves-compact},
+    prfTab/{pl:tab:ptn:prop:proves-compact}}} множина $\Gamma^*$
+несуперечлива.
+
+Кожне речення з $\Frm[L]$ є в списку, за яким означено~$\Gamma^*$.
+Якщо $!A_n \notin \Gamma^*$, то причина в тому, що множина
+$\Gamma_n \cup \{!A_n\}$ була суперечливою. Але в такому разі
+$\lnot !A_n
+\in \Gamma^*$, тож множина $\Gamma^*$ повна.
+\end{proof}
+
+\end{document}

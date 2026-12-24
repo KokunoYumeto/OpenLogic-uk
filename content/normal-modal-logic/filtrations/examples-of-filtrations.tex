@@ -1,0 +1,168 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: examples-of-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{fil}{exf}
+
+\olsection{Приклади фільтрацій}
+
+Ми ще не показали, що фільтрації взагалі існують. А насправді для будь-якої моделі $\mModel{M}$ є багато фільтрацій моделі $\mModel{M}$ через множину $\Gamma$. Виокремимо дві з них: найтоншу й найгрубішу. Фільтрації тієї самої моделі різнитимуться відношенням досяжності (адже \olref[fil]{defn:filtration} прямо задає, якими мають бути $W^*$ і~$V^*$). У найтоншій фільтрації буде якомога менше світів, пов’язаних цим відношенням, а в найгрубішій~--- якомога більше.
+
+\begin{defn}
+  Нехай множина $\Gamma$ замкнена відносно підформул. \emph{Найтоншу} фільтрацію (finest filtration) $\mModel{M^*}$ моделі $\mModel{M}$ означаємо так:
+\[
+  R^*[u][v] \quad \text{тоді й лише тоді, коли} \quad \exists u'\in [u] \;
+  \exists v' \in [v] : Ru'v'.
+  \]
+\end{defn}
+
+\begin{prop}\ollabel{prop:finest}
+  Найтонша фільтрація $\mModel{M^*}$ справді є фільтрацією.
+\end{prop}
+
+\begin{proof}
+  Треба перевірити, що означене так відношення $R^*$ задовольняє пункт~\olref[fil]{defn:filtration-R} \refcase{g}\olref[fil]{defn:filtration}. Перевірмо всі три умови по черзі.
+
+  Якщо $Ruv$, то, оскільки $u \in [u]$ і $v \in [v]$, також маємо $R^*[u][v]$, тож умову з пункту~\olref[fil]{defn:filtration-R1} задоволено.
+  
+  \iftag{prvBox}{\iftag{probBox}{Перевірку умови з пункту~\olref[fil]{defn:filtration-R2} залишаємо як вправу.}{Для пункту~\olref[fil]{defn:filtration-R2} припустімо, що $\Box!A \in \Gamma$, $R^*[u][v]$ і $\mSat{M}{\Box!A}[u]$. За означенням відношення $R^*$ існують світи $u' \equiv u$ і $v' \equiv v$, для яких $Ru'v'$. Оскільки у світах $u$ і $u'$ істинні ті самі формули з множини $\Gamma$, то також $\mSat{M}{\Box!A}[u']$, тож $\mSat{M}{!A}[v']$. Оскільки множина $\Gamma$ замкнена відносно підформул, то істинність формули $!A$ у світах $v$ і $v'$ збігається, тож $\mSat{M}{!A}[v]$, що й треба було довести.}}{}
+  
+  \iftag{prvDiamond}{\iftag{probDiamond}{Перевірку умови з пункту~\olref[fil]{defn:filtration-R3} залишаємо як вправу.}{Щоб перевірити умову з пункту~\olref[fil]{defn:filtration-R3}, припустімо, що $\Diamond!A \in
+        \Gamma$, $R^*[u][v]$ і $\mSat{M}{!A}[v]$. За означенням відношення $R^*$ існують світи $u' \equiv u$ і $v' \equiv v$, для яких $Ru'v'$. Оскільки у світах $v$ і $v'$ істинні ті самі формули з множини~$\Gamma$, а множина $\Gamma$ замкнена відносно підформул, то також $\mSat{M}{!A}[v']$, тож $\mSat{M}{\Diamond !A}[u']$. Оскільки у світах $u$ і $u'$ теж істинні ті самі формули з множини $\Gamma$, то $\mSat{M}{\Diamond !A}[u]$.}}{}
+\end{proof}
+
+\begin{probtag}{probBox,probDiamond}
+  Завершіть доведення \refcase{g}\olref[nml][fil][exf]{prop:finest}.
+\end{probtag}
+
+\begin{defn}
+  Нехай множина $\Gamma$ замкнена відносно підформул. \emph{Найгрубішу} фільтрацію (coarsest filtration)~$\mModel{M^*}$ моделі~$\mModel{M}$ означаємо так: $R^*[u][v]$ справджується тоді й лише тоді, коли
+  \iftag{notprvBox,notprvDiamond}{справджується така умова:}{справджуються \emph{обидві} такі умови:}
+  \begin{tagenumerate}{prvBox,prvDiamond}
+  \tagitem{prvBox}{\ollabel{defn:coarsest-Box}Якщо $\Box!A \in \Gamma$
+    і $\mSat{M}{\Box!A}[u]$, то
+    $\mSat{M}{!A}[v]$\iftag{prvDiamond}{;}{.}}{}
+  \tagitem{prvDiamond}{\ollabel{defn:coarsest-Diamond}Якщо $\Diamond!A
+    \in \Gamma$ і $\mSat{M}{!A}[v]$, то
+    $\mSat{M}{\Diamond!A}[u]$.}{}
+  \end{tagenumerate}
+\end{defn}
+
+\begin{prop}
+  Найгрубіша фільтрація $\mModel{M^*}$ справді є фільтрацією.
+\end{prop}
+
+\begin{proof}
+  З огляду на означення відношення $R^*$ лишилося перевірити єдину умову: з $Ruv$ має випливати $R^*[u][v]$. Тож припустімо, що $Ruv$. \iftag{prvBox}{Припустімо, що $\Box!A \in \Gamma$ і $\mSat{M}{\Box!A}[u]$. Тоді, очевидно, $\mSat{M}{!A}[v]$\iftag{prvDiamond}{, і умову з пункту~\olref{defn:coarsest-Box} задоволено. }{.}}{}\iftag{prvDiamond}{Припустімо, що $\Diamond!A \in
+    \Gamma$ і $\mSat{M}{!A}[v]$. Тоді $\mSat{M}{\Diamond!A}[u]$, оскільки~$Ruv$\iftag{prvBox}{, і умову з пункту~\olref{defn:coarsest-Diamond} задоволено}{}.}{}
+\end{proof}
+
+\begin{ex}
+  Нехай $W = \PosInt$, відношення $Rnm$ справджується тоді й лише тоді, коли $m = n + 1$, а $V(p) = \Setabs{2n}{n \in
+    \Nat}$. Модель $\mModel{M} = \tuple{W, R, V}$ зображено на \refcase{l}\olref{fig:ex-filtration}. Її світи~--- числа $1$, $2$ і так далі. З кожного світу досяжний рівно один інший світ~--- його наступник, а змінна $p$ істинна в усіх парних числах, і лише в них.
+
+  \begin{figure}
+    \centering
+\begin{tikzpicture}[modal]
+      \node[world] (1) [label=below:\mFalse{p}] {$1$};
+      \node[world] (2) [label=below:\mTrue{p}, right=of 1] {$2$};
+      \node[world] (3) [label=below:\mFalse{p}, right=of 2] {$3$};
+      \node[world] (4) [label=below:\mTrue{p}, right=of 3] {$4$};
+      \node[phantom] (5) [right=of 4] {};
+      \draw[->] (1) to (2);
+      \draw[->] (2) to (3);
+      \draw[->] (3) to (4);
+      \draw[dotted] (4) to (5);
+    \end{tikzpicture}
+
+\begin{tikzpicture}[modal]
+      \node[world] (1) [label=below:\mFalse{p}] {$[1]$};
+      \node[world] (2) [label=below:\mTrue{p}, right=of 1] {$[2]$};
+      \draw[->,bend left] (1) to (2);
+      \draw[->,bend left] (2) to (1);
+      
+      \node[world] (3) [label=below:\mFalse{p},right=of 2] {$[1]$};
+      \node[world] (4) [label=below:\mTrue{p}, right=of 3] {$[2]$};
+      \draw[->,bend left] (3) to (4);
+      \draw[->,bend left] (4) to (3);
+      \draw[->,reflexive above] (4) to (4);
+    \end{tikzpicture}
+    \caption{Нескінченна модель та її фільтрації.}
+    \ollabel{fig:ex-filtration}
+  \end{figure}
+  
+  Тепер нехай $\Gamma$~--- множина підформул формули~$\Box p \lif p$, тобто $\{p, \Box p, \Box p \lif p\}$. Змінна $p$ істинна в усіх парних числах, і лише в них, формула $\Box p$ істинна в усіх непарних числах, і лише в них, тож формула $\Box p \lif p$ істинна в усіх парних числах, і лише в них. Інакше кажучи, у кожному непарному числі формула $\Box p$ істинна, а формули $p$ та~$\Box
+  p \lif p$ хибні; у кожному парному числі формули $p$ та $\Box p \lif p$ істинні, а формула $\Box p$ хибна. Тож $W^* = \{ [1], [2] \}$, де $[1] =
+  \{1, 3, 5, \dots\}$ і $[2] = \{2, 4, 6, \dots\}$. Оскільки $2 \in
+  V(p)$, то $[2] \in V^*(p)$; оскільки $1 \notin V(p)$, то $[1] \notin
+  V^*(p)$. Тож $V^*(p) = \{[2]\}$.
+
+  У будь-якій фільтрації на множині $W^*$ відношення досяжності має містити пари $\tuple{[1], [2]}, \tuple{[2],[1]}$: оскільки $R12$, то за пунктом~\olref[fil]{defn:filtration-R1} \refcase{g}\olref[fil]{defn:filtration} мусимо мати $R^*[1][2]$, а оскільки $R23$, то мусимо мати $R^*[2][3]$, причому $[3]=[1]$. Відношення не може містити пару $\tuple{[1],[1]}$: якби містило, то мали б $R^*[1][1]$, і хоча $\mSat{M}{\Box p}[1]$, водночас $\mSat/{M}{p}[1]$, а це суперечить умові з пункту~\olref[fil]{defn:filtration-R2}. Ніщо не вимагає й не виключає, щоб справджувалося $R^*[2][2]$. Тож є дві можливі фільтрації моделі~$\mModel{M}$, що відповідають двом відношенням досяжності:
+\[
+  \{\tuple{[1],[2]}, \tuple{[2],[1]}\} \text{ і }
+  \{\tuple{[1],[2]}, \tuple{[2],[1]}, \tuple{[2],[2]}\}.
+  \]
+  В обох випадках формули $p$ і $\Box p \lif p$ хибні, а формула $\Box p$ істинна у світі~$[1]$; формули $p$ і $\Box p \lif p$ істинні, а формула $\Box p$ хибна у світі~$[2]$.
+\end{ex}
+
+
+\begin{prob}
+  Розгляньмо модель $\mModel{M} = \tuple{W, R, V}$, де $W
+  = \Setabs{0\sigma}{\sigma \in \Bin^*}$~--- множина послідовностей із цифр $0$ і~$1$, які починаються з~$0$. Відношення $R\sigma\sigma'$ справджується тоді й лише тоді, коли $\sigma' =
+  \sigma 0$ або $\sigma' = \sigma 1$, а оцінку задано так: $V(p) = \Setabs{\sigma
+    0}{\sigma \in \Bin^*}$ і $V(q) = \Setabs{\sigma 1}{\sigma \in
+    \Bin^* \setminus \{1\}}$. Ось рисунок:
+  \begin{center}
+\begin{tikzpicture}[modal,
+        node distance=2cm
+      ]
+
+      \node[world] (0) [label={below:\mTrue{p}\\\mFalse{q}},font=\tiny] {$0$};
+      \node[world] (00) [label={below:\mTrue{p}\\\mFalse{q}},
+        above right=of 0,font=\tiny] {$00$};
+      \node[world] (000) [label={below:\mTrue{p}\\\mFalse{q}},
+        right=of 00, yshift=.8cm, font=\tiny] {$000$};
+      \node[phantom] (0000) [right=of 000, yshift=.5cm] {};
+      \node[phantom] (0001) [right=of 000, yshift=-.5cm] {};
+      \node[world] (001) [label={below:\mFalse{p}\\\mTrue{q}},
+        right=of 00, yshift=-.8cm, font=\tiny] {$001$};
+      \node[phantom](0010) [right=of 001, yshift=.5cm] {};
+      \node[phantom](0011) [right=of 001, yshift=-.5cm] {};
+      \node[world] (01) [label={below:\mFalse{p}\\\mTrue{q}},
+        below right=of 0,font=\tiny] {$01$};
+      \node[world] (010) [label={below:\mTrue{p}\\\mFalse{q}},
+        right=of 01, yshift=.8cm,font=\tiny] {$010$};
+      \node[phantom] (0100) [right=of 010, yshift=.5cm] {};
+      \node[phantom] (0101) [right=of 010, yshift=-.5cm] {};
+      \node[world] (011) [label={below:\mFalse{p}\\\mTrue{q}},
+        right=of 01, yshift=-.8cm,font=\tiny] {$011$};
+      \node[phantom] (0110) [right=of 011, yshift=.5cm] {};
+      \node[phantom] (0111) [right=of 011, yshift=-.5cm] {};
+
+      \draw[->] (0) to (00);
+      \draw[->] (0) to (01);
+      \draw[->] (00) to (000);
+      \draw[dotted] (000) to (0000);
+      \draw[dotted] (000) to (0001);
+      \draw[->] (00) to (001);
+      \draw[dotted] (001) to (0010);
+      \draw[dotted] (001) to (0011);
+      \draw[->] (01) to (010);
+      \draw[dotted] (010) to (0100);
+      \draw[dotted] (010) to (0101);
+      \draw[->] (01) to (011);
+      \draw[dotted] (011) to (0110);
+      \draw[dotted] (011) to (0111);
+    \end{tikzpicture}
+  \end{center}
+  Маємо $\mSat/{M}{\Box(p \lor q) \lif (\Box p \lor \Box q)}[w]$ для кожного світу~$w$.
+
+  Нехай $\Gamma$~--- множина підформул формули~$\Box(p \lor q) \lif
+  (\Box p \lor \Box q)$. Чому дорівнюють $W^*$ і~$V^*$? Яке відношення досяжності в найтоншій фільтрації моделі~$\mModel{M}$? А в найгрубішій?
+\end{prob}
+
+\end{document}

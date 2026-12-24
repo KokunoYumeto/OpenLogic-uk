@@ -1,0 +1,93 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: provability-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{tab}{qpr}
+\olsection{Вивідність і квантори}
+
+\begin{explain}
+  Для теореми про повноту треба також, щоб із правил таблиць
+  випливали факти про~$\Proves$, які встановимо в цьому параграфі.
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} Якщо $c$~--- символ константи,
+що не входить ні до множини $\Gamma$, ні до формули~$!A(x)$,
+і $\Gamma \Proves !A(c)$, то $\Gamma
+\Proves \lforall[x][!A(x)]$.
+\end{thm}
+
+\begin{proof}
+Припустімо, що $\Gamma \Proves !A(c)$, тобто що існують речення
+$!B_1$, \dots, $!B_n
+\in \Gamma$ і замкнена таблиця для множини
+\begin{align*}
+\{ \sFmla{\False}{!A(c)}, &
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n} \}.
+\intertext{Треба показати, що існує також замкнена таблиця для множини}
+\{ \sFmla{\False}{\lforall[x][!A(x)]}, &
+\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n} \}.
+\end{align*}
+Візьмімо цю замкнену таблицю й замінімо перше припущення на формулу
+зі знаком $\sFmla{\False}{\lforall[x][!A(x)]}$, а після припущень
+впишімо формулу зі знаком $\sFmla{\False}{!A(c)}$.
+\begin{center}
+\begin{tableau}{not line numbering}
+  [\sFmla{\False}{\formula{A}(c)}
+    [\sFmla{\True}{\formula{B}_1}
+      [\vdots
+      [\sFmla{\True}{\formula{B}_n}, 
+        [][][]]]]]
+\end{tableau}
+\qquad
+\begin{tableau}{not line numbering}
+  [\sFmla{\False}{\lforall[x][\formula{A}(x)]}
+    [\sFmla{\True}{\formula{B}_1}
+      [\vdots
+        [\sFmla{\True}{\formula{B}_n},
+          [\sFmla{\False}{\formula{A}(c)}
+        [][][]]]]]]
+\end{tableau}
+\end{center}
+Таблиця й далі замкнена, оскільки всі речення, що раніше були наявні
+як припущення, і тепер наявні вгорі таблиці. Вставлений рядок~---
+результат правильного застосування правила $\TRule{\False}{\lforall}$,
+оскільки символ константи~$c$ не входить ні до речень $!B_1$, \dots,
+$!B_n$, ні до речення $\lforall[x][!A(x)]$, тобто не входить до жодної
+формули над вставленим рядком у новій таблиці.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{Ось замкнена таблиця для формул зі знаком
+  $\sFmla{\False}{\lexists[x][!A(x)]}, \sFmla{\True}{!A(t)}$:
+\begin{oltableau}
+    [\sFmla{\False}{\lexists[x][\formula{A}(x)]}, just = \TAss
+      [\sFmla{\True}{\formula{A}(t)}, just = \TAss
+        [\sFmla{\False}{\formula{A}(t)}, just = {\TRule{\False}{\lexists}[1]}, close]]]
+    \end{oltableau}
+}{}
+\tagitem{prvAll}{Ось замкнена таблиця для формул зі знаком
+  $\sFmla{\False}{\formula{A}(t)}, \sFmla{\True}{\lforall[x][!A(x)]}$:
+\begin{oltableau}
+    [\sFmla{\False}{\formula{A}(t)}, just = \TAss
+      [\sFmla{\True}{\lforall[x][\formula{A}(x)]}, just = \TAss
+        [\sFmla{\True}{\formula{A}(t)}, just = {\TRule{\True}{\lforall}[2]}, close]]]
+    \end{oltableau}
+}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

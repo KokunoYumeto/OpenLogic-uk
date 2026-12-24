@@ -1,0 +1,34 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{z}{arbintersections}
+\olsection{Додаток: замикання, згортання й перетин}
+
+У \refcase{l}\olref[sth][z][milestone]{sec} ми запропонували вам знову переглянути наш наївний виклад із \refcase{g}\olref[sfr][][]{part} і перевірити, чи можна відтворити його в~$\Zminus$. Якщо ви дослухалися до цієї поради, то могли спіткнутися об \emph{одну} річ: уживання \emph{перетину} в Дедекіндовому викладі \emph{замикань}.
+
+Нагадаймо з \refcase{g}\olref[sfr][infinite][dedekind]{Closure}, що
+\begin{align*}
+  \closureofunder{f}{o} & = \bigcap\Setabs{X}{o \in X \text{ і множина $X$ замкнена відносно функції $f$}}.
+\intertext{Загальний вигляд такого означення:}
+  C & = \bigcap\Setabs{X}{\phi(X)}.
+\end{align*}
+Але тут час бити на сполох: наївне згортання не справджується, тож немає гарантії, що множина $\Setabs{X}{\phi(X)}$ існує. Тож схоже, що з такими означеннями ми, чого доброго, \emph{шахруємо}.
+
+На щастя, ніякого шахрайства тут немає. Точніше, якщо в такому вигляді це \emph{і є} шахрайство, то можна чесно попрацювати й зробити ці означення цілком кошерними. Ми вже намітили цю чесну працю в \refcase{l}\olref[sth][z][sep]{prop:intersectionsexist}, коли пояснили, чому перетин $\bigcap A$ існує для будь-якої множини $A \neq \emptyset$. А тепер розпишімо все явно.
+
+За об’ємністю, беручись означити об’єкт $C$ як $\bigcap\Setabs{X}{\phi(X)}$, ми, власне, вимагаємо лише, щоб об’єкт $C$ задовольняв таку умову:
+\begin{equation}\ollabel{bicondelimarbintersection}
+	\forall x(x \in C \liff \forall X(\phi(X) \lif x \in X))\tag{*}
+\end{equation}
+Тепер припустімо, що існує \emph{деяка} множина $S$, для якої справджується $\phi(S)$. Тож, щоб дістати \refcase{a}\olref{bicondelimarbintersection}, досить означити множину $C$ за допомогою \emph{виділення}, ось так:
+\[
+	C = \Setabs{x \in S}{\forall X(\phi(X) \lif x \in X)}.
+\]
+Перевірку того, що це означення дає саме \refcase{a}\olref{bicondelimarbintersection}, залишаємо як вправу.
+Цей загальний прийом дасть нам змогу обійти будь-яке позірне застосування наївного згортання, коли означуємо перетини. У тому окремому випадку, з якого почалися ці міркування, а саме для $\closureofunder{f}{o}$, це працює так. Доведення \refcase{g}\olref[sfr][infinite][dedekind]{closureproperties} ми почали із зауваження, що $o \in \ran{f}\cup\{o\}$ і що множина $\ran{f} \cup \{o\}$ замкнена відносно функції $f$. Тож можемо означити те, що нам потрібно, так:
+\[
+	\closureofunder{f}{o} = \Setabs{x \in \ran{f} \cup \{o\}}{(\forall X \ni o)(X \text{ замкнена відносно функції $f$} \lif x \in X)}.
+\]
+
+\end{document}

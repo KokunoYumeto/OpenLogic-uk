@@ -1,0 +1,160 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: systems-distinct
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{prf}{dis}
+
+\olsection{Як показати, що системи різні}
+
+У \refcase{l}\olref[prs]{sec} ми бачили, як довести, що дві системи
+модальної логіки насправді є тією самою системою.
+\Olref[snd]{thm:soundness} дає змогу показати, що дві модальні системи
+$\Sigma$ і $\Sigma'$ різні: для цього треба знайти таку формулу~$!A$,
+що $\Sigma' \Proves !A$, але в деякій моделі системи~$\Sigma$
+ця формула хибна.
+
+\begin{prop}
+  $\Log{KD} \subsetneq \Log{KT}$
+\end{prop}
+
+\begin{proof}
+  Це синтаксичний відповідник семантичного факту: усі рефлексивні
+  відношення серійні. Щоб показати, що $\Log{KD} \subseteq
+  \Log{KT}$, треба пересвідчитися, що з $\Log{KD} \Proves !B$
+  випливає $\Log{KT} \Proves !B$. А це випливає з того, що
+  $\Log{KT} \Proves
+  \Log{D}$, як показано в пункті~\olref[prs]{prop:S5facts-KT-D}
+  \refcase{g}\olref[prs]{prop:S5facts}. Щоб показати, що включення
+  строге, за коректністю (\olref[snd]{thm:soundness}) досить навести
+  модель системи \Log{KD}, у якій \Ax{T}, тобто $\Box p \lif p$,
+  хибна (це легке завдання залишаємо як вправу), бо в такому разі
+  за коректністю $\Log{KD}
+  \Proves/ \Box p \lif p$.
+\end{proof}
+
+\begin{prop}
+  $\Log{KB} \neq \Log{K4}$.
+\end{prop}
+
+\begin{proof}
+  Побудуємо симетричну модель, у якій хибний деякий окремий випадок
+  \Ax{4}. Оскільки цей окремий випадок, очевидно, вивідний у \Log{K4},
+  але не в \Log{KB}, то звідси випливатиме, що $\Log{K4} \nsubseteq \Log{KB}$.
+  Розгляньмо симетричну модель $\mModel{M}$ на \refcase{l}\olref{fig:Bnot4}.
+  Оскільки модель симетрична, то \Ax{K} і~\Ax{B} істинні в моделі~$\mModel{M}$
+  (за \refcase{i}\olref[syn][sch]{prop:Kvalid} і
+  \refcase{i}\olref[frd][acc]{thm:soundschemas} відповідно). Проте
+  $\mSat/{M}{\Box p \lif \Box\Box p}[w_1]$.
+\end{proof}
+
+\begin{figure}[htpb]
+  \centering
+\begin{tikzpicture}[modal]
+    \node[world] (w1) [label=above:\mFalse{p},
+    label={below:$\mSat{{}}{\Box p}$\\ $\mSat/{{}}{\Box\Box p}$}] {$w_1$}; 
+    \node[world] (w2) [label=above:\mTrue{p},
+      label=below:$\mSat/{{}}{\Box p}$, right=of w1]{$w_2$}; 
+    \draw[->, bend left] (w1) to (w2); 
+    \draw[->, bend left] (w2) to (w1); 
+  \end{tikzpicture}
+  \caption{Симетрична модель, у якій хибний деякий окремий випадок \Ax{4}.}
+  \ollabel{fig:Bnot4}
+\end{figure}
+
+\begin{thm}\ollabel{thm:KTBnot45}
+  $\Log{KTB} \Proves/ \Log{4}$ і $\Log{KTB} \Proves/ \Log{5}$.
+\end{thm}
+
+\begin{proof}
+  За \refcase{i}\olref[frd][acc]{thm:soundschemas} знаємо, що всі
+  окремі випадки \Ax{T} й \Ax{B} істинні в кожній рефлексивній та
+  в кожній симетричній моделі (відповідно). Тож за коректністю досить
+  знайти рефлексивну симетричну модель зі світом, у якому деякий
+  окремий випадок~\Ax{4} хибний, і зробити те саме для~\Ax{5}.
+  Для обох тверджень візьмемо ту саму модель. Розгляньмо симетричну
+  рефлексивну модель на \refcase{l}\olref{fig:KTBnot45}. Маємо
+  $\mSat/{M}{\Box p \to \Box \Box
+    p}[w_1]$, тож \Ax{4} хибна у світі $w_1$. Так само
+  $\mSat/{M}{\Diamond
+    \lnot p \lif \Box \Diamond \lnot p}[w_2]$, тож окремий випадок
+  \Ax{5} з $!A = \lnot p$ хибний у світі~$w_2$.
+\end{proof}
+
+\begin{figure}[htpb]
+  \centering
+\begin{tikzpicture}[modal]
+    \node[world] (w1) [label={right:\mTrue{p}},
+      label={below: $\mSat{{}}{\Box p}$\\
+        $\mSat/{{}}{\Box\Box p}$\\
+        $\mSat/{{}}{\Diamond\lnot p}$}] {$w_1$};
+    \draw[reflexive above] (w1) to (w1);
+    \node[world] (w2) [label={right:\mTrue{p}}, label={below:
+        $\mSat{{}}{\Diamond\lnot p}$\\
+        $\mSat/{{}}{\Box\Diamond\lnot p}$}, right=of w1] {$w_2$} ;
+    \draw[reflexive above] (w2) to (w2);
+    \node[world] (w3) [label={right:\mFalse{p}},right=of w2] {$w_3$};
+    \draw[reflexive above] (w3) to (w3);
+    \draw[->, bend left] (w1) to (w2);  
+    \draw[->, bend left] (w2) to (w3);  
+    \draw[->, bend left] (w3) to (w2);  
+    \draw[->, bend left] (w2) to (w1);  
+  \end{tikzpicture}
+  \caption{Модель для \refcase{g}\olref{thm:KTBnot45}.}
+  \ollabel{fig:KTBnot45}
+\end{figure}
+
+\begin{thm}\ollabel{thm:KD5not4}
+  $\Log{KD5} \neq \Log{KT4} = \Log{S4}$.
+\end{thm}
+
+\begin{proof}
+  За \refcase{i}\olref[frd][acc]{thm:soundschemas} знаємо, що всі
+  окремі випадки \Ax{D} і~\Ax{5} істинні в усіх серійних евклідових
+  моделях. Тож досить знайти серійну евклідову модель зі світом,
+  у якому деякий окремий випадок~\Ax{4} хибний. Розгляньмо модель
+  на \refcase{l}\olref{fig:KD5not4} і зауважмо, що
+  $\mSat/{M}{\Box p
+  \lif \Box\Box p}[w_1]$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+\begin{tikzpicture}[modal]
+    \node[world] (w2) [label=north west:\mTrue{p}]{$w_2$} ;
+    \draw[reflexive left] (w2) to (w2);
+    \node[world] (w1) [label=right:\mFalse{p},
+      label=below:{$\mSat{{}}{\Box p}, \mSat/{{}}{\Box\Box p}$},
+      below right=of w2]{$w_1$};
+    \node[world] (w3) [label=north east:\mTrue{p}, above right=of w1]{$w_3$} ;
+    \draw[reflexive right] (w3) to (w3);
+    \node[world] (w4) [label=right:\mFalse{p},above right=of w2]{$w_4$};
+    \draw[reflexive above] (w4) to (w4);
+    \draw[->] (w1) to (w2);  
+    \draw[->] (w1) to (w3);  
+    \draw[->, bend left=15] (w2) to (w3);
+    \draw[->, bend left=15] (w3) to (w2);  
+    \draw[->, bend left=15] (w2) to (w4);
+    \draw[->, bend left=15] (w4) to (w2);  
+    \draw[->, bend left=15] (w3) to (w4);
+    \draw[->, bend left=15] (w4) to (w3);  
+  \end{tikzpicture}
+  \caption{Модель для \refcase{g}\olref{thm:KD5not4}.}
+  \ollabel{fig:KD5not4}
+\end{figure}
+
+\begin{prob}
+  Наведіть інше доведення \refcase{g}\olref[nml][prf][dis]{thm:KD5not4},
+  використавши модель із $3$ світами.
+\end{prob}
+
+\begin{prob}
+  Наведіть лише одну рефлексивну транзитивну модель, яка показує,
+  що справджуються обидва твердження: $\Log{KT4} \Proves/ \Ax{B}$
+  і $\Log{KT4} \Proves/ \Ax{5}$.
+\end{prob}
+
+\end{document}

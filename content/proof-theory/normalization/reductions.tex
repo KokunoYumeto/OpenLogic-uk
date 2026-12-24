@@ -1,0 +1,271 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: reductions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{nor}{red}
+
+\olsection{Конверсії обходу}
+
+Якщо переріз у виведенні в \Log{N1i} має довжину~$1$, то це сегмент, який складається з лише одного входження формули, причому ця формула є і висновком кроку введення, і більшим засновком кроку усунення. У доведенні нормалізації такі перерізи «усуваємо»: замінюємо підвиведення, яке закінчується такою парою кроків введення й усунення, на нове, у якому цю пару кроків усунуто. Така заміна може породити нові перерізи. Проте можна пересвідчитися, що ранг нових перерізів менший за ранг перерізу, який усуваємо. Отже, у новому виведенні або менша довжина перерізу (бо усунено максимальний переріз довжини~$1$), або менший ранг перерізу (якщо йшлося про єдиний максимальний переріз).
+
+Наприклад, нехай ідеться про кроки \Intro{\lif} і \Elim{\lif}, нехай $!A \ident !B \lif !C$ і є підвиведення~$\delta_1$, яке закінчується так:
+\[
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$!C$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\]
+Щоб усунути цей переріз, замінімо підвиведення~$\delta_1$ у~$\delta$ на таке:
+\[
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_2}{\delta_3}{!B^x}$}
+\DeduceC{$!C$}
+\DisplayProof
+\]
+Через $\Subst{\delta_2}{\delta_3}{!B^x}$ позначаємо виведення, яке дістаємо з~$\delta_2$, замінюючи кожне припущення~$!B$ з міткою~$x$ цілим виведенням~$\delta_3$. У цьому виведенні вже немає відкритих припущень вигляду~$!B$ з міткою~$x$. Інших припущень із міткою~$x$ у ньому теж немає, бо, як звичайно, вважаємо, що дві різні формули не можуть входити у виведення як припущення з тією самою міткою. Отже, нове виведення має ті самі відкриті припущення, що й~$\delta_1$. Кожен крок у~$\delta_2$, що знімає припущення, знімає ті самі припущення й у~$\Subst{\delta_2}{\delta_3}{!B^x}$. А кожен крок у~$\delta_3$, що знімає припущення, може дати кілька копій, які знімають відповідні припущення в~$\Subst{\delta_2}{\delta_3}{!B^x}$.
+
+Кожен переріз, який цілком лежить у підвиведенні $\delta_2$, $\delta_3$ чи $\delta_4$ або цілком поза~$\delta_1$ у~$\delta$, не змінюється: він охоплює ті самі формули й проходить через ті самі кроки виведення, тож, зокрема, має той самий ранг і ту саму довжину, що й відповідний переріз у~$\delta$. Ми усунули максимальний переріз довжини~$1$, тож зменшили або довжину перерізу, або його ранг (якщо довжина перерізу виведення~$\delta$ дорівнювала~$1$ і цей переріз був єдиним максимальним).
+
+Проте можуть статися дві речі:
+\begin{enumerate}
+  \item Замінивши всі припущення $!B^x$ підвиведенням $\delta_3$, ми розмножили всі перерізи в~$\delta_3$. Якщо деякі з них були максимальними, то довжина перерізу нового виведення може перевищити довжину перерізу старого. Треба подбати, щоб цього не сталося. Для цього застосовуємо конверсії обходу лише до \emph{крайніх правих} максимальних перерізів (rightmost maximal cut), тобто таких, що жоден максимальний переріз не лежить на гілці виведення~$\delta$ праворуч від перерізу, який усуваємо. Якби в~$\delta_3$ був переріз, то він лежав би праворуч від перерізу, який ми тут усуваємо, а отже, ми працювали б не з крайнім правим перерізом. Вибираючи щоразу крайній правий переріз, ми напевно зменшимо довжину перерізу виведення або навіть його ранг.
+  \item Якщо припущення $!B^x$ у~$\delta_2$ є більшим засновком кроку усунення, а останній крок у~$\delta_3$~--- це \Elim{\lor}, \Elim{\lexists} або крок введення, то, прищепивши~$\delta_3$ до такого припущення в~$\delta_2$, ми породили новий переріз. Те, що було лише припущенням у~$\delta_2$, тепер є або перерізом довжини~$1$ (висновком кроку введення й більшим засновком кроку усунення), або останнім входженням формули в сегменті перерізу (більшим засновком кроку усунення й висновком кроку \Elim{\lor} або \Elim{\lexists}). Якщо $!B^x$ було меншим засновком кроку \Elim{\lor} або \Elim{\lexists}, то це вже було перше входження формули в сегменті, можливо, у сегменті перерізу. У новому виведенні цей сегмент може стати довшим. Зауважте, проте, що цей новий переріз або вже наявний сегмент перерізу складається з входжень формули~$!B$, а $\depth{!B} < \depth{!B \lif !C}$. Отже, хоч ми й могли додати перерізи або збільшити їхню довжину, жоден із цих перерізів не є максимальним. Тож ми зменшили ранг перерізу або, якщо лишилися перерізи того самого рангу, зменшили довжину перерізу.
+\end{enumerate}
+
+Усунення перерізу довжини~$1$ називаємо \emph{конверсією обходу} (reduction conversion або \emph{detour conversion}). Зразки для деяких пар правил наведено в~\refcase{l}\olref{tab:reduction-conversions}. (Решту залишаємо як вправи.)
+
+\begin{table}
+\begin{multline*}
+\bottomAlignProof
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!C$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad \longrightarrow\quad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_2}{\delta_3}{!B^x}$}
+\shortDeduce
+\DeduceC{$!C$}
+\DisplayProof}
+\\[4ex]
+\shoveleft{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\DisplayProof}\qquad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[2]}
+\UnaryInfC{$!C$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!C$}
+\DisplayProof}
+\\[4ex]
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{\Intro{\lor}[1]}
+\UnaryInfC{$!B \lor !C$}
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!D$}
+\AxiomC{$\Discharge{!C}{y}$}
+\RightLabel{$\delta_4$}
+\shortDeduce
+\DeduceC{$!D$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!D$}
+\DisplayProof
+\quad \longrightarrow\quad
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B$}
+\RightLabel{$\Subst{\delta_3}{\delta_2}{!B^x}$}
+\shortDeduce
+\DeduceC{$!D$}
+\DisplayProof}
+\\[2ex]
+\shoveleft{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(c)$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\Subst{\delta_2}{t}{c}$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\DisplayProof}
+\\[4ex]
+\shoveright{\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{x}$}
+\RightLabel{$\delta_3$}
+\shortDeduce
+\DeduceC{$!D$}
+\DischargeRule{\Elim{\lexists}}{x}
+\BinaryInfC{$!D$}
+\DisplayProof
+\quad \longrightarrow\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\shortDeduce
+\DeduceC{$!B(t)$}
+\RightLabel{$\Subst{\Subst{\delta_3}{t}{c}}{\delta_2}{!B(t)^x}$}
+\shortDeduce
+\DeduceC{$!D$}
+\DisplayProof}
+\end{multline*}
+\caption{Деякі конверсії обходу для \Log{N1i}.}
+\ollabel{tab:reduction-conversions}
+\end{table}
+
+\begin{prob}
+Наведіть конверсію обходу для випадку, у якому за кроком \Intro{\lnot} іде крок \Elim{\lnot}.
+\end{prob}
+
+Лишився ще один випадок. Означення перерізу охоплює й випадок, у якому переріз має довжину~$1$, а формула $!A$ є і висновком кроку~\FalseInt{}, і більшим засновком кроку усунення. Тут діємо подібно до того, як діяли, коли формула $!A$ була висновком правила введення. Наприклад, замінимо
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\UnaryInfC{$!B \lif !C$}
+\AxiomC{}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+\quad\text{на}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\UnaryInfC{$!C$}
+\DisplayProof
+\]
+Треба бути трохи обережнішими у випадках, коли $!A \ident (!B \lor
+!C)$ або $!A \ident \lexists[x][!B(x)]$. Наприклад, якби ми замінили
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B \lor !C$}
+\AxiomC{$\Discharge{!B}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!D$}
+\AxiomC{$\Discharge{!C}{x}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!D$}
+\RightLabel{\Elim{\lor}}
+\TrinaryInfC{$!D$}
+\DisplayProof
+\quad\text{на}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!D$}
+\DisplayProof
+\]
+то могли б породити новий переріз із формулою перерізу~$!D$, а немає жодної певності, що $\depth{!D} < \depth{!B \lor !C}$!{} Тож тут треба діяти так само, як у разі усунення обходу \Intro{\lor}/\Elim{\lor}, і виконати таку заміну:
+\[
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!D$}
+\DisplayProof
+\quad\text{або}\quad
+\bottomAlignProof
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!C$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!D$}
+\DisplayProof
+\]
+
+\end{document}

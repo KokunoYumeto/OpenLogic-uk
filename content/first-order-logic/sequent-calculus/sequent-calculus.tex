@@ -1,0 +1,53 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+
+\documentclass[../../../include/open-logic-chapter]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olchapter{fol}{seq}{Секвенційне числення}}
+      {\olchapter{pl}{seq}{Секвенційне числення}}
+
+\begin{editorial}
+  У цьому розділі подано стандартне секвенційне числення Ґенцена LK для класичної \iftag{FOL}{логіки першого порядку}{логіки висловлень}. Тут не завадило б більше прикладів і вправ. Щоб додати чи вилучити матеріал, що стосується секвенційного числення як системи виведення, скористайтеся тегом «prfSC».
+\end{editorial}
+
+\olimport{rules-and-proofs}
+
+\olimport{propositional-rules}
+
+\iftag{FOL}{%
+  \olimport{quantifier-rules}
+}{}
+
+\olimport{structural-rules}
+
+\olimport{derivations}
+
+\olimport{proving-things}
+
+\iftag{FOL}{%
+  \olimport{proving-things-quant}
+}{}
+
+\olimport{proof-theoretic-notions}
+
+\olimport{provability-consistency}
+
+\olimport{provability-propositional}
+
+\iftag{FOL}{%
+  \olimport{provability-quantifiers}
+}{}
+
+\olimport{soundness}
+
+\iftag{FOL}{%
+  \olimport{identity}
+  \olimport{soundness-identity}
+}{}
+
+\OLEndChapterHook
+
+\end{document}

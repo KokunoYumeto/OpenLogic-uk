@@ -1,0 +1,275 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: soundness.tex
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{seq}{sou}}
+      {\olfileid[uk]{pl}{seq}{sou}}
+
+\olsection{Коректність}
+
+\begin{explain}
+Система виведення, як-от секвенційне числення, \emph{коректна} (sound), якщо в ній не можна вивести того, що насправді не справджується. Тож коректність~--- своєрідна гарантія безпеки для систем виведення. Залежно від того, яка властивість із теорії доведення нас цікавить, ми хотіли б, наприклад, знати, що
+\begin{enumerate}
+\item кожне вивідне речення~$!A$ є \iftag{FOL}{загальнозначущим}{тавтологією};
+\item якщо речення вивідне з деяких інших речень, то воно є також їхнім логічним наслідком;
+\item якщо множина речень суперечлива, то вона невиконувана.
+\end{enumerate}
+Це важливі властивості системи виведення. Якщо хоч одна з них не справджується, то система виведення має ваду~--- у ній можна було б вивести забагато. Тому довести коректність системи виведення вкрай важливо.
+
+Оскільки всі ці властивості з теорії доведення означено через вивідність певних секвенцій у секвенційному численні, то, щоб довести пункти (1)--(3) вище, треба дещо довести про семантичні властивості вивідних секвенцій. Спершу означимо, коли секвенція є \emph{загальнозначущою} (valid), а потім покажемо, що кожна вивідна секвенція загальнозначуща. Пункти (1)--(3) дістанемо тоді як наслідки цього результату.
+\end{explain}
+
+\begin{defn}
+\iftag{FOL}{Структура~$\Struct
+  M$}{Оцінка~$\pAssign{v}$} \emph{задовольняє} (satisfy) секвенцію
+$\Gamma \Sequent \Delta$ тоді й лише тоді, коли
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ для деякого речення $!A \in \Gamma$ або
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ для деякого речення $!A \in \Delta$.
+
+Секвенція \emph{загальнозначуща} тоді й лише тоді, коли її задовольняє кожна \iftag{FOL}{структура~$\Struct
+  M$}{оцінка~$\pAssign{v}$}.
+\end{defn}
+
+\begin{thm}[Коректність]
+\ollabel{thm:sequent-soundness} Якщо в численні $\Log{LK}$ вивідна секвенція $\Theta
+\Sequent \Xi$, то секвенція $\Theta \Sequent \Xi$ загальнозначуща.
+\end{thm}
+
+\begin{proof}
+Нехай $\pi$~--- виведення секвенції $\Theta \Sequent \Xi$. Доведемо твердження індукцією за кількістю кроків виведення~$n$ у~$\pi$.
+
+Якщо кількість кроків виведення дорівнює~$0$, то виведення $\pi$ складається лише з початкової секвенції. Очевидно, кожна початкова секвенція $!A \Sequent !A$ загальнозначуща, бо для кожної \iftag{FOL}{структури $\Struct M$}{оцінки $\pAssign{v}$} справджується
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$ або
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
+
+Якщо кількість кроків виведення більша за~0, то розрізняємо випадки за видом найнижчого кроку виведення. За індуктивним припущенням можемо вважати засновки цього кроку загальнозначущими, оскільки у виведенні кожного засновку менше ніж~$n$ кроків.
+
+Спершу розгляньмо можливі кроки виведення лише з одним засновком.
+\begin{enumerate}
+\item Останній крок виведення~--- послаблення. Тоді секвенція $\Theta \Sequent \Xi$ має вигляд $!A, \Gamma \Sequent \Delta$ (якщо останній крок~--- \LeftR{\Weakening}) або $\Gamma \Sequent \Delta, !A$ (якщо це \RightR{\Weakening}), і виведення закінчується одним із таких кроків:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Weakening}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof\qquad\bottomAlignProof
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A$
+  \end{prooftree}
+  За індуктивним припущенням секвенція $\Gamma \Sequent \Delta$ загальнозначуща, тобто для кожної \iftag{FOL}{структури~$\Struct{M}$}{оцінки~$\pAssign{v}$} є речення $!C \in \Gamma$, для якого
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, або є речення $!C \in
+  \Delta$, для якого $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$.
+
+  Якщо $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ для деякого речення $!C \in \Gamma$, то також $!C \in \Theta$, оскільки для послаблення ліворуч $\Theta = !A, \Gamma$, а для послаблення праворуч $\Theta = \Gamma$. Тож $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ для деякого речення $!C \in \Theta$. Так само, якщо $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ для деякого речення $!C \in
+  \Delta$, то, оскільки $!C \in \Xi$, маємо $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ для деякого речення $!C \in \Xi$. Отже, секвенція $\Theta \Sequent \Xi$ загальнозначуща.
+\item Останній крок виведення~--- \LeftR{\lnot}. Тоді засновок останнього кроку~--- секвенція $\Gamma \Sequent \Delta, !A$, а висновок~--- секвенція $\lnot !A, \Gamma \Sequent \Delta$, тобто виведення закінчується так:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, \Gamma \fCenter \Delta$
+  \end{prooftree}
+  Тут $\Theta = \lnot !A, \Gamma$, а $\Xi = \Delta$.
+
+  За індуктивним припущенням секвенція $\Gamma \Sequent \Delta, !A$ загальнозначуща, тобто для кожної \iftag{FOL}{структури $\Struct{M}$}{оцінки $\pAssign{v}$} маємо (a) для деякого речення $!C \in \Gamma$ справджується
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, (b) для деякого речення $!C \in
+  \Delta$ справджується $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ або (c) справджується
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Покажемо, що секвенція $\Theta
+  \Sequent \Xi$ теж загальнозначуща. Нехай \iftag{FOL}{$\Struct{M}$~--- структура}{$\pAssign{v}$~--- оцінка}. Якщо справджується (a), то існує речення $!C \in \Gamma$, для якого $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, і водночас $!C \in \Theta$. Якщо справджується (b), то існує речення $!C \in \Delta$, для якого $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, і водночас $!C \in \Xi$. Нарешті, якщо $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, то
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$. Оскільки $\lnot !A \in
+  \Theta$, то існує речення $!C \in \Theta$, для якого $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. Отже, секвенція $\Theta
+  \Sequent \Xi$ загальнозначуща.
+\item Останній крок виведення~--- \RightR{\lnot}: вправа.
+\item Останній крок виведення~--- \LeftR{\land}. Є два варіанти: формулу $!A
+  \land !B$ ліворуч можна вивести з формули $!A$ або з формули $!B$ у лівій частині засновку. У першому випадку виведення $\pi$ закінчується так:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+  \end{prooftree}
+  Тут $\Theta = !A \land !B, \Gamma$, а $\Xi = \Delta$. Розгляньмо \iftag{FOL}{структуру~$\Struct
+    M$}{оцінку~$\pAssign{v}$}. Оскільки за індуктивним припущенням секвенція $!A, \Gamma \Sequent \Delta$ загальнозначуща, то маємо (a)
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ для деякого речення $!C \in \Gamma$ або
+  (c)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ для деякого речення $!C \in \Delta$.
+  У випадку (a) маємо $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \land !B}$, тож є речення $!C \in \Theta$, а саме $!A \land !B$, для якого
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. У випадку (b) є речення $!C
+  \in \Gamma$, для якого $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, і водночас $!C \in \Theta$. У випадку (c) є речення $!C \in \Delta$, для якого
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$, і водночас $!C \in \Xi$, оскільки $\Xi = \Delta$. Тож у кожному випадку \iftag{FOL}{структура $\Struct
+    M$}{оцінка $\pAssign{v}$} задовольняє секвенцію $!A \land !B, \Gamma \Sequent
+  \Delta$, тобто секвенцію $\Theta \Sequent \Xi$. Оскільки \iftag{FOL}{структура $\Struct{M}$ була довільною}{оцінка $\pAssign{v}$ була довільною}, то секвенція $\Theta \Sequent \Xi$ загальнозначуща. Випадок, у якому формулу $!A
+  \land !B$ виводимо з формули $!B$, розглядаємо так само, лише замінюємо $!A$ на~$!B$.
+\item Останній крок виведення~--- \RightR{\lor}. Є два варіанти: формулу $!A
+  \lor !B$ праворуч можна вивести з формули $!A$ або з формули $!B$ у правій частині засновку. У першому випадку виведення $\pi$ закінчується так:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
+  \end{prooftree}
+  Тепер $\Theta = \Gamma$, а $\Xi = \Delta, !A \lor !B$. Розгляньмо \iftag{FOL}{структуру~$\Struct{M}$}{оцінку~$\pAssign{v}$}.
+  Оскільки секвенція $\Gamma \Sequent \Delta, !A$ загальнозначуща, то маємо (a)
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, (b)
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ для деякого речення $!C \in \Gamma$ або
+  (c)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ для деякого речення $!C \in \Delta$.
+  У випадку (a) маємо $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$. У випадку (b) є речення $!C \in \Gamma$, для якого
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. У випадку (c) є речення $!C
+  \in \Delta$, для якого $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$. Тож у кожному випадку \iftag{FOL}{структура $\Struct{M}$}{оцінка $\pAssign{v}$} задовольняє секвенцію $\Gamma \Sequent \Delta, !A \lor !B$, тобто секвенцію $\Theta \Sequent \Xi$.
+  Оскільки \iftag{FOL}{структура $\Struct{M}$ була довільною}{оцінка $\pAssign{v}$ була довільною}, то секвенція $\Theta \Sequent \Xi$ загальнозначуща. Випадок, у якому формулу $!A \lor !B$ виводимо з формули $!B$, розглядаємо так само, лише замінюємо $!A$ на~$!B$.
+\item Останній крок виведення~--- \RightR{\lif}. Тоді виведення $\pi$ закінчується так:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A, \Gamma \fCenter \Delta, !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\Gamma \fCenter \Delta, !A \lif !B$
+  \end{prooftree}
+  Знову ж таки, за індуктивним припущенням засновок загальнозначущий; покажемо, що висновок теж загальнозначущий. Нехай \iftag{FOL}{структура $\Struct{M}$}{оцінка $\pAssign{v}$} буде довільною. Оскільки секвенція $!A,
+  \Gamma \Sequent \Delta, !B$ загальнозначуща, то справджується принаймні один із таких випадків: (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$, (b)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, (c)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$ для деякого речення~$~!C \in \Gamma$ або
+  (d)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$ для деякого речення $!C \in \Delta$.
+  У кожному з випадків (a) і~(b) маємо $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$, тож існує речення $!C \in \Delta, !A \lif !B$, для якого
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$. У випадку~(c) для деякого речення $!C \in
+  \Gamma$ маємо $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$. У випадку~(d) для деякого речення $!C \in \Delta$ маємо $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!C}$. У кожному випадку \iftag{FOL}{структура $\Struct{M}$}{оцінка $\pAssign{v}$} задовольняє секвенцію $\Gamma
+  \Sequent \Delta, !A \lif !B$, тобто секвенцію $\Theta \Sequent
+  \Xi$. Оскільки \iftag{FOL}{структура $\Struct{M}$ була довільною}{оцінка $\pAssign{v}$ була довільною}, то секвенція $\Theta
+  \Sequent \Xi$ загальнозначуща. \iftag{FOL}{%
+\item Останній крок виведення~--- \LeftR{\lforall}. Тоді є формула~$!A(x)$ і замкнений терм~$t$, для яких виведення $\pi$ закінчується так:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$!A(t), \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x)], \Gamma \fCenter \Delta$
+  \end{prooftree}
+  Покажемо, що висновок $\lforall[x][!A(x)], \Gamma
+  \Sequent \Delta$ загальнозначущий. Розгляньмо структуру~$\Struct M$.
+  Оскільки засновок $!A(t), \Gamma \Sequent \Delta$ загальнозначущий, то маємо
+  (a)~$\Sat/{M}{!A(t)}$, (b)~$\Sat/{M}{!C}$ для деякого речення $!C \in \Gamma$ або (c)~$\Sat{M}{!C}$ для деякого речення $!C \in \Delta$. У випадку~(a) за \refcase{i}\olref[syn][sem]{prop:quant-terms}, якщо
+  $\Sat{M}{\lforall[x][!A(x)]}$, то $\Sat{M}{!A(t)}$. Оскільки
+  $\Sat/{M}{!A(t)}$, то $\Sat/{M}{\lforall[x][!A(x)]}$. У випадках (b) і~(c) структура $\Struct{M}$ також задовольняє секвенцію $\lforall[x][!A(x)], \Gamma
+  \Sequent \Delta$. Оскільки структура $\Struct M$ була довільною, то секвенція
+  $\lforall[x][!A(x)], \Gamma \Sequent \Delta$, тобто секвенція $\Theta \Sequent
+  \Xi$, загальнозначуща.
+\item Останній крок виведення~--- \RightR{\lexists}: вправа.
+\item Останній крок виведення~--- \RightR{\lforall}. Тоді є формула~$!A(x)$ і символ константи~$a$, для яких виведення $\pi$ закінчується так:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A(a)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!A(x)]$
+  \end{prooftree}
+  Тут виконано умову на власну змінну, тобто символ $a$ не входить ні у формулу $!A(x)$, ні в послідовність $\Gamma$, ні в послідовність $\Delta$. За індуктивним припущенням засновок останнього кроку загальнозначущий. Треба показати, що висновок теж загальнозначущий, тобто що для будь-якої структури~$\Struct M$ маємо (a)~$\Sat{M}{\lforall[x][!A(x)]}$,
+  (b)~$\Sat/{M}{!C}$ для деякого речення $!C \in \Gamma$ або (c)~$\Sat{M}{!C}$ для деякого речення $!C \in \Delta$.
+
+  Припустімо, що $\Struct{M}$~--- довільна структура. Якщо справджується (b) або~(c), то все доведено. Тож припустімо, що жодна з цих умов не справджується: для всіх речень $!C \in
+  \Gamma$ маємо $\Sat{M}{!C}$, а для всіх речень $!C \in \Delta$ маємо
+  $\Sat/{M}{!C}$. Треба показати, що справджується (a), тобто
+  $\Sat{M}{\lforall[x][!A(x)]}$. За \refcase{i}\olref[syn][ass]{prop:sat-quant} досить показати, що
+  $\Sat{M}{!A(x)}[s]$ для всіх присвоєнь~$s$. Тож нехай $s$~--- довільне присвоєння. Розгляньмо структуру~$\Struct{M'}$, яка в усьому збігається зі структурою~$\Struct{M}$, крім того, що $\Assign{a}{M'} = s(x)$. За \refcase{i}\olref[syn][ext]{cor:extensionality-sent} для будь-якого речення $!C \in \Gamma$ маємо $\Sat{M'}{!C}$, оскільки символ $a$ не входить у речення послідовності~$\Gamma$, а для будь-якого речення
+  $!C \in \Delta$ маємо $\Sat/{M'}{!C}$. Але засновок загальнозначущий, тож маємо
+  $\Sat{M'}{!A(a)}$. За \refcase{i}\olref[syn][ass]{prop:sentence-sat-true} маємо
+  $\Sat{M'}{!A(a)}[s]$, оскільки $!A(a)$~--- речення. Тепер маємо $\varAssign{s}{s}{x}$, де $s(x) = \Value{a}{M'}[s]$, бо саме так ми означили структуру $\Struct{M'}$. Тож можна застосувати \refcase{a}\olref[syn][ext]{prop:ext-formulas}, і ми дістаємо $\Sat{M'}{!A(x)}[s]$. Оскільки символ $a$ не входить у формулу~$!A(x)$, то за
+  \refcase{i}\olref[syn][ext]{prop:extensionality} маємо $\Sat{M}{!A(x)}[s]$. Оскільки присвоєння $s$ було довільним, то ми довели, що
+  $\Sat{M}{!A(x)}[s]$ для всіх присвоєнь.
+\item Останній крок виведення~--- \LeftR{\lexists}: вправа.
+}{}
+\end{enumerate}
+Тепер розгляньмо можливі кроки виведення з двома засновками.
+\begin{enumerate}
+\item Останній крок виведення~--- переріз. Тоді виведення $\pi$ закінчується так:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$!A, \Pi \fCenter \Lambda$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+  \end{prooftree}
+  Нехай \iftag{FOL}{$\Struct{M}$~--- структура}{$\pAssign{v}$~--- оцінка}. За індуктивним припущенням засновки загальнозначущі, тож \iftag{FOL}{структура $\Struct{M}$}{оцінка $\pAssign{v}$} задовольняє обидва засновки.
+  Розрізняємо два випадки: (a)~$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$
+  і (b)~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Щоб у випадку~(a) \iftag{FOL}{структура $\Struct{M}$}{оцінка $\pAssign{v}$} задовольняла лівий засновок, вона має задовольняти секвенцію $\Gamma \Sequent \Delta$. Але тоді вона задовольняє і висновок. Щоб у випадку~(b) \iftag{FOL}{структура $\Struct{M}$}{оцінка $\pAssign{v}$} задовольняла правий засновок, вона має задовольняти секвенцію $\Pi \Sequent \Lambda$. І тут \iftag{FOL}{структура $\Struct{M}$}{оцінка $\pAssign{v}$} задовольняє висновок.
+\item Останній крок виведення~--- \RightR{\land}. Тоді виведення $\pi$ закінчується так:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !B$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma \fCenter \Delta, !A \land !B$
+  \end{prooftree}
+  Розгляньмо \iftag{FOL}{структуру~$\Struct
+    M$}{оцінку~$\pAssign{v}$}. Якщо \iftag{FOL}{структура $\Struct{M}$}{оцінка $\pAssign{v}$} задовольняє секвенцію $\Gamma \Sequent
+  \Delta$, то все доведено. Тож припустімо, що не задовольняє. Оскільки за індуктивним припущенням секвенція $\Gamma \Sequent
+  \Delta, !A$ загальнозначуща, то маємо $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Так само, оскільки секвенція $\Gamma
+  \Sequent \Delta, !B$ загальнозначуща, то маємо
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. Але тоді
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$.
+\item Останній крок виведення~--- \LeftR{\lor}: вправа.
+\item Останній крок виведення~--- \LeftR{\lif}. Тоді виведення $\pi$ закінчується так:
+\begin{prooftree}
+    \AxiomC{}
+    \Deduce$\Gamma \fCenter \Delta, !A$
+    \AxiomC{}
+    \Deduce$!B, \Pi \fCenter \Lambda$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+  \end{prooftree}
+  Знову розгляньмо \iftag{FOL}{структуру~$\Struct{M}$}{оцінку~$\pAssign{v}$} і припустімо, що \iftag{FOL}{структура $\Struct{M}$}{оцінка $\pAssign{v}$} не задовольняє секвенцію
+  $\Gamma, \Pi \Sequent \Delta, \Lambda$. Треба показати, що
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$. Якщо
+  \iftag{FOL}{структура $\Struct{M}$}{оцінка $\pAssign{v}$} не задовольняє секвенцію $\Gamma,
+  \Pi \Sequent \Delta, \Lambda$, то не задовольняє ні секвенції $\Gamma \Sequent
+  \Delta$, ні секвенції $\Pi \Sequent \Lambda$. Оскільки секвенція $\Gamma \Sequent \Delta,
+  !A$ загальнозначуща, то маємо $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Оскільки секвенція
+  $!B, \Pi \Sequent \Lambda$ загальнозначуща, то маємо
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$. Але тоді
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$, що й треба було довести.
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[fol][seq][sou]{thm:sequent-soundness}.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[pl][seq][sou]{thm:sequent-soundness}.
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+Якщо $\Proves !A$, то речення $!A$ є \iftag{FOL}{загальнозначущим}{тавтологією}.
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:entailment-soundness}
+Якщо $\Gamma \Proves !A$, то $\Gamma \Entails !A$.
+\end{cor}
+
+\begin{proof}
+Якщо $\Gamma \Proves !A$, то для деякої скінченної підмножини $\Gamma_0 \subseteq
+\Gamma$ існує виведення секвенції $\Gamma_0 \Sequent !A$. За \refcase{i}\olref{thm:sequent-soundness} \iftag{FOL}{у кожній структурі~$\Struct{M}$}{за кожної оцінки~$\pAssign{v}$} хибне деяке речення $!B \in \Gamma_0$ або істинне речення $!A$. Отже, якщо $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, то також
+$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$.
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+Якщо множина $\Gamma$ виконувана, то вона несуперечлива.
+\end{cor}
+
+\begin{proof}
+Доведемо контрапозицію. Припустімо, що множина $\Gamma$ не є несуперечливою. Тоді існують скінченна підмножина $\Gamma_0 \subseteq \Gamma$ і виведення секвенції $\Gamma_0 \Sequent \quad$. За \refcase{i}\olref{thm:sequent-soundness} секвенція $\Gamma_0 \Sequent \quad$ загальнозначуща. Інакше кажучи, для кожної \iftag{FOL}{структури~$\Struct{M}$}{оцінки~$\pAssign{v}$} є речення $!C \in \Gamma_0$, для якого
+$\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!C}$, а оскільки $\Gamma_0
+\subseteq \Gamma$, то це речення $!C$ належить і множині~$\Gamma$. Отже, жодна \iftag{FOL}{структура $\Struct{M}$}{оцінка $\pAssign{v}$} не задовольняє множину~$\Gamma$, тож множина $\Gamma$ невиконувана.
+\end{proof}
+
+\end{document}

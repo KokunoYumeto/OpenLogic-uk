@@ -1,0 +1,221 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: multiple-designation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mvl}{thr}{mul}
+
+\olsection{Виділяємо не лише $\True$}
+
+Досі в усіх логіках, які ми розглянули, множиною виділених значень
+істинності була $V^+ = \{\True\}$, тобто формулу вважаємо істинною тоді
+й лише тоді, коли її значення істинності дорівнює~$\True$. Але можна
+вважати формулу істинною і якщо її значення істинності просто не
+дорівнює~$\False$. Тоді дістанемо логіку, поклавши в її матриці,
+наприклад, $V^+ = \{\True, \Undef\}$.
+
+\begin{defn}
+\emph{Логіку парадоксу} (logic of paradox)~$\LogLP$ означаємо за
+допомогою такої матриці:
+\begin{enumerate}
+  \item Стандартна мова логіки висловлень $\Lang L_0$ з логічними
+  зв’язками $\lnot$, $\land$, $\lor$ і $\lif$.
+  \item Множина значень істинності $V = \{\True, \Undef, \False\}$.
+  \item Значення $\True$ та $\Undef$ виділені, тобто $V^+ = \{\True, \Undef\}$.
+  \item Функції істинності ті самі, що й у сильній логіці Кліні.
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+\emph{Логіку нісенітниці} (logic of nonsense) Галльдена~$\LogHal$
+означаємо за допомогою такої матриці:
+\begin{enumerate}
+  \item Стандартна мова логіки висловлень $\Lang L_0$ з логічними
+  зв’язками $\lnot$, $\land$, $\lor$, $\lif$ і $1$-місною зв’язкою~$+$.
+  \item Множина значень істинності $V = \{\True, \Undef, \False\}$.
+  \item Значення $\True$ та $\Undef$ виділені, тобто $V^+ = \{\True, \Undef\}$.
+  \item Функції істинності ті самі, що й у слабкій логіці Кліні; до них
+  додаємо оператор «не має смислу»:
+  \begin{center}
+\begin{tabular}{c|c} 
+    $\tf{+}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+На відміну від логік Кліні, з якими ці логіки мають спільні таблиці
+істинності, вони \emph{таки} мають тавтології.
+
+\begin{prop}\ollabel{prop:LP-taut-CL}
+  Тавтології логіки $\LogLP$ ті самі, що й тавтології класичної
+  логіки висловлень.
+\end{prop}
+
+\begin{proof}
+  За \refcase{i}\olref[syn][sub]{prop:mvl-cl}, якщо $\Entails[\LogLP] !A$,
+  то $\Entails[\LogCL] !A$. Щоб довести обернене твердження, покажемо:
+  якщо існує оцінка~$\pAssign v\colon \PVar \to \{\False, \True,
+  \Undef\}$, за якої $\pValue v(!A)[\LogKs] = \False$, то існує
+  оцінка~$\pAssign {v'}\colon \PVar \to \{\False, \True\}$, за якої
+  $\pValue {v'}(!A)[\LogCL] = \False$. Це дає потрібний результат для
+  $\LogLP$, оскільки в логіках $\LogKs$ і $\LogLP$ ті самі
+  характеристичні функції істинності, а $\False$~--- єдине
+  невиділене значення істинності в $\LogLP$ (це єдина відмінність
+  між $\LogLP$ і~$\LogKs$). Отже, якщо $\Entails/[\LogLP] !A$, то для
+  деякої оцінки~$\pAssign v$ маємо $\pValue v(!A)[\LogLP] = \pValue
+  v[\LogKs](!A) = \False$. За твердженням, яке доводимо,
+  $\pValue{v'}[\LogCL](!A) = \False$, тобто $\Entails/[\LogCL] !A$.
+
+  Щоб довести це твердження, спершу означмо оцінку $\pAssign {v'}$ так:
+\[
+    \pAssign {v'}(p) = 
+    \begin{cases}
+    \True & \text{якщо } \pAssign {v}(p) \in \{\True, \Undef\}\\
+    \False & \text{в іншому разі}
+  \end{cases}
+  \]
+  Тепер індукцією за побудовою формули $!A$ покажемо, що (a)~якщо
+  $\pValue v(!A)[\LogKs]
+  = \False$, то $\pValue {v'}(!A)[\LogCL] = \False$, і що (b)~якщо
+  $\pValue v(!A)[\LogKs] = \True$, то $\pValue {v'}(!A)[\LogCL] =
+  \True$.
+  \begin{enumerate}
+    \item База індукції: $!A \ident p$. За
+    \refcase{i}\olref[syn][val]{defn:pValue} маємо $\pValue v(!A)[\LogKs]
+    = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$, звідки випливають
+    обидва твердження, (a) й~(b).
+
+    Для кроку індукції розгляньмо такі випадки:
+    \item $!A \ident \lnot !B$.
+    \begin{enumerate}
+      \item Припустімо, що $\pValue v(\lnot!B)[\LogKs] = \False$.
+      За означенням функції $\tf{\lnot}[\LogKs]$ маємо $\pValue v(!B)[\LogKs]  =
+      \True$. Із випадку~(b) індуктивного припущення дістаємо $\pValue
+      {v'}(!B)[\LogCL]  = \True$, тож $\pValue {v'}(\lnot !B)[\LogCL] = \False$.
+      \item Припустімо, що $\pValue v(\lnot!B)[\LogKs] = \True$.
+      За означенням функції $\tf{\lnot}[\LogKs]$ маємо $\pValue v(!B)[\LogKs]  =
+      \False$. Із випадку~(a) індуктивного припущення дістаємо $\pValue
+      {v'}(!B)[\LogCL]  = \False$, тож $\pValue {v'}(\lnot !B)[\LogCL] = \True$.
+    \end{enumerate}
+
+    \item $!A \ident (!B \land !C)$.
+    \begin{enumerate}
+      \item Припустімо, що $\pValue v(!B \land !C)[\LogKs] = \False$.
+      За означенням функції $\tf{\land}[\LogKs]$ маємо $\pValue v(!B)[\LogKs]  =
+      \False$ або $\pValue v(!B)[\LogKs]  = \False$. Із випадку~(a)
+      індуктивного припущення дістаємо $\pValue {v'}(!B)[\LogCL]  = \False$
+      або $\pValue {v'}(!C)[\LogCL]  = \False$, тож $\pValue {v'}(!B \land
+      !C)[\LogCL] = \False$.
+      \item Припустімо, що $\pValue v(!B \land !C)[\LogKs] = \True$.
+      За означенням функції $\tf{\land}[\LogKs]$ маємо $\pValue v(!B)[\LogKs]  =
+      \True$ і $\pValue v(!B)[\LogKs]  = \True$. Із випадку~(b)
+      індуктивного припущення дістаємо $\pValue {v'}(!B)[\LogCL]  = \True$
+      і $\pValue {v'}(!C)[\LogCL]  = \True$, тож $\pValue {v'}(!B \land
+      !C)[\LogCL] = \True$.
+    \end{enumerate}
+  \end{enumerate}
+
+  Два інші випадки подібні, і ми залишаємо їх як вправи. Можна й
+  інакше: наведене доведення дає результат для всіх формул, що
+  містять лише $\lnot$ і~$\land$. Тепер можна скористатися тим, що
+  і в $\LogKs$, і в $\LogCL$ для будь-якої оцінки $\pAssign v$ маємо
+  $\pValue v(!B \lor
+  !C) = \pValue v(\lnot(\lnot!B \land \lnot !C))$ і $\pValue v(!B \lif
+  !C) = \pValue v(\lnot(!B \land \lnot !C))$.
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[mvl][thr][mul]{prop:LP-taut-CL},
+  тобто встановіть (a) й~(b) для випадків $!A \ident (!B \lor !C)$
+  та $!A \ident (!B \lif !C)$.
+\end{prob}
+
+\begin{prob}
+  Доведіть, що кожна класична тавтологія є тавтологією в~$\LogHal$.
+\end{prob}
+
+Хоча в цих логіках ті самі тавтології, що й у класичній логіці,
+відношення логічного наслідку в них інші. Логіка $\LogLP$, наприклад,
+\emph{паранесуперечлива} (paraconsistent) в тому розумінні, що
+$\lnot p, p \Entails/ q$, тож принцип вибуху
+$\lnot !A, !A \Entails !B$ загалом не справджується. (Для деяких
+формул $!A$ і $!B$ він справджується, наприклад, якщо формула
+$!B$~--- тавтологія.)
+
+\begin{prob}
+  Які з наведених відношень справджуються (a)~у $\LogLP$ і
+  (b)~у $\LogHal$? Наведіть таблицю істинності для кожного.
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $\lnot q, p \lif q \Entails \lnot p$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $\lnot p, p \Entails q$
+    \item $p \Entails p \lor q$
+    \item $p \lif q, q\lif r \Entails p \lif r$
+  \end{enumerate}
+\end{prob}
+
+А що, якщо в $\LogLuk[3]$ зробити значення $\Undef$ виділеним?
+
+\begin{defn}
+  \emph{3-значну логіку R-Mingle} (3-valued R-Mingle)~$\LogRM[3]$
+  означаємо за допомогою такої матриці:
+  \begin{enumerate}
+    \item Стандартна мова логіки висловлень $\Lang L_0$ з логічними
+    зв’язками $\lfalse$, $\lnot$, $\land$, $\lor$ і $\lif$.
+    \item Множина значень істинності $V = \{\True, \Undef, \False\}$.
+    \item Значення $\True$ та $\Undef$ виділені, тобто $V^+ = \{\True, \Undef\}$.
+    \item Функції істинності ті самі, що й у логіці Лукасевича~$\LogLuk[3]$.
+  \end{enumerate}
+\end{defn}
+
+\begin{prob}
+  Які з наведених відношень справджуються в $\LogRM[3]$?
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $\lnot p, p \Entails q$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+Іноді різні таблиці істинності можуть давати ту саму логіку
+(відношення логічного наслідку): досить лише змінити виділені
+значення. Так стається, наприклад, якщо в логіці Ґеделя взяти
+$V^+ = \{\True,
+\Undef\}$ замість~$\{\True\}$.
+
+\begin{prop}\ollabel{prop:gl-udes}
+  Матриця з множиною значень істинності $V = \{\False, \Undef,\True\}$,
+  множиною виділених значень $V^+=\{\True,
+  \Undef\}$ і функціями істинності $3$-значної логіки Ґеделя задає
+  класичну логіку.
+\end{prop}
+
+\begin{proof}
+  Вправа.
+\end{proof}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[mvl][thr][mul]{prop:gl-udes}. Для цього
+  візьміть логіку~$\Log L$, означену так само, як логіка Ґеделя, але
+  з множиною виділених значень $V^+=\{\True,\Undef\}$, і покажіть:
+  якщо $\Gamma \Entails/[\Log L] !B$, то $\Gamma \Entails/[\LogCL] !B$.
+  Скористайтеся ідеями з
+  \refcase{g}\olref[mvl][thr][mul]{prop:LP-taut-CL}, але замість того,
+  щоб доводити властивості (a) й~(b), покажіть, що
+  $\pValue v(!A)[\LogGod] = \False$ тоді й лише тоді, коли
+  $\pValue {v'}(!A)[\LogCL] = \False$ (а отже, що $\pValue
+  v(!A)[\LogGod] \in \{\True,\Undef\}$ тоді й лише тоді, коли $\pValue {v'}(!A)[\LogCL] =
+  \True$). Поясніть, чому звідси випливає твердження.
+\end{prob}
+
+\end{document}

@@ -1,0 +1,42 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: duals
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{prf}{dua}
+
+\olsection{Двоїсті формули}
+
+\begin{defn}\ollabel{def:duals}
+  Кожна з формул \Ax{T}, \Ax{B}, \Ax{4} і \Ax{5} має
+  \emph{двоїсту формулу} (dual). Двоїсті формули позначаємо символом
+  $\Diamond$ у нижньому індексі:
+\begin{align}
+    \tag{\Ax{T_\Diamond}} p & \lif \Diamond p\\
+    \tag{\Ax{B_\Diamond}} \Diamond\Box p & \lif p\\
+    \tag{\Ax{4_\Diamond}} \Diamond\Diamond p & \lif \Diamond p\\
+    \tag{\Ax{5_\Diamond}} \Diamond\Box p & \lif \Box p
+    \end{align}
+\end{defn}
+
+Щоб дістати кожну з наведених двоїстих формул, у відповідну формулу
+підставляємо $\lnot p$ замість $p$, беремо контрапозицію, замінюємо
+$\lnot\Box\lnot$ на $\Diamond$, а $\lnot\Diamond\lnot$~--- на~$\Box$.
+Формула \Ax{D}, тобто $\Box!A \lif \Diamond!A$, у цьому розумінні
+двоїста сама до себе.
+
+\begin{prop}\ollabel{prop:dualsys}
+  Для кожної формули~$!A$ з \refcase{g}\olref[nml][prf][dua]{def:duals}:
+  $\Log{K}!A = \Log{K}!A_{\Diamond}$.
+\end{prop}
+\begin{proof}
+  Вправа.
+\end{proof}
+\begin{prob}
+  Доведіть \refcase{a}\olref[nml][prf][dua]{prop:dualsys}.
+\end{prob}
+
+\end{document}

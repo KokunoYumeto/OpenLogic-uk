@@ -1,0 +1,33 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: basic-pr-lambda
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{int}{bas}
+\olsection{Базові примітивно рекурсивні функції $\lambd$-означувані}
+
+\begin{lem}
+Функції $\Zero$, $\Succ$ і $\Proj{n}{i}$ є $\lambd$-означуваними.
+\end{lem}
+
+\begin{proof}
+Терм $\Zero$~--- це просто $\lambd[x][\lambd[y][y]]$.
+
+Функцію наступника~$\Succ$ задаємо рівнянням
+$\fn{Succ}(u) = \lambd[x][\lambd[y][x(uxy)]]$. Поміркуйте, чому це
+працює: для кожного нумерала $\num{n}$, узятого як ітератор, і
+кожної функції~$f$ вираз $\fn{Succ}(\num{n},f)$ є функцією, яка
+на вході~$y$, починаючи з цього значення, застосовує функцію $f$
+рівно $n$ разів, а потім застосовує її ще раз.
+
+Про функції проєкції й казати нічого:
+$\fn{Proj}^n_i(x_0, \dots,
+x_{n-1}) = x_i$. Інакше кажучи, за нашими домовленостями
+$\fn{Proj}^n_i$~--- це лямбда-терм
+$\lambd[x_0][\dots \lambd[x_{n-1}][x_i]]$.
+\end{proof}
+
+\end{document}

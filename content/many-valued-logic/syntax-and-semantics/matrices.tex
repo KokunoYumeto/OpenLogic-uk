@@ -1,0 +1,76 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: matrices
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mvl}{syn}{mat}
+
+\olsection{Матриці}
+
+Багатозначну логіку визначають її мова, множина значень істинності~$V$,
+підмножина виділених значень істинності й функції істинності для її
+зв’язок. Разом ці складники називаємо \emph{матрицею} (matrix).
+
+\begin{defn}[Матриця]
+\ollabel{defn:matrix}
+\emph{Матриця} для логіки~$\Log L$ складається з:
+\begin{enumerate}
+\item множини зв’язок, що утворюють мову~$\Lang L$;
+\item множини $V \neq \emptyset$ значень істинності;
+\item множини $V^+ \subseteq V$ виділених значень істинності;
+\item функції істинності~$\tf{\star} : V^n \to V$ для кожної
+  $n$-місної зв’язки $\star$ в мові $\Lang L$. Якщо $n = 0$, то
+  $\tf{\star}$~--- просто елемент множини~$V$.
+\end{enumerate}
+\end{defn}
+
+\begin{ex}
+Ось складники матриці класичної логіки~\LogCL{}:
+\begin{enumerate}
+  \item Стандартна пропозиційна мова $\Lang L_0$ зі зв’язками
+  $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$.
+  \item Множина значень істинності $V = \{\True, \False\}$.
+  \item Єдине виділене значення~--- $\True$, тобто $V^+ = \{\True\}$.
+  \item Для $\lfalse$ маємо $\tf{\lfalse} = \False$. Решту функцій
+  істинності задають звичайні таблиці істинності
+  (див. \refcase{a}\olref{fig:tf-CL}).
+\end{enumerate}
+\begin{figure}
+  \begin{center}
+\begin{tabular}{c|c} 
+        $\tf{\lnot}$ & \\ 
+        \hline  
+        $\True$ & $\False$ \\ 
+        $\False$ & $\True$ 
+      \end{tabular}
+      \quad
+\begin{tabular}{c|cc} 
+        $\tf{\land}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\False$ \\ 
+        $\False$ & $\False$ & $\False$ 
+      \end{tabular}
+      \quad
+\begin{tabular}{c|cc} 
+        $\tf{\lor}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\True$ \\ 
+        $\False$ & $\True$ & $\False$ 
+      \end{tabular}
+      \quad
+\begin{tabular}{c|cc} 
+        $\tf{\lif}$ & $\True$ & $\False$ \\ 
+        \hline 
+        $\True$ & $\True$ & $\False$ \\ 
+        $\False$ & $\True$ & $\True$ 
+      \end{tabular}
+  \end{center}
+  \caption{Функції істинності для класичної логіки~$\LogCL$.}
+  \ollabel{fig:tf-CL}
+\end{figure}
+\end{ex}
+
+\end{document}

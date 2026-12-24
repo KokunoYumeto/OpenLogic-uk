@@ -1,0 +1,137 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: deduction-theorem
+
+% verification of properties of provability needed for maximally 
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{axd}{ded}}
+      {\olfileid[uk]{pl}{axd}{ded}}
+
+\olsection{Теорема дедукції}
+
+Як ми бачили, записувати виведення в аксіоматичній системі клопітно,
+та й самі виведення буває важко знайти. Замість того щоб виписувати
+довгі списки формул, зазвичай простіше показати, що такі виведення
+існують, спираючись на кілька простих результатів. Три такі результати
+ми вже встановили. \Olref[ptn]{prop:reflexivity} каже, що ми завжди
+можемо стверджувати, що $\Gamma
+\Proves !A$, якщо знаємо, що $!A \in
+\Gamma$. За \refcase{i}\olref[ptn]{prop:monotonicity}, якщо $\Gamma \Proves !A$,
+то й $\Gamma \cup \{!B\} \Proves !A$. А з
+\refcase{g}\olref[ptn]{prop:transitivity} випливає, що якщо
+$\Gamma \Proves !A$ і $!A \Proves !B$, то $\Gamma \Proves !B$.
+Ось іще один простий результат, «мета»-версія правила modus ponens:
+
+\begin{prop}
+  \ollabel{prop:mp} Якщо $\Gamma \Proves !A$ і $\Gamma \Proves !A \lif
+  !B$, то $\Gamma \Proves !B$.
+\end{prop}
+
+\begin{proof}
+  Маємо $\{!A, !A \lif !B\} \Proves !B$:
+\begin{derivation}
+    1. & $!A$ & Hyp.\\
+    2. & $!A \lif !B$ & Hyp.\\
+    3. & $!B$ & 1, 2, MP
+  \end{derivation}
+  За \refcase{i}\olref[ptn]{prop:transitivity} маємо $\Gamma \Proves !B$.
+\end{proof}
+
+Найважливіший результат, яким ми тут скористаємося,~--- теорема
+дедукції:
+
+\begin{thm}[Теорема дедукції]
+\ollabel{thm:deduction-thm} $\Gamma \cup \{!A\} \Proves !B$ тоді й
+лише тоді, коли $\Gamma \Proves !A \lif !B$.
+\end{thm}
+
+\begin{proof}
+Напрям «якщо» дістаємо безпосередньо. Якщо $\Gamma \Proves !A \lif !B$,
+то за \refcase{i}\olref[ptn]{prop:monotonicity} маємо також
+$\Gamma \cup \{!A\} \Proves !A \lif !B$. Крім того, за
+\refcase{i}\olref[ptn]{prop:reflexivity} маємо
+$\Gamma \cup \{!A\} \Proves !A$. Тож за \refcase{i}\olref{prop:mp} маємо
+$\Gamma \cup
+\{!A\} \Proves !B$.
+
+Напрям «лише якщо» доведемо індукцією за довжиною виведення формули
+$!B$ з множини $\Gamma \cup \{!A\}$.
+
+У базі індукції доводимо твердження для кожного виведення
+довжини~$1$. Виведення формули~$!B$ з множини $\Gamma \cup \{!A\}$
+довжини~$1$ складається із самої формули $!B$. Якщо виведення
+правильне, то формула $!B$ або $\in \Gamma \cup \{!A\}$,
+або є аксіомою. Якщо $!B \in \Gamma$ або формула є аксіомою,
+то $\Gamma \Proves !B$. За \refcase{i}\olref[prp]{ax:lif1} маємо
+також $\Gamma
+\Proves !B \lif (!A \lif !B)$, а за \refcase{i}\olref{prop:mp}
+дістаємо $\Gamma \Proves !A \lif !B$. Якщо $!B \in \{ !A\}$,
+то $\Gamma \Proves !A \lif !B$, бо останнє речення~$!A
+\lif !B$~--- це те саме, що $!A \lif !A$, а його ми вивели
+в~\refcase{l}\olref[pro]{ex:identity}.
+
+Для кроку індукції припустімо, що виведення формули~$!B$ з
+множини $\Gamma \cup \{!A\}$ закінчується кроком~$!B$, який
+обґрунтовано правилом modus ponens. (Якщо крок не обґрунтовано
+правилом modus ponens, то маємо $!B \in \Gamma$ чи $!B
+\ident !A$, або ж формула $!B$ є аксіомою, і тут годиться те саме
+міркування, що й у базі індукції.) Отже, деякі попередні кроки
+виведення~--- це формули $!C \lif !B$ і $!C$ для деякої формули~$!C$,
+тобто $\Gamma \cup \{!A\} \Proves !C \lif !B$ і $\Gamma \cup \{!A\}
+\Proves !C$. Відповідні виведення коротші, тож до них можна
+застосувати індуктивне припущення. Отже, маємо обидва твердження:
+\begin{align*}
+  & \Gamma \Proves !A \lif (!C \lif !B); \\
+  & \Gamma \Proves !A \lif !C.
+\end{align*}
+Але маємо й
+\[
+\Gamma \Proves (!A \lif (!C \lif !B)) \lif
+((!A\lif !C)  \lif (!A \lif !B)),
+\]
+за \refcase{i}\olref[prp]{ax:lif2}. Двічі застосувавши
+\refcase{a}\olref{prop:mp}, дістаємо $\Gamma \Proves !A \lif !B$,
+що й треба було довести.
+\end{proof}
+
+Зверніть увагу: \olref[prp]{ax:lif1} і \olref[prp]{ax:lif2}
+вибрано саме так, щоб справджувалася теорема дедукції.
+
+Ось кілька корисних фактів про вивідність, які залишаємо як вправи.
+
+\begin{prop}
+  \ollabel{prop:derivfacts}
+\begin{enumerate}
+\item $\Proves (!A \lif !B) \lif ((!B \lif !C)
+  \lif (!A \lif !C))$; \ollabel{derivfacts:a}
+\item якщо $\Gamma \cup \{ \lnot !A\}
+  \Proves \lnot !B$, то $\Gamma \cup \{ !B\} \Proves
+  !A$ (контрапозиція); \ollabel{derivfacts:b}
+\item $\{ !A, \lnot!A\} \Proves
+    !B$ (Ex falso quodlibet, вибух); \ollabel{derivfacts:c}
+\item $\{ \lnot\lnot!A\} \Proves
+  !A$ (усунення подвійного заперечення);\ollabel{derivfacts:d}
+\item якщо $\Gamma \Proves \lnot\lnot!A$, то $\Gamma \Proves
+  !A$;\ollabel{derivfacts:e}
+\end{enumerate}
+\end{prop}
+
+\tagprob{FOL}
+\begin{prob}
+  Доведіть \refcase{a}\olref[fol][axd][ded]{prop:derivfacts}.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+  Доведіть \refcase{a}\olref[pl][axd][ded]{prop:derivfacts}.
+\end{prob}
+\tagendprob
+
+\end{document}

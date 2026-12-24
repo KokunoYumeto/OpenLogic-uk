@@ -1,0 +1,68 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: contraposition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{cnt}{min}{cpo}
+
+\olsection{Контрапозиція}
+
+Матеріальні й строгі імплікації рівносильні своїм контрапозиціям.
+Контрфактичні~--- ні. Ось приклад Кратцер:
+\begin{quote}
+  Якби Ґете не помер у 1832 році, то тепер він (усе одно) був би
+  мертвий.
+
+  Якби Ґете тепер не був мертвий, то він помер би в 1832 році.
+\end{quote}
+Перше речення істинне: люди не живуть сотні років. Друге, ясно,
+хибне: якби Ґете тепер не був мертвий, то він був би ще живий,
+тож не міг би померти в 1832 році.
+
+\begin{ex}\ollabel{ex:contraposition-counterex}
+  За семантикою зі сферами правило контрапозиції логічно
+  неправильне, тобто маємо $p
+  \cif q \Entails/ \lnot q \cif \lnot p$. Вважаймо, що $p$ позначає
+  «Ґете не помер у 1832 році», а $q$~--- «Ґете тепер мертвий». Це
+  можна передати моделлю $\mModel{M_1} = \tuple{W, O, V}$, де $W =
+  \{w, w_1, w_2\}$, $O = \{\{w\}, \{w, w_1\}, \{w, w_1, w_2\}\}$,
+  $V(p) = \{w_1, w_2\}$, а $V(q) = \{w, w_1\}$. Отже, $w$~---
+  дійсний світ, у якому Ґете помер у 1832 році й досі мертвий;
+  $w_1$~--- (близький) світ, у якому Ґете помер, скажімо, у
+  1833 році й досі мертвий; а $w_2$~--- (віддалений) світ, у якому
+  Ґете ще живий.
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.6,layerwidth=1.5]\tiny
+  \spheresystem{3}
+  \begin{scope}
+    \clip \propositionplot{0}{.8}{50}{4.5} -- (4.5,-4.5) -- (-4.5,-4.5) -- (-4.5,4.5) -- (4.5,4.5);
+    \spherelayer{3}
+  \end{scope}
+  \propositionintersect{0}{2}{110}{5.5}
+  \proposition{0}{.8}{50}{4.5}
+  \path (0,0) node[world] {$w$};
+  \spherepos{0}{2}{node[world] {$w_1$}}
+  \spherepos{-50}{3}{node[world] {$w_2$}}
+  \spherepos{28}{3}{node {$q$}}
+  \spherepos{42}{3}{node {$\lnot q$}}
+  \spherepos{-55}{4}{node {$p$}}
+  \spherepos{-67}{4}{node {$\lnot p$}}
+\end{tikzpicture}
+\caption{Контрприклад до контрапозиції}
+\ollabel{fig:contraposition}
+\end{center}
+\end{figure}
+  Є сфера $S =
+\{w, w_1\}$, що допускає формулу $p$, і формула $p \lif q$ істинна
+в усіх світах цієї сфери, тож $\mSat{M}{p
+  \cif q}[w]$. Проте сфера $\{w, w_1,
+w_2\}$, що допускає формулу $\lnot q$, містить світ, а саме~$w_2$,
+у якому формула $q$ хибна, а формула $p$ істинна, тож
+$\mSat/{M}{\lnot q \lif \lnot p}[w_2]$.
+\end{ex}
+
+\end{document}

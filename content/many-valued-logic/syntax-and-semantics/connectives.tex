@@ -1,0 +1,69 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: connectives
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mvl}{syn}{con}
+
+\olsection{Мови й логічні зв’язки}
+
+Класична логіка висловлень, як і багато інших логік, послуговується
+певним набором \emph{пропозиційних констант} (propositional constant)
+і \emph{логічних зв’язок}. Наприклад, як первинні символи вживаємо такі:
+\begin{enumerate}
+\tagitem{prvFalse}{Пропозиційна константа хиби~$\lfalse$.}{}
+\tagitem{prvTrue}{Пропозиційна константа істини~$\ltrue$.}{}
+\item Логічні зв’язки:
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (заперечення)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (кон’юнкція)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (диз’юнкція)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (імплікація)}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (еквіваленція)}{}%
+\end{enumerate}
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
+Крім наведених первинних логічних зв’язок, уживаємо також символи,
+означені як скорочені записи, наприклад
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$ (заперечення)}{}%
+  \iftag{defAnd}{\ycomma $\land$ (кон’юнкція)}{}%
+  \iftag{defOr}{\ycomma $\lor$ (диз’юнкція)}{}%
+  \iftag{defIf}{\ycomma $\lif$ (імплікація)}{}%
+  \iftag{defIff}{\ycomma $\liff$ (еквіваленція)}{}%
+  \iftag{defFalse}{\ycomma $\lfalse$ (хиба)}{}%
+  \iftag{defTrue}{\ycomma $\ltrue$ (істина)}{}.}{}
+
+Ті самі зв’язки вживають і в багатозначних логіках. Проте часто
+корисно мати в одній логіці різні варіанти, скажімо, кон’юнкції,
+і для того, щоб їх розрізнити, потрібні різні символи. Деякі
+багатозначні логіки містять також зв’язки, яким немає відповідників
+у класичній логіці. Тож говоритимемо трохи загальніше, ніж звичайно.
+
+\begin{defn}
+  \emph{Пропозиційна мова} (propositional language) складається
+  з множини $\Lang L$ \emph{логічних зв’язок} (connective).
+  Кожна зв’язка $\star$ має \emph{арність} (arity). Зв’язку арності~$n$
+  називаємо \emph{$n$-місною} (n-place).
+  Зв’язки арності~$0$ називаємо також \emph{константами} (constant).
+  Зв’язки арності~$1$ називаємо \emph{одномісними} (unary), а зв’язки
+  арності~$2$~--- \emph{двомісними} (binary).
+\end{defn}
+
+\begin{ex}
+  Стандартна мова логіки висловлень $\Lang L_0$ складається з таких
+  зв’язок (поруч указано їхні арності):
+  $\lfalse$~($0$),
+  $\lnot$~($1$),
+  $\land$~($2$),
+  $\lor$~($2$),
+  $\lif$~($2$). У більшості логік, які розглядатимемо, вживатимемо
+  цю мову. У деяких логіках за традицією й домовленістю для окремих
+  зв’язок уживають інші символи. Наприклад, у логіці добутку символом
+  кон’юнкції часто є $\odot$ замість~$\land$. Іноді зручно додати новий
+  оператор, наприклад оператор визначеності $\triangle$ ($1$-місний).
+\end{ex}
+
+\end{document}

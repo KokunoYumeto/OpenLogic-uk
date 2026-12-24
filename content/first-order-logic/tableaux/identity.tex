@@ -1,0 +1,108 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{tab}{ide}
+
+\olsection{Аналітичні таблиці з рівністю}
+
+Для таблиць із предикатом рівності потрібні додаткові правила виведення.
+Правила для $\eq$ такі ($t$, $t_1$ і $t_2$~--- замкнені терми):
+
+\begin{defish}
+\AxiomC{}
+\RightLabel{$\eq$}
+\UnaryInfC{\sFmla{\True}{\eq[t][t]}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\True}{\eq[t_1][t_2]}}
+\noLine
+\UnaryInfC{\sFmla{\True}{!A(t_1)}}
+\RightLabel{$\TRule{\True}{\eq}$}
+\UnaryInfC{\sFmla{\True}{!A(t_2)}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\True}{\eq[t_1][t_2]}}
+\noLine
+\UnaryInfC{\sFmla{\False}{!A(t_1)}}
+\RightLabel{$\TRule{\False}{\eq}$}
+\UnaryInfC{\sFmla{\False}{!A(t_2)}}
+\DisplayProof
+\end{defish}
+Зверніть увагу: на відміну від решти правил, правила
+$\TRule{\True}{\eq}$ і $\TRule{\False}{\eq}$ вимагають, щоб на гілці
+вже були \emph{дві} формули зі знаком, а саме і
+$\sFmla{\True}{\eq[t_1][t_2]}$, і $\sFmla{S}{!A(t_1)}$.
+
+\begin{ex}
+Якщо $s$ і $t$~--- замкнені терми, то $\eq[s][t], !A(s)
+\Proves !A(t)$:
+\begin{oltableau}
+  [\sFmla{\False}{\formula{A}(t)}, just = \TAss
+    [\sFmla{\True}{\eq[s][t]}, just = \TAss
+      [\sFmla{\True}{\formula{A}(s)}, just = \TAss
+        [\sFmla{\True}{\formula{A}(t)}, just={\TRule{\True}{\eq}[2, 3]}, close]
+      ]
+    ]
+  ]
+\end{oltableau}
+Можливо, цей результат знайомий вам як принцип взаємозамінності
+тотожних, або закон Лейбніца.
+
+За допомогою таблиць доводимо, що рівність $\eq$ симетрична, тобто
+що $\eq[s_1][s_2]
+\Proves \eq[s_2][s_1]$:
+\begin{oltableau}
+  [\sFmla{\False}{\eq[s_2][s_1]}, just = \TAss
+    [\sFmla{\True}{\eq[s_1][s_2]}, just = \TAss
+      [\sFmla{\True}{\eq[s_1][s_1]}, just = {$\eq$}
+        [\sFmla{\True}{\eq[s_2][s_1]}, just = {\TRule{\True}{\eq}[2, 3]}, close]
+      ]
+    ]
+  ]
+\end{oltableau}
+Тут у рядку $2$ стоїть перша формула-передумова~$\sFmla{\True}{\eq[s_1][s_2]}$
+правила $\TRule{\True}{\eq}$. У рядку~$3$ стоїть друга, вигляду
+$\sFmla{\True}{!A(s_1)}$~--- уявімо, що $!A(x)$ є формулою $\eq[x][s_1]$.
+Тоді формула $!A(s_1)$ має вигляд $\eq[s_1][s_1]$, а формула
+$!A(s_2)$~--- вигляд $\eq[s_2][s_1]$.
+
+За допомогою таблиць доводимо також, що рівність $\eq$ транзитивна,
+тобто що $\eq[s_1][s_2],
+\eq[s_2][s_3] \Proves \eq[s_1][s_3]$:
+\begin{oltableau}
+  [\sFmla{\False}{\eq[s_1][s_3]}, just = \TAss
+    [\sFmla{\True}{\eq[s_1][s_2]}, just = \TAss
+      [\sFmla{\True}{\eq[s_2][s_3]}, just = \TAss
+        [\sFmla{\True}{\eq[s_1][s_3]}, just = {\TRule{\True}{\eq}[3, 2]}, close]
+      ]
+    ]
+  ]
+\end{oltableau}
+У цій таблиці перша формула-передумова правила $\TRule{\True}{\eq}$
+стоїть у рядку~$3$: це $\sFmla{\True}{\eq[s_2][s_3]}$ (терм $s_2$
+відіграє роль терма~$t_1$, а терм $s_3$~--- роль терма~$t_2$). Друга
+формула-передумова, вигляду~$\sFmla{\True}{!A(s_2)}$, стоїть у рядку~$2$.
+Тут візьмімо за формулу $!A(x)$ рівність $\eq[s_1][x]$; тоді
+формула $!A(s_2)$ має вигляд $\eq[s_1][s_2]$ (тобто вигляд формули в
+рядку~$2$), а формула $!A(s_3)$~--- вигляд формули~$\eq[s_1][s_3]$
+у висновку.
+\end{ex}
+
+\begin{prob}
+Побудуйте замкнену таблицю для кожного пункту:
+\begin{enumerate}
+\item $\sFmla{\False}{\lforall[x][\lforall[y][((x = y \land !A(x))
+      \lif !A(y))]]}$
+\item $\sFmla{\False}{\lexists[x][(!A(x) \land
+    \lforall[y][(!A(y) \lif y = x)])]}$,\\
+  $\sFmla{\True}{\lexists[x][!A(x)] \land
+    \lforall[y][\lforall[z][((!A(y) \land !A(z)) \lif y = z)]]}$
+\end{enumerate}
+\end{prob}
+
+\end{document}

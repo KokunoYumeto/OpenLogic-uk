@@ -1,0 +1,57 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{inc}{art}{sub}
+\olsection{Підстановка}
+
+Нагадаємо, що підстановка (substitution)~--- це операція, за
+якої всі вільні входження змінної~$u$ у формулу~$!A$ замінюємо
+термом~$t$. Записуємо її як $\Subst{!A}{t}{u}$. На ґеделевих
+номерах змінних, формул і термів ця операція примітивно
+рекурсивна.
+
+\begin{prop}\ollabel{prop:subst-primrec}
+Існує примітивно рекурсивна функція $\fn{Subst}(x, y, z)$ з
+такою властивістю:
+\[
+\fn{Subst}(\Gn{!A}, \Gn{t}, \Gn{u}) = \Gn{\Subst{!A}{t}{u}}.
+\]
+\end{prop}
+
+\begin{proof}
+Тепер можемо означити функцію $\fn{hSubst}$ примітивною
+рекурсією так:
+\begin{multline*}
+\begin{aligned}
+\fn{hSubst}(x, y, z, 0) & = \emptyseq \\
+\fn{hSubst}(x, y, z, i+1) & =
+\end{aligned}\\
+\begin{cases}
+\fn{hSubst}(x, y, z, i) \concat y & \text{якщо $\fn{FreeOcc}(x, z, i)$} \\
+\fn{append}(\fn{hSubst}(x, y, z, i), (x)_{i}) & \text{в іншому разі.}
+\end{cases}
+\end{multline*}
+Функцію $\fn{Subst}(x, y, z)$ тепер можна означити як
+$\fn{hSubst}(x, y, z, \len{x})$.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:free-for}
+Відношення $\fn{FreeFor}(x, y, z)$, яке справджується
+тоді й лише тоді, коли терм із ґеделевим номером~$y$
+вільний для змінної з ґеделевим номером~$z$ у формулі
+з ґеделевим номером~$x$, примітивно рекурсивне.
+\end{prop}
+
+\begin{proof} Вправа. \end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref[inc][art][sub]{prop:free-for}.
+\end{prob}
+
+\end{document}

@@ -1,0 +1,46 @@
+% Part: applied-modal-logic
+% Chapter: temporal-logic
+% Section: extra-operators
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{aml}{tl}{ext}
+
+\olsection{Додаткові оператори темпоральної логіки}
+
+Крім одномісних операторів минулого й майбутнього, темпоральні логіки
+іноді містять і двомісні оператори $\Since $ та~$\Until$, що позначають
+«відтоді як» і «доки». Для цього додаємо до мови темпоральної логіки
+оператори $\Since $ та~$\Until$, а до означення формули темпоральної
+мови~--- такий пункт:
+
+\begin{itemize}
+\item[] Якщо $!A$ і $!B$~--- формули, то обидва вирази $(\Since  !A !B)$ та
+  $(\Until !A !B)$ є формулами.
+\end{itemize}
+
+Тоді семантику цих операторів задаємо так:
+
+\begin{defn}\ollabel{defn:since-until}
+  \emph{Істинність формули~$!A$ в момент~$t$} (truth at a point in time) у моделі~$\mModel M$:
+  \begin{enumerate}
+  \item\ollabel{defn:sub:mmodels-since} \indcase{!A}{\Since  !B
+    !C}{$\mSat{M}{\indfrm}[t]$ тоді й лише тоді, коли $\mSat{M}{!B}[t']$
+    для деякого моменту $t' \in
+    T$, для якого $t' \prec t$, і для всіх моментів $s$, для яких
+    $t' \prec s \prec t$, виконується $\mSat{M}{!C}[s]$}
+  \item\ollabel{defn:sub:mmodels-until} \indcase{!A}{\Until !B
+    !C}{$\mSat{M}{\indfrm}[t]$ тоді й лише тоді, коли $\mSat{M}{!B}[t']$
+    для деякого моменту $t' \in
+    T$, для якого $t \prec t'$, і для всіх моментів $s$, для яких
+    $t \prec s \prec t'$, виконується $\mSat{M}{!C}[s]$}
+  \end{enumerate}
+\end{defn}
+
+Інтуїтивне прочитання формули $\Since  !B !C$ таке: «Відтоді, як було
+$!B$, справджувалося~$!C$». А інтуїтивне прочитання формули $\Until !B !C$
+таке: «Доки не буде $!B$, справджуватиметься~$!C$».
+
+\end{document}

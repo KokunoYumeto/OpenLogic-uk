@@ -1,0 +1,58 @@
+% Part: first-order logic
+
+\documentclass[../../include/open-logic-part]{subfiles}
+
+\begin{document}
+
+\olpart{fol}{Логіка першого порядку}
+
+\begin{editorial}
+  У цій частині викладено метатеорію логіки першого порядку аж до
+  повноти включно. Наразі виклад не спирається на окремий виклад
+  логіки висловлень: усе доводимо тут. Якщо позначку «FOL» вимкнено,
+  вихідні файли не включатимуть матеріалу про квантори, а замість
+  «структури» матимемо «оцінку», замість $\Struct{M}$~---
+  $\pAssign{v}$ тощо. Власне, більшість матеріалу в частині
+  про логіку висловлень~--- це просто матеріал з логіки першого
+  порядку з вимкненою позначкою «FOL».
+
+  Якщо включити частину про логіку висловлень, матимемо чимало
+  повторів. Проте ми плануємо зробити так, щоб ця частина могла
+  спиратися на матеріал з логіки висловлень (не повторювати вже
+  викладеного й скорочувати доведення, посилаючись на відповідні
+  місця в частині про логіку висловлень).
+\end{editorial}
+
+\olimport[introduction]{introduction}
+
+\olimport[syntax-and-semantics]{syntax}
+
+\olimport[syntax-and-semantics]{semantics}
+
+\olimport[models-theories]{models-theories}
+
+\olimport[proof-systems]{proof-systems}
+
+\iftag{prfSC}{%
+  \olimport[sequent-calculus]{sequent-calculus}
+}{}
+
+\iftag{prfND}{%
+  \olimport[natural-deduction]{natural-deduction}
+}{}
+
+\iftag{prfTab}{%
+  \olimport[tableaux]{tableaux}
+}{}
+
+\iftag{prfAX}{%
+  \olimport[axiomatic-deduction]{axiomatic-deduction}
+}{}
+
+\olimport[completeness]{completeness}
+
+\olimport[beyond]{beyond}
+
+\OLEndPartHook
+
+\end{document}

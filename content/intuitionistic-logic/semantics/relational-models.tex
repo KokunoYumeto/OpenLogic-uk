@@ -1,0 +1,80 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: relational-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{sem}{rel}
+
+\olsection{Реляційні моделі}
+
+Щоб дати точну семантику для інтуїціоністської логіки висловлень,
+треба означити, що саме вважатимемо моделлю, за якою можна
+оцінювати формули. Спираючись на таке означення, можна буде також
+означити семантичні поняття, як-от загальнозначущість і логічний
+наслідок. Одну таку семантику дають реляційні моделі.
+
+\begin{defn}
+  Реляційна модель (relational model) для інтуїціоністської логіки
+  висловлень~--- це впорядкована трійка
+  $\mModel{M} = \tuple{W, R, V}$, де
+  \begin{enumerate}
+  \item $W$~--- непорожня множина;
+  \item $R$~--- частковий порядок (тобто рефлексивне, антисиметричне
+    й транзитивне бінарне відношення) на множині~$W$;
+  \item $V$~--- функція, що ставить кожній пропозиційній змінній~$p$
+    у відповідність підмножину множини~$W$, причому
+  \item функція $V$ монотонна відносно $R$, тобто якщо $w
+    \in V(p)$ і $Rww'$, то $w' \in V(p)$.
+  \end{enumerate}
+\end{defn}
+
+\begin{defn}\ollabel{defn:true-at-w}
+  Означмо індукцією \emph{істинність у світі $w$ моделі
+    $\mModel{M}$} (truth at a world) для формули $!A$. Позначаємо
+  її через $\mSat{M}{!A}[w]$:
+  \begin{enumerate}
+  \item \indcase{!A}{p}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    $w \in V(p)$.}
+  \item \indcase{!A}{\lfalse}{неправда, що $\mSat{M}{\indfrm}[w]$}.
+  \item \indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ тоді й лише
+    тоді, коли для жодного світу $w'$, для якого $Rww'$, не
+    справджується $\mSat{M}{!B}[w']$}.
+  \item \indcase{!A}{!B \land !C}{$\mSat{M}{\indfrm}[w]$ тоді й лише
+    тоді, коли справджуються і $\mSat{M}{!B}[w]$, і $\mSat{M}{!C}[w]$}.
+  \item \indcase{!A}{!B \lor !C}{$\mSat{M}{\indfrm}[w]$ тоді й лише
+    тоді, коли $\mSat{M}{!B}[w]$ або $\mSat{M}{!C}[w]$ (або й обидва
+    твердження справджуються)}.
+  \item \indcase{!A}{!B \lif !C}{$\mSat{M}{\indfrm}[w]$ тоді й лише
+    тоді, коли для кожного світу $w'$, для якого $Rww'$, твердження
+    $\mSat{M}{!B}[w']$ не справджується або справджується
+    $\mSat{M}{!C}[w']$} (або й те, й інше).
+  \end{enumerate}
+  Пишемо $\mSat/{M}{!A}[w]$, якщо твердження $\mSat{M}{!A}[w]$
+  не справджується. Якщо $\Gamma$~--- множина формул, то
+  $\mSat{M}{\Gamma}[w]$ означає, що $\mSat{M}{!B}[w]$ для всіх
+  $!B \in \Gamma$.
+\end{defn}
+
+\begin{prob}
+  Покажіть, що за \refcase{i}\olref[int][sem][rel]{defn:true-at-w}
+  маємо $\mSat{M}{\lnot !A}[w]$ тоді й лише тоді, коли
+  $\mSat{M}{!A \lif \lfalse}[w]$.
+\end{prob}
+
+\begin{prop}\ollabel{prop:true-monotonic}
+  Істинність у світах монотонна відносно~$R$, тобто якщо
+  $\mSat{M}{!A}[w]$ і $Rww'$, то $\mSat{M}{!A}[w']$.
+\end{prop}
+
+\begin{proof}
+  Вправа.
+\end{proof}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[int][sem][rel]{prop:true-monotonic}.
+\end{prob}
+
+\end{document}

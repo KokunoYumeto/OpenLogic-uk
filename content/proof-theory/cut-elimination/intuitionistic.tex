@@ -1,0 +1,74 @@
+Якщо $!A \ident (!B \lif !C)$, то виведення $\pi$ закінчується так:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B \lif !C, \Pi \fCenter \Lambda, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Pi \fCenter \Lambda$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Pi \fCenter \Lambda$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+Виведення, що закінчується застосуванням правила \Cut,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B \lif !C, \Pi \fCenter \Lambda, !B$
+\RightLabel{\Cut}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda, !B$
+\DisplayProof
+\]
+має меншу висоту перерізу, ніж виведення~$\pi$. За індуктивним
+припущенням дістаємо виведення~$\pi_1''$ секвенції
+$\Gamma, \Pi \fCenter \Delta, \Lambda, !B$.
+Виведення з останнім кроком \Cut:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Pi \fCenter \Lambda$
+\RightLabel{\Cut}
+\BinaryInf$!B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+І ранг, і висота перерізу в цьому виведенні менші за ранг і висоту
+перерізу у виведенні~$\pi$, тож за індуктивним припущенням дістаємо
+виведення~$\pi_2'''$ у численні \Log{G3c} із кінцевою секвенцією
+$!B, \Gamma, \Pi, \Pi \fCenter \Delta, \Lambda,
+\Lambda$. Тепер застосуймо індуктивне припущення до виведення
+з останнім кроком \Cut
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma, \Pi \fCenter \Delta, \Lambda, !B$
+\AxiomC{}
+\RightLabel{$\pi_2'''$}
+\Deduce$!B, \Gamma, \Pi, \Pi \fCenter \Delta, \Lambda,
+\Lambda$
+\RightLabel{\Cut}
+\BinaryInf$!B, \Gamma, \Pi \fCenter \Delta, \Lambda$
+\DisplayProof
+\]
+(його ранг перерізу $< \cutr{\pi}$), щоб дістати виведення секвенції
+$\Gamma,
+\Gamma, \Pi, \Pi, \Pi \fCenter \Delta, \Lambda, \Lambda, \Lambda$. Застосувавши
+\refcase{a}\olref[seq][inv]{prop:G3c-cont-adm}, дістаємо виведення $\pi'$
+секвенції $\Gamma, \Pi \fCenter \Delta, \Lambda$.

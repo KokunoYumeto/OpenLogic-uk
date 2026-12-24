@@ -1,0 +1,51 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: soundness-identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{ntd}{sid}
+
+\olsection{Коректність системи з рівністю}
+
+\begin{prop}
+Природне виведення з правилами для $\eq$ коректне.
+\end{prop}
+
+\begin{proof}
+Кожна формула вигляду $\eq[t][t]$ загальнозначуща, оскільки для
+кожної структури~$\Struct M$ справджується $\Sat{M}{\eq[t][t]}$.
+(Зауважте, що терм $t$ вважаємо замкненим, тобто він не містить
+жодної змінної, тож присвоєння значень змінним тут нічого не змінюють.)
+
+Припустімо, що останній крок виведення зроблено за правилом \Elim{\eq},
+тобто виведення має такий вигляд:
+\begin{prooftree}
+  \AxiomC{$\Gamma_1$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\eq[t_1][t_2]$}
+  \AxiomC{$\Gamma_2$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A(t_1)$}
+  \RightLabel{\Elim{\eq}}
+  \BinaryInfC{$!A(t_2)$}
+\end{prooftree}
+Засновки $\eq[t_1][t_2]$ і $!A(t_1)$ виводимо з незнятих припущень
+$\Gamma_1$ і $\Gamma_2$ відповідно. Хочемо показати, що речення $!A(t_2)$
+є логічним наслідком множини $\Gamma_1 \cup \Gamma_2$. Розгляньмо
+структуру~$\Struct{M}$, для якої $\Sat{M}{\Gamma_1 \cup
+  \Gamma_2}$. За індуктивним припущенням $\Sat{M}{!A(t_1)}$
+і $\Sat{M}{\eq[t_1][t_2]}$. Тому $\Value{t_1}{M} = \Value{t_2}{M}$.
+Нехай $s$~--- довільне присвоєння значень змінним, а
+$m = \Value{t_1}{M} = \Value{t_2}{M}$. За
+\refcase{i}\olref[fol][syn][ext]{prop:ext-formulas} маємо: $\Sat{M}{!A(t_1)}[s]$
+тоді й лише тоді, коли $\Sat{M}{!A(x)}[\Subst{s}{m}{x}]$, а останнє
+справджується тоді й лише тоді, коли $\Sat{M}{!A(t_2)}[s]$.
+Оскільки $\Sat{M}{!A(t_1)}$, то маємо $\Sat{M}{!A(t_2)}$.
+З тієї самої рівносильності випливає і коректність другого правила
+усунення рівності: треба лише поміняти місцями $t_1$ і $t_2$.
+\end{proof}
+
+\end{document}

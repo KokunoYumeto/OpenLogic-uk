@@ -1,0 +1,129 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{replacement}{refproofs}
+\olsection{Додаток: результати щодо схеми заміни}
+
+У цьому параграфі доведемо рефлексію в теорії $\ZF$. Доведемо також, у якому розумінні рефлексія рівносильна схемі заміни. А ще доведемо цікавий наслідок усього цього щодо сили рефлексії та схеми заміни. \emph{Попередження: це, без сумніву, найскладніша математика в цьому підручнику.}
+
+Почнімо з леми, у якій для стислого запису послідовностей змінних або об’єктів скористаємося \emph{надрядковою рискою} (overlining). Отже, «$\overline{a}_k$»~--- скорочений запис для «$a_{k_1}$, \dots,
+$a_{k_n}$», де число $n$ визначає контекст.
+
+\begin{lem}\ollabel{lemreflection}
+Для кожного індексу $1 \leq i \leq k$ нехай $\phi_i(\overline{v}_i, x)$~--- формула. Тоді для кожного ординала $\alpha$ існує деякий ординал $\beta > \alpha$ такий, що для довільних $\overline{a}_1,
+\ldots, \overline{a}_k \in V_\beta$ і кожного індексу $1 \leq i \leq k$:
+\[
+	\exists x\phi_i(\overline{a}_i, x) \rightarrow (\exists x \in V_\beta) \phi_i(\overline{a}_i, x)
+\]
+\end{lem}
+
+\begin{proof}
+Означмо терм $\mu$ так: $\mu(\overline{a}_1, \ldots,
+\overline{a}_k)$~--- це найменший етап $V$, що задовольняє всі такі імплікації для $1 \leq i \leq k$:
+\[
+\exists x\phi_i(\overline{a}_i, x) \rightarrow (\exists x \in V) \phi_i(\overline{a}_i, x)
+\]
+Легко перевірити, що $\mu(\overline{a}_1, \ldots, \overline{a}_k)$ існує для всіх $\overline{a}_1, \ldots, \overline{a}_k$. Тепер за схемою заміни й нашою теоремою про рекурсію означмо:
+\begin{align*}
+	S_0 & = V_{\alpha+1}\\
+	S_{n+1} & = S_n \cup \bigcup
+	\Setabs{\mu(\overline{a}_1, \ldots, \overline{a}_k)}
+	{\overline{a}_1, \ldots, \overline{a}_k \in S_n} \\
+	S &= \bigcup_{m < \omega} S_n.
+\end{align*}
+Кожна множина $S_n$, а отже, і сама множина $S$~--- це етап після $V_\alpha$. Тепер візьмімо довільні $\overline{a}_1$, \dots,~$\overline{a}_k \in S$; тоді існує деяке $n <
+\omega$ таке, що $\overline{a}_1$, \dots, $\overline{a}_k \in S_n$. Візьмімо довільний індекс $1 \leq i \leq k$ і припустімо, що $\exists x
+\phi_i(\overline{a}_i,x)$. Тож за побудовою $(\exists x \in \mu(\overline{a}_1,
+\ldots, \overline{a}_k))\phi_i(\overline{a}_i, x)$, звідки $(\exists x \in S_{n+1})\phi_i(\overline{a}_i, x)$, а отже, $(\exists x \in S)\phi_i(\overline{a}_i, x)$. Тож множина $S$ і є нашою множиною $V_\beta$.
+\end{proof}
+\noindent
+Тепер довести \refcase{a}\olref[sth][replacement][ref]{reflectionschema} зовсім нескладно:
+
+\begin{proof}[Доведення]
+Візьмімо довільний ординал $\alpha$. Без обмеження загальності можна вважати, що єдині логічні зв’язки формули $\phi$~--- це $\exists$, $\lnot$ і $\land$ (бо цих знаків досить, щоб виразити будь-яку формулу). Нехай послідовність $\psi_1, \ldots, \psi_k$ перелічує всі підформули формули $\phi$ за складністю, так що $\psi_k = \phi$. За \refcase{i}\olref{lemreflection} існує ординал $\beta > \alpha$ такий, що для довільного $\overline{a}_i \in V_\beta$ й кожного індексу $1 \leq i \leq k$:
+\begin{align}\label{reflectionnicelybehaved}
+	\exists x\psi_i(\overline{a}_i, x) \rightarrow 
+	(\exists x \in V_\beta) \psi_i(\overline{a}_i, x)\tag{*}
+\end{align}
+Індукцією за складністю формули $\psi_i$ покажемо, що $\psi_i(\overline{a}_i) \leftrightarrow
+\psi_i^{V_\beta}(\overline{a}_i)$ для будь-якого $\overline{a}_i \in
+V_\beta$. Якщо $\psi_i$~--- атомарна формула, то це тривіально. Еквіваленція також показує, що, якщо $\psi_i$~--- заперечення або кон’юнкція підформул із цією властивістю, то й сама формула $\psi_i$ має цю властивість. Тож єдиний цікавий випадок стосується кванторів. Візьмімо довільне $\overline{a}_i \in V_\beta$; тоді:
+\begin{align*}
+	(\exists x \psi_i(\overline{a}_i, x))^{V_\beta}
+	&\text{ тоді й лише тоді, коли }
+	(\exists x \in V_\beta)\psi_i^{V_\beta}(\overline{a}_i, x)
+	&&\text{за означенням}\\
+	&\text{ тоді й лише тоді, коли }
+	(\exists x \in V_\beta)\psi_i(\overline{a}_i,  x)
+	&&\text{за індуктивним припущенням}\\
+	&\text{ тоді й лише тоді, коли }
+	\exists x \psi_i(\overline{a}_i, x)
+	&&\text{за \eqref{reflectionnicelybehaved}}
+\end{align*}
+На цьому індукцію завершено; результат випливає з того, що $\psi_k = \phi$.
+\end{proof}
+
+Ми довели рефлексію в теорії $\ZF$. Наше доведення, по суті, повторює доведення з \citet{Montague1961}. Тепер хочемо довести в теорії $\Z$, що схема заміни є логічним наслідком рефлексії. Доведення запозичимо з \citet{Levy1960}, але трохи спростимо.
+
+Оскільки ми працюємо в теорії $\Z$, то не можемо подати рефлексію достоту в тій формі, що й вище. Адже ми сформулювали рефлексію за допомогою позначення «$V_\alpha$», а в теорії $\Z$ його не можна означити (див. \refcase{a}\olref[sth][spine][zf]{sec}). Тож натомість запропонуємо позірно слабше формулювання схеми заміни:
+
+\begin{defish}
+\emph{Слабка рефлексія.} Для будь-якої формули $\phi$ існує транзитивна множина $S$ така, що числа $0$ і $1$ та всі параметри формули $\phi$ є елементами множини $S$, і $(\forall \overline{x} \in S)(\phi \liff
+\phi^S)$.
+\end{defish}
+
+Щоб за допомогою слабкої рефлексії довести схему заміни, спершу, як у \citet[перша частина теореми 2]{Levy1960}, покажемо, що можна «відбити» дві формули одночасно:
+
+\begin{lem}[у $\Z + \text{Слабка рефлексія}$.]\ollabel{lem:reflect}
+Для будь-яких формул $\psi, \chi$ існує транзитивна множина $S$ така, що числа $0$ і $1$ (і всі параметри цих формул) є елементами множини $S$, і $(\forall \overline{x} \in S)((\psi \liff \psi^S) \land (\chi
+\liff \chi^S))$.
+\end{lem}
+
+\begin{proof}
+Нехай $\phi$~--- формула $(z = 0 \land \psi) \lor (z = 1 \land \chi)$.
+
+Тут ми вжили скорочені записи; «$z = 0$» треба було б записати повністю як «$\forall t\, t \notin z$», а «$z =1$» як «$\forall s(s \in z
+\liff \forall t\, t \notin s)$». Але оскільки $0, 1 \in S$ і множина $S$ транзитивна, то ці формули \emph{абсолютні} (absolute) для множини $S$; тобто вони стосуватимуться того самого об’єкта незалежно від того, чи обмежимо ми їхні квантори множиною $S$.\footnote{Формальніше, якщо $\xi$~--- одна із цих формул, то $\xi(z) \liff \xi^S(z)$.}
+
+За слабкою рефлексією маємо відповідну множину $S$, для якої:
+\begin{align*}
+	(\forall z, \overline{x} \in S)(&\phi \liff \phi^S)\\
+	\text{тобто }(\forall z, \overline{x} \in S)(&((z = 0 \land \psi) \lor (z = 1 \land \chi)) \liff {}\\
+	&\phantom{(}((z = 0 \land \psi) \lor (z = 1 \land \chi))^S)\\
+	\text{тобто }(\forall z, \overline{x} \in S)(&((z = 0 \land \psi) \lor (z = 1 \land \chi))\liff {}\\
+	&\phantom{(}((z = 0 \land \psi^S) \lor (z = 1 \land \chi^S)))\\
+	\text{тобто }(\forall \overline{x} \in S)(&(\psi \liff \psi^S) \land (\chi \liff \chi^S))
+\end{align*}
+Третє твердження є логічним наслідком другого, бо формули «$z = 0$» і «$z=1$» абсолютні для множини $S$; четверте твердження випливає з того, що $0 \neq 1$.
+\end{proof}\noindent
+Тепер дістанемо схему заміни, просто повторивши у спрощеному вигляді міркування з \citet[теорема 6]{Levy1960}:
+
+\begin{thm}[у $\Z$ + слабка рефлексія]\label{thm:replacement}
+Для будь-якої формули $\phi(v,w)$ і будь-якої множини $A$: якщо $(\forall x \in A)\lexists![y][\phi(x,y)]$, то множина $\Setabs{y}{(\exists x \in A)\phi(x,y)}$ існує.
+\end{thm}
+
+\begin{proof}
+Візьмімо довільну множину $A$ таку, що $(\forall x \in A)\lexists![y][\phi(x,y)]$, і означмо формули:
+\begin{align*}
+	\psi &\text{ є формулою } (\phi(x, z) \land A = A)\\
+	\chi &\text{ є формулою } \lexists[y][\phi(x, y)]
+\end{align*}
+Оскільки множина $A$~--- параметр формули $\psi$, то за \refcase{i}\olref{lem:reflect} існує транзитивна множина~$S$ така, що $0, 1, A \in S$ (разом з усіма іншими параметрами) і справджується:
+\[
+	(\forall x,z \in S)((\psi \liff \psi^S) \land (\chi \liff \chi^S))
+\]
+Тож, зокрема:
+\begin{align*}
+	(\forall  x, z \in S)(&\phi(x, z) \liff \phi^S(x, z))\\
+	(\forall x \in S)(&\exists y\phi(x, y) \liff (\exists y \in S)\phi^S(x, y)) 
+\end{align*}
+Поєднавши ці твердження й зауваживши, що $A \subseteq S$, оскільки $A \in S$ і множина $S$ транзитивна, дістаємо:
+\begin{align*}
+	(\forall x \in A)(&\exists y\phi(x, y) \liff (\exists y \in S)\phi(x, y))
+\end{align*}
+Тепер маємо $(\forall x \in A)(\lexists![y \in S])\phi(x, y)$, бо $(\forall x \in A)\lexists![y][\phi(x, y)]$. Тепер за схемою виділення дістаємо $\Setabs{y \in S}{(\exists x \in A) \phi(x, y)} = \Setabs{y}{(\exists
+x \in A) \phi(x, y)}$.
+\end{proof}
+
+\end{document}

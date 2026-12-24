@@ -1,0 +1,66 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{prf}{con}
+
+\olsection{Несуперечливість}
+
+Несуперечливість~--- важлива властивість множин формул. Множину
+формул називаємо суперечливою (inconsistent), якщо з неї можна
+вивести суперечність, як-от~$\lfalse$, а в іншому разі~---
+несуперечливою. Якщо множина суперечлива, то її формули не можуть
+бути всі істинними в одному світі моделі. Для теореми про повноту
+доведемо обернене твердження: кожна несуперечлива множина істинна
+в деякому світі моделі, а саме «канонічної моделі».
+
+\begin{defn}
+  Множина $\Gamma$ є \emph{несуперечливою} (consistent) відносно
+  системи~$\Sigma$, або, як ми казатимемо, $\Sigma$-несуперечливою,
+  тоді й лише тоді, коли $\Gamma
+  \Proves/[\Sigma] \lfalse$.
+\end{defn}
+
+Тож, наприклад, множина $\{ \Box(p \lif q), \Box p, \lnot\Box q \}$
+несуперечлива відносно логіки висловлень, але не є
+\Log{K}-несуперечливою. Так само множина $\{ \Diamond p, \Box\Diamond
+p \lif q, \lnot q \}$ не є \Log{K5}-несуперечливою.
+
+\begin{prop}\ollabel{prop:consistencyfacts}
+  Нехай $\Gamma$~--- множина формул. Справджуються такі твердження:
+  \begin{enumerate}
+  \item Множина $\Gamma$ є $\Sigma$-несуперечливою тоді й лише тоді,
+    коли існує формула~$!A$, для якої $\Gamma \Proves/[\Sigma]
+    !A$.
+  \item \ollabel{prop:consistencyfacts-b}%
+    $\Gamma \Proves[\Sigma] !A$ тоді й лише тоді, коли множина $\Gamma \cup \{
+    \lnot!A \}$ не є $\Sigma$-несуперечливою.
+  \item \ollabel{prop:consistencyfacts-c}%
+    Якщо $\Gamma$ є $\Sigma$-несуперечливою множиною, то для
+    будь-якої формули $!A$ множина $\Gamma \cup \{ !A \}$ є
+    $\Sigma$-несуперечливою або множина $\Gamma \cup \{ \lnot!A \}$
+    є $\Sigma$-несуперечливою.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  Ці факти легко вивести за допомогою класичної логіки висловлень.
+  Наведемо міркування для пункту~\olref{prop:consistencyfacts-c}.
+  Доведімо контрапозицію: припустімо, що ні множина $\Gamma \cup \{ !A \}$,
+  ні множина $\Gamma \cup \{ \lnot!A \}$ не є $\Sigma$-несуперечливою.
+  За пунктом~\olref{prop:consistencyfacts-b} маємо і
+  $\Gamma, !A \Proves[\Sigma]
+  \lfalse$, і $\Gamma, \lnot !A \Proves[\Sigma] \lfalse$. За
+  теоремою дедукції $\Gamma \Proves[\Sigma] !A \to \lfalse$ і
+  $\Gamma \Proves[\Sigma] \lnot!A \lif \lfalse$. Але формула $(!A \lif
+  \lfalse) \lif ((\lnot!A \lif \lfalse) \lif \lfalse)$ є окремим
+  випадком тавтології, тож за пунктом~\olref[prp]{prop:derivabilityfacts-ruleT}
+  \refcase{g}\olref[prp]{prop:derivabilityfacts} маємо
+  $\Gamma \Proves[\Sigma] \lfalse$.
+\end{proof}
+
+\end{document}

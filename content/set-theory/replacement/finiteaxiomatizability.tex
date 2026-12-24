@@ -1,0 +1,62 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+	
+	
+\olfileid[uk]{sth}{replacement}{finiteaxiomatizability}
+\olsection{Додаток: скінченна аксіоматизовність}
+На завершення розділу дістанемо зі схеми заміни кілька результатів. Перший результат належить \citet{Montague1961}; зауважте, що це не доведення \emph{в} теорії $\ZF$, а доведення \emph{про} теорію $\ZF$:
+\begin{thm}\ollabel{zfnotfinitely}
+	Теорія $\ZF$ не є скінченно аксіоматизовною. Загальніше: якщо теорія $\Th{T}$ скінченна і $\Th{T} \Proves \ZF$, то теорія $\Th{T}$ суперечлива.
+
+	(Тут ми мовчки обмежуємося реченнями логіки першого порядку, єдиний нелогічний первинний символ яких~--- $\in$, і пишемо $\Th{T} \Proves \ZF$ на позначення того, що $\Th{T} \Proves \phi$ для всіх $\phi \in \ZF$.)
+\end{thm}
+\begin{proof}
+	Візьмімо довільну скінченну теорію $\Th{T}$ таку, що $\Th{T} \Proves \ZF$. Тож теорія $\Th{T}$ доводить рефлексію, тобто \refcase{a}\olref[sth][replacement][ref]{reflectionschema}. Оскільки теорія $\Th{T}$ скінченна, то можемо записати її як одну кон’юнкцію $\theta$. Застосувавши рефлексію до цієї формули, дістаємо $\Th{T} \Proves \exists \beta(\theta \liff \theta^{V_\beta})$. Оскільки $\Th{T} \Proves \theta$ тривіально, то маємо $\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$.
+
+	Тепер нехай $\psi(X)$~--- скорочений запис для:
+\[
+		\theta^X \land X\text{ є транзитивною множиною} \land (\forall Y \in X)(Y\text{ є транзитивною множиною}\lif \lnot \theta^{Y})
+	\]
+	Грубо кажучи, тут сказано, що $X$~--- транзитивна модель формули $\theta$ і що ця модель $\in$-мінімальна щодо цієї властивості. Тепер, згадавши, що $\Th{T} \Proves \exists \beta\ \theta^{V_\beta}$, з основних фактів про ранги в теорії $\ZF$, а отже, й у теорії $\Th{T}$, дістаємо:
+\begin{equation}
+		\Th{T} \Proves \exists M \psi(M). \tag{*}\label{Mpsi}
+	\end{equation}
+	З першого члена кон’юнкції $\psi(X)$ дістаємо: якщо $\Th{T} \Proves \sigma$, то $\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$. Тож за \eqref{Mpsi}:
+\begin{align*}
+		\Th{T} &\Proves \forall X(\psi(X) \lif (\exists N \psi(N))^X)\\
+	\intertext{Скориставшись цим і ще раз \eqref{Mpsi}, дістаємо:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \psi(N))^M)
+	\intertext{Отже, зокрема:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)((N\text{ є транзитивною множиною})^N \land (\theta^N)^M))
+	\intertext{Тож з елементарних міркувань про транзитивність маємо:}
+		\Th{T} &\Proves \exists M(\psi(M) \land (\exists N \in M)(N\text{ є транзитивною множиною} \land \theta^N))
+	\end{align*}
+	Отже, теорія $\Th{T}$ суперечлива.\footnote{У цих «елементарних міркуваннях» треба довести деякі «факти про абсолютність» для транзитивних множин.}
+\end{proof}
+
+Ось подібний результат, який наводить \citet[223]{Potter2004}:
+
+\begin{prop}\ollabel{finiteextensionofZ}
+	Нехай теорія $\Th{T}$ розширює теорію $\Z$ скінченною кількістю нових аксіом. Якщо $\Th{T} \Proves \ZF$, то теорія $\Th{T}$ суперечлива. (Тут ми мовчки приймаємо ті самі обмеження, що й у \refcase{l}\olref{zfnotfinitely}.)
+\end{prop}
+\begin{proof}
+	Позначмо через $\theta$ кон’юнкцію всіх аксіом теорії $\Th{T}$, \emph{крім} (нескінченно багатьох) окремих випадків схеми виділення. Означивши формулу $\psi$ через формулу $\theta$, як у \refcase{l}\olref{zfnotfinitely}, можемо показати, що $\Th{T} \Proves \exists M \psi(M)$.
+
+	Як і в \refcase{l}\olref{zfnotfinitely}, можемо довести схему: якщо $\Th{T} \Proves \sigma$, то $\Th{T} \Proves \forall X(\psi(X) \lif \sigma^X)$. Далі завершуємо доведення достоту як у \refcase{l}\olref{zfnotfinitely}.
+
+	Однак щоб довести схему, треба докласти трохи більше зусиль, ніж у \refcase{l}\olref{zfnotfinitely}. Адже окремі випадки схеми виділення належать теорії $\Th{T}$, але не є членами кон’юнкції $\theta$. Утім, цю перешкоду можна обійти, довівши, що $\Th{T} \Proves \forall X(X\text{ є транзитивною множиною} \lif \sigma^X)$ для кожного окремого випадку $\sigma$ схеми виділення. Залишаємо це читачеві.
+\end{proof}
+\begin{prob}
+	Покажіть, що для кожного окремого випадку $\sigma$ схеми виділення маємо $\Z \Proves \forall X(X\text{ є транзитивною множиною} \lif \sigma^X)$. (Цю схему ми використали в \refcase{l}\olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}.)
+\end{prob}
+\begin{prob}
+	Покажіть, що для кожної формули $\phi \in \Z$ маємо $\ZF \Proves \phi^{V_{\omega+\omega}}$.
+\end{prob}
+\begin{prob}
+	Перевірте решту схематичних результатів, на які ми спиралися, доводячи \refcase{a}\olref[sth][replacement][finiteaxiomatizability]{zfnotfinitely} і \refcase{a}\olref[sth][replacement][finiteaxiomatizability]{finiteextensionofZ}.
+\end{prob}
+
+Як ми вже зауважували в \refcase{l}\olref[sth][replacement][absinf]{sec}, із цього випливає, що схема заміни строго сильніша за \refcase{a}\olref[ordinals][ordtype]{thmOrdinalRepresentation}. Або, трохи строгіше: якщо теорія $\Z$ + «кожен цілковий порядок ізоморфний єдиному ординалу» несуперечлива, то вона не доводить деякого окремого випадку схеми заміни.
+
+\end{document}

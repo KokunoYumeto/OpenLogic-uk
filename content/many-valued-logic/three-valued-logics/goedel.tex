@@ -1,0 +1,121 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: goedel
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mvl}{thr}{god}
+
+\olsection{Логіки Ґеделя}
+
+Курт Ґедель запровадив послідовність $n$-значних логік, кожна з
+яких містить усі формули, загальнозначущі в інтуїціоністській логіці,
+і сама міститься в класичній логіці. Ось перша цікава з них:
+
+\begin{defn}\ollabel{defn:goedel}
+\emph{$3$-значну логіку Ґеделя} (three-valued Gödel logic)~$\LogGod$
+означаємо за допомогою матриці:
+\begin{enumerate}
+  \item Стандартна пропозиційна мова $\Lang L_0$ зі зв’язками
+  $\lfalse$, $\lnot$, $\land$, $\lor$, $\lif$.
+  \item Множина значень істинності $V = \{\True, \Undef, \False\}$.
+  \item Єдине виділене значення~--- $\True$, тобто $V^+ = \{\True\}$.
+  \item Для $\lfalse$ маємо $\tf{\lfalse} = \False$. Функції істинності
+  для решти зв’язок задають такі таблиці:
+  \begin{center}
+\begin{tabular}{c|c} 
+      $\tf{\lnot}[\LogGod]$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\False$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+\begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogGod]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\True$ & $\False$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+Ви помітите, що таблиці істинності для $\land$ і~$\lor$ ті самі,
+що в логіці Лукасевича та в сильній логіці Кліні, а таблиці
+істинності для $\lnot$ і~$\lif$ у кожній логіці різні. У логіці
+Ґеделя $\tf{\lnot}(\Undef) = \False$. На відміну від логіки
+Лукасевича й логіки Кліні, тут $\tf{\lif}(\Undef, \False) = \False$;
+на відміну від логіки Кліні (але так само, як у логіці Лукасевича),
+тут $\tf{\lif}(\Undef,
+\Undef) = \True$.
+
+Як підказує згаданий вище зв’язок з інтуїціоністською логікою,
+$\LogGod[3]$ близька до неї. Усі інтуїціоністські істини є
+тавтологіями в~$\LogGod[3]$, і багато класичних тавтологій, які
+не є загальнозначущими в інтуїціоністській логіці, так само не є
+тавтологіями в~$\LogGod[3]$. Наприклад, такі формули не є тавтологіями:
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+Проте не кожна тавтологія логіки $\LogGod[3]$ є також
+загальнозначущою в інтуїціоністській логіці, наприклад
+$\lnot\lnot p \lor \lnot p$ або $(p
+\lif q) \lor (q \lif p)$.
+
+\begin{prob}
+  Наведіть таблиці істинності, щоб показати, що такі формули є
+  тавтологіями логіки~$\LogGod[3]$:
+\begin{align*}
+    & \lnot\lnot p \lor \lnot p\\
+    & (p \lif q) \lor (q \lif p) \\
+    & \lnot(p \land q) \lif (\lnot p \lor \lnot q) \\
+    & (p \lif q) \lor (q \lif r) \lor (r \lif s)
+  \end{align*}
+\end{prob}
+
+\begin{prob}
+  Наведіть таблиці істинності, які покажуть, що такі формули не є
+  тавтологіями логіки~$\LogGod[3]$:
+\begin{align*}
+    & (p \lif q) \lif (\lnot p \lor q) \\
+    & \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+    & ((p \lif q) \lif p) \lif p \\
+    & \lnot(p \lif q) \lif (p \land \lnot q)
+  \end{align*}
+\end{prob}
+
+\begin{prob}
+  Які з наведених відношень справджуються в логіці Ґеделя?
+  Для кожного наведіть таблицю істинності.
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

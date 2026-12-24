@@ -1,0 +1,75 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: simple-S5
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{tab}{s5}
+
+\olsection{Прості аналітичні таблиці для \Log{S5}}
+
+Логіка \Log{S5} коректна й повна щодо класу універсальних моделей, тобто моделей, у яких кожен світ досяжний із кожного світу. В універсальних моделях відношення досяжності не має значення: речення «є світ~$w$, у якому $\mSat{M}{!A}[w]$» істинне тоді й лише тоді, коли є такий світ $w$, досяжний зі світу~$u$. Тож у логіці \Log{S5} модель можна означити просто як множину світів та оцінку~$V$. Це підказує, що й правила таблиць можна спростити. У загальному випадку за префікси беремо послідовності додатних цілих чисел, щоб знати, з якого світу, позначеного префіксом, досяжний світ, позначений іншим префіксом: $\sigma.n$ позначає світ, досяжний зі світу, позначеного префіксом~$\sigma$. Але в логіці \Log{S5} будь-який світ досяжний із будь-якого світу, тож стежити за цим не треба. Натомість можемо брати за префікси додатні цілі числа. Спрощені правила наведено в \refcase{l}\olref{tab:rules-S5}.
+
+\begin{table}
+  \begin{center}
+    \def\arraystretch{3}\def\fCenter{}
+\begin{tabular}{|c|c|}
+    \hline
+    \iftag{prvBox}{
+      \AxiomC{\sFmla{\True}{\Box !A}[n]}
+      \RightLabel{\TRule{\True}{\Box}}
+      \UnaryInfC{\sFmla{\True}{!A}[m]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Box !A}[n]}
+      \RightLabel{\TRule{\False}{\Box}}
+      \UnaryInfC{\sFmla{\False}{!A}[m]}
+      \DisplayProof\\
+      $m$ використаний & $m$ новий
+      \\[1ex]
+      \hline}{}
+    \iftag{prvDiamond}{
+      \AxiomC{\sFmla{\True}{\Diamond !A}[n]}
+      \RightLabel{\TRule{\True}{\Diamond}}
+      \UnaryInfC{\sFmla{\True}{!A}[m]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Diamond !A}[n]}
+      \RightLabel{\TRule{\False}{\Diamond}}
+      \UnaryInfC{\sFmla{\False}{!A}[m]}
+      \DisplayProof\\
+      $m$ новий & $m$ використаний
+      \\[1ex]
+      \hline}{}
+    \end{tabular}
+  \end{center}
+  \caption{Спрощені правила для \Log{S5}.}
+  \ollabel{tab:rules-S5}
+\end{table}
+
+\begin{ex}
+  Наведімо спрощену замкнену таблицю, яка показує, що $\Log{S5} \Proves
+  \Ax{5}$, тобто $\Diamond!A \lif \Box\Diamond!A$.
+\begin{oltableau}
+    [\pFmla{\False}{\Diamond\formula{A} \lif \Box\Diamond \formula{A}}{1},
+      just = \TAss
+      [\pFmla{\True}{\Diamond \formula{A}}{1}, just = {\TRule{\False}{\lif}[1]}
+        [\pFmla{\False}{\Box\Diamond \formula{A}}{1},
+          just = {\TRule{\False}{\lif}[1]}
+          [\pFmla{\False}{\Diamond \formula{A}}{2},
+            just = {\TRule{\False}{\Box}[3]}
+            [\pFmla{\True}{\formula{A}}{3},
+              just = {\TRule{\True}{\Diamond}[2]}
+                [\pFmla{\False}{\formula{A}}{3},
+                  just = {\TRule{\False}{\Diamond}[4]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+\end{ex}
+
+\end{document}

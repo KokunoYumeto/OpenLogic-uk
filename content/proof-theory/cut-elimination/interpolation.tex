@@ -1,0 +1,622 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: interpolation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{cut}{itp}
+
+\olsection{Лема Маехари й теорема Крейга про інтерполяцію}
+
+Теорема про інтерполяцію, яку довів Вільям Крейг, стверджує: якщо
+$!A
+\Entails !B$, то існує речення~$!C$~--- \emph{інтерполянт}
+(interpolant), для якого $!A \Entails !C$ і $!C \Entails !B$.
+Важливо, що інтерполянт~$!C$ можна вибрати так, щоб кожен символ
+константи й кожен предикатний символ, які входять у речення~$!C$,
+входили і в речення~$!A$, і в речення~$!B$. (Припускаємо, що
+функціональних символів немає.) Без цього обмеження інтерполянтами
+тривіально могли б слугувати самі речення $!A$ та $!B$.
+
+Теорема про інтерполяцію справджується для класичної логіки першого
+порядку, і її називали «останньою важливою властивістю логіки першого
+порядку», яку відкрили. Ця теорема має важливі застосування в теорії
+моделей та в автоматизованому міркуванні. Поштовх до неї дала
+філософія науки, де теорема й знайшла своє перше застосування: за її
+допомогою можна досліджувати, у яких первісних поняттях можна
+аксіоматизувати теорію, а в яких~--- ні. З неї випливає й теорема
+Бета про означуваність, яка стверджує: якщо теорія може неявно
+означити поняття, то може означити його і явно.
+
+Як і чимало результатів математичної логіки, теорему про
+інтерполяцію можна довести і методами теорії моделей, і методами
+теорії доведення. Перевага методів теорії доведення в тому, що вони
+не лише показують, що інтерполянт існує, а й дають алгоритм, який
+обчислює інтерполянт за виведенням, яке засвідчує, що $!A \Entails !B$,
+наприклад за виведенням у системі~\Log{G3c} секвенції $!A \Sequent !B$.
+
+Нехай $\Lang L(!A)$~--- множина символів констант і предикатних
+символів, що входять у формулу~$!A$, а
+$\Lang L(\Gamma) = \bigcup \Setabs{\Lang L(!A)}{!A \in
+\Gamma}$. У цьому параграфі всюди припускаємо, що маємо справу з
+формулами без функціональних символів.
+
+\begin{thm}[Теорема Крейга про інтерполяцію]\ollabel{thm:interpolation}
+Нехай мовою формули~$!A$ є $\Lang L(!A)$, а мовою формули $!B$~---
+$\Lang L(!B)$. Якщо $\Log{G3c} \Proves !A \Sequent !B$, то існує
+формула~$!C$ у мові~$\Lang L(!C) \subseteq \Lang
+L(!A) \cap \Lang L(!B)$, для якої $\Log{G3c} \Proves !A \Sequent !C$
+і $\Log{G3c} \Proves !C \Sequent !B$.
+\end{thm}
+
+Доведемо узагальнення теореми про інтерполяцію, щоб скористатися
+будовою виведень у системі~\Log{G3c}. Для цього уявімо, що антецедент
+і сукцедент кожної секвенції розбито на дві частини. Пишемо
+$\maeh{\Gamma_1}{\Gamma_2} \Sequent
+\maeh{\Delta_1}{\Delta_2}$, щоб позначити, що $\Gamma_1$ і $\Delta_1$
+належать до першої частини, а $\Gamma_2$ і $\Delta_2$~--- до другої.
+Тоді теорема про інтерполяцію безпосередньо випливає з такої леми.
+
+\begin{lem}[Лема Маехари]\ollabel{lem:maehara}
+Якщо $\Log{G3c}
+\Proves \maeh{\Gamma_1}{\Gamma_2} \Sequent \maeh{\Delta_1}{\Delta_2}$,
+то існує формула~$!C$ у мові~$\Lang L(!C)
+\subseteq \Lang L(\Gamma_1,
+\Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)$, для якої $\Log{G3c}
+\Proves \Gamma_1 \Sequent \Delta_1, !C$ і $\Log{G3c} \Proves !C,
+\Gamma_2 \Sequent \Delta_2$.
+\end{lem}
+
+\begin{proof}
+  Припустімо, що $\pi \Proves \maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$. Доведемо твердження індукцією за
+  $n=\pheight{\pi}$.
+
+  Якщо $n=0$, то секвенція $\maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$ є аксіомою, і деяка атомарна
+  формула~$!A$ входить і до $\Gamma_1, \Gamma_2$, і до $\Delta_1,
+  \Delta_2$. Маємо чотири випадки, залежно від того, до якої частини,
+  першої чи другої, належить формула $!A$ ліворуч і до якої, першої
+  чи другої, праворуч.
+  \begin{enumerate}
+    \item $!A \in \Gamma_1$ і $!A \in \Delta_1$. Потрібна
+    формула~$!C$, для якої вивідні обидві секвенції:
+    $\Gamma_1 \Sequent \Delta_1, !C$ та $!C, \Gamma_2
+    \Sequent \Delta_2$. Перша секвенція і так є аксіомою, хоч би яку
+    формулу~$!C$ ми вибрали, бо формула $!A$ входить до неї і
+    ліворуч, і праворуч. Єдиний спосіб забезпечити вивідність
+    секвенції $!C, \Gamma_2
+    \Sequent \Delta_2$~--- покласти $!C \ident \lfalse$.
+    \item $!A \in \Gamma_1$ і $!A \in \Delta_2$. Тоді секвенції
+    $\Gamma_1
+    \Sequent \Delta_1, !A$ та $!A, \Gamma_2 \Sequent \Delta_2$~---
+    обидві аксіоми, тож можна взяти $!C \ident !A$.
+    \item $!A \in \Gamma_2$ і $!A \in \Delta_1$. Тоді секвенції
+    $!A, \Gamma_1
+    \Sequent \Delta_1$ і $\Gamma_2 \Sequent \Delta_2, !A$ були б
+    аксіомами, але в них формула~$!A$ стоїть не з того боку. Отже,
+    формула $!A$ не є інтерполянтом. Проте за допомогою правил
+    $\RightR{\lnot}$ і $\LeftR{\lnot}$ можна вивести секвенції
+    $\Gamma_1
+    \Sequent \Delta_1, \lnot!A$ та $\lnot !A, \Gamma_2 \Sequent
+    \Delta_2$.
+    \item $!A \in \Gamma_2$ і $!A \in \Delta_2$. Вправа.
+  \end{enumerate}
+  Випадки, коли секвенція $\maeh{\Gamma_1}{\Gamma_2} \Sequent
+  \maeh{\Delta_1}{\Delta_2}$ є аксіомою, бо $\lfalse \in
+  \Gamma_1$ або $\lfalse \in \Gamma_2$, залишаємо як вправи.
+
+  Якщо $n>0$, то виведення $\pi$ закінчується логічним кроком.
+  Тут треба розрізняти випадки залежно від того, яке правило
+  застосовано й до якої частини належить головна формула. У кожному
+  випадку можна скористатися індуктивним припущенням: лема
+  справджується для всіх виведень~$\pi_1$, у яких
+  $\pheight{\pi_1} < n$, хоч би як кінцеву секвенцію
+  виведення~$\pi_1$ розбили на дві частини. Розгляньмо кілька
+  окремих випадків.
+  \begin{enumerate}
+    \item Виведення $\pi$ закінчується кроком $\RightR{\lnot}$
+    із головною формулою~$\lnot
+    !A$. Маємо два випадки: залежно від того, до першої чи другої
+    частини належить формула $\lnot !A$, виведення $\pi$ закінчується так:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{!A, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lnot !A}{\Delta_2}$
+    \DisplayProof
+    \]
+    або так:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{!A, \Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, \lnot !A}$
+    \DisplayProof
+    \]
+    Зауважте: якщо головна формула~$\lnot !A$ належить до першої
+    частини, то й активну формулу~$!A$ в засновку ми віднесли до
+    першої частини. Тут ми можемо вибирати. Індуктивне припущення
+    можна було б застосувати й тоді, якби ми віднесли активну
+    формулу до іншої частини, але тоді ми не змогли б знайти
+    інтерполянта (вправа: спробуйте).
+
+    Спочатку розгляньмо перший випадок, коли формула $\lnot !A$
+    належить до першої частини. За індуктивним припущенням кінцева
+    секвенція виведення~$\pi_1$ має інтерполянт, тобто
+    формулу~$!C_1$, для якої обидві секвенції
+\begin{align*}
+    !A, \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{і} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2
+    \intertext{вивідні. Нам потрібна формула~$!C$, для якої вивідні обидві такі секвенції:}
+    \Gamma_1 & \Sequent \Delta_1, \lnot !A, !C &&\text{і} &
+    !C, \Gamma_2 & \Sequent \Delta_2
+    \end{align*}
+    Ясно, що можна просто взяти $!C \ident !C_1$: за індуктивним
+    припущенням секвенція праворуч уже вивідна, а секвенцію ліворуч
+    дістаємо із секвенції, яку дало індуктивне припущення,
+    застосувавши правило~$\RightR{\lnot}$. З індуктивного
+    припущення маємо також $\Lang L(!C_1) \subseteq \Lang L(!A, \Gamma_1,
+    \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)$. Оскільки
+    $\Lang L(\lnot
+    !A) = \Lang L(!A)$ і $\Lang L(!C) = \Lang L(!C_1)$, то маємо
+    $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1, \lnot !A) \cap \Lang
+    L(\Gamma_2, \Delta_2)$.
+
+    У другому випадку все трохи інакше, бо формула $\lnot !A$
+    належить до другої частини. Активну формулу в засновку теж
+    відносимо до другої частини й застосовуємо індуктивне припущення:
+\begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{і} &
+    !C_1, !A, \Gamma_2 & \Sequent \Delta_2
+    \intertext{Ці секвенції вивідні. Якщо знову застосуємо правило \RightR{\lnot} до другої секвенції, то дістанемо виведення секвенцій}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{і} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2, \lnot !A
+    \end{align*}
+    Це знову саме ті секвенції, які мають бути вивідними, якщо
+    формула $!C_1$ є інтерполянтом, тож знову беремо $!C \ident !C_1$.
+    Як і раніше, $\Lang
+    L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2,
+    \Delta_2, \lnot !A)$.
+    \item Виведення $\pi$ закінчується кроком $\RightR{\lif}$ із
+    головною формулою~$!A
+    \lif !B$. Знову маємо два випадки, залежно від того, до першої
+    чи другої частини належить формула $!A \lif
+    !B$. Виведення~$\pi$ закінчується так:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{!A, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !B}{\Delta_2}$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !A \lif !B}{\Delta_2}$
+    \DisplayProof
+    \]
+    або так:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{!A, \Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !B}$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !A \lif !B}$
+    \DisplayProof
+    \]
+    І тут ми віднесли активні формули в засновку до тієї самої
+    частини, до якої належить головна формула у висновку.
+    У першому випадку застосовуємо індуктивне припущення й дістаємо
+    виведення таких секвенцій:
+\begin{align*}
+    !A, \Gamma_1 & \Sequent \Delta_1, !B, !C_1 &&\text{і} & !C_1, \Gamma_2 & \Sequent \Delta_2
+    \intertext{Секвенція ліворуч підходить як засновок правила \RightR{\lif}. Тож маємо такі вивідні секвенції:}
+    \Gamma_1 & \Sequent \Delta_1, !A \lif !B, !C_1 &&\text{і} & !C_1, \Gamma_2 & \Sequent \Delta_2
+    \end{align*}
+    Отже, формула $!C_1$ є також інтерполянтом для кінцевої секвенції
+    виведення~$\pi$, і ми знову можемо взяти $!C \ident !C_1$.
+
+    Другий випадок розглядаємо так само.
+    \item Виведення $\pi$ закінчується кроком $\LeftR{\lif}$ із
+    головною формулою~$!A
+    \lif !B$. Якщо формула $!A \lif !B$ належить до першої частини,
+    то виведення~$\pi$ закінчується так:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, !A}{\Delta_2}$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\maeh{!B, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \BinaryInf$\maeh{!A \lif !B, \Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2}$
+    \DisplayProof
+    \]
+    Тепер за індуктивним припущенням маємо чотири вивідні секвенції:
+    дві для інтерполянта $!C_1$ лівого засновку та дві для
+    інтерполянта $!C_2$ другого засновку:
+\begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !A, !C_1 &&\text{(1)} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2 && \text{(2)}\\
+    !B, \Gamma_1 & \Sequent \Delta_1, !C_2 &&\text{(3)} &
+    !C_2, \Gamma_2 & \Sequent \Delta_2 && \text{(4)}
+    \end{align*}
+    Секвенції (1) і (3) можуть бути засновками правила~\LeftR{\lif},
+    якщо застосуємо послаблення й додамо формулу $!C_2$ праворуч у
+    секвенцію~(1), а формулу $!C_1$~--- праворуч у секвенцію~(3):
+\[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !A, !C_1, !C_2$
+    \AxiomC{}
+    \Deduce$!B, \Gamma_1 \fCenter \Delta_1, !C_1, !C_2$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma_1 \fCenter \Delta_1, !C_1, !C_2$
+    \DisplayProof
+    \]
+    Застосувавши правило $\RightR{\lor}$, дістаємо секвенцію
+\[
+    !A \lif !B, \Gamma_1 \fCenter \Delta_1, !C_1 \lor !C_2
+    \]
+    Це підказує, що формула $!C_1 \lor !C_2$ може бути нашим
+    інтерполянтом у цьому випадку. І справді, другу потрібну
+    секвенцію можна вивести з решти секвенцій, (2) та~(4):
+\[
+    \AxiomC{}
+    \Deduce$!C_1, \Gamma_2 \fCenter \Delta_2$
+    \AxiomC{}
+    \Deduce$!C_2, \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lor}}
+    \BinaryInf$!C_1 \lor !C_2, \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    Залишилося перевірити, чи формула $!C_1 \lor !C_2$ належить до
+    потрібної мови. За індуктивним припущенням маємо
+\begin{align*}
+    \Lang L(!C_1) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A) \cap \Lang L(\Gamma_2, \Delta_2) &\text{і}\\
+    \Lang L(!C_2) & \subseteq
+    \Lang L(!B, \Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2)
+    \intertext{Оскільки}
+    \Lang L(!A) & \subseteq \Lang L(!A \lif !B) &\text{і}\\
+    \Lang L(!B) & \subseteq \Lang L(!A \lif !B)
+    \intertext{то маємо обидва включення}
+    \Lang L(!C_1) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2) &\text{і}\\
+    \Lang L(!C_2) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2)
+    \intertext{а отже, $\Lang L (!C_1 \lor !C_2) = {}$}
+    \Lang L(!C_1) \cup \Lang L(!C_2) & \subseteq
+    \Lang L(\Gamma_1, \Delta_1, !A \lif !B) \cap \Lang L(\Gamma_2, \Delta_2),
+    \end{align*}
+    як і треба.
+
+    Випадок, коли формула $!A \lif !B$ належить до другої частини,
+    відрізняється, але розглядаємо його подібно. За індуктивним
+    припущенням знову маємо чотири вивідні секвенції:
+\begin{align*}
+    \Gamma_1 & \Sequent \Delta_1, !C_1 &&\text{(1)} &
+    !C_1, \Gamma_2 & \Sequent \Delta_2, !A && \text{(2)}\\
+    \Gamma_1 & \Sequent \Delta_1, !C_2 &&\text{(3)} &
+    !C_2, !B, \Gamma_2 & \Sequent \Delta_2 && \text{(4)}
+    \end{align*}
+    Тепер засновками правила~\LeftR{\lif} є секвенції (2) і (4)~---
+    з кількома формулами, доданими послабленням:
+\[
+    \AxiomC{}
+    \Deduce$!C_1, !C_2, \Gamma_2 \fCenter \Delta_2, !A$
+    \AxiomC{}
+    \Deduce$!B, !C_1, !C_2, \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, !C_1, !C_2, \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    Знову хочемо дістати звідси секвенцію з однією формулою,
+    побудованою з формул $!C_1$ та $!C_2$, але цього разу ця формула
+    потрібна в антецеденті (бо тепер ідеться про другу частину).
+    Тут допомагає правило $\LeftR{\land}$: за інтерполянт варто
+    взяти $!C \ident
+    (!C_1 \land !C_2)$. На щастя, з решти секвенцій, (1) і (3),
+    можна вивести відповідну секвенцію для іншої частини:
+\[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !C_1$
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter \Delta_1, !C_2$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma_1 \fCenter \Delta_1, !C_1 \land !C_2$
+    \DisplayProof
+    \]
+    Як і раніше, маємо $\Lang L(!C_1 \land !C_2) \subseteq \Lang
+    L(\Gamma_1, \Delta_1) \cap \Lang L(\Gamma_2, \Delta_2, !A \lif
+    !B)$.
+
+    \item Виведення $\pi$ закінчується кроком $\RightR{\lforall}$
+    із головною формулою~$\lforall[x][!A(x)]$:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+    \maeh{\Delta_1, !A(c)}{\Delta_2}$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lforall[x][!A(x)]}{\Delta_2}$
+    \DisplayProof
+    \]
+    або
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, !A(c)}$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1}{\Delta_2, \lforall[x][!A(x)]}$
+    \DisplayProof
+    \]
+    У першому випадку за індуктивним припущенням маємо виведення
+    секвенцій $\Gamma_1 \Sequent \Delta_1, !A(c), !C_1$ та
+    $!C_1, \Gamma_2
+    \Sequent \Delta_2$. До першої секвенції можна застосувати
+    правило $\RightR{\lforall}$ й дістати секвенцію
+    $\Gamma_1 \Sequent \Delta_1, \lforall[x][!A(x)], !C_1$.
+    (Умова на власну змінну виконується, бо вона вже виконувалася
+    на кроці \RightR{\lforall} наприкінці виведення~$\pi$.) Отже,
+    формула $!C_1$ буде інтерполянтом, якщо виконується умова
+    $\Lang
+    L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1, \lforall[x][!A(x)])
+    \cap \Lang L(\Gamma_2, \Delta_2)$. За індуктивним припущенням
+    маємо $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1,
+    \Delta_1, !A(c)) \cap \Lang L(\Gamma_2, \Delta_2)$. Тож треба
+    зважити на~$c$~--- чи може символ $c$ входити у формулу~$!C_1$?
+    Не може. Якщо символ $c$ входить у формулу $!C_1$, то мало б
+    справджуватися і $c \in \Lang L(\Gamma_1, \Delta_1,
+    !A(c))$ (що справді так), і $c \in \Lang L(\Gamma_2,
+    \Delta_2)$. Але тоді символ $c$ входив би у висновок кроку
+    $\RightR{\lforall}$ у виведенні~$\pi$, а це порушило б умову
+    на власну змінну.
+
+    Другий випадок подібний.
+
+    \item Виведення $\pi$ закінчується кроком $\RightR{\lexists}$
+    із головною формулою~$\lexists[x][!A(x)]$. Знову маємо два
+    випадки. Розглянемо той, у якому формула $\lexists[x][!A(x)]$
+    належить до першої частини, а другий залишимо як вправу.
+
+    У першому випадку виведення $\pi$ закінчується так:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lexists[x][!A(x)], !A(t)}{\Delta_2}$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\maeh{\Gamma_1}{\Gamma_2} \fCenter
+      \maeh{\Delta_1, \lexists[x][!A(x)]}{\Delta_2}$
+    \DisplayProof
+    \]
+    За індуктивним припущенням маємо виведення секвенцій
+    $\Gamma_1 \Sequent
+    \Delta_1, \lexists[x][!A(x)], !A(t), !C_1$ та $!C_1, \Gamma_2
+    \Sequent \Delta_2$. До першої секвенції можна застосувати
+    правило $\RightR{\lexists}$ й дістати секвенцію
+    $\Gamma_1 \Sequent \Delta_1, \lexists[x][!A(x)], !C_1$.
+    Отже, формула $!C_1$ знову буде інтерполянтом, якщо виконується
+    умова $\Lang L(!C_1) \subseteq \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$. Тут за
+    індуктивним припущенням маємо $\Lang L(!C_1)
+    \subseteq \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)], !A(t))
+    \cap \Lang L(\Gamma_2, \Delta_2)$. Нагадаємо, що за припущенням
+    функціональних символів немає. Отже, терм~$t$ може бути лише
+    символом константи, тобто $t \ident b$. Якщо $b \notin \Lang L(!C_1)$
+    або $b \in \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)]) \cap
+    \Lang L(\Gamma_2, \Delta_2)$, то турбуватися нема про що: за
+    інтерполянт можна взяти формулу $!C_1$. Але що, якщо $b \in \Lang
+    L(!C_1)$, а $b \notin \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)]) \cap \Lang L(\Gamma_2, \Delta_2)$?
+    Насамперед, замінивши всі входження символу~$b$ у формулу~$!C_1$
+    змінною~$y$, можемо записати $!C_1 \ident \Subst{!C_1'}{b}{y}$,
+    де формула $!C_1'$ не містить символу~$b$. Крім того, маємо
+    $b \notin
+    \Lang L(\Gamma_1, \Delta_1, \lexists[x][!A(x)])$ або $b \notin
+    \Lang L(\Gamma_2, \Delta_2)$. Можна взяти $!C \ident
+    \lforall[y][!C_1'(y)]$ або $!C \ident \lexists[y][!C_1'(y)]$,
+    відповідно. У першому випадку маємо:
+\[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], !A(b), !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter \Delta_1, \lexists[x][!A(x)], !C_1'(b)$
+    \RightLabel{\RightR{\lforall}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lforall[y][!C_1'(y)]$
+    \DisplayProof
+    \]
+    і
+\[
+    \AxiomC{}
+    \Deduce$!C_1'(b), \lforall[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    Виведення верхніх секвенцій дає індуктивне припущення (у
+    другому виведенні за допустимістю послаблення додаємо формулу
+    $\lforall[y][!C_1'(y)]$ в антецедент). Умова на власну змінну
+    для правила \RightR{\lforall} у першому виведенні виконується,
+    бо $b \notin \Lang L(\Gamma_1, \Delta_1,
+    \lexists[x][!A(x)])$, а формулу $!C_1'$ означено так, щоб вона
+    не містила символу~$b$.
+
+    У другому випадку маємо (за індуктивним припущенням і
+    допустимістю послаблення з формулою~$\lexists[y][!C_1'(y)]$):
+\[
+    \AxiomC{}
+    \Deduce$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], !A(b), \lexists[y][!C_1'(y)], !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lexists[y][!C_1'(y)], !C_1'(b)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$\Gamma_1 \fCenter
+      \Delta_1, \lexists[x][!A(x)], \lexists[y][!C_1'(y)]$
+    \DisplayProof
+    \]
+    і
+\[
+    \AxiomC{}
+    \Deduce$!C_1'(b), \Gamma_2 \fCenter \Delta_2$
+    \RightLabel{\LeftR{\lexists}}
+    \UnaryInf$\lexists[y][!C_1'(y)], \Gamma_2 \fCenter \Delta_2$
+    \DisplayProof
+    \]
+    Умова на власну змінну для правила \LeftR{\lexists} у другому
+    виведенні виконується, бо $b \notin \Lang L(\Gamma_2,
+    \Delta_2)$, а формулу $!C_1'$ означено так, щоб вона не містила
+    символу~$b$.
+  \end{enumerate}
+  Решта випадків подібні; залишаємо їх як вправи.
+\end{proof}
+
+\begin{prob}
+Припустімо, що маємо логічну зв’язку $\lnand$ з такими правилами:
+\[
+\Axiom$\Gamma \fCenter \Delta, !A$
+\Axiom$\Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\lnand}}
+\BinaryInf$!A \lnand !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\quad
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\lnand}}
+\UnaryInf$\Gamma \fCenter \Delta, !A \lnand !B$
+\DisplayProof
+\]
+Покажіть, що лема Маехари й далі справджується: розгляньте ті
+випадки доведення \refcase{g}\olref{lem:maehara}, у яких виведення
+$\pi$ закінчується застосуванням одного з цих правил.
+\end{prob}
+
+Довівши лему Маехари, можемо за нею довести теорему Крейга про
+інтерполяцію.
+
+\begin{proof}[Доведення \refcase{g}\olref{thm:interpolation}]
+  Припустімо, що секвенція $!A \Sequent !B$ вивідна. Застосуймо
+  \refcase{a}\olref{lem:maehara} до секвенції
+  $\maeh{!A}{\ } \Sequent \maeh{\ }{!B}$ і дістанемо
+  інтерполянт~$!C$. Маємо $\Proves !A \Sequent !C$ і $\Proves !C
+  \Sequent !B$.
+\end{proof}
+
+Припустімо, що $\Gamma$~--- теорія (множина речень) у мові~$\Lang L$,
+що містить $n$-місний {предикат}~$R$. Кажемо, що теорія $\Gamma$
+\emph{неявно означує} (implicitly define) предикат~$R$ тоді й лише
+тоді, коли
+\begin{align*}
+\Gamma, \Gamma'
+& \Entails \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff
+R'(x_1, \dots, x_n))]],
+\intertext{де $\Gamma'$~--- це $\Gamma$, у якій усі входження предиката~$R$ замінено на~$R' \notin \Lang L$. Теорія $\Gamma$ \emph{явно означує} (explicitly define) предикат~$R$ тоді й лише тоді, коли існує формула~$!A(x_1, \dots, x_n)$, яка не містить предиката~$R$ і для якої}
+\Gamma &\Entails
+\lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1,
+\dots, x_n))]].
+\end{align*}
+Ясно, що якщо теорія $\Gamma$ явно означує предикат $R$, то вона й
+неявно означує предикат~$R$. Обернене твердження не очевидне, проте
+справджується:
+
+\begin{lem}[Теорема Бета про означуваність]
+  Якщо теорія $\Gamma$ неявно означує предикат~$R$, то вона означує
+  його і явно.
+\end{lem}
+
+\begin{proof}
+  Припустімо, що теорія $\Gamma$ неявно означує предикат~$R$.
+  Нехай $R'$ і $\Gamma'$ такі, як вище, а $\Lang L' = \Lang L(\Gamma') = \Lang L \setminus \{R\}
+  \cup \{R'\}$. За умовою маємо
+\begin{align*}
+    \Gamma, \Gamma' & 
+    \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) 
+    \liff R'(x_1, \dots, x_n))]]
+  \intertext{Нехай $c_1$, \dots,~$c_n$~--- символи констант, які не входять до теорії~$\Gamma$. За лемою про оборотність маємо}
+    \Gamma, \Gamma', R(c_1,\dots,c_n) & \Sequent  R'(c_1, \dots, c_n)
+  \intertext{Застосуймо лему Маехари до секвенції}
+    \maeh{\Gamma, R(c_1,\dots,c_n)}{\Gamma'} & \Sequent
+      \maeh{\ }{R'(c_1, \dots, c_n)}
+  \intertext{і знайдемо формулу~$!A \ident !A(x_1, \dots, x_n)$, для якої обидві секвенції}
+    \Gamma, R(c_1,\dots,c_n) & \Sequent !A(c_1, \dots, c_n) \\
+    !A(c_1, \dots, c_n), \Gamma' & \Sequent R'(c_1, \dots, c_n)
+  \intertext{мають виведення. Оскільки $\Lang L(!A) = \Lang L_1 \cap \Lang L_2 = \Lang L(\Gamma) \setminus \{R\}$, то формула $!A$ не містить предиката~$R$. У виведенні другої секвенції замінімо кожне входження предиката~$R'$ на предикат~$R$ й дістанемо виведення секвенції}
+    !A(c_1, \dots, c_n), \Gamma & \Sequent R(c_1, \dots, c_n)
+  \end{align*}
+  Застосуймо правила \RightR{\lif} та \RightR{\lforall} й дістанемо
+  виведення секвенції
+\[
+    \Gamma \Sequent \lforall[x_1][\dots\lforall[x_n][(R(x_1,\dots,x_n) \liff !A(x_1, \dots, x_n))]].
+  \]
+  Звідси видно, що формула $!A(x_1, \dots, x_n)$ явно означує предикат
+  $R$ у теорії~$\Gamma$.
+\end{proof}
+
+Третій результат, рівносильний теоремі про інтерполяцію (його теж можна
+довести за допомогою леми Маехари),~--- така теорема: якщо дві
+несуперечливі теорії~$\Gamma_1$, $\Gamma_2$ містять повну теорію
+$\Gamma$ у мові~$\Lang L(\Gamma) \subseteq \Lang L(\Gamma_1)
+\cap \Lang L(\Gamma_2)$, то теорія $\Gamma_1 \cup \Gamma_2$
+несуперечлива.
+
+Нагадаємо, що теорія повна, якщо для кожного речення~$!A$ її мови
+маємо $\Gamma \Proves !A$ або $\Gamma \Proves \lnot !A$. Оскільки
+теорії $\Gamma_1$ і~$\Gamma_2$ є несуперечливими розширеннями
+теорії~$\Gamma$, то й теорія $\Gamma$ мусить бути несуперечливою.
+Звідси випливає, що якщо $!A$~--- речення в мові
+$\Lang L(\Gamma_1) \cap \Lang
+L(\Gamma_2)$, то не може бути, щоб водночас $\Gamma_1 \Entails !A$ і
+$\Gamma_2
+\Entails \lnot !A$. Щоб це побачити, припустімо, що таке речення~$!A$
+існує. Якщо $\Gamma_1 \Entails !A$, то $\Gamma \Entails !A$. Інакше
+за повнотою теорії~$\Gamma$ маємо $\Gamma \Entails \lnot !A$, а
+оскільки $\Gamma \subseteq \Gamma_1$, то й $\Gamma_1 \Entails \lnot !A$,
+тож теорія $\Gamma_1$ була б суперечливою. Отже, $\Gamma \Entails !A$,
+а оскільки $\Gamma
+\subseteq \Gamma_2$, то $\Gamma_2 \Entails !A$. Тому $\Gamma \Entails/
+\lnot !A$, бо інакше теорія $\Gamma_2$ була б суперечливою.
+
+Для доведення досить, що у спільній мові~$\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$
+не існує речення~$!A$, для якого $\Gamma_1
+\Entails !A$ і $\Gamma_2 \Entails \lnot !A$. Тут дамо доведення
+методами теорії доведення, скориставшись лемою Маехари.
+
+\begin{thm}[Теорема Робінсона про спільну несуперечливість]
+Припустімо, що $\Gamma_1$, $\Gamma_2$~--- несуперечливі теорії й що
+для жодного речення~$!A$ в мові $\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$
+не справджуються водночас $\Gamma_1 \Entails !A$ і
+$\Gamma_2 \Entails \lnot !A$. Тоді теорія $\Gamma_1 \cup \Gamma_2$
+несуперечлива.
+\end{thm}
+
+\begin{proof}
+  Припустімо супротивне: теорія $\Gamma_1 \cup \Gamma_2$ суперечлива.
+  Тоді секвенція $\Gamma_1, \Gamma_2 \Sequent \ $ має виведення.
+  Застосуймо лему Маехари до секвенції $\maeh{\Gamma_1}{\Gamma_2}
+  \Sequent \maeh{\ }{\ }$ і дістанемо речення~$!A$ в
+  мові~$\Lang L(\Gamma_1) \cap \Lang L(\Gamma_2)$, для якого
+  $\Proves \Gamma_1 \Sequent !A$ і $\Proves !A, \Gamma_2 \Sequent
+  \quad$. З другого твердження дістаємо $\Proves \Gamma_2 \Sequent \lnot !A$.
+  Але за припущенням такого речення не існує.
+\end{proof}
+
+Вище ми мовчки припускали, що теорії $\Gamma$, $\Gamma_1$ і
+$\Gamma_2$ скінченні. За компактністю ці результати справджуються
+й для нескінченних теорій.
+
+\end{document}

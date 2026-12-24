@@ -1,0 +1,105 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: translations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{seq}{tr}
+
+\olsection{Переклад між \Log{G1c} і \Log{G3c}}
+
+Ми вже казали, що і \Log{G1c}, і \Log{G3c} коректні й повні для
+класичної логіки, тобто кожне з цих числень виводить усі й лише
+ті секвенції, що істинні в кожній структурі. Зокрема, вони
+виводять ті самі секвенції. Тепер можемо довести цей факт, не
+вдаючись до теорем про коректність і повноту, а суто засобами
+теорії доведення. Таке доведення дає \emph{перетворення} виведень
+у \Log{G1c} на виведення в \Log{G3c}, і навпаки.
+
+\begin{prop}
+Якщо $\Log{G1c} \Proves S$, то $\Log{G3c} \Proves S$.
+\end{prop}
+
+\begin{proof}
+  Покажемо, що якщо $\pi$~--- виведення в \Log{G1c}, то існує
+  виведення~$\pi'$ секвенції~$S$ у \Log{G3c}. Доведемо це
+  індукцією за $n
+  = \pheight{\pi}$.
+
+  Якщо $n = 0$, то $\pi$~--- аксіома. Аксіома $\lfalse \Sequent
+  \quad$ є аксіомою і в~\Log{G3c} (візьмімо порожній контекст
+  $\Gamma,
+  \Delta$). У \Log{G3c} дозволено аксіоми $!A \Sequent !A$ з
+  довільною, не лише атомарною формулою~$!A$. Але в
+  \refcase{l}\olref[ex]{prop:G3c-axioms} ми довели, що всі такі
+  секвенції вивідні в~\Log{G3c}.
+
+  Якщо $n>0$, то виведення $\pi$ закінчується кроком за
+  правилом~$R$. За індуктивним припущенням існують виведення
+  засновків цього правила в~\Log{G3c}, тобто безпосередні
+  підвиведення можна перекласти в~\Log{G3c}. Якщо правило~$R$
+  є і в \Log{G3c}, то застосуємо його до перекладених виведень
+  засновків. Для тих правил, яких у~\Log{G3c} немає, ми вже
+  показали, що вони принаймні допустимі. Тож якщо правило~$R$~---
+  це $\LeftR{\land}$ або $\RightR{\lor}$, то застосуймо
+  \refcase{a}\olref[adm]{prop:lor-G3-adm}. Якщо це правило
+  послаблення, то застосуймо
+  \refcase{a}\olref[adm]{prop:weak-G3c-adm}. Якщо це правило
+  скорочення, то застосуймо
+  \refcase{a}\olref[inv]{prop:G3c-cont-adm}.
+\end{proof}
+
+\begin{prop}
+Якщо $\Log{G3c} \Proves S$, то $\Log{G1c} \Proves S$.
+\end{prop}
+
+\begin{proof}
+  Знову доводимо індукцією за висотою виведення~$\pi$
+  секвенції $S$. Кожну аксіому \Log{G3c} можна вивести
+  в~\Log{G1c} з аксіоми, кілька разів застосувавши правила
+  \LeftR{\Weakening} і \RightR{\Weakening}:
+\[
+  \Axiom$!C \fCenter !C$
+  \RightLabel{\LeftR{\Weakening}}
+  \Deduce$!C, \Gamma \fCenter !C$
+  \RightLabel{\RightR{\Weakening}}
+  \Deduce$!C, \Gamma \fCenter \Delta, !C$
+  \DisplayProof
+\qquad
+  \Axiom$\lfalse \fCenter$
+  \RightLabel{\LeftR{\Weakening}}
+  \Deduce$\lfalse, \Gamma \fCenter$
+  \RightLabel{\RightR{\Weakening}}
+  \Deduce$\lfalse, \Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  Якщо виведення $\pi$ закінчується кроком за правилом~$R$,
+  то за індуктивним припущенням дістаємо виведення засновків
+  у \Log{G1c} й можемо застосувати до них те саме правило~$R$.
+  Винятки~--- правила \LeftR{\land} і \RightR{\lor}, які в
+  \Log{G1c} та~\Log{G3c} різні. Варіанти цих правил із \Log{G3c}
+  вивідні в \Log{G1c} так:
+\[
+  \Axiom$!A, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+\qquad
+  \Axiom$\Gamma \fCenter \Delta, !A, !B$
+  \RightLabel{\RightR{\lor}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B, !B$
+  \RightLabel{\RightR{\lor}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B, !A \lor !B$
+  \RightLabel{\RightR{\Contraction}}
+  \UnaryInf$\Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+  \]
+\end{proof}
+
+\end{document}

@@ -1,0 +1,365 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: ce-largest
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{cut}{inv}
+
+\olsection{Усунення перерізів найбільшого рангу}
+
+Доведення \refcase{g}\olref[seq][inv]{lem:G3c-invert} показало: якщо \Log{G3c}
+виводить висновок логічного правила (крім
+\RightR{\lexists} і \LeftR{\lforall}), то виводить і кожен засновок
+цього правила, не збільшуючи висоти виведення. Можемо показати й більше:
+це справджується також для системи $\Log{G3c} +
+\CutCS$.
+
+Як і раніше, за \emph{ранг перерізу} (cut rank) у кроці \CutCS{} беремо
+глибину його формули перерізу.
+
+\begin{lem}\ollabel{lem:inv-G3c-cut}
+Якщо в системі $\Log{G3c} + \CutCS$ є виведення~$\pi$ висновку логічного
+правила~$R$, відмінного від \RightR{\lexists} і \LeftR{\lforall}, то в цій
+системі можна вивести й кожен засновок: маємо виведення~$\pi'$ (або
+виведення~$\pi'$ і $\pi''$, залежно від того, один засновок має правило чи
+два). До того ж
+(a)~$\pheight{\pi'}\le\pheight{\pi}$ (і
+$\pheight{\pi''}\le\pheight{\pi}$) та (b)~кількість кроків \CutCS{},
+як і їхні ранги, у виведенні~$\pi'$ (і у виведенні $\pi''$) та сама,
+що й у виведенні~$\pi$.
+\end{lem}
+
+\begin{proof}
+Досить придивитися до доведень
+\refcase{g}\zcref{pt:seq:inv:lem:G3c-invert,pt:seq:inv:lem:invert-quant}.
+Там ми доводили індукцією за~$\pheight{\pi}$. У базі індукції ми
+замінювали одну аксіому іншою. Тож умови (a) і~(b) виконуються
+тривіально. Якщо останнім правилом виведення~$\pi$ було правило~$R$, то
+його безпосередні підвиведення~--- саме ті виведення~$\pi_i$, які нам
+потрібні, й обидві умови, (a) та~(b), виконуються. В усіх інших випадках
+ми застосовували індуктивне припущення до безпосередніх підвиведень
+виведення~$\pi$, тобто до тих, що закінчуються засновком чи засновками
+останнього кроку~$R$, а потім застосовували до результатів те саме
+правило $R$. Умови (a) і~(b) виконуються для безпосередніх підвиведень
+нового виведення, а отже, (a) і~(b) виконуються й для всього виведення.
+Залишилося перевірити випадок, коли останній крок~--- \CutCS. Знову
+зробимо це лише на одному прикладі: припустімо, що $\pi$~--- виведення
+висновку $!B \land !C, \Gamma \Sequent
+\Delta$ правила \LeftR{\land} й останній крок у ньому~--- \CutCS:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B \land !C, \Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, !B \land !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B \land !C, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+За індуктивним припущенням, яке застосовуємо до виведень $\pi_1$
+і~$\pi_2$ (вони теж виводять окремі випадки висновку правила
+$\LeftR{\land}$), дістаємо виведення $\pi_1'$ та~$\pi_2'$ секвенцій
+$!B, !C, \Gamma \fCenter
+\Delta, !A$ та $!A, !B, !C, \Gamma \fCenter \Delta$
+відповідно. Об’єднуємо ці виведення за правилом \CutCS{} й дістаємо
+виведення~$\pi'$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!A, !B, !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, !C, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Ясно, що умови (a) і~(b) виконуються.
+\end{proof}
+
+Зауважте, що з правилом \Cut{} замість \CutCS{} це не спрацювало б:
+висновок останнього виведення тоді містив би дві копії
+$!B, !C, \Gamma$ в антецеденті й дві копії $\Delta$ в сукцеденті.
+Довелося б послатися на допустимість скорочення, але в доведенні
+\refcase{g}\olref[seq][inv]{prop:G3c-cont-adm} використано лему про
+оборотність. Отже, наше міркування пішло б по колу.
+
+Можемо скористатися \refcase{i}\zcref{pt:cut:inv:lem:inv-G3c-cut} і
+дати інше доведення того, що перерізи можна усунути. У цьому доведенні
+ми усуваємо одне за одним не найвищі входження кроків \CutCS{}, а
+входження кроків \CutCS{} максимального рангу. Тобто починаємо з
+виведення~$\pi$ у системі $\Log{G3c} + \CutCS$ й усуваємо переріз у
+довільному місці цього виведення (можливо, замінюючи його перерізами
+меншого рангу)~--- і так далі, доки не залишиться жодного перерізу.
+Умова лише одна: над перерізом, який усуваємо, немає перерізів того
+самого чи вищого рангу.
+
+\begin{lem}\ollabel{lem:max-cut-red-G3c}
+Якщо виведення $\pi$ в системі $\Log{G3c}+\CutCS$ закінчується
+кроком~\CutCS{} рангу~$n$, а в решті виведення застосовано лише правила
+системи~$\Log{G3c}$ та кроки \CutCS{} рангу $<n$, то в
+системі~$\Log{G3c} + \CutCS$ є виведення~$\pi'$ тієї самої кінцевої
+секвенції, в якому кожен крок \CutCS{} має ранг~$<n$.
+\end{lem}
+
+\begin{proof}
+Виведення~$\pi$ закінчується так:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Розрізняємо випадки за виглядом формули~$!A$.
+
+Припустімо, що $!A$~--- атомарна формула. Зауважте: за умовою всі кроки
+\CutCS{} у виведеннях~$\pi_1$ і $\pi_2$ мають ранг $<
+\depth{!A} = 0$, тож у виведенні~$\pi_1$ чи~$\pi_2$ не може бути
+жодного кроку \CutCS. Індукцією за $\pheight{\pi_2}$ покажемо, що
+секвенція $\Gamma \Sequent \Delta$ має виведення без перерізів. Якщо
+$\pheight{\pi_2} = 0$, то секвенція $!A,
+\Gamma \Sequent \Delta$ є аксіомою. Якщо формула $!A$ не головна, то
+деяка атомарна формула $!C$ є елементом і мультимножини~$\Gamma$, і мультимножини
+$\Delta$, а сама секвенція $\Gamma
+\Sequent \Delta$ є аксіомою. Якщо формула $!A$ головна, то
+$\Delta = \Delta, !A$. У цьому випадку виведення $\pi_1$ закінчується
+секвенцією $\Gamma \Sequent
+\Delta', !A, !A$. Виведення без перерізів для секвенції $\Gamma \Sequent
+\Delta', !A$ дістаємо за \refcase{i}\olref[seq][inv]{prop:G3c-cont-adm}
+(допустимість скорочення). Якщо $\pheight{\pi_2} > 0$, то виведення
+закінчується застосуванням правила~$R$. Візьмімо один із засновків
+цього правила: він має вигляд $!A, \Gamma',
+\Pi \Sequent \Delta', \Lambda$, де $\Pi$ і $\Lambda$~--- активні
+формули правила~$R$. За \refcase{i}\olref[seq][adm]{prop:weak-G3c-adm}
+з виведень~$\pi_1$ і $\pi_2$ дістаємо виведення секвенцій
+$\Gamma, \Gamma',
+\Pi \Sequent \Delta, \Delta', \Lambda, !A$ та $!A, \Gamma, \Gamma',
+\Pi \Sequent \Delta, \Delta', \Lambda$, до яких застосовуємо
+індуктивне припущення. Звідси для кожного засновку правила~$R$
+дістаємо виведення секвенції $\Gamma, \Gamma', \Pi
+\Sequent \Delta, \Delta', \Lambda$. Застосувавши правило $R$,
+дістаємо секвенцію $\Gamma, \Gamma \Sequent \Delta, \Delta$, а за
+\refcase{i}\olref[seq][inv]{prop:G3c-cont-adm} дістаємо виведення без
+перерізів для секвенції $\Gamma \Sequent \Delta$.
+
+Якщо формула $!A$ не атомарна, то розрізняємо випадки за головною
+зв’язкою формули~$!A$. У кожному випадку за
+\refcase{i}\olref{lem:inv-G3c-cut} дістаємо виведення засновків лівого
+та правого правил, у яких $!A$~--- головна формула. Далі діємо так
+само, як у випадку~E доведення \refcase{g}\olref[top]{lem:cut-adm-G3c}.
+\begin{enumerate}
+  \item $!A \ident \lnot !B$. Виведення $\pi_1$ і $\pi_2$
+  закінчуються секвенціями $\Gamma \Sequent \Delta, \lnot !B$ та
+  $\lnot !B, \Gamma \Sequent
+  \Delta$. За \refcase{i}\olref{lem:inv-G3c-cut} існують виведення
+  $\pi_1'$ і $\pi_2'$ секвенцій $!B, \Gamma \Sequent
+  \Delta$ та $\Gamma \Sequent \Delta, !B$. Виведення~$\pi'$ має
+  такий вигляд:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident (!B \lor !C)$. Виведення $\pi_1$ і $\pi_2$
+  закінчуються секвенціями $\Gamma \Sequent \Delta, !B \lor !C$ та
+  $!B \lor !C, \Gamma
+  \Sequent \Delta$. За \refcase{i}\olref{lem:inv-G3c-cut} (оборотність
+  правила \RightR{\lor} для виведення~$\pi_1$) існує виведення
+  $\pi_1'$ секвенції $\Gamma \Sequent \Delta, !B, !C$. За
+  \refcase{i}\olref{lem:inv-G3c-cut} (оборотність правила \LeftR{\lor} для
+  виведення~$\pi_2$) існують виведення $\pi_2'$ секвенції
+  $!B, \Gamma \Sequent \Delta$ і виведення $\pi_2''$ секвенції
+  $!C, \Gamma \Sequent \Delta$. Застосувавши
+  \refcase{a}\olref[seq][adm]{prop:weak-G3c-adm} до виведення
+  $\pi_2''$, дістаємо ще й виведення~$\pi_2'''$ секвенції
+  $!C, \Gamma \Sequent \Delta, !B$. Виведення~$\pi'$ має такий вигляд:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$\Gamma \fCenter \Delta, !B, !C$
+  \AxiomC{}
+  \RightLabel{$\pi_2'''$}
+  \Deduce$!C, \Gamma \fCenter \Delta, !B$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident (!B \land !C)$. Вправа.
+  \item $!A \ident (!B \lif !C)$. Виведення $\pi_1$ і $\pi_2$
+  закінчуються секвенціями $\Gamma \Sequent \Delta, !B \lif !C$ та
+  $!B \lif !C, \Gamma
+  \Sequent \Delta$. За \refcase{i}\olref{lem:inv-G3c-cut} (оборотність
+  правила \RightR{\lif} для виведення~$\pi_1$) існує виведення
+  $\pi_1'$ секвенції $!B, \Gamma \Sequent \Delta, !C$. За
+  \refcase{i}\olref{lem:inv-G3c-cut} (оборотність правила \LeftR{\lif} для
+  виведення~$\pi_2$) існують виведення $\pi_2'$ секвенції
+  $\Gamma \Sequent \Delta, !B$ і виведення $\pi_2''$ секвенції
+  $!C, \Gamma \Sequent \Delta$. Застосувавши
+  \refcase{a}\olref[seq][adm]{prop:weak-G3c-adm} до виведення
+  $\pi_2''$, дістаємо ще й виведення~$\pi_2'''$ секвенції
+  $!C, !B, \Gamma \Sequent \Delta$. Виведення~$\pi'$ має такий вигляд:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta, !B$
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$!B, \Gamma \fCenter \Delta, !C$
+  \AxiomC{}
+  \RightLabel{$\pi_2'''$}
+  \Deduce$!C, !B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$!B, \Gamma \fCenter \Delta$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma \fCenter \Delta$
+  \DisplayProof
+  \]
+  \item $!A \ident \lforall[x][!B(x)]$. Виведення $\pi_1$ і
+  $\pi_2$ закінчуються секвенціями $\Gamma \Sequent \Delta, \lforall[x][!B(x)]$
+  та $\lforall[x][!B(x)], \Gamma \Sequent \Delta$. За
+  \refcase{i}\olref{lem:inv-G3c-cut} існує виведення~$\pi_1'$
+  секвенції $\Gamma
+  \Sequent \Delta, !B(c)$.
+
+  Тепер розгляньмо виведення~$\pi_2$. Воно закінчується секвенцією
+  $\lforall[x][!B(x)],
+  \Gamma \Sequent \Delta$. Рухаючись угору від кінцевої секвенції
+  виведення~$\pi_2$, позначаймо кожне входження формули
+  $\lforall[x][!B(x)]$ у ліву частину секвенції, яке «веде до»
+  входження формули $\lforall[x][!B(x)]$ у кінцеву секвенцію
+  виведення~$\pi_2$, тобто:
+  (a)~Позначмо формулу $\lforall[x][!B(x)]$ у кінцевій секвенції
+  виведення~$\pi_2$. (b)~Якщо формула $\lforall[x][!B(x)]$ входить у
+  контекст висновку правила й позначена, то позначмо відповідне
+  входження в засновку чи засновках правила. (c)~Якщо формула
+  $\lforall[x][!B(x)]$ є головною у висновку правила \LeftR{\lforall}
+  і позначена, то позначмо відповідні активні входження формул
+  $\lforall[x][!B(x)]$ та $!B(t)$ в засновку.
+
+  Тепер розгляньмо всі ці позначені входження формули
+  $\lforall[x][!B(x)]$. Жодне з них не є активним у жодному правилі,
+  крім \LeftR{\lforall} (з активних формул позначаємо лише формули
+  правила \LeftR{\lforall}). Викреслімо всі позначені входження
+  формули $\lforall[x][!B(x)]$ у виведенні $\pi_2$. Якщо маємо
+  правильне виведення, то позначені входження формули
+  $\lforall[x][!B(x)]$ ніде не були активними: усі вони йшли просто
+  від аксіом. Виведення закінчується секвенцією~$\Gamma \Sequent \Delta$,
+  і ним можна замінити виведення $\pi$. Ми усунули переріз максимального
+  рангу.
+
+  Інакше отримане виведення неправильне, бо ми викреслили формули
+  $\lforall[x][!B(x)]$, які були активними на деяких кроках
+  \LeftR{\lforall}. Ми перетворили ці кроки на «кроки виведення»
+  такого вигляду:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_t$}
+  \Deduce$!B(t), \Pi \fCenter \Lambda$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\Pi \fCenter \Lambda$
+  \DisplayProof
+  \]
+  Замість кожного найвищого такого «кроку виведення» поставмо
+\[
+  \AxiomC{}
+  \RightLabel{$\Subst{\pi_1'}{t}{c}[\Pi \Sequent \Lambda]$}
+  \Deduce$\Gamma, \Pi \fCenter \Delta, \Lambda, !B(t)$
+  \AxiomC{}
+  \RightLabel{$\pi_t[\Gamma \Sequent \Delta]$}
+  \Deduce$!B(t), \Gamma, \Pi \fCenter \Delta, \Lambda$
+  \RightLabel{\CutCS}
+  \BinaryInf$\Gamma, \Pi \fCenter \Delta, \Lambda$
+  \DisplayProof
+  \]
+  і додаймо $\Gamma$ ліворуч, а $\Delta$ праворуч у кожній секвенції
+  під ним. Повторюймо, доки кожен «крок» \LeftR{\lforall} з позначеною
+  формулою $!B(t)$ в засновку не замінимо кроком \CutCS{} з деякою
+  формулою~$!B(t)$. Кінцева секвенція отриманого виведення (а тепер це
+  правильне виведення) має вигляд
+  $\Gamma, \dots, \Gamma \Sequent \Delta, \dots, \Delta$. За
+  допустимістю скорочення дістанемо виведення секвенції~$\Gamma
+  \Sequent \Delta$ й замінимо ним виведення $\pi$. Ми замінили один
+  переріз за формулою $\lforall[x][!B(x)]$ перерізами за формулами
+  $!B(t)$ (їх може бути багато), але всі вони меншого рангу. Усі
+  перерізи, що вже були у виведенні $\pi_1$ чи $\pi_2$, залишаються,
+  але й вони всі меншого рангу.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Перевірте випадок, у якому $!A \ident (!B \land !C)$, у доведенні
+\refcase{g}\olref{lem:max-cut-red-G3c}. Тобто покажіть: якщо є
+виведення~$\pi$, яке закінчується так,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!B \land !C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+і виведення $\pi_1$ та $\pi_2$ містять лише перерізи рангу $<\depth{!B
+\land !C}$, то є виведення~$\pi'$ секвенції $\Gamma \Sequent \Delta$,
+яке містить лише перерізи рангу $<\depth{!B \land !C}$.
+\end{prob}
+
+
+
+\Olref{lem:max-cut-red-G3c} показує, що у виведенні можна замінити крок
+\CutCS{} найвищого рангу кроками \CutCS{} меншого рангу. Знову можемо
+скористатися цією лемою, щоб показати, що з виведення можна усунути
+скільки завгодно кроків \CutCS{}: для цього послідовно застосовуємо
+лему до найвищих підвиведень, які закінчуються кроками~\CutCS{}
+максимального рангу.
+
+\begin{thm}\ollabel{thm:cut-elim-G3c-largest}
+Будь-яке виведення $\pi$ у системі $\Log{G3c} + \CutCS$ можна
+перетворити на виведення в системі~\Log{G3c}.
+\end{thm}
+
+\begin{proof}
+  Спершу доведемо, що у виведенні~$\pi$ можна усунути всі перерізи
+  максимального рангу. Нехай $d$~--- максимальний ранг перерізів у
+  виведенні~$\pi$, а $n$~--- кількість перерізів рангу~$d$. Доведемо це
+  індукцією за~$n$. Якщо $n=0$, то доводити нічого. Якщо $n>0$, то
+  виберімо один із найвищих перерізів рангу~$d$ і позначмо через
+  $\pi_1$ підвиведення, яке закінчується цим перерізом. За
+  \refcase{i}\olref{lem:max-cut-red-G3c} існує виведення~$\pi_1'$ тієї
+  самої кінцевої секвенції, у якому всі перерізи мають ранг $<d$.
+  Замінімо підвиведення $\pi_1$ на $\pi_1'$ у виведенні~$\pi$.
+  У результаті маємо виведення, яке містить $n-1$ перерізів рангу~$d$,
+  тож застосовуємо індуктивне припущення.
+
+  Тепер дістаємо результат індукцією за~$d$. Якщо $d=0$, то всі
+  перерізи атомарні й за попереднім результатом їх усі можна усунути.
+  Якщо $d>0$, то попередній результат дає виведення, у якому всі
+  перерізи рангу $d$ замінено перерізами рангу~$<d$. Оскільки $d$ був
+  найбільшим рангом перерізів у виведенні~$\pi$, то маємо виведення,
+  у якому максимальний ранг перерізів $<d$, тож застосовуємо
+  індуктивне припущення.
+\end{proof}
+
+\end{document}

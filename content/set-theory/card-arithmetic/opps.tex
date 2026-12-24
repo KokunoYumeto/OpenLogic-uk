@@ -1,0 +1,128 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{card-arithmetic}{opps}
+\olsection{Означення основних операцій}
+
+Оскільки нам не треба зважати на порядок, то арифметику кардиналів означити дещо легше, ніж арифметику ординалів. Додавання, множення й піднесення до степеня означимо разом.
+
+\begin{defn}
+Якщо $\cardfont{a}$ і $\cardfont{b}$~--- кардинали, то:
+\begin{align*}
+	\cardfont{a} \cardplus \cardfont{b} &\defis 
+	\card{\cardfont{a} \disjointsum \cardfont{b}}\\
+	\cardfont{a} \cardtimes \cardfont{b} &\defis 
+	\card{\cardfont{a} \times \cardfont{b}}\\
+	\cardexpo{\cardfont{a}}{\cardfont{b}} &\defis 
+	\card{\funfromto{\cardfont{b}}{\cardfont{a}}}
+\end{align*}
+де $\funfromto{X}{Y} = \Setabs{f}{f \text{ є функцією } X \to Y}$.
+(Легко показати, що множина $\funfromto{X}{Y}$ існує для будь-яких множин $X$ і $Y$; залишаємо це як вправу.)
+\end{defn}
+
+\begin{prob}
+Доведіть у $\Zminus$, що множина $\funfromto{X}{Y}$ існує для будь-яких множин $X$ і~$Y$. У $\ZF$ обчисліть ранг $\setrank{\funfromto{X}{Y}}$ за рангами $\setrank{X}$ і $\setrank{Y}$ так само, як у~\refcase{l}\olref[sth][ord-arithmetic][using-addition]{rankcomputation}.
+\end{prob}
+
+Мабуть, варто пояснити це означення. Почнімо з додавання. Тут ми послуговуємося поняттям диз’юнктної суми $\disjointsum$, означеної в~\refcase{l}\olref[ord-arithmetic][add]{defdissum}; легко бачити, що в скінченних випадках це означення дає правильний результат. Щодо множення, то \olref[sfr][set][pai]{cardnmprod} стверджує: якщо множина $A$ має $n$ елементів, а множина $B$ має $m$ елементів, то $A \times B$ має $n \cdot m$ елементів. Тож наше означення просто узагальнює цю ідею на трансфінітне множення. З піднесенням до степеня так само: ми просто переносимо ідею зі скінченного випадку на трансфінітний. І справді, у дечому трансфінітна арифметика кардиналів значно ближча до «звичайної» арифметики, ніж трансфінітна арифметика ординалів:
+
+\begin{prop}\ollabel{cardplustimescommute}
+Операції $\cardplus$ і $\cardtimes$ комутативні й асоціативні.
+\end{prop}
+
+\begin{proof}
+Для комутативності за \refcase{i}\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} досить зауважити, що $\cardeq{(\cardfont{a} \disjointsum
+\cardfont{b})}{(\cardfont{b} \disjointsum \cardfont{a})}$ і $\cardeq{(\cardfont{a} \times \cardfont{b})}{(\cardfont{b} \times
+\cardfont{a})}$. Асоціативність залишаємо як вправу.
+\end{proof}
+
+\begin{prob}
+Доведіть, що операції $\cardplus$ і $\cardtimes$ асоціативні.
+\end{prob}
+
+\begin{prop}\ollabel{cardopsmonotone}
+Нехай $\cardfont{a}, \cardfont{b}, \cardfont{c}$~--- кардинали.
+\begin{enumerate}
+	\item\ollabel{cardopsmonotone1} Якщо $\cardfont{b} \leq \cardfont{c}$, то $\cardfont{a} \cardplus \cardfont{b} \leq \cardfont{a}
+	\cardplus \cardfont{c}$ і $\cardfont{a} \cardtimes \cardfont{b}
+	\leq \cardfont{a} \cardtimes \cardfont{c}$.
+	\item\ollabel{cardopsmonotone2} Якщо $2 \leq \cardfont{b} \leq
+	\cardfont{a}$, то $\cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{b}$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Для пункту~\olref{cardopsmonotone1} припустімо, що $\cardfont{b} \leq
+\cardfont{c}$. Оскільки кардинали є ординалами, то $\cardfont{b} \subseteq
+\cardfont{c}$, а отже, $\cardfont{a} \disjointsum \cardfont{b}
+\subseteq \cardfont{a} \disjointsum \cardfont{c}$ і $\cardfont{a}
+\times \cardfont{b} \subseteq \cardfont{a} \times \cardfont{c}$. Твердження випливає з~\refcase{g}\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+
+Для пункту~\olref{cardopsmonotone2} припустімо, що $2 \leq \cardfont{b} \leq
+\cardfont{a}$. За пунктом~\olref{cardopsmonotone1} маємо $\cardfont{a} \cardplus
+\cardfont{b} \leq \cardfont{a} \cardplus \cardfont{a}$. Оскільки $2 = \{0, 1\}$, то $\cardfont{a} \disjointsum \cardfont{a} =
+\cardfont{a} \times 2$, а отже, $\cardfont{a} \cardplus \cardfont{a} =
+\cardfont{a} \cardtimes 2$. Нарешті, $\cardfont{a} \cardtimes 2 \leq \cardfont{a} \cardtimes
+\cardfont{b}$, знову за пунктом~\olref{cardopsmonotone1}.
+\end{proof}
+
+\begin{prop}
+Множина $A$ нескінченна тоді й лише тоді, коли $\card{A} \cardplus 1 = 1 \cardplus \card{A} = \card{A}$.
+\end{prop}
+
+\begin{proof}
+Як і в~\refcase{l}\olref[cardinals][classing]{generalinfinitycharacter}, це випливає з~\refcase{g}\olref[ord-arithmetic][using-addition]{ordinfinitycharacter} та \refcase{g}\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+\end{proof}
+
+Ось чому для додавання й множення ординалів і кардиналів потрібні різні символи: це справді \emph{різні} операції. Наступні два результати показують, що піднесення до степеня ординалів і піднесення до степеня кардиналів~--- теж різні операції. (Нагадаємо, що з~\refcase{g}\olref[z][infinity-again]{defnomega} випливає $2 = \{0,
+1\}$):
+
+\begin{lem}\ollabel{lem:SizePowerset2Exp}
+Для будь-якої множини $A$ маємо $\card{\Pow{A}} = \cardexpo{2}{\card{A}}$.
+\end{lem}
+
+\begin{proof}
+Для кожної підмножини $B \subseteq A$ задамо функцію $\chi_B \in \funfromto{A}{2}$ так:
+\begin{align*}
+	\chi_{B}(x) &\defis
+	\begin{cases}
+		1 & \text{якщо }x\in B\\
+		0 & \text{в іншому разі.}
+	\end{cases}
+\end{align*}
+Тепер покладімо $f(B) = \chi_B$; це задає бієкцію $f \colon \Pow{A}
+\to \funfromto{A}{2}$. Тож $\cardeq{\Pow{A}}{\funfromto{A}{2}}$. Звідси $\cardeq{\Pow{A}}{\funfromto{\card{A}}{2}}$, а отже, $\card{\Pow{A}} = \card{\funfromto{\card{A}}{2}} =
+2^{\card{A}}$.
+\end{proof}
+
+Це стисле доведення, по суті, охоплює все міркування з~\refcase{g}\olref[sfr][siz][red-alt]{sec}. Там ми показали, як «звести» незліченність булеана $\Pow{\omega}$ до незліченності множини нескінченних двійкових слів $\Bin^\omega$. По суті, $\Bin^{\omega}$~--- це просто $\funfromto{\omega}{2}$; щойно наведене доведення показує, що міркування з~\refcase{g}\olref[sfr][siz][red-alt]{sec} годиться й тоді, якщо замість~$\omega$ взяти будь-яку множину~$A$. З цього результату також легко дістати один факт про піднесення кардиналів до степеня:
+
+\begin{cor}\ollabel{cantorcor}
+Для будь-якого кардинала~$\cardfont{a}$ маємо $\cardfont{a} < \cardexpo{2}{\cardfont{a}}$.
+\end{cor}
+
+\begin{proof}
+Випливає з теореми Кантора (\olref[sfr][siz][car]{thm:cantor}) та з~\refcase{g}\olref{lem:SizePowerset2Exp}.
+\end{proof}
+\noindent
+Отже, $\omega < \cardexpo{2}{\omega}$. Але зверніть увагу: це результат про піднесення \emph{кардиналів} до степеня. Зіставмо його з піднесенням \emph{ординалів} до степеня: для ординалів $\omega =
+\ordexpo{2}{\omega}$ (див. \refcase{a}\olref[ord-arithmetic][expo]{sec}).
+
+Якщо вже йдеться про піднесення кардиналів до степеня, можемо також трохи точніше сказати, «як саме» множина $\Real$ незліченна.
+
+\begin{thm}\ollabel{continuumis2aleph0}
+$\card{\Real} = \cardexpo{2}{\omega}$
+\end{thm}
+
+\begin{proof}[Схема доведення]
+Довести це можна багатьма способами. Найпростіший~--- показати, що $\cardle{\Pow{\omega}}{\Real}$ і $\cardle{\Real}{\Pow{\omega}}$, а потім за теоремою Шредера--Бернштейна зробити висновок, що $\cardeq{\Real}{\Pow{\omega}}$, і за \refcase{i}\olref[card-arithmetic][opps]{lem:SizePowerset2Exp} дістати рівність $\card{\Real} = \cardexpo{2}{\omega}$. Побудову ін’єкцій $f \colon
+\Pow{\omega} \to \Real$ і $g \colon \Real \to \Pow{\omega}$ залишаємо як (повчальну) вправу.
+\end{proof}
+
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[sth][card-arithmetic][opps]{continuumis2aleph0}, показавши, що $\cardle{\Pow{\omega}}{\Real}$ і $\cardle{\Real}{\Pow{\omega}}$.
+\end{prob}
+
+\end{document}

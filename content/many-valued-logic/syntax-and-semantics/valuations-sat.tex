@@ -1,0 +1,50 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: valuations-sat
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mvl}{syn}{val}
+
+\olsection{Оцінки й виконання}
+
+\begin{defn}[Оцінки]
+  Нехай $V$~--- множина значень істинності. \emph{Оцінка} (valuation)
+  для мови $\Lang{L}$ зі значеннями в множині~$V$~--- це
+  функція~$\pAssign{v}$, яка ставить кожній пропозиційній змінній
+  мови у відповідність елемент множини~$V$, тобто $\pAssign{v} \colon
+\PVar \to V$.
+\end{defn}
+
+\begin{defn}\ollabel{defn:pValue}
+  Нехай задано оцінку~$\pAssign{v}$ зі значеннями в множині
+  значень істинності~$V$ багатозначної логіки~$\Log L$. Функцію
+  обчислення значень (evaluation function) $\pValue{v} \colon \Frm[L] \to V$
+  означмо індуктивно так:
+  \begin{enumerate}
+    \item $\pValue{v}(\Obj p_n) = \pAssign{v}(\Obj p_n)$;
+    \item Якщо зв’язка $\star$ є $0$-місною, то $\pValue{v}(\star)  = \tf{\star}[\Log L]$;
+    \item Якщо зв’язка $\star$ є $n$-місною, то
+\[
+      \pValue{v}(\star(!A_1, \dots, !A_n)) = \tf{\star}[\Log L]
+      (\pValue{v}(!A_1), \dots, \pValue{v}(!A_n)).
+    \]
+  \end{enumerate}
+\end{defn}
+
+\begin{defn}[Виконання]
+\ollabel{defn:satisfaction}
+  Формула~$!A$ \emph{виконується} (satisfied) за оцінки~$\pAssign{v}$,
+  тобто $\pSat{v}{!A}[\Log L]$, тоді й лише тоді, коли
+  $\pValue{v}(!A)[\Log L] \in V^+$, де $V^+$~--- множина виділених
+  значень істинності логіки~$\Log L$.
+
+  Пишемо $\pSat/{v}{!A}[\Log L]$ у значенні «не $\pSat{v}{!A}[\Log
+  L]$». Якщо $\Gamma$~--- множина формул, то $\pSat{v}{\Gamma}[\Log
+  L]$ тоді й лише тоді, коли $\pSat{v}{!A}[\Log L]$ для кожної
+  формули~$!A \in \Gamma$.
+\end{defn}
+
+\end{document}

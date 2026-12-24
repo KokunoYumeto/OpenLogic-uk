@@ -1,0 +1,208 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: formation-sequences
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{syn}{fseq}
+
+\olsection{Послідовності побудови}
+
+Означати формули індуктивно й, на доповнення до цього, доводити їхні властивості індукцією~--- витончений і дієвий підхід. Проте буває корисно поглянути на побудову формул і знизу вгору, крок за кроком. Для цього скористаємося поняттям \emph{послідовності побудови} (formation sequence).
+Щоб показати, як у такий спосіб можна ввести терми й формули, не вдаючись до їхніх індуктивних означень, спершу введемо поняття довільної послідовності символів певної мови~$\Lang L$.
+
+\begin{defn}[Слова]
+\ollabel{defn:string}
+Припустімо, що $\Lang L$~--- мова першого порядку. \emph{Слово мови $\Lang
+L$} (string)~--- це скінченна послідовність символів мови~$\Lang L$. Якщо з контексту ясно, про яку мову~$\Lang L$ йдеться, то слово мови $\Lang L$ часто називатимемо просто \emph{словом}.
+\end{defn}
+
+\begin{ex}
+Для будь-якої мови першого порядку $\Lang L$ усі формули мови $\Lang L$ є словами мови $\Lang L$, але не навпаки. Наприклад,
+\[)(\Obj v_0\lif\lexists\]
+є словом мови $\Lang L$, але не формулою мови $\Lang L$.
+\end{ex}
+
+\begin{defn}[Послідовності побудови термів]
+\ollabel{defn:fseq-trm}
+Скінченна послідовність слів мови $\Lang L$ вигляду $\tuple{t_0,\dotsc,t_n}$ є \emph{послідовністю побудови} терма $t$, якщо $t \ident t_n$ і для всіх $i \leq n$ слово $t_i$ є змінною чи символом константи або ж мова $\Lang
+L$ містить $k$-місний функціональний символ~$f$ та існують $m_0,\dotsc,m_k < i$ такі, що $t_i \ident f(t_{m_0},\dotsc,t_{m_k})$.
+Якщо треба розрізнити види послідовностей побудови, то такі послідовності називатимемо \emph{послідовностями побудови термів} (term formation sequence).
+\end{defn}
+
+\begin{ex}
+Послідовність
+\[
+    \tuple{\Obj c_0, \Obj v_0, \Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}, \Atom{\Obj f^1_0}{\Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}}}
+\]
+є послідовністю побудови терма $\Atom{\Obj f^1_0}{\Atom{\Obj
+f^2_0}{\Obj c_0, \Obj v_0}}$. Так само і послідовність
+\[
+    \tuple{\Obj v_0, \Obj c_0, \Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}, \Atom{\Obj f^1_0}{\Atom{\Obj f^2_0}{\Obj c_0, \Obj v_0}}}.
+\]
+\end{ex}
+
+\begin{defn}[Послідовності побудови формул]
+\ollabel{defn:fseq-frm}
+Скінченна послідовність слів мови $\Lang L$ вигляду $\tuple{!A_0,\dotsc,!A_n}$ є \emph{послідовністю побудови} формули~$!A$, якщо $!A \ident !A_n$ і для всіх $i \leq n$ слово $!A_i$ є атомарною формулою або ж існують $j,k < i$ і змінна~$x$ такі, що справджується одна з наведених умов:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A_i \ident \lnot !A_j$.}{}%
+    \tagitem{prvAnd}{$!A_i \ident (!A_j \land !A_k)$.}{}%
+    \tagitem{prvOr}{$!A_i \ident (!A_j \lor !A_k)$.}{}%
+    \tagitem{prvIf}{$!A_i \ident (!A_j \lif !A_k)$.}{}%
+    \tagitem{prvIff}{$!A_i \ident (!A_j \liff !A_k)$.}{}%
+    \tagitem{prvAll}{$!A_i \ident \lforall[x][!A_j]$.}{}%
+    \tagitem{prvEx}{$!A_i \ident \lexists[x][!A_j]$.}{}%
+\end{enumerate}
+Якщо треба розрізнити види послідовностей побудови, то такі послідовності називатимемо \emph{послідовностями побудови формул} (formula formation sequence).
+\end{defn}
+
+\begin{ex}
+\[
+\tuple{
+    \Atom{\Obj A^1_0}{\Obj v_0},
+    \Atom{\Obj A^1_1}{\Obj c_1},
+    (\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0}),
+    \lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]
+}
+\]
+є послідовністю побудови формули $\lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj
+c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]$. Так само і послідовність
+\begin{multline*}
+\tuple{
+    \Atom{\Obj A^1_0}{\Obj v_0},
+    \Atom{\Obj A^1_1}{\Obj c_1},
+    (\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0}),
+    \Atom{\Obj A^1_1}{\Obj c_1},\\
+    \lforall[\Obj v_1][\Atom{\Obj A^1_0}{\Obj v_0}],
+    \lexists[\Obj v_0][(\Atom{\Obj A^1_1}{\Obj c_1} \land \Atom{\Obj A^1_0}{\Obj v_0})]
+}.
+\end{multline*}
+Як видно з другого прикладу, в послідовностях побудови може бути «мотлох»: формули, які зайві або нічого не додають до побудови.
+\end{ex}
+
+\begin{prop}\ollabel{prop:formed}
+Кожна формула~$!A$ з множини~$\Frm[L]$ має послідовність побудови.
+\end{prop}
+
+\begin{proof}
+Припустімо, що $!A$~--- атомарна формула. Тоді послідовність $\tuple{!A}$ є послідовністю побудови формули~$!A$.
+Тепер припустімо, що формули $!B$ і~$!C$ мають послідовності побудови $\tuple{!B_0,\dotsc,!B_n}$ і $\tuple{!C_0,\dotsc,!C_m}$ відповідно.
+\begin{enumerate}
+  \tagitem{prvNot}{Якщо $!A \ident \lnot !B$,
+      то $\tuple{!B_0,\dotsc,!B_n,\lnot !B_n}$
+      є послідовністю побудови формули~$!A$.}{}
+  \tagitem{prvAnd}{Якщо $!A \ident (!B \land !C)$,
+      то $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \land !C_m)}$
+      є послідовністю побудови формули~$!A$.}{}
+  \tagitem{prvOr}{Якщо $!A \ident (!B \lor !C)$,
+      то $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lor !C_m)}$
+      є послідовністю побудови формули~$!A$.}{}
+  \tagitem{prvIf}{Якщо $!A \ident (!B \lif !C)$,
+      то $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \lif !C_m)}$
+      є послідовністю побудови формули~$!A$.}{}
+  \tagitem{prvIff}{Якщо $!A \ident (!B \liff !C)$,
+      то $\tuple{!B_0,\dotsc,!B_n,!C_0,\dotsc,!C_m,(!B_n \liff !C_m)}$
+      є послідовністю побудови формули~$!A$.}{}
+  \tagitem{prvAll}{Якщо $!A \ident \lforall[x][!B]$,
+      то $\tuple{!B_0,\dotsc,!B_n,\lforall[x][!B_n]}$
+      є послідовністю побудови формули~$!A$.}{}
+  \tagitem{prvEx}{Якщо $!A \ident \lexists[x][!B]$,
+      то $\tuple{!B_0,\dotsc,!B_n,\lexists[x][!B_n]}$
+      є послідовністю побудови формули~$!A$.}{}
+\end{enumerate}
+За принципом індукції за побудовою формули кожна формула має послідовність побудови.
+\end{proof}
+
+Можна довести й обернене твердження. Воно важливе, бо показує, що обидва способи означити формули рівносильні: вони дають той самий результат. Це означає також, що теореми про формули можна доводити звичайною індукцією за довжиною послідовностей побудови.
+
+\begin{lem}
+\ollabel{lem:fseq-init}
+Припустімо, що $\tuple{!A_0,\dotsc,!A_n}$ є послідовністю побудови формули~$!A_n$ і що $k \leq n$. Тоді $\tuple{!A_0,\dotsc,!A_k}$ є послідовністю побудови формули~$!A_k$.
+\end{lem}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref[fol][syn][fseq]{lem:fseq-init}.
+\end{prob}
+
+\begin{thm}
+\ollabel{thm:fseq-frm-equiv}
+$\Frm[L]$~--- це множина всіх слів~$!A$ мови $\Lang L$, для яких існує послідовність побудови формули~$!A$.
+\end{thm}
+
+\begin{proof}
+Нехай $F$~--- множина всіх слів мови~$\Lang L$, які мають послідовність побудови. У \refcase{l}\olref[fol][syn][fseq]{prop:formed} ми вже бачили, що $\Frm[L] \subseteq F$, тож тепер доведемо обернене твердження.
+
+Припустімо, що слово $!A$ має послідовність побудови $\tuple{!A_0,\dotsc,!A_n}$.
+Доведемо, що $!A \in \Frm[L]$, сильною індукцією за~$n$.
+Наше індуктивне припущення таке: кожне слово з послідовністю побудови довжини $m < n$ належить до $\Frm[L]$.
+За означенням послідовності побудови $!A \ident !A_n$ є атомарною формулою або ж мають існувати $j,k < n$, для яких справджується одна з наведених умов:
+\begin{enumerate}
+    \tagitem{prvNot}{$!A \ident \lnot !A_j$.}{}%
+    \tagitem{prvAnd}{$!A \ident (!A_j \land !A_k)$.}{}%
+    \tagitem{prvOr}{$!A \ident (!A_j \lor !A_k)$.}{}%
+    \tagitem{prvIf}{$!A \ident (!A_j \lif !A_k)$.}{}%
+    \tagitem{prvIff}{$!A \ident (!A_j \liff !A_k)$.}{}%
+    \tagitem{prvAll}{$!A \ident \lforall[x][!A_j]$.}{}%
+    \tagitem{prvEx}{$!A \ident \lexists[x][!A_j]$.}{}%
+\end{enumerate}
+Тепер розгляньмо окремі випадки. Якщо $!A$~--- атомарна формула, то $!A_n \in \Frm[L_0]$. Припустімо натомість, що $!A \equiv (!A_j \land !A_k)$. За \refcase{i}\olref[fol][syn][fseq]{lem:fseq-init} послідовності $\tuple{!A_0,\dotsc,!A_j}$ і $\tuple{!A_0,\dotsc,!A_k}$ є послідовностями побудови для $!A_j$ і~$!A_k$ відповідно. Оскільки це власні початкові підпослідовності послідовності побудови слова~$!A$, то довжина кожної менша ніж~$n$. Тому за індуктивним припущенням формули $!A_j$ і~$!A_k$ належать до~$\Frm[L_0]$, а за означенням формули до цієї множини належить і $(!A_j \land !A_k)$. Решту випадків розглядаємо так само.
+\end{proof}
+
+Послідовності побудови термів мають властивості, подібні до властивостей послідовностей побудови формул.
+
+\begin{prop}
+\ollabel{prop:fseq-trm-equiv}
+$\Trm[L]$~--- це множина всіх слів $t$ мови $\Lang L$, для яких існує послідовність побудови терма~$t$.
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref[fol][syn][fseq]{prop:fseq-trm-equiv}.
+Вказівка: скористайтеся стратегією, подібною до тієї, яку ми застосували в доведенні \refcase{g}\olref[fol][syn][fseq]{thm:fseq-frm-equiv}.
+\end{prob}
+
+У послідовностях побудови трапляється «мотлох» двох видів: елементи, які повторюються, і елементи, які не потрібні для побудови формули чи терма. І тих, і тих можна позбутися, якщо розглянути мінімальні послідовності побудови.
+
+\begin{defn}[Мінімальні послідовності побудови]
+\ollabel{defn:minimal-fseq}
+Послідовність побудови $\tuple{!A_0, \ldots, !A_n}$ для формули~$!A$ є \emph{мінімальною послідовністю побудови} (minimal formation sequence) формули~$!A$, якщо для кожної іншої послідовності побудови~$s$ формули~$!A$ довжина послідовності~$s$ не менша за~$n+1$.
+
+Так само послідовність побудови $\tuple{t_0, \ldots, t_n}$ для терма~$t$ є \emph{мінімальною послідовністю побудови} терма~$t$, якщо для кожної іншої послідовності побудови~$s$ терма~$t$ довжина послідовності~$s$ не менша за~$n+1$.
+\end{defn}
+
+Зауважте, що формула чи терм може мати кілька мінімальних послідовностей побудови, але всі вони міститимуть рівно ті самі слова.
+
+\begin{prop}
+\ollabel{prop:subformula-equivs}
+Такі твердження рівносильні:
+\begin{enumerate}
+    \item $!B$~--- підформула формули~$!A$.
+    \item Формула $!B$ входить до кожної послідовності побудови формули~$!A$.
+    \item Формула $!B$ входить до деякої мінімальної послідовності побудови формули~$!A$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref[fol][syn][fseq]{prop:subformula-equivs}.
+\end{prob}
+
+\begin{history}
+Послідовності побудови ввів Реймонд Смалліан у своєму підручнику \emph{First-Order Logic} \citep{Smullyan1968}.
+Інші властивості послідовностей побудови встановив \citet{Zuckerman1973}.
+\end{history}
+
+\end{document}

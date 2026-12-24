@@ -1,0 +1,214 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: permutations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{nor}{per}
+
+\olsection{Перестановні конверсії}
+
+Перерізи в \Log{N1i}~--- це сегменти, які закінчуються більшим засновком правила усунення. В одному з випадків доведення нормалізації треба зменшити довжину максимальних перерізів, а з нею й довжину перерізу всього виведення. Переріз довжини $>1$ може закінчуватися по-різному: це залежить від того, висновком якого правила (\Elim{\lor} чи \Elim{\lexists}) є останнє входження формули~$!A$ в перерізі та для якого кроку усунення це входження є більшим засновком.
+
+Наприклад, нехай ідеться про кроки \Elim{\lor} та \Elim{\land}, нехай $!A \ident !B \lor !C$ і є підвиведення~$\delta_1$, яке закінчується так:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B \land !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!B \land !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+\]
+Останнє входження формули~$!A_n$ у перерізі~--- це висновок кроку~\Elim{\lor}, нижня формула $!B \land !C$. Передостаннє входження формули~$!A_{n-1}$~--- один із менших засновків кроку~\Elim{\lor}.
+
+Щоб зменшити довжину цього перерізу, можна змінити порядок кроків \Elim{\lor} і \Elim{\land}, тобто «переставити» їх. Для цього замінюємо підвиведення~$\delta_1$ у~$\delta$ на таке:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B$}
+\DisplayProof
+\]
+Перерізи, які закінчувалися в засновку кроку \Elim{\land} під кроком \Elim{\lor}, тепер закінчуються в засновку одного з кроків \Elim{\land} над меншими засновками кроку \Elim{\lor}. Отже, довжина кожного з них зменшилася на~$1$.
+
+До того ж кожен переріз, який цілком лежить у підвиведенні $\delta_2$, $\delta_3$ чи $\delta_4$ або цілком поза~$\delta_1$ у~$\delta$, не змінюється: він охоплює ті самі формули й проходить через ті самі кроки виведення, тож, зокрема, має той самий ранг і ту саму довжину, що й відповідний переріз у~$\delta$. Отже, ранг перерізу нового виведення не збільшився, а довжина перерізу нового виведення менша, ніж старого.
+
+\begin{prob}
+Після перестановної конверсії довжина принаймні одного перерізу зменшується на~$1$. Якщо перенести \Elim{\land} через~\Elim{\lor}, то насправді зменшується довжина двох сегментів перерізу, тож у цьому випадку довжина перерізу виведення зменшується принаймні на~$2$. Чи може одна така конверсія зменшити довжину перерізу виведення більше ніж на~$2$? А чи може зменшитися \emph{ранг} перерізу?
+\end{prob}
+
+Перенесення правила усунення вище за правило \Elim{\lor} або \Elim{\lexists} називається \emph{перестановною конверсією} (permutation conversion). Зразки для деяких пар правил наведено в~\refcase{l}\olref{tab:permutation-conversions}. (Решту залишаємо як вправи.)
+
+{\small
+\begin{longtable}{@{}l@{}}
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DisplayProof
+$\longrightarrow$\\[6ex]
+\quad\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \land !C$}
+\RightLabel{\Elim{\land}[1]}
+\UnaryInfC{$!B$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B$}
+\DisplayProof
+\\[10ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DisplayProof
+$\longrightarrow$\\[6ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$!B \lif !C$}
+\AxiomC{$!B$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\\[10ex]
+\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DisplayProof
+\quad$\longrightarrow$\\[8ex]
+\quad\AxiomC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\AxiomC{$\Discharge{!E}{y}$}
+\shortDeduce
+\DeduceC{$\lforall[x][!B(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(t)$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!B(t)$}
+\DisplayProof
+\\
+\caption{Деякі перестановні конверсії для \Log{N1i}.
+  \ollabel{tab:permutation-conversions}}
+\end{longtable}
+}
+
+\begin{prob}
+Наведіть перестановні конверсії для випадків, у яких за кроком \Elim{\lor} іде крок \Elim{\lor} або \Elim{\lnot}.
+\end{prob}
+
+\begin{prob}
+Наведіть перестановні конверсії для випадку, у якому за кроком \Elim{\lexists} іде крок \Elim{\exists}. Поясніть, чому в останньому випадку не порушено жодної умови на власну змінну.
+\end{prob}
+
+Треба пересвідчитися, чи не порушимо ми ненароком умову на власну змінну, застосувавши перестановну конверсію. Розгляньмо:
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\DisplayProof
+\]
+Якщо замінимо це виведення на
+\[
+\AxiomC{}
+\RightLabel{$\delta_2$}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!D}{x}$}
+\RightLabel{$\delta_3$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\AxiomC{$\Discharge{!E}{y}$}
+\RightLabel{$\delta_4$}
+\DeduceC{$\lexists[x][!B(x)]$}
+\AxiomC{$\Discharge{!B(c)}{z}$}
+\RightLabel{$\delta_5$}
+\DeduceC{$!C$}
+\DischargeRule{\Elim{\lexists}}{z}
+\BinaryInfC{$!C$}
+\DischargeRule{\Elim{\lor}}{x\,y}
+\TrinaryInfC{$!C$}
+\DisplayProof
+\]
+то може виникнути побоювання, що власна змінна~$c$ входить, скажімо, у формулу~$!D$. Адже припущення $!D$ знімаємо вище за початковий крок~$\Elim{\lexists}$, тож у початковому виведенні ця змінна не входить до жодного припущення, відкритого над більшим засновком кроку~\Elim{\exists}, і тому умова на власну змінну там виконується. Але в новому виведенні припущення $!D$ знімаємо тільки після кроків~\Elim{\lexists}, тож умову на власну змінну було б порушено. Нагадаємо, проте, що вважаємо наші виведення регулярними: кожна власна змінна належить лише одному кроку виведення і входить у виведення лише над меншим засновком кроку \Elim{\lexists}. Зокрема, змінна $c$ не може входити ні в підвиведення $\delta_3$, ні в підвиведення~$\delta_4$.
+
+Цей приклад показує ще дещо. Зауважте, що в новому виведенні є дві копії підвиведення~$\delta_5$. А це означає: якщо $\delta_5$ містить максимальний переріз, то ми \emph{не} зменшили довжини перерізу! Тож треба подбати, щоб застосовувати перестановну конверсію лише тоді, коли ми знаємо, що в~$\delta_5$ немає максимального перерізу. Для цього завжди вибиратимемо \emph{найвищий} максимальний переріз (topmost maximal cut). Це такий максимальний переріз, для якого в підвиведенні (у цьому випадку~$\delta_1$) немає жодного максимального перерізу, що закінчується вище за останній крок цього підвиведення. Тому в~$\delta_5$ (та й у $\delta_2$, $\delta_3$ чи~$\delta_4$) не може бути інших максимальних перерізів.
+
+\end{document}

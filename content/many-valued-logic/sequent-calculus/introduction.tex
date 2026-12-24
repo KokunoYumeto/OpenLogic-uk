@@ -1,0 +1,85 @@
+% Part: many-valued-logic
+% Chapter: sequent-calculus
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mvl}{seq}{int}
+
+\olsection{Вступ}
+
+Секвенційне числення для класичної логіки~--- ефективна й проста
+система виведення. Якщо багатозначну логіку задано матрицею зі
+скінченною кількістю значень істинності, тобто множина $V$ скінченна,
+то для цієї логіки можна побудувати секвенційне числення. Ідею такої
+побудови підказує розгляд змісту секвенцій і вигляду правил виведення
+в класичному випадку.
+
+Тепер нагадаємо, що секвенцію
+\begin{align*}
+    !A_1, \dots, !A_n & \Sequent !B_1, \dots, !B_n
+\intertext{можна інтерпретувати як формулу}
+    (!A_1 \land \cdots \land !A_m) & \lif (!B_1 \lor \cdots \lor
+!B_n)
+\end{align*}
+Інакше кажучи, секвенція $\Gamma \Sequent \Delta$ \emph{виконується}
+(satisfy) за оцінки~$\pAssign{v}$ тоді й лише тоді, коли
+$\pValue{v}(!A) = \False$ для деякої формули $!A \in \Gamma$ або
+$\pValue{v}(!A) = \True$ для деякої формули $!A \in
+\Delta$. За такої інтерпретації початкові секвенції $!A \Sequent !A$
+виконуються завжди, бо або $\pValue v(!A) = \True$, або $\pValue(!A) =
+\False$.
+
+Ось правила виведення для імплікації в~$\Log{LK}$, без бічних формул
+$\Gamma$ і $\Delta$:
+
+\begin{defish}
+    \Axiom$ \fCenter !A$
+    \Axiom$ !B \fCenter $
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$ !A \lif !B \fCenter $
+    \DisplayProof
+    \hfill
+    \Axiom$ !A \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$ \fCenter !A \lif !B $
+    \DisplayProof
+\end{defish}
+
+Якщо застосувати наведену вище семантичну інтерпретацію секвенції,
+то правило $\LeftR{\lif}$ можна прочитати так: якщо $\pValue v(!A) = \True$
+і $\pValue v(!B) = \False$, то $\pValue v(!A \lif !B) = \False$.
+Так само правило $\RightR{\lif}$ каже: якщо $\pValue v(!A)
+= \False$ або $\pValue v(!B) = \True$, то $\pValue v(!A \lif !B) =
+\True$. І насправді ці умовні висловлення виражають не просто
+імплікації, а еквіваленції. Для правил $\LeftR{\land}$ і $\RightR{\lor}$
+у стандартному формулюванні відповідні умовні висловлення не були б
+еквіваленціями. Проте є й інші варіанти цих правил, для яких
+відповідні висловлення є еквіваленціями:
+
+\begin{defish}
+    \Axiom$!A, !B, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \hfill
+    \Axiom$ \Gamma \fCenter \Delta, !A, !B$
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$ \Gamma \fCenter \Delta, !A \lor !B$
+    \DisplayProof
+\end{defish}
+
+Якщо застосувати цю основну ідею до $n$-значної логіки, то дістанемо
+секвенційне числення, у секвенціях якого не дві позиції, а $n$~---
+по одній для кожного значення істинності. Для тризначної логіки з
+множиною значень істинності $V = \{\False, \Undef, \True\}$ секвенція~---
+це вираз $\Gamma \mid \Pi \mid \Delta$. Така секвенція виконується
+за оцінки~$\pAssign v$ тоді й лише тоді, коли $\pValue{v}(!A) =
+\False$ для деякої формули $!A \in \Gamma$, $\pValue{v}(!A) = \True$
+для деякої формули $!A \in \Delta$ або $\pValue{v}(!A) = \Undef$
+для деякої формули $!A \in \Pi$. Отже, початкові секвенції
+$!A \mid !A \mid !A$ виконуються завжди.
+
+\end{document}

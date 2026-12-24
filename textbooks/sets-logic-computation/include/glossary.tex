@@ -1,0 +1,401 @@
+\newglossaryentry{dtheorem}{
+  name = {теорема дедукції},
+  description = {Пов’язує твердження про те, що речення є логічним наслідком припущення чи довідне з нього, з відповідним твердженням про імплікацію. У семантичному вигляді (\olref[fol][syn][sem]{thm:sem-deduction}) теорема стверджує, що $\Gamma \cup \{!A\} \Entails !B$ тоді й лише тоді, коли $\Gamma \Entails !A \lif
+    !B$. У вигляді, що стосується теорії доведення, вона стверджує, що $\Gamma \cup
+   \{!A\} \Proves !B$ тоді й лише тоді, коли $\Gamma \Proves !A \lif !B$}}
+
+\newglossaryentry{set-extensionality} {
+  name={об’ємність (множин)},
+  description={Множини $A$ і~$B$ тотожні, тобто $A = B$, тоді й лише тоді, коли кожен елемент множини~$A$ є також елементом множини~$B$, і навпаки (див. \olref[sfr][set][bas]{sec})}}
+
+\newglossaryentry{sat-extensionality}{
+        name = {екстенсіональність (виконання)},
+        description = {Чи виконується формула~$!A$, залежить лише від інтерпретації тих нелогічних символів і значень тих вільних змінних, які справді входять у формулу~$!A$}}
+
+\newglossaryentry{set} {
+  name=множина,
+  description={Сукупність об’єктів, яку розглядають незалежно від того, як її задано, у якому порядку подано її об’єкти та з якою кратністю вони в ній стоять (див. \olref[sfr][set][bas]{sec})} }
+
+\newglossaryentry{symmetric} {
+  name=симетричне,
+  description={Відношення $R$ симетричне (symmetric) тоді й лише тоді, коли з $Rxy$ завжди випливає $Ryx$ (див. \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{cp} {
+  name=декартів добуток,
+  symbol = {\ensuremath{A \times B}},
+  description={Множина всіх пар {елементів} множин $A$ і $B$; $A
+    \times B = \Setabs{\tuple{x, y}}{x \in A \text{ і } y \in B}$
+    (див. \olref[sfr][set][pai]{sec})} }
+
+\newglossaryentry{subset} {
+  name=підмножина, plural={підмножини},
+  symbol = {\ensuremath{A \subseteq B}},
+  description={Множина, кожен {елемент} якої є {елементом} заданої множини~$B$ (див. \olref[sfr][set][sub]{sec})}  }
+
+\newglossaryentry{finsequence} {
+  name = {послідовність (скінченна)},
+  symbol = {\ensuremath{A^*}},
+  description = {Скінченне слово з {елементів} множини~$A$; {елемент} множини $A^n$ для деякого $n$ (див. \olref[sfr][set][imp]{sec})}}
+
+\newglossaryentry{infsequence} {
+  name = {послідовність (нескінченна)},
+  symbol = {\ensuremath{A^\omega}},
+  description = {Нескінченна послідовність {елементів} множини~$A$, у якій немає пропусків; формально~--- функція $s\colon \PosInt \to A$ (див. \olref[sfr][set][imp]{sec})}}
+
+\newglossaryentry{ps} {
+  name=булеан,
+  symbol = {\ensuremath{\Pow{A}}},
+  description={Множина, до якої входять усі \glspl{subset} множини~$A$,
+    $\Pow{A} = \Setabs{x}{x \subseteq A}$ (див.
+    \olref[sfr][set][sub]{sec})} }
+
+\newglossaryentry{union} {
+  name=об’єднання,
+  symbol = {\ensuremath{A \cup B}},
+  description={Множина, у якій зібрано разом усі {елементи} множин $A$ і $B$: $A
+    \cup B = \Setabs{x}{x \in A \lor x\in B}$ (див.
+    \olref[sfr][set][uni]{sec})} }
+
+\newglossaryentry{intersection} {
+  name=перетин,
+  symbol = {\ensuremath{A \cap B}},
+  description={Множина всіх об’єктів, які є {елементами} і множини $A$, і множини~$B$: $A \cap B = \Setabs{x}{x \in A \land x\in B}$
+    (див. \olref[sfr][set][uni]{sec})} }
+
+\newglossaryentry{difference} {
+  name=різниця,
+  symbol = {\ensuremath{A \setminus B}},
+  description={множина всіх {елементів} множини $A$, які не є водночас {елементами} множини~$B$: $A \setminus B = \Setabs{x}{x \in A \text{ і }
+    x \notin B}$ (див. \olref[sfr][set][uni]{sec})} }
+
+\newglossaryentry{disjoint}{
+  name=неперетинні,
+  description={дві множини, які не мають спільних {елементів} (див.
+    \olref[sfr][set][uni]{sec})}}
+
+\newglossaryentry{composition} {
+  name=композиція,
+  symbol = {\ensuremath{g \circ f}},
+  description={Функція, яку дістаємо, якщо «з’єднати в ланцюжок» функції $f$ і $g$; $(g \circ f)(x) = g(f(x))$ (див.
+    \olref[sfr][fun][cmp]{sec})} }
+
+\newglossaryentry{function} {
+  name=функція,
+  symbol = {\ensuremath{f \colon A \to B}},
+  description={Відображення, яке ставить кожному елементові множини~$A$ (\gls{fdomain}) у відповідність елемент кодомену~$B$ (див. \olref[sfr][fun][bas]{sec})} }
+
+\newglossaryentry{fdomain} {
+  name = {область визначення (функції)},
+  symbol = {\ensuremath{\dom{f}}},
+  description = {Множина об’єктів, на яких визначено (часткову) функцію (див. \olref[sfr][fun][bas]{sec})}}
+
+\newglossaryentry{range}{
+  name = область значень,
+  symbol = {\ensuremath{\ran{f}}},
+  description = {підмножина кодомену, що складається зі значень, яких справді набуває функція $f$; $\ran{f} = \Setabs{y \in B}{f(x) = y \text{ для деякого $x \in
+        A$}}$ (див. \olref[sfr][fun][bas]{sec})}}
+
+\newglossaryentry{graph} {
+  name=графік (функції),
+  description={для функції $f\colon A \pto B$ це відношення $R_f \subseteq A \times B$, яке означаємо так: $R_f
+    = \Setabs{\tuple{x,y}}{f(x) = y}$ (див.
+    \olref[sfr][fun][rel]{sec})} }
+
+\newglossaryentry{inverse} {
+  name=обернена функція,
+  description={Якщо функція $f\colon A \to B$~--- \gls{bijection}, то $f^{-1} \colon
+    B \to A$~--- функція, для якої $f^-1(y) =$ єдиному елементові $x \in
+    A$, для якого $f(x) = y$ (див. \olref[sfr][fun][inv]{sec})} }
+
+\newglossaryentry{pf} {
+  name=часткова функція,
+    symbol = {\ensuremath{f \colon A \pto B}},
+  description={Часткова функція (partial function)~--- це відображення, яке ставить кожному {елементові} множини~$A$ у відповідність щонайбільше один {елемент} множини~$B$. Якщо функція $f$ ставить елементові $x \in A$ у відповідність елемент множини~$B$, то значення $f(x)$ визначене, інакше~--- невизначене (див. \olref[sfr][fun][par]{sec})} }
+
+\newglossaryentry{tc} {
+  name=транзитивне замикання,
+  symbol = {\ensuremath{R^+}},
+  description={найменше \gls{transitive} відношення, яке містить відношення~$R$ (див. \olref[sfr][rel][ops]{sec})} }
+
+\newglossaryentry{ir} {
+  name=обернене відношення,
+  symbol = {\ensuremath{R^{-1}}},
+  description={Відношення $R$ із парами, «оберненими навпаки»; $R^{-1} =
+    \Setabs{\tuple{y, x}}{\tuple{x, y} \in R}$ (див.
+    \olref[sfr][rel][ops]{sec})} }
+
+\newglossaryentry{preorder} {
+  name=передпорядок,
+  description={\gls{reflexive} і \gls{transitive} відношення (див.
+    \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{po} {
+  name=частковий порядок,
+  description={\gls{reflexive}, \gls{anti-symmetric} і
+    \gls{transitive} відношення (див. \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{to} {
+  name=тотальний порядок, description={див. \gls{lo}}}
+
+\newglossaryentry{irreflexive} {
+  name=антирефлексивне,
+  description={Відношення $R$ антирефлексивне (irreflexive), якщо для жодного $x \in A$ не справджується $Rxx$ (див. \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{asymmetric} {
+  name=асиметричне,
+  description={Відношення $R$ асиметричне (asymmetric), якщо для жодної пари $x,y\in A$ не справджуються водночас $Rxy$ і $Ryx$ (див. \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{so} {
+  name=строгий порядок,
+  description={\gls{irreflexive}, \gls{asymmetric} і
+    \gls{transitive} відношення (див. \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{slo} {
+  name=строгий лінійний порядок,
+  description={Зв’язний \gls{so} (див.
+    \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{lo} {
+  name=лінійний порядок,
+  description={Зв’язний \gls{po} (див.
+    \olref[sfr][rel][ord]{sec})} }
+
+\newglossaryentry{br} {
+  name=бінарне відношення,
+  description={Підмножина множини~$A^{2}$; замість $\tuple{x, y} \in R$ пишемо $Rxy$ (або $xRy$) (див. \olref[sfr][rel][set]{sec})} }
+
+\newglossaryentry{reflexive} {
+  name=рефлексивне,
+  description={Відношення $R$ рефлексивне (reflexive) тоді й лише тоді, коли для кожного $x \in A$ справджується $Rxx$ (див.
+    \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{transitive} {
+  name=транзитивне,
+  description={Відношення $R$ транзитивне (transitive) тоді й лише тоді, коли з $Rxy$ і $Ryz$ завжди випливає $Rxz$ (див. \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{anti-symmetric} {
+  name=антисиметричне,
+  description={Відношення $R$ антисиметричне (anti-symmetric) тоді й лише тоді, коли з $Rxy$ і $Ryx$ завжди випливає $x=y$; інакше кажучи, якщо $x\neq y$, то не справджується $Rxy$ або не справджується $Ryx$ (див. \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{connected} {
+  name=зв’язне,
+  description={Відношення $R$ зв’язне (connected), якщо для всіх $x, y\in A$, для яких $x \neq y$, справджується $Rxy$ або~$Ryx$ (див.
+    \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{er} {
+  name={відношення еквівалентності},
+  description={рефлексивне, симетричне й транзитивне відношення (див.
+    \olref[sfr][rel][prp]{sec})} }
+
+\newglossaryentry{sf} {
+  name={сюр’єктивна},
+  description={Функція $f \colon A \to B$ {сюр’єктивна} (surjective) тоді й лише тоді, коли її область значень~--- увесь кодомен~$B$, тобто для кожного $y \in B$ існує принаймні один $x \in A$ такий, що~$f(x) = y$ (див.
+    \olref[sfr][fun][kin]{sec})} }
+
+\newglossaryentry{if} {
+  name={ін’єктивна},
+  description={Функція $f \colon A \to B$ {ін’єктивна} (injective) тоді й лише тоді, коли для кожного $y \in B$ існує щонайбільше один $x \in A$ такий, що~$f(x) =
+    y$; рівносильно: якщо $x \neq x'$, то $f(x) \neq f(x')$ (див. \olref[sfr][fun][kin]{sec})} }
+
+\newglossaryentry{bijection} {
+  name={бієкція},
+  description={Функція, яка водночас {сюр’єктивна} й {ін’єктивна} (див. \olref[sfr][fun][kin]{sec})} }
+
+\newglossaryentry{enumeration} {
+  name=перелік,
+  description={Можливо, нескінченний список усіх {елементів} множини~$A$; формально~--- сюр’єктивна функція
+    $f\colon \Nat \to A$ (див. \olref[sfr][siz][enm]{sec})} }
+
+\newglossaryentry{equinumerous} {
+  name=рівнопотужні,
+  description={Множини $A$ і $B$ рівнопотужні (equinumerous) тоді й лише тоді, коли існує тотальна бієкція з множини $A$ на множину $B$ (див. \olref[sfr][siz][equ]{sec})} }
+
+\newglossaryentry{finitely satisfiable} {
+  name={скінченно виконувана},
+  description={Множина $\Gamma$ скінченно виконувана (finitely satisfiable) тоді й лише тоді, коли кожна її скінченна підмножина $\Gamma_0 \subseteq \Gamma$ виконувана (див.
+    \olref[fol][com][com]{sec})} }
+
+\newglossaryentry{mcs} {
+  name=повна несуперечлива множина,
+  description={Множина {речень} повна й несуперечлива (complete consistent set) тоді й лише тоді, коли вона несуперечлива й для кожного {речення}~$!A$ їй належить $!A$ або
+    $\lnot !A$ (див. \olref[fol][com][ccs]{sec})} }
+
+\newglossaryentry{mos} {
+  name=модель,
+  description={Якщо в {структурі} істинне кожне {речення} з множини~$\Gamma$, то ця структура є моделлю (model) множини~$\Gamma$ (див.
+    \olref[fol][mat][exs]{sec})} }
+
+\newglossaryentry{closed} {
+  name=замкнена,
+  description={Множина {речень}~$\Gamma$ замкнена (closed) тоді й лише тоді, коли щоразу, як $\Gamma \Entails !A$, маємо $!A \in \Gamma$. Множина
+    $\Setabs{!A}{\Gamma \Entails !A}$ є замиканням (closure) множини~$\Gamma$ (див.
+    \olref[fol][mat][int]{sec})} }
+
+\newglossaryentry{derivability} {
+  name=вивідність,
+  symbol = {\ensuremath{\Gamma \Proves !A}},
+  description={У секвенційному численні речення $!A$ {вивідне} (derivable) з множини~$\Gamma$, якщо існує \gls{derivation}, кінцева \gls{sequent} якого має вигляд $\Gamma_0 \Sequent !A$, де $\Gamma_0 \subseteq \Gamma$~--- скінченна послідовність речень із множини~$\Gamma$ (див.
+    \olref[fol][seq][ptn]{sec}). У природному виведенні речення $!A$ {вивідне} з множини~$\Gamma$, якщо існує {виведення} з кінцевою {формулою}~$!A$, у якому кожне припущення або {зняте}, або належить множині~$\Gamma$ (див.
+    \olref[fol][ntd][ptn]{sec})} }
+
+\newglossaryentry{theorem} {
+  name={теорема},
+  symbol = {\ensuremath{\Proves !A}},
+  description={У секвенційному численні {формула}~$!A$ є теоремою (логіки), якщо існує {виведення} секвенції $\Sequent !A$
+    (див. \olref[fol][seq][ptn]{sec}). У природному виведенні {формула}~$!A$ є теоремою (theorem), якщо існує {виведення} формули $!A$, у якому кожне припущення \gls{discharged} (див. \olref[fol][ntd][ptn]{sec}). Кажемо також, що формула $!A$ є теоремою теорії~$\Gamma$, якщо $\Gamma \Proves !A$} }
+
+\newglossaryentry{consistent} {
+  name=несуперечлива,
+  description={У секвенційному численні множина речень~$\Gamma$ несуперечлива (consistent) тоді й лише тоді, коли неможливе \gls{derivation}, кінцева \gls{sequent} якого має вигляд $\Gamma_0 \Sequent \quad$, де $\Gamma_0 \subseteq \Gamma$
+    (див. \olref[fol][seq][ptn]{sec}). У природному виведенні множина $\Gamma$ несуперечлива тоді й лише тоді, коли $\Gamma \Proves/ \lfalse$
+    (див. \olref[fol][ntd][ptn]{sec}). Якщо множина $\Gamma$ не є несуперечливою, то вона суперечлива (inconsistent).} }
+
+\newglossaryentry{inconsistent} {
+  name=суперечлива,
+  description = {див. \gls{consistent}}}
+
+\newglossaryentry{derivation} {
+  name=виведення,
+  description={У секвенційному численні це дерево секвенцій, у якому кожна секвенція або початкова, або її виводимо за правилом виведення із секвенцій, що стоять безпосередньо над нею (див. \olref[fol][seq][rul]{sec}). У природному виведенні це дерево формул, у якому кожна формула або є припущенням, або її виводимо за правилом виведення з формул, що стоять безпосередньо над нею (див. \olref[fol][ntd][rul]{sec})} }
+
+\newglossaryentry{eigenvariable}{
+  name = власна змінна,
+  description = {У секвенційному численні~--- особливий символ константи в засновку кроку $\LeftR{\lexists}$ або $\RightR{\lforall}$. Цей символ не може входити у висновок (див.
+    \olref[fol][seq][rul]{sec}). У природному виведенні~--- особливий символ константи в засновку кроку $\Elim{\lexists}$ або $\Intro{\lforall}$. Цей символ не може входити ні у висновок, ні в жодне \gls{undischarged} припущення (див.
+    \olref[fol][ntd][rul]{sec})}}
+
+\newglossaryentry{discharged}{
+  name = {зняте},
+  description = {\gls{assumption} у виведенні можна зняти правилом виведення, застосованим нижче від припущення (тоді правилу й припущенню даємо ту саму мітку, наприклад $[!A]^2$). Якщо припущення не зняли, то його називають незнятим (undischarged) (див. \olref[fol][ntd][rul]{sec})}}
+
+\newglossaryentry{undischarged}{
+  name = {незняте},
+  description = {див. \gls{discharged}}}
+
+\newglossaryentry{assumption}{
+  name = {припущення},
+  description = {Формула, що стоїть на самому верху виведення. Її також називають початковою формулою. Припущення може бути \gls{discharged} або незняте (див. \olref[fol][ntd][rul]{sec})}}
+
+\newglossaryentry{soundness} {
+  name=коректність,
+  description={Властивість системи виведення: система коректна (sound), якщо з $\Gamma \Proves !A$ завжди випливає $\Gamma \Entails !A$ (див.
+    \olref[fol][seq][sou]{sec} і \olref[fol][ntd][sou]{sec})} }
+
+\newglossaryentry{sequent}{
+  name=секвенція,
+  description = {Вираз вигляду $\Gamma \Sequent \Delta$, де $\Gamma$ і $\Delta$~--- скінченні послідовності речень (див. \olref[fol][seq][rul]{sec})} }
+
+
+\newglossaryentry{sentence} {
+  name=речення,
+  description={ {Формула} без змінних, що мають \gls{free} входження (див. \olref[fol][syn][fvs]{sec})} }
+
+\newglossaryentry{variable assignment} {
+  name=присвоєння, plural={присвоєння},
+  description={Це \gls{function}, яка ставить кожній {змінній} у відповідність елемент носія~$\Domain M$ (див. \olref[fol][syn][sat]{sec})} }
+
+\newglossaryentry{$x$-variant} {
+  name=$x$-варіант,
+  sort={x-variant},
+  description={Два \glspl{variable assignment} є $x$-варіантами (x-variant), $s \sim_x
+    s'$, якщо різняться щонайбільше тим, яке значення ставлять у відповідність змінній~$x$ (див.
+    \olref[fol][syn][sat]{sec})} }
+
+\newglossaryentry{valid} {
+  name=загальнозначуще,
+  symbol = {\ensuremath{\Entails !A}},
+  description={Речення $!A$ \emph{загальнозначуще} (valid) тоді й лише тоді, коли, хоч би якою була \gls{structure}~$\Struct M$, маємо $\Sat{M}{!A}$ (див.
+    \olref[fol][syn][sem]{sec})} }
+
+\newglossaryentry{entailment} {
+  name=логічний наслідок,
+  symbol = {\ensuremath{\Gamma \Entails !A}},
+  description={Речення~$!A$ є логічним наслідком (entailment) множини речень~$\Gamma$ тоді й лише тоді, коли, хоч би якою була \gls{structure}~$\Struct M$, із $\Sat{M}{\Gamma}$ випливає $\Sat{M}{!A}$
+    (див. \olref[fol][syn][sem]{sec})} }
+
+\newglossaryentry{satisfiable} {
+  name=виконувана,
+  description={Множина речень~$\Gamma$ виконувана (satisfiable), якщо існує така \gls{structure}~$\Struct M$, що $\Sat{M}{\Gamma}$, інакше вона невиконувана (див. \olref[fol][syn][sem]{sec})} }
+
+\newglossaryentry{cs} {
+    name=покрита,
+    description={Така \gls{structure}, у якій кожен елемент носія є {значенням} деякого замкненого терма (див.
+      \olref[fol][syn][str]{sec})} }
+
+\newglossaryentry{subformula} {
+  name={підформула},
+  description={Частина формули, яка сама є формулою (див.
+    \olref[fol][syn][sbf]{sec})} }
+
+\newglossaryentry{free for} {
+  name=вільний для,
+  description={Терм~$t$ {вільний для} (free for) змінної $x$ у формулі $!A$, якщо жодне \gls{free} входження змінної~$x$ у формулу $!A$ не стоїть в області дії квантора, який зв’язує змінну в термі~$t$ (див.
+    \olref[fol][syn][sub]{sec})} }
+
+\newglossaryentry{church-turing thesis} {
+  name=теза Черча--Тюрінга,
+  description={стверджує, що все, що можна обчислити за допомогою ефективної процедури, обчислюване за Тюрінгом (див. \olref[tur][mac][ctt]{sec})} }
+
+\newglossaryentry{completeness} {
+  name=повнота,
+  description={Властивість системи виведення. Система повна (complete), якщо з того, що речення $!A$ є логічним наслідком множини $\Gamma$, випливає, що існує і {виведення}, яке встановлює $\Gamma \Proves !A$; рівносильно: система повна тоді й лише тоді, коли кожна \gls{consistent} множина речень \gls{satisfiable}
+    (див. \olref[fol][com][int]{sec})} }
+
+\newglossaryentry{formula} {
+  name={формула},
+  description={Вирази мови першого порядку~$\Lang L$, які виражають відношення чи властивості або є істинними чи хибними (див.
+    \olref[fol][syn][frm]{sec})} }
+
+\newglossaryentry{structure} {
+  name={структура},
+  symbol = {\ensuremath{\Struct{M}}},
+  description={Інтерпретація мови першого порядку, яку задають \gls{sdomain} і те, що поставлено у відповідність символам констант, предикатним і функціональним символам мови (див.
+    \olref[fol][syn][str]{sec})} }
+
+\newglossaryentry{sdomain} {
+  name = {носій (структури)},
+  symbol = {\ensuremath{\Domain{M}}},
+  description = {Непорожня множина, з якої \gls{structure} бере об’єкти, що їх ставить у відповідність, і значення {змінних} (див.
+    \olref[fol][syn][str]{sec})} }
+
+\newglossaryentry{halting problem} {
+  name=проблема зупинки,
+  description={Проблема полягає в тому, щоб для будь-яких $e$ і $n$ з’ясувати, чи зупиняється машина Тюрінга~$M_e$ на вході з~$n$ рисок (див.
+    \olref[tur][und][hal]{sec})} }
+
+\newglossaryentry{bound} {
+  name=зв’язане,
+  description={Входження змінної, що лежить в області дії квантора з тією самою змінною (див. \olref[fol][syn][fvs]{sec})}
+}
+
+\newglossaryentry{free} {
+  name=вільне,
+    description={Входження змінної, яке не \gls{bound}
+    (див. \olref[fol][syn][fvs]{sec})}
+}
+
+\newglossaryentry{compactness theorem} {
+  name = {теорема про компактність},
+  description = {Стверджує, що кожна \gls{finitely satisfiable} множина речень виконувана (див.
+    \olref[fol][com][com]{sec})}}
+
+\newglossaryentry{ls}{
+  name = {теорема Льовенгейма--Сколема},
+  description = {Стверджує, що кожна виконувана множина речень має зліченну модель (див. \olref[fol][com][dls]{sec})}}
+
+\newglossaryentry{Church-Turing Theorem}{
+  name = {теорема Черча--Тюрінга},
+  description = {Стверджує, що не існує машини Тюрінга, яка розв’язувала б питання, чи \gls{valid} задане речення логіки першого порядку (див.
+    \olref[tur][und][uns]{sec})}}
+
+\newglossaryentry{decision problem}{
+  name = {проблема розв’язності},
+  description = {Проблема полягає в тому, щоб з’ясувати, чи \gls{valid} задане речення логіки першого порядку (див. \gls{Church-Turing
+    Theorem})}}
+
+\newglossaryentry{completeness-theorem}{
+  name = {теорема про повноту},
+  description = {Стверджує, що логіка першого порядку повна: кожна
+    \gls{consistent} множина речень \gls{satisfiable}}}
+
+

@@ -1,0 +1,215 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: translations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{nor}{tr}
+
+\olsection{Переклад між нормальними виведеннями в \Log{N2i} і \Log{G2i}}
+
+Виведення в \Log{N2i} можна перекласти у виведення в \Log{G2i}, і навпаки. Насамперед переклад виведень без перерізів у \Log{2i} дає нормальні виведення в \Log{N2i}.
+
+Щоб сформулювати результат, уведімо трохи термінології: так нам буде легше зіставити антецеденти секвенцій у~\Log{N2i} і в~\Log{G2i}. Множина~$\Gamma'$ формул із мітками \emph{відповідає} (correspond to) мультимножині~$\Gamma$ формул без міток, якщо для кожної формули~$!A$ кількість елементів множини~$\Gamma'$ вигляду $x : !A$ не перевищує кратності формули~$!A$ у~$\Gamma$.
+
+\begin{cor}
+Якщо $\Log{G2i} \Proves \Gamma \Sequent \Delta$, то існує нормальне виведення~$\delta$ секвенції $\Gamma' \Sequent !C$ у \Log{N2c}, де множина~$\Gamma'$ формул із мітками відповідає мультимножині~$\Gamma$, тобто для кожної формули~$!A$ кількість елементів множини~$\Gamma'$ вигляду $x : !A$ не перевищує кратності формули~$!A$ (тобто кількості копій формули~$!A$) у~$\Gamma$.
+\end{cor}
+
+\begin{proof}
+Це видно з доведення \refcase{g}\olref[nat][tgi]{prop:G2i-to-N2i}: правила введення додаємо в кінці виведень, а правила усунення~--- лише вгорі, тож правило введення ніколи не опиняється над правилом усунення.
+\end{proof}
+
+Проте переклад правила \Cut{}, наведений у~\refcase{l}\olref[nat][tgi]{prop:G2i-to-N2i}, може породити перерізи у виведенні~$\delta$ в \Log{N2i}. Якщо виведення в \Log{G2i} закінчується кроком~\Cut{} з безпосередніми підвиведеннями $\pi_1$ і $\pi_2$ секвенцій $\Gamma_1
+\Sequent !A$ та $!A, \Gamma_2 \Sequent \Delta_2$ відповідно, то прищеплюємо переклад $\delta_1$ підвиведення~$\pi_1$ до аксіом $x:!A
+\Sequent !A$, що входять у переклад~$\delta_2$ підвиведення~$\pi_2$. Якщо підвиведення $\delta_1$ закінчується правилом введення з головною формулою~$!A$, а аксіома $x:!A \Sequent !A$ в~$\delta_2$ є більшим засновком правила усунення, то у виведенні~$\delta$ виникне переріз.
+
+Виведення в \Log{N2i} можна також перекласти у виведення в~\Log{G2i}. У доведенні \refcase{g}\olref[nat][tni]{prop:N2-to-G2} переклад кроків \Elim{\land}, \Elim{\lif}, \Elim{\lnot}, \Elim{\lforall} дає кроки~\Cut{} у виведенні, яке дістаємо в \Log{G2i}. Якщо виведення в \Log{N2i}, з якого починаємо, нормальне, то цього, проте, можна уникнути.
+
+Назвімо список $S_1$, \dots,~$S_n$ входжень секвенцій у виведення~$\delta$ в \Log{N2i} \emph{гілкою} (branch), якщо $S_1$ є аксіомою і щоразу, коли секвенція $S_i$ є більшим засновком кроку виведення, секвенція $S_{i+1}$ є його висновком. Інакше кажучи, гілка йде секвенціями в~$\delta$ від аксіом униз, але зупиняється на менших засновках правил усунення. \emph{Головна гілка} (main branch) виведення~$\delta$~--- це гілка, у якій $S_n$ є кінцевою секвенцією. Кожне виведення~$\delta$ мусить мати принаймні одну головну гілку, бо кожне правило має принаймні один більший засновок (лише \Intro{\land} має два).
+
+
+\begin{prop}\ollabel{prop:normal-N2i-to-G2i} Якщо $\delta$~--- нормальне виведення секвенції~$\Gamma \Sequent !A$ у $\Log{N2c}$ або $\Log{N2i}$, то у $\Log{G2c}$ чи, відповідно, у $\Log{G2i}$ існує виведення~$\pi$ (без перерізів) секвенції $\Gamma' \Sequent \Delta$, де $\Gamma'$~--- мультимножина формул, яку дістаємо з $\Gamma$, стираючи мітки. При цьому $\Delta = \{!A\}$, якщо формула $!A$ не є~$\lfalse$, і $\Delta = \emptyset$, якщо є.
+\end{prop}
+
+\begin{proof}
+Цього разу доводимо індукцією за кількістю кроків у виведенні~$\delta$ секвенції $\Gamma \Sequent !A$. Якщо в~$\delta$ немає жодного кроку виведення, то це аксіома $x:!A \Sequent !A$, а $\pi$~--- відповідна аксіома $!A \Sequent !A$ або $\lfalse \Sequent \ $, якщо $!A
+\ident \lfalse$.
+
+Якщо виведення $\delta$ закінчується застосуванням правила, то розрізняємо такі випадки:
+\begin{enumerate}
+  \item Якщо $R$~--- правило введення або~\FalseInt, то перекладаємо точнісінько так, як у доведенні \refcase{g}\olref[nat][tni]{prop:N2-to-G2}, і правило~\Cut{} нам не потрібне.
+
+  \item Якщо останнє правило~$R$ у~$\delta$ є правилом усунення, то зауважте таке:
+  \begin{enumerate}
+    \item Головна гілка виведення~$\delta$ не проходить через жодне правило введення: інакше на головній гілці за правилом введення або за~\FalseInt{} ішло б правило усунення й виведення $\delta$ не було б нормальним.
+    \item Оскільки на головних гілках виведення~$\delta$ немає правил введення, то головна гілка лише одна. (Лише \Intro{\land} має два більші засновки, тож якби головних гілок було кілька, то вони мусили б проходити через засновки правила \Intro{\land}.)
+    \item Якщо головна гілка містить більший засновок кроку \Elim{\lor} або \Elim{\lexists}, то такий крок лише один, і це останній крок, тобто~$R$. (Інакше на головній гілці було б правило \Elim{\lor} або \Elim{\lexists}, висновок якого був би більшим засновком правила усунення, і виведення не було б нормальним, бо до нього можна було б застосувати перестановну конверсію.)
+    \item Жодне правило усунення, крім \Elim{\lor} та \Elim{\lexists}, не знімає припущень, тобто не змінює лівого контексту секвенцій. Правила \Elim{\lor} та \Elim{\lexists} знімають припущення лише над меншим засновком, тобто змінюють лівий контекст лише своїх менших засновків. Інакше кажучи, якщо секвенція $S_i$ на головній гілці виведення~$\delta$ має контекст~$\Gamma_1$, то висновок~$S_{i+1}$ того кроку виведення, у якому $S_i$ є більшим засновком, має контекст $\Gamma_1' \supseteq \Gamma_1$.
+    \item Отже, якщо $x: !C \Sequent !C$~--- найвища секвенція~$S_1$ на головній гілці, то $x:!C \in \Gamma$.
+  \end{enumerate}
+  Тепер розрізнімо випадки за виглядом формули~$!C$. Оскільки кожна секвенція $S_i$ на головній гілці є більшим засновком правила усунення, то це стосується й секвенції $x:!C \Sequent !C$.
+
+  \item $!C \ident !D \land !E$. Тоді виведення $\delta$ має вигляд
+\[
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  Головна гілка містить секвенцію $x:!D \land !E \Sequent !D$, але не містить ні більшого засновку правила \Intro{\lif} чи \Intro{\lnot}, ні меншого засновку правила \Elim{\lor} чи \Elim{\lexists}; формули контексту в $x:!D
+  \land !E$ не змінюються вздовж головної гілки. Саме тому контекст кінцевої секвенції мусить містити~$x:!D \land !E$. До того ж ми можемо перетворити виведення $\delta$ на виведення~$\delta_1$: замінімо підвиведення, що закінчується кроком \Elim{\land}, на аксіому $x:!D \Sequent !D$, а формулу з міткою $x:!D \land !E$ в контексті кожної секвенції вздовж головної гілки~--- на $x:!D$. Тобто перетворімо
+\[
+  \bottomAlignProof
+  \Axiom$x:!D \land !E \fCenter !D \land !E$
+  \RightLabel{\Elim{\land}[1]}
+  \UnaryInf$x:!D \land !E \fCenter !D$
+  \Deduce$x:!D \land !E, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \quad\text{ на }\quad
+  \bottomAlignProof
+  \Axiom$x:!D \fCenter !D$
+  \Deduce$x:!D, \Gamma_1 \fCenter !A$
+  \DisplayProof
+  \]
+  До виведення $\delta_1$ застосовне індуктивне припущення, бо кількість кроків у виведенні $\delta$ дорівнює кількості кроків у виведенні $\delta'$ плюс~$1$.
+
+  За індуктивним припущенням існує виведення $\pi_1$ секвенції $x:!D, \Gamma_1 \Sequent !A$ у \Log{G2i}. Дістаємо виведення~$\pi$, застосувавши \LeftR{\land}:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter !A$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
+  \DisplayProof
+  \]
+  Якщо $!A \ident \lfalse$, то вставляємо крок \RightR{\Weakening}, наприклад:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter $
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!D \land !E, \Gamma_1' \fCenter !A$
+  \DisplayProof
+  \]
+  \item Якщо $!C \ident !D \lor !E$, то ця формула мусить бути більшим засновком кроку \Elim{\lor}, а цей крок мусить бути останнім кроком~$R$ на головній гілці. Інакше кажучи, виведення $\delta$ має вигляд:
+\[
+  \Axiom$x:!D \lor !E \fCenter !D \lor !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$y:!D, \Gamma_1 \fCenter!A$
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \Deduce$z:!E, \Gamma_2 \fCenter !A$
+  \RightLabel{\Elim{\lor}}
+  \TrinaryInf$x:!D \lor !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  Індуктивне припущення застосовне до виведень $\delta_1$ і $\delta_2$; дістаємо виведення $\pi_1$ і $\pi_2$ секвенцій $!D, \Gamma_1' \Sequent !A$ та $!E, \Gamma_2' \Sequent !A$ у \Log{G2i}. Застосовуємо $\LeftR{\lor}$, щоб дістати~$\pi$:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!D, \Gamma_1' \fCenter !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  Якщо крок $\Elim{\lor}$ не знімає припущення $y: !D$ або $z: !E$ (тобто цих припущень немає в контексті менших засновків) або якщо формула~$!A$ виявиться формулою $\lfalse$, то треба додати кілька кроків \LeftR{\Weakening} та \RightR{\Weakening}. Наприклад:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter $
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!D, \Gamma_1' \fCenter $
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!E, \Gamma_2' \fCenter $
+  \RightLabel{\LeftR{\lor}}
+  \BinaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!D \lor !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  
+  \item $!C \ident !D \lif !E$. Тоді виведення $\delta$ має вигляд
+\[
+  \Axiom$x:!D \lif !E \fCenter !D \lif !E$
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma_1 \fCenter!D$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  Зауважте: оскільки головна гілка, до якої входить секвенція $x:!D \lif !E,
+  \Gamma_1 \Sequent !E$, не містить ні більшого засновку правила \Intro{\lif} чи \Intro{\lnot}, ні меншого засновку правила \Elim{\lor} чи \Elim{\lexists}, то формули контексту в $x:!D \lif !E, \Gamma_1$ не змінюються вздовж головної гілки. Саме тому контекст кінцевої секвенції мусить містити~$x:!D \lif !E, \Gamma_1$. До того ж ми можемо перетворити фрагмент виведення $\delta_2$ на правильне виведення~$\delta_2'$: замінімо підвиведення, що закінчується кроком \Elim{\lif}, на аксіому $x:!E \Sequent !E$, а $x:!D \lif !E,
+  \Gamma_1$ у контексті кожної секвенції вздовж головної гілки~--- на $x:!E$. Тобто перетворімо
+\[
+  \bottomAlignProof
+  \Axiom$x:!D \lif !E, \Gamma_1 \fCenter !E$
+  \RightLabel{$\delta_2$}
+  \Deduce$x:!D \lif !E, \Gamma_1, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \quad\text{ на }\quad
+  \bottomAlignProof
+  \Axiom$x:!E \fCenter !E$
+  \RightLabel{$\delta_2'$}
+  \Deduce$x:!E, \Gamma_2 \fCenter !A$
+  \DisplayProof
+  \]
+  Індуктивне припущення застосовне до виведень $\delta_1$ і $\delta_2'$, бо кількість кроків у виведенні $\delta$ дорівнює сумі кількостей кроків у $\delta_1$ та~$\delta_2$ плюс~$1$ за крок \Elim{\lif} на початку головної гілки. (Якщо цей крок водночас є останнім кроком~$R$ у виведенні $\delta$, то $\delta_1$ містить $0$ кроків.)
+
+  За індуктивним припущенням існують виведення $\pi_1$ секвенції $\Gamma_1 \Sequent !D$ та $\pi_2$ секвенції $!E, \Gamma_1' \Sequent !A$ у \Log{G2i}. Дістаємо виведення~$\pi$, застосувавши \LeftR{\lif}:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+  Якщо $!D$ та/або $!A \ident \lfalse$, то вставляємо один або два кроки \RightR{\Weakening}, наприклад:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma_1' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$\Gamma_1' \fCenter !D$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!E, \Gamma_2' \fCenter $
+  \RightLabel{\RightR{\Weakening}}
+  \UnaryInf$!E, \Gamma_2' \fCenter !A$
+  \RightLabel{\LeftR{\lif}}
+  \BinaryInf$!D \lif !E, \Gamma_1', \Gamma_2' \fCenter !A$
+  \DisplayProof
+  \]
+
+\end{enumerate}
+Решту випадків розглядаємо так само й залишаємо як вправи.
+\end{proof}
+
+\begin{cor}
+Кожна формула, що входить у нормальне виведення в \Log{N1i} або \Log{N2i}, є підформулою кінцевої формули або кінцевої секвенції.
+\end{cor}
+
+\begin{proof}
+  За \refcase{i}\olref{prop:normal-N2i-to-G2i} кожне нормальне виведення в \Log{N2i} можна перекласти у виведення в \Log{G2i}. Якщо переглянути доведення, то видно, що кожна формула, яка входить у виведення в \Log{N2i}, входить і у виведення в \Log{G2i}. Числення \Log{G2i} не має правила \Cut{}, тож має властивість підформул.
+\end{proof}
+
+\end{document}

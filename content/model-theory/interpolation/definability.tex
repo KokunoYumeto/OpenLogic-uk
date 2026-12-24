@@ -1,0 +1,134 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: definability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mod}{int}{def}
+
+\olsection{Теорема про означуваність}
+
+Одне з важливих застосувань теореми про інтерполяцію~--- теорема Бета
+про означуваність. Щоб означити $n$-місне відношення~$R$, можна задати
+формулу~$!C$ із $n$ вільними змінними, у яку не входить~$R$. Це було б
+\emph{явне} означення (explicit definition) відношення~$R$ через
+формулу~$!C$. Тоді можна також сказати, що теорія~$\Sigma(P)$ у мові
+з $n$-місним предикатним символом~$P$ явно означує~$P$, якщо формалізоване
+явне означення належить до цієї теорії (або принаймні є її логічним
+наслідком), тобто якщо
+\[
+\Sigma(P) \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1, \dots,
+    x_n))]].
+\]
+Проте явне означення~--- лише один зі способів означити
+відношення~--- у сенсі повністю визначити його. Може бути й така теорія,
+що в кожній її моделі інтерпретація решти мови однозначно визначає
+інтерпретацію символу~$P$. Теорема про означуваність стверджує: якщо
+теорія визначає інтерпретацію символу~$P$ у такий спосіб, тобто якщо
+\emph{неявно означує} (implicitly define) символ~$P$, то вона й явно
+його означує.
+
+\begin{defn}
+Припустімо, що $\Lang{L}$~--- мова, яка не містить предикатного символу~$P$.
+Множина $\Sigma(P)$ речень мови $\Lang{L}
+\cup \{P\}$ \emph{явно означує} (explicitly define) символ~$P$ тоді й лише
+тоді, коли існує формула~$!C(x_1, \dots, x_n)$ мови $\Lang{L}$, для якої
+\[
+\Sigma(P) \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1, \dots,
+    x_n))]].
+\]
+\end{defn}
+
+\begin{defn}
+Припустімо, що $\Lang{L}$~--- мова, яка не містить предикатних символів~$P$
+і~$P'$. Множина $\Sigma(P)$ речень мови $\Lang{L} \cup \{P\}$
+\emph{неявно означує} символ $P$ тоді й лише тоді, коли
+\[
+\Sigma(P) \cup \Sigma(P') \Entails \lforall[x_1][\dots
+  \lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff \Atom{P'}{x_1,\dots,
+      x_n})]],
+\]
+де множину $\Sigma(P')$ дістаємо з множини $\Sigma(P)$, замінивши кожне
+входження символу $P$ на символ $P'$.
+\end{defn}
+
+Інакше кажучи, для будь-якої моделі $\Struct{M}$ і будь-яких відношень
+$R, R' \subseteq
+\Domain{M}^n$: якщо справджуються і $\Expan{M}{R} \Entails \Sigma(P)$,
+і $\Expan{M}{R'} \Entails \Sigma(P')$, то $R=R'$. Тут $\Expan{M}{R}$~---
+структура~$\Struct{M'}$ для збагачення мови $\Lang{L}$ до мови
+$\Lang{L} \cup \{P\}$, причому $\Assign{P}{M'} = R$; так само й для
+$\Expan{M}{R'}$.
+
+\begin{thm}[Теорема Бета про означуваність]
+Множина $\Sigma(P)$ формул мови $\Lang{L}
+  \cup\{P\}$ неявно означує символ $P$ тоді й лише тоді, коли множина
+  $\Sigma(P)$ явно означує символ $P$.
+\end{thm}
+
+\begin{proof}
+Якщо множина $\Sigma(P)$ явно означує символ $P$, то маємо обидва
+логічні наслідки
+\begin{align*}
+  \Sigma(P) & \Entails & \lforall[x_1][\dots \lforall[x_n]
+    [(\Atom{P}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]\\
+  \Sigma(P') & \Entails & \lforall[x_1][\dots \lforall[x_n]
+    [(\Atom{P'}{x_1,\dots, x_n} \liff !C(x_1,\dots,x_n))]]
+\end{align*}
+і звідси випливає висновок. Для оберненого твердження припустімо, що
+множина $\Sigma(P)$ неявно означує символ $P$. Спочатку додамо до мови
+$\Lang{L}$ символи констант $c_1$, \dots,~$c_n$. Тоді
+\[
+\Sigma(P) \cup \Sigma(P') \Entails
+\Atom{P}{c_1, \dots, c_n} \to  \Atom{P'}{c_1, \dots, c_n}.
+\]
+За компактністю існують скінченні множини $\Delta_0 \subseteq \Sigma(P)$
+і $\Delta_1 \subseteq \Sigma(P')$, для яких
+\[
+\Delta_0 \cup \Delta_1 \Entails
+\Atom{P}{c_1, \dots, c_n} \to \Atom{P'}{c_1, \dots, c_n}.
+\]
+Нехай $!D(P)$~--- кон’юнкція всіх речень $!A(P)$, для яких
+$!A(P) \in \Delta_0$ або $!A(P') \in \Delta_1$, а $!D(P')$~---
+кон’юнкція всіх речень $!A(P')$, для яких $!A(P) \in \Delta_0$ або
+$!A(P') \in \Delta_1$. Тоді $!D(P) \land
+!D(P') \Entails \Atom{P}{c_1, \dots, c_n} \to P'c_1\dots c_n$. Це можна
+переписати так, щоб кожен предикатний символ входив лише з одного боку
+від символу $\Entails$:
+\[
+!D(P) \land \Atom{P}{c_1, \dots, c_n} \Entails
+!D(P') \to \Atom{P'}{c_1, \dots, c_n}.
+\]
+За теоремою Крейга про інтерполяцію існує речення $!C(c_1,\dots, c_n)$,
+яке не містить ні символу $P$, ні символу $P'$ і для якого маємо:
+\begin{align*}
+  !D(P) \land \Atom{P}{c_1, \dots, c_n} & \Entails !C(c_1,\dots, c_n); \\
+  !C(c_1,\dots, c_n) & \Entails !D(P') \to \Atom{P'}{c_1, \dots, c_n}.
+\end{align*}
+Із першого з цих двох тверджень про логічний наслідок маємо: $!D(P) \Entails
+\Atom{P}{c_1,\dots, c_n} \lif !C(c_1,\dots, c_n)$. А щоб скористатися
+другим, зважмо, що для моделі мови $\Lang{L} \cup \{P\}$ справджується
+$\Expan{M}{R}
+\Entails !A(P)$ тоді й лише тоді, коли для відповідної моделі мови
+$\Lang{L} \cup
+\{P'\}$ справджується $\Expan{M}{R} \models !A(P')$. Тому з другого
+твердження маємо $!C(c_1,\dots, c_n) \Entails !D(P) \lif \Atom{P}{c_1,\dots, c_n}$,
+звідки:
+\[
+!D(P) \Entails !C(c_1,\dots,c_n) \to \Atom{P}{c_1,\dots, c_n}.
+\]
+Поєднавши обидва наслідки, дістаємо $!D(P) \Entails \Atom{P}{c_1,\dots, c_n}
+\liff !C(c_1, \dots, c_n)$, а за монотонністю й узагальненням також
+\[
+\Sigma(P) \Entails
+\lforall[x_1][\dots\lforall[x_n][(\Atom{P}{x_1,\dots, x_n} \liff
+    !C(x_1,\dots, x_n))]].
+\]
+\end{proof}
+
+\end{document}
+

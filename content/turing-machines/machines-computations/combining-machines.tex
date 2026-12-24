@@ -1,0 +1,129 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: combining-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{tur}{mac}{cmb}
+\olsection{Поєднання машин Тюрінга}
+
+\begin{explain}
+Досі ми бачили доволі прості приклади машин Тюрінга. Та насправді будь-яку проблему, яку можна розв’язати засобами якоїсь сучасної мови програмування, можна розв’язати й за допомогою машин Тюрінга. Щоб будувати складніші машини Тюрінга, важливо переконатися, що їх можна поєднувати. Тоді, розбиваючи процедуру на простіші частини, ми зможемо будувати машини, які розв’язують складніші проблеми. Якщо знайдемо природний спосіб розкласти складну проблему на складові, то зможемо взятися за неї поетапно: побудувати кілька простих машин Тюрінга й поєднати їх в одну машину, яка розв’язує цю проблему. Це особливо важливо, коли в наступному розділі ми візьмемося за проблему зупинки.
+
+Як поєднати машини Тюрінга $M = \tuple{Q, \Sigma, q_0, \delta}$
+і~$M' = \tuple{Q', \Sigma', q_0', \delta'}$? Тепер конфігурацію стрічки після зупинки машини $M$ беремо за вхідну конфігурацію прогону машини~$M'$. Щоб отримати одну машину Тюрінга $M \frown M'$, яка саме так і працює, зробімо ось що:
+\begin{enumerate}
+    \item Перенумеруймо (або перепозначмо) всі стани~$Q'$ машини~$M'$ так, щоб машини $M$ і~$M'$ не мали спільних станів ($Q \cap Q' = \emptyset$).
+    \item Множина станів машини $M \frown M'$~--- це $Q \cup Q'$.
+    \item Алфавіт стрічки~--- це $\Sigma \cup \Sigma'$.
+    \item Початковий стан~--- це $q_0$.
+    \item Функцію переходів $\delta''$ задаємо так:
+\[\delta''(q,\sigma) =
+    \begin{cases}
+      \delta(q,\sigma) & \text{якщо $q \in Q$}\\
+      \delta'(q,\sigma) & \text{якщо $q \in Q'$}\\
+      \tuple{q_0', \sigma, \TMstay} & \text{якщо $q \in Q$ і значення $\delta(q,\sigma)$ невизначене}
+    \end{cases}\]
+\end{enumerate}
+Отримана машина виконує команди машини~$M$, якщо перебуває у стані $q \in Q$, і команди машини~$M'$, якщо перебуває у стані~$q \in
+Q'$. Якщо машина перебуває у стані $q \in Q$ й читає символ~$\sigma$, для якого машина $M$ не має переходу (тобто $M$ зупинилася б), то вона переходить у початковий стан машини~$M'$ (і не змінює ні вмісту стрічки, ні положення головки).
+
+Зауважте: якщо машина~$M$ не дисциплінована, то ми не знаємо, де буде головка, коли машина $M$ зупиниться. Отже, у конфігурації зупинки машини~$M$ головка не обов’язково оглядає клітинку~$1$. Поєднуючи машини, важливо про це пам’ятати.
+\end{explain}
+
+\begin{ex}
+\emph{Поєднання машин:} Побудуємо машину, яка на вході з двох блоків символів~$\TMstroke$ завдовжки $n$ і~$m$ зупиняється, залишивши на стрічці один блок із $2(m+n)$ символів $\TMstroke$. Для цього можна поєднати дві вже знайомі нам машини: машину-суматор і машину-подвоювач. Почнімо з діаграми станів машини-суматора.
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge [loop above] node {\TMtrans{\TMstroke}{\TMblank}{\TMstay}} (C);
+\end{tikzpicture}
+\]
+Замість того щоб зупинитися в стані~$q_2$, ми хочемо продовжити роботу й подвоїти вихід. Нагадаймо, що машина-подвоювач стирає першу риску на вході й записує дві риски в окремий вихідний блок. Додаймо команду, щоб головка напевно читала першу риску на виході машини-суматора.
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (E) [below left of=D] {$q_4$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+            edge node[left, xshift=-2mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (E);
+\end{tikzpicture}
+\]
+Тепер подвоїти вхід легко~--- досить під’єднати машину-подвоювач до стану~$q_4$. Для цього треба перепозначити стани машини-подвоювача, щоб їхній перелік починався зі стану~$q_4$, а не зі стану~$q_0$. Так ми не дістанемо двох початкових станів. Остаточна діаграма має виглядати так, як на \refcase{l}\olref{fig:combined}.
+\begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (E) [below left of=D] {$q_4$};
+  \node[state]         (2) [right of=E] {$q_5$};
+  \node[state]         (3) [right of=2] {$q_6$};
+  \node[state]         (4) [below of=3] {$q_7$};
+  \node[state]         (5) [left of=4]  {$q_8$};
+  \node[state]         (6) [left of=5]  {$q_9$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+            edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+            edge node[left, xshift=-2mm] {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (E)
+    (E) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (3)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (4)
+    (4) edge [loop below] node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (4)
+        edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below]  node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (6)
+    (6) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (6)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (E);
+\end{tikzpicture}
+\]
+\caption{Поєднання машини-суматора й машини-подвоювача}
+\ollabel{fig:combined}
+\end{figure}
+\end{ex}
+
+\begin{prop}
+    Якщо машини $M$ і $M'$ дисципліновані й обчислюють функції $f\colon
+    \Nat^k \to \Nat$ та $f'\colon \Nat \to \Nat$ відповідно, то машина $M \frown M'$ дисциплінована й обчислює~$\comp{f}{f'}$.
+\end{prop}
+
+\begin{proof}
+    Оскільки машина $M$ дисциплінована, то, коли вона зупиняється з виходом~$f(n_1,\dots,n_k) = m$, головка оглядає клітинку~$1$. Якщо тепер перейти в початковий стан машини~$M'$, то машина зупиниться з виходом $f'(m)$ і головка знову оглядатиме клітинку~$1$. Решту умов \refcase{g}\olref[dis]{defn:disciplined} теж виконано.
+\end{proof}
+
+\begin{prob}
+    Побудуйте дисципліновану машину Тюрінга, яка обчислює функцію $f(x) = x+2$: візьміть машину~$M$ із \refcase{g}\zcref{tur:mac:dis:prob:disc-succ} і побудуйте машину $M \frown M$.
+\end{prob}
+\end{document}

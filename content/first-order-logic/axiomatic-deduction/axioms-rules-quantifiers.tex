@@ -1,0 +1,38 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: axioms-rules-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{axd}{qua}
+
+\olsection{Аксіоми й правила для кванторів}
+
+\begin{defn}[Аксіоми для кванторів]
+\emph{Аксіоми} (axiom) для кванторів~--- це всі окремі
+випадки таких формул:
+\begin{align}
+\ollabel{ax:q1} & \lforall[x][!B] \lif !B(t), \\
+\ollabel{ax:q2} & !B(t) \lif \lexists[x][!B].
+\end{align}
+для будь-якого замкненого терма~$t$.
+\end{defn}
+
+\begin{defn}[Правила для кванторів]
+\begin{enumerate}
+\item Якщо формула $!B \lif !A(a)$ вже є у виведенні, а символ $a$
+  не входить ні до множини~$\Gamma$, ні до формули~$!B$, то
+  $!B \lif
+  \lforall[x][!A(x)]$ є правильним кроком виведення.
+\item Якщо формула $!A(a) \lif !B$ вже є у виведенні, а символ $a$
+  не входить ні до множини~$\Gamma$, ні до формули~$!B$, то
+  $\lexists[x][!A(x)] \lif
+  !B$ є правильним кроком виведення.
+\end{enumerate}
+\end{defn}
+
+Обидва правила скорочено записуватимемо як «\QR».
+
+\end{document}

@@ -1,0 +1,74 @@
+% Configuration file for Logic II textbook
+
+% Let's be unpretentious and use A, B, C, etc. for formulas ...
+
+\ollatinformulas
+
+% ... and use bold italic instead of Fraktur for structures
+
+\DeclareMathAlphabet{\mathbi}{OT1}{pplx}{b}{it}
+
+% use the complex formula in induction cases rather
+
+\DeclareDocumentCommand \indcase { s t{!} m m +m }{%
+  \DeclareDocumentMacro \indfrm {#3}%
+  \DeclareDocumentMacro \indfrmp {#3}%
+  \DeclareDocumentMacro \indcomplex {#4}%
+  \IfBooleanTF{#1}
+     {Формула $#3$ атомарна: }{$#3 \ident #4$: }
+  \IfBooleanTF{#2}
+     {вправа.}
+     {#5}}
+
+% no Fraktur
+
+\DeclareDocumentCommand \Struct { m }{\applytofirst{\mathbi}{#1}}
+\DeclareDocumentCommand \mModel { m }{\applytofirst{\mathbi}{#1}}
+\DeclareDocumentCommand \pAssign { m }{\applytofirst{\mathbi}{#1}}
+
+% Rule names
+
+\DeclareDocumentMacro \FalseInt {\ensuremath{\mathrm{X}}}
+\DeclareDocumentMacro \FalseCl {\ensuremath{\mathrm{IP}}}
+
+\DeclareDocumentCommand \Intro { m o } {\ensuremath{{#1}\mathrm{I}\IfNoValueTF{#2}{}{_{#2}}}}
+
+\DeclareDocumentCommand \Elim { m o } {\ensuremath{{#1}\mathrm{E}\IfNoValueTF{#2}{}{_{#2}}}}
+
+\DeclareDocumentMacro \TAss {AS}
+
+% I think I like ``countable'' and ``uncountable'' better?
+
+
+
+
+% proof theory - so say "proof", "provable", etc.
+
+% - `derivation`: derivation in a calculus, proof
+
+
+% - `derive`: derive in a calculus, prove
+
+
+% - `derivable`: derivable in a calculus, provable
+
+
+% - `derivability`: derivability in a calculus, provability
+
+
+% - `nonderivability`: derivability in a calculus, unprovability
+
+
+
+% Biconditional, verum are defined symbols
+
+\tagtrue{defIff,defTrue}
+\tagfalse{prvIff,prvTrue}
+
+% I'll leave cases for conditional, universal quantifier as exercises
+
+\tagtrue{probAnd,probIf,probAll}
+
+% Proof theory, so "proof" instead of "derivation"
+
+

@@ -1,0 +1,122 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: completeness-theorem
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{com}{cth}}
+      {\olfileid[uk]{pl}{com}{cth}}
+
+\olsection{Теорема про повноту}
+
+\begin{explain}
+Зведімо наші результати докупи: дістанемо теорему про повноту.
+\end{explain}
+
+\begin{thm}[Теорема про повноту]
+\ollabel{thm:completeness}
+Нехай $\Gamma$~--- множина речень. Якщо множина $\Gamma$ несуперечлива, то вона виконувана.
+\end{thm}
+
+\begin{proof}
+Припустімо, що множина $\Gamma$ несуперечлива.\iftag{FOL}{ За
+  \refcase{i}\olref[hen]{lem:henkin} існує насичена несуперечлива множина
+  $\Gamma' \supseteq \Gamma$.}{} За \refcase{i}\olref[lin]{lem:lindenbaum}
+існує несуперечлива й повна множина $\Gamma^* \supseteq \iftag{FOL}{\Gamma'}{\Gamma}$.
+\iftag{FOL}{
+  Оскільки $\Gamma' \subseteq \Gamma^*$, то для кожної
+  формули~$!A(x)$ множина $\Gamma^*$ містить речення вигляду
+  \iftag{prvEx}
+        {$\lexists[x][!A(x)] \lif !A(c)$}
+        {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$},
+  тож множина $\Gamma^*$ насичена. Якщо множина $\Gamma$
+  не містить символу~$\eq$, то за}{За}
+\refcase{i}\olref[mod]{lem:truth}
+$\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$ тоді й лише тоді, коли $!A \in
+\Gamma^*$. Звідси, зокрема, випливає, що для всіх $!A \in
+\Gamma$ маємо $\iftag{FOL}{\Sat{M(\Gamma^*)}}{\pSat{v(\Gamma^*)}}{!A}$, тож
+множина $\Gamma$ виконувана.\iftag{FOL}{
+  Якщо ж множина $\Gamma$ містить символ~$\eq$,
+  то за \refcase{i}\olref[ide]{lem:truth} для всіх речень~$!A$
+  маємо $\Sat{\equivclass{M}{\approx}}{!A}$ тоді й лише тоді, коли $!A \in \Gamma^*$.
+  Зокрема, $\Sat{\equivclass{M}{\approx}}{!A}$ для всіх $!A \in
+  \Gamma$, тож множина $\Gamma$ виконувана.}{}
+\end{proof}
+
+\begin{cor}[Теорема про повноту, друге формулювання]
+\ollabel{cor:completeness}
+Для всіх множин $\Gamma$ і всіх речень~$!A$: якщо $\Gamma \Entails !A$, то
+$\Gamma \Proves !A$.
+\end{cor}
+
+\begin{proof}
+Зверніть увагу: змінна $\Gamma$ у \refcase{l}\olref{cor:completeness} і в
+\refcase{l}\olref{thm:completeness} стоїть під квантором загальності. Щоб не заплутатися,
+переформулюймо \refcase{a}\olref{thm:completeness} з іншою змінною:
+для будь-якої множини речень~$\Delta$, якщо множина $\Delta$ несуперечлива,
+то вона виконувана. За контрапозицією, якщо множина $\Delta$ невиконувана,
+то множина $\Delta$ суперечлива. Скористаємося цим, щоб довести наслідок.
+
+Припустімо, що $\Gamma \Entails !A$. Тоді за \refcase{i}\olref[syn][sem]{prop:entails-unsat}
+множина $\Gamma \cup \{\lnot !A\}$ невиконувана. Якщо взяти множину $\Gamma
+\cup \{\lnot !A\}$ за $\Delta$, то з попереднього формулювання
+\refcase{g}\olref{thm:completeness} випливає, що множина $\Gamma \cup \{\lnot !A\}$
+суперечлива. За
+\iftag{FOL}{%
+  \refcase{i}\tagrefs{prfAX/{fol:axd:prv:prop:prov-incons},
+    prfSC/{fol:seq:prv:prop:prov-incons},
+    prfND/{fol:ntd:prv:prop:prov-incons},
+    prfTab/{fol:tab:prv:prop:prov-incons}}}{%
+  \refcase{i}\tagrefs{prfAX/{pl:axd:prv:prop:prov-incons},
+    prfSC/{pl:seq:prv:prop:prov-incons},
+    prfND/{pl:ntd:prv:prop:prov-incons},
+    prfTab/{pl:tab:prv:prop:prov-incons}}}
+маємо $\Gamma \Proves !A$.
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+За допомогою \refcase{g}\olref[fol][com][cth]{cor:completeness} доведіть
+\refcase{a}\olref[fol][com][cth]{thm:completeness}, а отже, покажіть, що два
+формулювання теореми про повноту рівносильні.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+За допомогою \refcase{g}\olref[pl][com][cth]{cor:completeness} доведіть
+\refcase{a}\olref[pl][com][cth]{thm:completeness}, а отже, покажіть, що два
+формулювання теореми про повноту рівносильні.
+\end{prob}
+\tagendprob
+
+\tagprob{FOL}
+\begin{prob}
+Щоб система виведення була повною, її правила мають бути досить сильними,
+щоб довести суперечливість кожної невиконуваної множини. Які правила
+виведення були потрібні, щоб довести повноту? Чи є серед них такі,
+яких у доведенні не застосовано жодного разу? Щоб відповісти на ці
+запитання, складіть список або діаграму, з яких видно, якими правилами
+виведення скористалися для кожного з результатів на шляху до доведення
+\refcase{g}\olref[fol][com][cth]{thm:completeness}. Неодмінно зазначте й ті
+місця, де в цих доведеннях правила застосовано неявно.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Щоб система виведення була повною, її правила мають бути досить сильними,
+щоб довести суперечливість кожної невиконуваної множини. Які правила
+виведення були потрібні, щоб довести повноту? Чи є серед них такі,
+яких у доведенні не застосовано жодного разу? Щоб відповісти на ці
+запитання, складіть список або діаграму, з яких видно, якими правилами
+виведення скористалися для кожного з результатів на шляху до доведення
+\refcase{g}\olref[pl][com][cth]{thm:completeness}. Неодмінно зазначте й ті
+місця, де в цих доведеннях правила застосовано неявно.
+\end{prob}
+\tagendprob
+
+\end{document}

@@ -1,0 +1,86 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-propositional
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{axd}{ppr}}
+      {\olfileid[uk]{pl}{axd}{ppr}}
+
+\olsection{Вивідність і логічні зв’язки}
+
+\begin{explain}
+  Покажемо, що відношення вивідності~$\Proves$ в аксіоматичній
+  системі виведення досить сильне, щоб установити кілька основних
+  фактів про логічні зв’язки, як-от $!A \land !B
+  \Proves !A$ і $!A, !A \lif !B \Proves !B$ (modus ponens).
+  Ці факти потрібні для доведення теореми про повноту.
+\end{explain}
+
+\begin{prop}\ollabel{prop:provability-land}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-land-left} Справджуються і
+    $!A \land !B \Proves
+    !A$, і $!A \land !B \Proves !B$.
+  \item \ollabel{prop:provability-land-right} $!A, !B \Proves !A \land !B$.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item З \refcase{g}\olref[prp]{ax:land1} і
+    \refcase{g}\olref[prp]{ax:land2} за правилом modus ponens.
+  \item З \refcase{g}\olref[prp]{ax:land3}, якщо двічі застосувати
+    правило modus ponens.
+  \end{enumerate}
+\end{proof}
+
+
+\begin{prop}\ollabel{prop:provability-lor}
+  \begin{enumerate}
+  \item Множина формул $!A \lor !B, \lnot !A, \lnot !B$ суперечлива.
+  \item Справджуються і $!A \Proves !A \lor !B$, і $!B \Proves !A \lor !B$.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item З \refcase{g}\olref[prp]{ax:lnot2} дістаємо $\Proves \lnot !A \lif (!A
+    \lif \lfalse)$ і $\Proves \lnot !B \lif (!B \lif \lfalse)$. Тож
+    за теоремою дедукції маємо $\{\lnot !A\} \Proves !A \lif
+    \lfalse$ і $\{\lnot !B\} \Proves !B \lif \lfalse$. З
+    \refcase{g}\olref[prp]{ax:lor3} дістаємо $\{\lnot !A, \lnot !B\} \Proves (!A
+    \lor !B) \lif \lfalse$. За теоремою дедукції маємо $\{!A \lor !B,
+    \lnot !A, \lnot !B\} \Proves \lfalse$.
+  \item З \refcase{g}\olref[prp]{ax:lor1} і
+    \refcase{g}\olref[prp]{ax:lor2} за правилом modus ponens.
+  \end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-lif}
+  \begin{enumerate}
+  \item \ollabel{prop:provability-lif-left} $!A, !A \lif !B \Proves !B$.
+  \item \ollabel{prop:provability-lif-right}
+    Справджуються і $\lnot !A \Proves !A \lif !B$, і $!B \Proves !A \lif !B$.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Маємо таке виведення:
+\begin{derivation}
+      1. & $!A$ & \Hyp\\
+      2. & $!A \lif !B$ & \Hyp\\
+      3. & $!B$ & 1, 2, \MP
+    \end{derivation}
+
+  \item Застосовуємо теорему дедукції: до \refcase{g}\olref[prp]{ax:lnot2}
+    для першого твердження й до \refcase{g}\olref[prp]{ax:lif1}
+    для другого.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

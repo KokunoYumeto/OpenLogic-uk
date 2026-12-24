@@ -1,0 +1,102 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: language-modal-logic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{syn}{lan}
+
+\olsection{Мова базової модальної логіки}
+
+\begin{defn}
+Базова мова модальної логіки (basic language of modal logic) містить
+\begin{enumerate}
+  \tagitem{prvFalse}{Пропозиційну константу хиби~$\lfalse$.}{}
+  \tagitem{prvTrue}{Пропозиційну константу істини~$\ltrue$.}{}
+  \item Зліченну нескінченну множину пропозиційних змінних: $\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots
+  \item Логічні зв’язки: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (заперечення)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (кон’юнкція)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (диз’юнкція)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (імплікація)}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (еквіваленція)}{}.
+  \tagitem{prvBox}{Модальний оператор $\Box$.}{}
+  \tagitem{prvDiamond}{Модальний оператор $\Diamond$.}{}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+\emph{Формули} (formula) базової модальної мови означаємо індуктивно так:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$~--- атомарна формула.}{}
+
+\tagitem{prvTrue}{$\ltrue$~--- атомарна формула.}{}
+
+\item Кожна пропозиційна змінна $\Obj p_i$ є (атомарною) формулою.
+
+\tagitem{prvNot}{Якщо $!A$~--- формула, то $\lnot !A$~--- формула.}{}
+
+\tagitem{prvAnd}{Якщо $!A$ і $!B$~--- формули, то $(!A \land
+  !B)$~--- формула.}{}
+
+\tagitem{prvOr}{Якщо $!A$ і $!B$~--- формули, то $(!A \lor !B)$~---
+  формула.}{}
+
+\tagitem{prvIf}{Якщо $!A$ і $!B$~--- формули, то $(!A \lif !B)$~---
+  формула.}{}
+
+\tagitem{prvIff}{Якщо $!A$ і $!B$~--- формули, то $(!A \liff !B)$~---
+  формула.}{}
+
+\tagitem{prvBox}{Якщо $!A$~--- формула, то $\Box !A$~--- формула.}{}
+
+\tagitem{prvDiamond}{Якщо $!A$~--- формула, то $\Diamond !A$~--- формула.}{}
+
+\tagitem{limitClause}{Жоден інший вираз не є формулою.}{}
+\end{enumerate}
+\end{defn}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defBox,defDiamond}
+\begin{defn}
+Формули, побудовані за допомогою означених операторів, читаємо так:
+
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff,defBox,defDiamond}
+
+\tagitem{defTrue}{$\ltrue$~--- скорочений запис для
+  \iftag{prvFalse}{$\lnot\lfalse$}{$(!A \lor \lnot !A)$, де $!A$~---
+    деяка фіксована атомарна формула}.}{}
+
+\tagitem{defFalse}{$\lfalse$~--- скорочений запис для
+  \iftag{prvTrue}{$\lnot\ltrue$}{$(!A \land \lnot !A)$, де $!A$~---
+    деяка фіксована атомарна формула}.}{}
+
+\tagitem{defNot}{$\lnot !A$~--- скорочений запис для $!A \lif \lfalse$.}{}
+
+\tagitem{defOr}{$!A \lor !B$~--- скорочений запис для
+  \iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
+    !B$}.}{}
+
+\tagitem{defAnd}{$!A \land !B$~--- скорочений запис для
+  \iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
+    \lnot !B)$}.}{}
+
+\tagitem{defIf}{$!A \lif !B$~--- скорочений запис для
+  \iftag{prvOr}{$(\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$}.}{}
+
+\tagitem{defIff}{$!A \liff !B$~--- скорочений запис для $(!A \lif !B) \land (!B
+  \lif !A)$.}{}
+
+\tagitem{defBox}{$\Box !A$~--- скорочений запис для $\lnot\Diamond\lnot !A$. }{}
+
+\tagitem{defDiamond}{$\Diamond !A$~--- скорочений запис для $\lnot\Box\lnot !A$.}{}
+\end{tagenumerate}
+\end{defn}
+\end{tagblock}
+
+Якщо формула~$!A$ не містить ні $\Box$, ні $\Diamond$, то кажемо,
+що це формула \emph{без модальностей} (modal-free).
+
+\end{document}

@@ -1,0 +1,133 @@
+% Part: model-theory
+% Chapter: basics
+% Section: isomorphism
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mod}{bas}{iso}
+\olsection{Ізоморфні структури}
+
+Структури першого порядку можуть бути схожі у двох сенсах. В одному
+сенсі вони схожі, якщо в них істинні ті самі речення. Такі структури
+називаємо \emph{елементарно еквівалентними} (elementarily equivalent).
+Але структури можуть дуже різнитися, хоча в них істинні ті самі
+речення~--- наприклад, одна може бути зліченна, а інша ні. Річ у тім,
+що чимало рис структури не можна виразити в мовах першого порядку:
+або мова недостатньо багата, або цьому заважають фундаментальні
+обмеження логіки першого порядку, як-от ті, про які говорить теорема
+Льовенгейма--Сколема. Тож є інший, строгіший сенс, у якому структури
+можуть бути схожі: по суті вони однакові, тобто різняться лише
+об’єктами, з яких складаються, а не своєю будовою. Цю думку уточнює
+поняття \emph{ізоморфізму} (isomorphism).
+
+\begin{defn}
+\ollabel{defn:elem-equiv}
+Нехай $\Struct{M}$ і $\Struct M'$~--- дві структури для тієї самої
+мови~$\Lang{L}$. Кажемо, що структура $\Struct{M}$ \emph{елементарно
+еквівалентна} структурі $\Struct M'$, і пишемо $\Struct{M} \equiv \Struct M'$,
+тоді й лише тоді, коли для кожного речення~$!A$ мови~$\Lang{L}$ виконується
+така умова: $\Sat{M}{!A}$ тоді й лише тоді, коли $\Sat{M'}{!A}$.
+\end{defn}
+
+\begin{defn}
+\ollabel{defn:isomorphism}
+Нехай $\Struct{M}$ і $\Struct M'$~--- дві структури для тієї самої
+мови~$\Lang L$. Кажемо, що структура $\Struct{M}$ \emph{ізоморфна}
+(isomorphic) структурі~$\Struct M'$, і пишемо $\Struct{M}
+\simeq \Struct M'$, тоді й лише тоді, коли існує функція $h \colon
+\Domain{M} \to \Domain{M'}$, яка задовольняє такі умови:
+\begin{enumerate}
+\item Функція $h$ ін’єктивна: якщо $h(x) =
+  h(y)$, то $x = y$.
+\item Функція $h$ сюр’єктивна: для кожного $y \in \Domain{M'}$
+  існує $x \in \Domain{M}$, для якого $h(x) = y$.
+\item \ollabel{defn:iso-const}Для кожного символу константи $c$:
+  $h(\Assign{c}{M}) = \Assign{c}{M'}$.
+\item \ollabel{defn:iso-pred}Для кожного $n$-місного предикатного символу~$P$:
+\[
+  \tuple{a_1, \dots, a_n}\in \Assign{P}{M} \quad\text{тоді й лише тоді, коли}\quad
+  \tuple{h(a_1), \dots, h(a_n)} \in \Assign{P}{M'};
+  \]
+\item \ollabel{defn:iso-func}Для кожного $n$-місного функціонального символу $f$:
+\[
+  h(\Assign{f}{M}(a_1, \dots, a_n)) =
+  \Assign{f}{M'}(h(a_1), \dots, h(a_n)).
+  \]
+\end{enumerate}
+\end{defn}
+
+\begin{thm}
+\ollabel{thm:isom}
+Якщо $\Struct{M} \iso \Struct M'$, то $\Struct{M} \elemequiv
+\Struct{M'}$.
+\end{thm}
+
+\begin{proof}
+Нехай $h$~--- ізоморфізм структури $\Struct{M}$ на структуру $\Struct M'$.
+Для довільного присвоєння~$s$ функція $h \circ s$~--- композиція
+функцій $h$ і $s$, тобто присвоєння у структурі $\Struct{M'}$, для
+якого $(h \circ s)(x) = h(s(x))$. Індукцією за побудовою терма $t$
+й формули $!A$ можна довести сильніші твердження:
+\begin{enumerate}
+  \item[a.] $h(\Value{t}{M}[s]) = \Value{t}{M'}[h\circ s]$.
+  \item[b.] $\Sat{M}{!A}[s]$ тоді й лише тоді, коли $\Sat{M'}{!A}[h \circ s]$.
+\end{enumerate}
+Перше твердження доводимо індукцією за складністю терма~$t$.
+\begin{enumerate}
+\item Якщо $t \ident c$, то $\Value{c}{M}[s] = \Assign{c}{M}$ і
+  $\Value{c}{M'}[h \circ s] = \Assign{c}{M'}$. Отже,
+  $h(\Value{t}{M}[s]) = h(\Assign{c}{M}) = \Assign{c}{M'}$ (за
+  пунктом~\olref{defn:iso-const} \refcase{g}\olref{defn:isomorphism}) $=
+  \Value{t}{M'}[h \circ s]$.
+\item Якщо $t \ident x$, то $\Value{x}{M}[s] = s(x)$ і
+  $\Value{x}{M'}[h \circ s] = h(s(x))$. Отже, $h(\Value{x}{M}[s]) =
+  h(s(x)) = \Value{x}{M'}[h \circ s]$.
+\item Якщо $t \ident f(t_1, \dots, t_n)$, то
+\begin{align*}
+    \Value{t}{M}[s] & = \Assign{f}{M}(\Value{t_1}{M}[s], \dots, \Value{t_n}{M}[s]) \quad\text{і}\\
+  \Value{t}{M'}[h \circ s] & = \Assign{f}{M'}(\Value{t_1}{M'}[h \circ
+    s], \dots, \Value{t_n}{M'}[h \circ s]).
+  \end{align*}
+  За індуктивним припущенням для кожного $i$ маємо $h(\Value{t_i}{M}[s])
+  = \Value{t_i}{M'}[h\circ s]$. Отже,
+\begin{align}
+    h(\Value{t}{M}[s]) 
+    & = h(\Assign{f}{M}(\Value{t_1}{M}[s], \dots, \Value{t_n}{M}[s]))\notag\\
+    & = \Assign{f}{M'}(h(\Value{t_1}{M}[s]), \dots,
+    h(\Value{t_n}{M}[s])) \ollabel{iso-1}\\
+    & = \Assign{f}{M'}(\Value{t_1}{M'}[h \circ s], \dots,
+    \Value{t_n}{M'}[h \circ s]) \ollabel{iso-2}\\
+    & = \Value{t}{M'}[h\circ s] \notag
+  \end{align}
+  Тут \olref{iso-1} випливає з пункту~\olref{defn:iso-func}
+  \refcase{g}\olref{defn:isomorphism}, а \olref{iso-2}~--- з індуктивного
+  припущення.
+\end{enumerate}
+Пункт (b) залишаємо як вправу.
+
+Якщо $!A$~--- речення, то присвоєння~$s$ і $h \circ s$ нічого не
+змінюють, і маємо $\Sat{M}{!A}$ тоді й лише тоді, коли $\Sat{M'}{!A}$.
+\end{proof}
+
+\begin{prob}
+Докладно доведіть пункт (b) у \refcase{l}\olref[mod][bas][iso]{thm:isom}.
+Не забудьте зазначити, де саме використано кожну з п’яти властивостей,
+що характеризують ізоморфізм у \refcase{l}\olref[mod][bas][iso]{defn:isomorphism}.
+\end{prob}
+
+\begin{defn}
+\emph{Автоморфізмом} (automorphism) структури $\Struct{M}$ називаємо
+ізоморфізм цієї структури $\Struct{M}$ на себе.
+\end{defn}
+
+\begin{prob}
+Покажіть, що для будь-якої структури $\Struct{M}$, якщо $X$~--- означувана
+підмножина структури $\Struct{M}$, а $h$~--- автоморфізм структури
+$\Struct{M}$, то $X
+= \Setabs{h(x)}{x \in X}$ (тобто множина $X$ не змінюється під дією $h$).
+\end{prob}
+
+
+\end{document}

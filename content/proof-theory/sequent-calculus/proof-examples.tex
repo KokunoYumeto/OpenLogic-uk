@@ -1,0 +1,362 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: proof-examples
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{seq}{ex}
+
+\olsection{Приклади виведень}
+
+Щоб побудувати виведення секвенції, зазвичай зручно йти від кінцевої
+секвенції вгору: вибрати в ній активну формулу, над секвенцією
+записати засновки відповідного правила й робити так далі, аж поки
+не дійдемо до аксіом. Наприклад, припустімо, що хочемо вивести
+секвенцію
+\[(!C \land !D) \lif !E \Sequent !C \lif (!D \lif !E)\]
+Розгляньмо формулу $!C \lif (!D \lif !E)$: вона має вигляд
+$!A \lif !B$ і стоїть праворуч у секвенції. Якщо зіставити всю
+секвенцію з правилом $\RightR{\lif}$ числення \Log{G1c},
+\[\Axiom$ !A, \Gamma \fCenter \Delta, !B$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A \lif !B $
+\DisplayProof\]
+то напрошується такий вибір: $\Gamma = \{!C \lif (!D \lif !E)\}$,
+$\Delta =
+\emptyset$, $!A \ident !C$ і $!B \ident !D \lif !E$. Тож останній
+крок виведення міг би мати такий вигляд:
+\[\Axiom$ !C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+Якщо зробимо те саме, взявши за активну формулу $!D \lif !E$,
+то дістанемо
+\[\Axiom$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+Тепер треба взятися за формулу $(!C \land !D) \lif !E$ і застосувати
+правило $\LeftR{\lif}$ числення \Log{G1c},
+\[\Axiom$ \Gamma \fCenter \Delta, !A$
+\Axiom$ !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !A \lif !B, \Gamma \fCenter \Delta$
+\DisplayProof\]
+звідки дістаємо
+\[\Axiom$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!D, !C, !E \fCenter !E$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof\]
+Беремо формулу $!C \land !D$ у лівій найвищій секвенції за головну
+й застосовуємо правило $\RightR{\land}$. Дістаємо
+\[
+\Axiom$!D, !C \fCenter !E, !C$
+\Axiom$!D, !C \fCenter !E, !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!D, !C, !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof
+\]
+Поки що все гаразд. Зауважте, що все, що ми зробили, працює й у
+\Log{G3c}, бо правила, якими ми досі користувалися, у \Log{G1c}
+та~\Log{G3c} ті самі. Ми дістали фрагмент виведення, у якому
+кожна найвища секвенція містить ту саму формулу ліворуч і праворуч.
+Але до аксіом їм іще трохи бракує.
+
+У \Log{G1c} треба вивести найвищі секвенції з аксіом вигляду
+$!A \Sequent !A$. Це легко зробити за правилами послаблення.
+Наприклад, крайню ліву найвищу секвенцію $!D, !C \Sequent
+!E, !C$ можна вивести так:
+\[
+\Axiom$!C \fCenter !C$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !C$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !C$
+\DisplayProof
+\]
+Усе виведення в \Log{G1c} має такий вигляд:
+\[
+\Axiom$!C \fCenter !C$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !C$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !C$
+\Axiom$!D \fCenter !D$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !D$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$!D, !C \fCenter !E, !D$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!D, !C \fCenter !E, !C \land !D$
+\Axiom$!E \fCenter !E$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!C, !E \fCenter !C$
+\RightLabel{\LeftR{\Weakening}}
+\UnaryInf$!D, !C, !E \fCenter !E$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$ !D, !C, (!C \land !D) \lif !E \fCenter !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$!C, (!C \land !D) \lif !E \fCenter !D \lif !E$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$(!C \land !D) \lif !E \fCenter !C \lif (!D \lif !E)$
+\DisplayProof
+\]
+Будова цього виведення, зокрема його висота, не залежить від того,
+які саме формули $!C$, $!D$ і~$!E$. Можемо замінити ці символи
+в наведеному виведенні будь-якими формулами й однаково дістанемо
+виведення в~\Log{G1c}. Це виведення в \Log{G1c} \emph{схематичне}
+(schematic).
+
+У \Log{G3c} аксіоми~--- це секвенції вигляду $!A, \Gamma \Sequent
+\Delta, !A$, де формула $!A$ має бути атомарною. Тож хоча секвенція
+$!D, !C \Sequent
+!E, !C$ і схожа на аксіому \Log{G3c} ($\Gamma = \{!D\}$;
+$\Delta =
+\{!E\}$), \emph{справді} вона є аксіомою, лише якщо формула $!C$
+атомарна. Наш фрагмент є повним виведенням у \Log{G3c}, лише якщо
+$!C$, $!D$ і $!E$~--- атомарні формули.
+
+Хоча ми, строго кажучи, не показали, що
+\[\Log{G1c} \Proves (!C \land !D) \lif !E \fCenter !C \lif (!D \lif
+!E),\]
+на практиці більше від нас і не потрібно (та й більшого ми
+не можемо зробити). Адже кожна секвенція вигляду
+$!A, \Gamma \Sequent \Delta, !A$ вивідна в \Log{G3c}, навіть
+якщо сама формула $!A$ не атомарна. Це можна показати індукцією
+за глибиною~$\depth{!A}$ формули~$!A$.
+
+\begin{defn}\ollabel{defn:depth}
+\emph{Глибину} (depth)~$\depth{!A}$ формули означаємо так:
+\begin{enumerate}
+  \item Якщо $!A$~--- атомарна формула, то $\depth{!A} = 0$.
+  \item Якщо $!A \ident \lnot !B$, $!A \ident \lforall[x][A]$
+  або $!A \ident \lexists[x][A]$, то $\depth{!A} = \depth{!B} + 1$.
+  \item Якщо $!A \ident (!B \land !C)$, $(!B \lor !C)$ або $(!B \lif
+  !C)$, то $\depth{!A} = \max(\depth{!B},\depth{!C}) + 1$.
+\end{enumerate}
+\end{defn}
+
+Неважко довести, що $\depth{A(x)} = \depth{A(t)}$ для будь-якого
+терма~$t$. Для нас важливо, що в кожному правилі глибина головної
+формули завжди більша за глибину активних формул. Наприклад, маємо:
+\begin{align*}
+\depth{P(x)} = \depth{P(a)} & = 0,\\
+\depth{\lforall[x][P(x)]} & = 1,\\
+\depth{(\lforall[x][P(x)] \lif P(a))} & = \max(1,0) + 1 = 2.
+\end{align*}
+Завдяки цьому можна доводити деякі результати індукцією за
+$\depth{!A}$, як-от таке твердження.
+
+\begin{prop}\ollabel{prop:G1c-axioms}
+Для довільної формули~$!A$ існує виведення секвенції $!A \Sequent !A$
+у \Log{G1c}, у якому кожна аксіома атомарна.
+\end{prop}
+
+\begin{proof}
+  Індукцією за~$\depth{!A}$. Якщо $\depth{!A} = 0$, то $!A$~---
+  атомарна формула, а секвенція $!A \Sequent !A$ вже є виведенням
+  потрібного вигляду в~\Log{G1c}. Якщо $\depth{!A} > 0$, то формулу
+  $!A$ побудовано з формул меншої глибини, наприклад $!A \ident \lnot !B$,
+  $!A \ident
+  (!B \land !C)$ або $!A \ident \lforall[x][A(x)]$. Припустімо
+  індуктивно, що для всіх формул $!D$, для яких $\depth{!D} < \depth{!A}$,
+  маємо $\Log{G1c} \Proves !D \Sequent !D$ з атомарних аксіом.
+
+  Якщо $!A \ident \lnot !B$, то $\depth{!B} < \depth{!A}$, і за
+  індуктивним припущенням у \Log{G1c} є виведення~$\pi_1$ секвенції
+  $!B \Sequent !B$ з атомарних аксіом. Це виведення можна продовжити
+  до виведення секвенції $\lnot !B \Sequent \lnot !B$ так:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B \fCenter !B$
+  \RightLabel{\LeftR{\lnot}}
+  \UnaryInf$\lnot !B, !B \fCenter $
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\lnot !B \fCenter \lnot !B$
+  \DisplayProof
+\]
+
+  Якщо $!A \ident (!B \land !C)$, то $\depth{!B} < \depth{!A}$ і
+  $\depth{!C} < \depth{!A}$. За індуктивним припущенням у \Log{G1c}
+  є виведення~$\pi_1$ і~$\pi_2$ секвенцій $!B
+  \Sequent !B$ і $!C \Sequent !C$ з атомарних аксіом. Із цих
+  виведень можна побудувати виведення секвенції
+  $!B \land !C \Sequent !B \land !C$ так:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B \fCenter !B$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!B, !C \fCenter !B$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !C\fCenter !B$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !B \land !C \fCenter !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$!C \fCenter !C$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!B, !C \fCenter !C$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !C \fCenter !C$
+  \RightLabel{\LeftR{\land}}
+  \UnaryInf$!B \land !C, !B \land !C \fCenter !C$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$!B \land !C \fCenter !B \land !C$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!B \land !C \fCenter !B$
+  \DisplayProof
+  \]
+
+  Тепер припустімо, що $!A \ident \lforall[x][B(x)]$. Візьмімо
+  символ константи~$c$, який не входить у формулу $\lforall[x][B(x)]$.
+  Тоді $\depth{B(c)} =
+  \depth{!B(x)} < \depth{!A}$, і за індуктивним припущенням у
+  \Log{G1c} є виведення~$\pi_1$ секвенції $!B(c)
+  \Sequent !B(c)$ з атомарних аксіом. Це виведення можна продовжити
+  до виведення секвенції $\lforall[x][B(x)] \Sequent \lforall[x][B(x)]$
+  так:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B(c) \fCenter !B(c)$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter !B(c)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
+  \DisplayProof
+\]
+
+  Решту випадків залишаємо як вправу.
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref{prop:G1c-axioms}, розібравши
+  випадки, де $!A \ident (!B \lor !C)$, $!A \ident (!B \lif !C)$ і
+  $!A \ident \lexists[x][B(x)]$.
+\end{prob}
+
+Для наших потреб у випадку, де $!A \ident \lnot !B$, можна було б
+скористатися й таким виведенням:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B \fCenter !B$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\fCenter !B, \lnot !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B \fCenter \lnot !B$
+\DisplayProof
+\]
+Проте є секвенційні числення, у яких це не спрацювало б.
+Інтуїціоністське секвенційне числення \Log{G1i} влаштоване так само,
+як \Log{G1c}, тільки праворуч у кожній секвенції дозволено
+щонайбільше одну формулу. Якщо $\Delta = \emptyset$, то перше
+виведення було б також виведенням у~\Log{G1i}, а друге~--- ні,
+бо одна із секвенцій містить праворуч і формулу $!B$, і
+формулу~$\lnot !B$.
+
+Зауважте, що навіть у \Log{G1c} у випадку, де
+$!A \ident \lforall[x][!B(x)]$, ми не могли б застосувати правила
+в іншому порядку. Ось це \emph{не} виведення:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!B(c) \fCenter !B(c)$
+  \RightLabel{\RightR{\lforall}}
+  \UnaryInf$!B(c) \fCenter \lforall[x][!B(x)]$
+  \RightLabel{\LeftR{\lforall}}
+  \UnaryInf$\lforall[x][!B(x)] \fCenter \lforall[x][!B(x)]$
+  \DisplayProof
+\]
+Адже тут порушено умову на власну змінну правила~$\RightR{\lforall}$.
+
+\begin{prop}\ollabel{prop:G3c-axioms}
+Кожна секвенція вигляду $!A, \Gamma
+\Sequent \Delta, !A$, де $!A$ \emph{не} обов’язково атомарна,
+вивідна в~\Log{G3c}.
+\end{prop}
+
+\begin{proof}
+Доведення дуже схоже на доведення \refcase{g}\olref{prop:G1c-axioms},
+але з індуктивним припущенням треба бути обережними. Випадок, де $n =
+\depth{!A} = 0$, знову простий. Якщо $n=0$, то $!A$~--- атомарна
+формула, а $!A,
+\Gamma \Sequent \Delta, !A$~--- аксіома \Log{G3c}.
+
+Тепер припустімо, що $n>0$. Знову розглянемо окремі випадки.
+Індуктивне припущення таке: для всіх формул $!D$, для яких
+$\depth{!D} < n$, і всіх мультимножин $\Pi$ та $\Lambda$ маємо
+$\Log{G3c} \Proves !D, \Pi \Sequent \Lambda, !D$.
+Ось випадок, де $!A \ident (!B \land !C)$. Скористаймося індуктивним
+припущенням двічі: спершу для $!D = !B$, $\Pi = !C, \Gamma$ і
+$\Lambda
+= \Delta$, щоб дістати виведення~$\pi_1$ секвенції
+$!B, !C, \Gamma \Sequent
+\Delta, !B$, а потім для $!D = !C$, $\Pi = !B, \Lambda$ і
+$\Lambda
+= \Delta$, щоб дістати виведення~$\pi_2$ секвенції
+$!B, !C, \Gamma \Sequent
+\Delta, !C$. Ось виведення секвенції~$!B \land !C, \Gamma \Sequent
+\Delta, !B \land !C$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C, \Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!B, !C, \Gamma \fCenter \Delta, !C$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!B \land !C, \Gamma \fCenter \Delta, !B \land !C$
+\DisplayProof
+\]
+
+Якщо $!A \ident \lforall[x][!B(x)]$, то виберімо символ константи,
+який не входить ні у формулу~$\lforall[x][!B(x)]$, ні в $\Gamma$,
+ні в~$\Delta$. Застосуймо індуктивне припущення для $!D = !B(c)$,
+$\Pi = \lforall[x][!B(x)], \Gamma$ та $\Lambda = \Delta$.
+Так дістаємо виведення~$\pi_1$ секвенції $!B(c),
+\lforall[x][!B(x)], \Gamma \Sequent \Delta, !B(c)$, з якого
+будуємо таке виведення:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!B(c), \lforall[x][!B(x)], \Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\DisplayProof
+\]
+Умова на власну змінну правила $\RightR{\lforall}$ виконується
+завдяки тому, як ми вибрали символ~$c$.
+\end{proof}
+
+\begin{prob}
+  Продовжіть доведення \refcase{g}\olref{prop:G3c-axioms}, розібравши
+  випадки, де $!A \ident (!B \lif !C)$ та $!A \ident
+  \lexists[x][B(x)]$.
+\end{prob}
+
+\end{document}

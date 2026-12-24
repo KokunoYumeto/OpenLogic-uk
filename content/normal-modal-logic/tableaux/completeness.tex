@@ -1,0 +1,234 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{tab}{cpl}
+
+\olsection{Повнота для \Log{K}}
+
+\begin{explain}
+  Щоб показати, що метод аналітичних таблиць повний, треба показати,
+  що якщо немає замкненої таблиці, яка б показувала $\Gamma \Proves
+  !A$, то $\Gamma \Entails/ !A$, тобто існує контрмодель. Але «немає
+  замкненої таблиці» означає, що хоч би як ми намагалися її побудувати,
+  таблиця не замкнеться. Хитрість у тому, щоб побачити: якщо жодна така
+  спроба не дає замкненої таблиці, то її не дасть і один конкретний,
+  \emph{систематичний і вичерпний} спосіб побудови. А якщо замкнена
+  таблиця існує, то цей систематичний і вичерпний спосіб дасть замкнену
+  таблицю. В одній цій таблиці, серед її незамкнених гілок, буде вся
+  інформація, потрібна, щоб означити контрмодель. Світами контрмоделі,
+  яку дає незамкнена гілка цієї таблиці, будуть усі використані на
+  гілці префікси, а пропозиційна змінна~$p$ істинна у світі $\sigma$
+  тоді й лише тоді, коли формула $\sFmla{\True}{p}[\sigma]$ входить
+  до гілки.
+\end{explain}
+
+\begin{defn}
+  Гілку аналітичної таблиці називаємо завершеною (complete branch),
+  якщо разом із кожною формулою з префіксом $\sFmla{S}{!A}[\sigma]$,
+  до якої можна застосувати правило, вона містить і:
+  \begin{enumerate}
+    \item формули з префіксом, що є відповідними висновками правила,
+      якщо це пропозиційне правило без розгалуження;
+    \item одну з формул, що є відповідними висновками правила, якщо
+      це пропозиційне правило з розгалуженням;
+    \item принаймні один можливий висновок, якщо це модальне правило,
+      яке потребує нового префікса;
+    \item відповідний висновок для кожного префікса, що входить до
+      гілки, якщо це модальне правило, яке потребує використаного префікса.
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+Наприклад, якщо завершена гілка містить формулу $\sFmla{\True}{!B
+  \land !C}$, то вона містить і формули $\sFmla{\True}{!B}[\sigma]$
+та $\sFmla{\True}{!C}[\sigma]$. Якщо гілка містить формулу
+$\sFmla{\True}{!B \lor !C}[\sigma]$, то вона містить принаймні одну
+з формул $\sFmla{\False}{!B}[\sigma]$ та $\sFmla{\True}{!C}[\sigma]$.
+Якщо гілка містить формулу \iftag{prvBox}
+{$\sFmla{\False}{\Box}[\sigma]$} {$\sFmla{\True}{\Diamond}[\sigma]$},
+то вона містить і формулу \iftag{prvBox} {$\sFmla{\False}{\Box}[\sigma.n]$}
+{$\sFmla{\True}{\Diamond}[\sigma.n]$} принаймні для одного~$n$. А якщо
+гілка містить формулу \iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma]$}
+{$\sFmla{\False}{\Diamond}[\sigma]$}, то вона містить і формулу \iftag{prvBox}
+{$\sFmla{\True}{\Box}[\sigma.n]$}
+{$\sFmla{\False}{\Diamond}[\sigma.n]$} для кожного~$n$, для якого
+префікс $\sigma.n$ використано на гілці.
+\end{explain}
+
+\begin{prop}\ollabel{prop:complete-tableau}
+  Для кожної скінченної множини $\Gamma$ існує аналітична таблиця,
+  у якій кожна гілка завершена.
+\end{prop}
+
+\begin{proof}
+  Розгляньмо незамкнену гілку таблиці для множини~$\Gamma$. На гілці
+  є скінченно багато формул із префіксом, до яких можна застосувати
+  правило. У деякому фіксованому порядку (скажімо, згори донизу) до
+  кожної з цих формул із префіксом, для якої умови (1)--(4) ще не
+  справджуються, застосуймо всі правила, які до неї можна
+  застосувати, щоб продовжити гілку. У деяких випадках гілка
+  розгалузиться. Тоді до решти формул із префіксом застосуймо
+  правило на кінці кожної утвореної гілки. Оскільки і формул
+  із префіксом, і використаних на гілці префіксів скінченно багато,
+  то зрештою ця процедура дає гілки (можливо, їх буде багато),
+  що продовжують початкову гілку. Застосуймо процедуру до кожної
+  з них і повторюймо далі. Але за побудовою кожна гілка замкнена.
+\end{proof}
+
+\begin{thm}[Повнота]
+  \ollabel{thm:tableau-completeness}
+  Якщо для множини $\Gamma$ немає замкненої аналітичної таблиці,
+  то множина $\Gamma$ виконувана.
+\end{thm}
+
+\begin{proof}
+За твердженням, для множини $\Gamma$ є таблиця, у якій кожна гілка
+завершена. Оскільки для цієї множини немає замкненої таблиці, то
+для неї є таблиця, у якій принаймні одна гілка незамкнена й завершена.
+Нехай $\Delta$~--- множина формул із префіксом на цій гілці,
+а $P(\Delta)$~--- множина префіксів, що входять до цих формул.
+
+Означмо модель~$\mModel{M(\Delta)} = \tuple{P(\Delta), R, V}$, світи
+якої~--- префікси, що входять до~$\Delta$. Відношення досяжності
+задано так:
+\[
+R\sigma\sigma' \quad \text{тоді й лише тоді, коли} \quad
+\sigma'=\sigma.n \quad \text{для деякого~$n$}
+\]
+а оцінку~--- так:
+\[
+V(p) = \Setabs{\sigma}{\sFmla{\True}{p}[\sigma] \in \Delta}.
+\]
+Індукцією за побудовою формули~$!A$ покажемо, що якщо
+$\sFmla{\True}{!A}[\sigma] \in
+\Delta$, то $\mSat{M(\Delta)}{!A}[\sigma]$, а якщо
+$\sFmla{\False}{!A}[\sigma] \in \Delta$, то
+$\mSat/{M(\Delta)}{!A}[\sigma]$.
+
+\begin{enumerate}
+  \item \indcase{!A}{p}{Якщо $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$,
+    то $\sigma \in V(p)$ (за означенням оцінки~$V$), а отже,
+    $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+    Якщо $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, то
+    $\sFmla{\True}{\indfrm}[\sigma] \notin \Delta$, бо інакше гілка
+    була б замкненою. Тож $\sigma \notin V(p)$, а отже,
+    $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}
+  \item \indcase{!A}{\lnot !B}{\iftag{probNot}{Вправа.}{Якщо
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, то
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$, оскільки гілка
+      завершена. За індуктивним припущенням маємо
+$\mSat/{M(\Delta)}{!B}[\sigma]$, а отже,
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Якщо $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, то
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$, оскільки гілка
+      завершена. За індуктивним припущенням маємо
+$\mSat{M(\Delta)}{!B}[\sigma]$, а отже,
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+  \item \indcase{!A}{!B \land !C}{\iftag{probAnd}{Вправа.}{Якщо
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, то маємо і
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$, і
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$, оскільки гілка
+      завершена. За індуктивним припущенням, маємо і
+      $\mSat{M(\Delta)}{!B}[\sigma]$, і
+      $\mSat{M(\Delta)}{!C}[\sigma]$. Отже,
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Якщо $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, то
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$ або
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$, оскільки гілка
+      завершена. За індуктивним припущенням маємо
+$\mSat/{M(\Delta)}{!B}[\sigma]$ або
+      $\mSat/{M(\Delta)}{!B}[\sigma]$. Отже,
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+  \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{Вправа.}{Якщо
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, то
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$ або
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$, оскільки гілка
+      завершена. За індуктивним припущенням маємо
+$\mSat{M(\Delta)}{!B}[\sigma]$ або
+      $\mSat{M(\Delta)}{!C}[\sigma]$. Отже,
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Якщо $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, то маємо і
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$, і
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$, оскільки гілка
+      завершена. За індуктивним припущенням, маємо і
+      $\mSat/{M(\Delta)}{!B}[\sigma]$, і
+      $\mSat/{M(\Delta)}{!B}[\sigma]$. Отже,
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+  \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{Вправа.}{Якщо
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, то
+      $\sFmla{\False}{!B}[\sigma] \in \Delta$ або
+      $\sFmla{\True}{!C}[\sigma] \in \Delta$, оскільки гілка
+      завершена. За індуктивним припущенням маємо
+$\mSat/{M(\Delta)}{!B}[\sigma]$ або
+      $\mSat{M(\Delta)}{!C}[\sigma]$. Отже,
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Якщо $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, то маємо і
+      $\sFmla{\True}{!B}[\sigma] \in \Delta$, і
+      $\sFmla{\False}{!C}[\sigma] \in \Delta$, оскільки гілка
+      завершена. За індуктивним припущенням, маємо і
+      $\mSat{M(\Delta)}{!B}[\sigma]$, і
+      $\mSat/{M(\Delta)}{!B}[\sigma]$. Отже,
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+  \item \indcase{!A}{\Box !B}{\iftag{probBox}{Вправа.}{Якщо
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, то, оскільки гілка
+      завершена, $\sFmla{\True}{!B}[\sigma.n] \in \Delta$ для кожного
+      префікса $\sigma.n$, використаного на гілці, тобто для кожного
+      $\sigma'
+      \in P(\Delta)$, для якого $R\sigma\sigma'$. За індуктивним
+      припущенням маємо $\mSat{M(\Delta)}{!B}[\sigma']$ для кожного
+      $\sigma'$, для якого $R\sigma\sigma'$. Тому
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Якщо $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, то для
+      деякого префікса $\sigma.n$ маємо
+      $\sFmla{\False}{!B}[\sigma.n] \in \Delta$, оскільки гілка
+      завершена. За індуктивним припущенням маємо
+$\mSat/{M(\Delta)}{!B}[\sigma.n]$. Оскільки $R\sigma(\sigma.n)$,
+      то існує світ~$\sigma'$, для якого
+      $\mSat/{M(\Delta)}{!B}[\sigma']$. Отже,
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+  \item \indcase{!A}{\Diamond !B}{\iftag{probDiamond}{Вправа.}{Якщо
+      $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, то для деякого
+      префікса $\sigma.n$ маємо $\sFmla{\True}{!B}[\sigma.n] \in \Delta$,
+      оскільки гілка завершена. За індуктивним припущенням маємо
+$\mSat{M(\Delta)}{!B}[\sigma.n]$. Оскільки $R\sigma(\sigma.n)$,
+      то існує світ~$\sigma'$, для якого
+      $\mSat{M(\Delta)}{!B}[\sigma']$. Отже,
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
+
+      Якщо $\sFmla{\False}{\indfrm}[\sigma] \in \Delta$, то, оскільки
+      гілка завершена, $\sFmla{\False}{!B}[\sigma.n] \in \Delta$ для
+      кожного префікса $\sigma.n$, використаного на гілці, тобто
+      для кожного $\sigma' \in P(\Delta)$, для якого $R\sigma\sigma'$.
+      За індуктивним припущенням маємо $\mSat/{M(\Delta)}{!B}[\sigma']$
+      для кожного $\sigma'$, для якого $R\sigma\sigma'$. Тому
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
+\end{enumerate}
+Оскільки $\Gamma \subseteq \Delta$, то $\mSat{M(\Delta)}{\Gamma}$.
+\end{proof}
+
+\begin{prob}
+Доповніть доведення \refcase{g}\olref[nml][tab][cpl]{thm:tableau-completeness}.
+\end{prob}
+
+\begin{cor}
+\ollabel{cor:entailment-completeness}
+Якщо $\Gamma \Entails !A$, то $\Gamma \Proves !A$.
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:weak-completeness}
+Якщо формула $!A$ істинна в усіх моделях, то $\Proves !A$.
+\end{cor}
+
+\end{document}

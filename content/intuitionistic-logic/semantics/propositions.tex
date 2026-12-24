@@ -1,0 +1,49 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: propositions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{sem}{pro}
+
+\olsection{Висловлення}
+
+Іноді корисно мати назву для множини світів реляційної моделі~$\mModel{M}$,
+у яких істинна формула~$!A$. Цю множину називаємо \emph{висловленням}
+(proposition), означеним формулою~$!A$, і позначаємо через $\Prop{M}{!A}$.
+
+\begin{defn}
+  Розширмо функцію $V$ до функції $\Prop{M}{!A} \colon \Frm
+  \to \Pow{W}$ індуктивно так:
+  \begin{enumerate}
+  \item $\Prop{M}{\lfalse} = \emptyset$
+  \item $\Prop{M}{p} = V(p)$
+  \item $\Prop{M}{\lnot !B} = {}$
+\[
+      \Setabs{w \in W}{\text{для кожного світу $w'$, для якого $Rww'$, маємо $w' \notin \Prop{M}{!B}$}}.
+    \]
+  \item $\Prop{M}{!B \land !C} = \Prop{M}{!B} \cap \Prop{M}{!C}$.
+  \item $\Prop{M}{!B \lor !C} = \Prop{M}{!B} \cup \Prop{M}{!C}$.
+  \item $\Prop{M}{!B \lif !C} = {}$
+\[
+      \Setabs{w \in W}{\text{для кожного світу $w'$, для якого $Rww'$, якщо $w' \in \Prop{M}{!B}$, то $w' \in \Prop{M}{!C}$}}.
+    \]
+  \end{enumerate}
+\end{defn}
+
+\begin{prop}
+  \ollabel{prop:propositions-true}
+  $\mSat{M}{!A}[w]$ тоді й лише тоді, коли $w \in \Prop{M}{!A}$.
+\end{prop}
+
+\begin{proof}
+  Вправа.
+\end{proof}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[int][sem][pro]{prop:propositions-true}.
+\end{prob}
+
+\end{document}

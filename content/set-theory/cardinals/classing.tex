@@ -1,0 +1,127 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{cardinals}{classing}
+\olsection{Скінченні, зліченні, незліченні}
+
+Тепер, коли ми познайомилися з кардиналами, варто трохи поговорити про різні їхні види, а саме про скінченні, зліченні й незліченні кардинали.
+
+З перших двох результатів випливає, що скінченні кардинали~--- це саме скінченні ординали, які ми в \refcase{l}\olref[z][infinity-again]{defnomega} означили як наші \emph{натуральні числа} (natural number):
+
+\begin{prop}\ollabel{finitecardisoequal}
+Нехай $n, m \in \omega$. Тоді $n = m$ тоді й лише тоді, коли $\cardeq{n}{m}$.
+\end{prop}
+
+\begin{proof}
+Напрям \emph{зліва направо} тривіальний. Щоб довести напрям \emph{справа наліво}, припустімо, що $\cardeq{n}{m}$, хоча $n \neq m$. За трихотомією або $n
+\in m$, або $m \in n$; без обмеження загальності можна вважати, що $n \in m$. Тоді $n \subsetneq m$ й існує бієкція $f \colon m \to n$, тож число $m$ нескінченне за Дедекіндом, а це суперечить \refcase{d}\olref[z][infinity-again]{naturalnumbersarentinfinite}.
+\end{proof}
+
+\begin{cor}\ollabel{naturalsarecardinals}
+Якщо $n \in \omega$, то $n$ є кардиналом.
+\end{cor}
+
+\begin{proof}
+Випливає безпосередньо.
+\end{proof}
+\noindent
+Звідси також випливає, що кілька природних способів зрозуміти, що означає назвати кардинал «скінченним» або «нескінченним», збігаються:
+\begin{thm}\ollabel{generalinfinitycharacter}Для будь-якої множини $A$ такі твердження рівносильні:
+\begin{enumerate}
+	\item\ollabel{card:notinomega} $\card{A} \notin \omega$, тобто $A$ не є натуральним числом;
+	\item\ollabel{card:omegaplus} $\omega \leq \card{A}$;
+	\item\ollabel{card:infinite} множина $A$ нескінченна за Дедекіндом.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Випливає з \refcase{g}\olref[ord-arithmetic][using-addition]{ordinfinitycharacter}, \refcase{g}\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} і \refcase{g}\olref{naturalsarecardinals}.
+\end{proof}
+
+Це дає підставу для такого \emph{означення} понять, якими ми користувалися доволі неформально в \refcase{l}\olref[sfr][][]{part}:
+
+\begin{defn}\ollabel{defnfinite}
+Кажемо, що множина $A$ \emph{скінченна} (finite) тоді й лише тоді, коли її потужність $\card{A}$ є натуральним числом, тобто $\card{A} \in \omega$. Інакше кажемо, що множина $A$ \emph{нескінченна} (infinite).
+\end{defn}
+\noindent
+Але зауважте, що це означення ми даємо в теорії $\ZFC$. Адже нам знадобилася аксіома цілкового впорядкування, щоб гарантувати, що кожна множина має потужність. І справді, без аксіоми цілкового впорядкування може існувати множина, яка не є ні скінченною, ні нескінченною за Дедекіндом. До таких питань повернемося в \refcase{l}\olref[choice][]{chap}. А поки що й далі спиратимемося на аксіому цілкового впорядкування.
+
+Перейдімо тепер від скінченних кардиналів до нескінченних. Ось два елементарні факти:
+
+\begin{cor}\ollabel{omegaisacardinal}
+Ординал $\omega$~--- найменший нескінченний кардинал.
+\end{cor}
+
+\begin{proof}
+Ординал $\omega$ є кардиналом, бо він нескінченний за Дедекіндом, а якби $\cardeq{\omega}{n}$ для деякого $n \in \omega$, то число $n$ було б нескінченним за Дедекіндом, що суперечить \refcase{d}\olref[z][infinity-again]{naturalnumbersarentinfinite}. Тепер за означенням $\omega$~--- найменший нескінченний кардинал.
+\end{proof}
+
+\begin{cor}
+Кожен нескінченний кардинал є граничним ординалом.
+\end{cor}
+
+\begin{proof}
+Нехай $\alpha$~--- нескінченний ординал-наступник, тож $\alpha = \beta
+\ordplus 1$ для деякого $\beta$. За \refcase{i}\olref[z][infinity-again]{defnomega} ординал $\beta$ теж нескінченний, тож за \refcase{i}\olref[ord-arithmetic][using-addition]{ordinfinitycharacter} маємо $\cardeq{\beta}{\beta \ordplus 1}$. Тепер за \refcase{i}\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} маємо $\card{\beta} = \card{\beta\ordplus 1} = \card{\alpha}$, тож $\alpha \neq \card{\alpha}$.
+\end{proof}
+
+Ще в \refcase{l}\olref[sfr][siz][enm-alt]{defn:enumerable} ми зауважили, що серед нескінченних множин можна розрізняти зліченні й незліченні. Це означення природно веде до такого твердження:
+
+\begin{prop}
+Множина $A$ зліченна тоді й лише тоді, коли $\card{A} \leq \omega$, і множина $A$ незліченна тоді й лише тоді, коли $\omega < \card{A}$.
+\end{prop}
+
+\begin{proof}
+За трихотомією ці два твердження рівносильні, тож досить довести, що множина $A$ зліченна тоді й лише тоді, коли $\card{A} \leq \omega$. У напрямі \emph{справа наліво}: якщо $\card{A} \leq \omega$, то $\cardle{A}{\omega}$ за \refcase{i}\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight} і \refcase{i}\olref{omegaisacardinal}. У напрямі \emph{зліва направо}: припустімо, що множина $A$ зліченна; тоді за \refcase{i}\olref[sfr][siz][enm-alt]{defn:enumerable} можливі три випадки:
+\begin{enumerate}
+	\item якщо $A = \emptyset$, то $\card{A} = 0 \in \omega$ за \refcase{i}\olref{naturalsarecardinals} і \refcase{i}\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+	\item якщо $\cardeq{n}{A}$, то $\card{A} = n \in \omega$ за \refcase{i}\olref{naturalsarecardinals} і \refcase{i}\olref[cardinals][cardsasords]{lem:CardinalsBehaveRight}.
+	\item якщо $\cardeq{\omega}{A}$, то $\card{A} = \omega$ за \refcase{i}\olref{omegaisacardinal}.
+\end{enumerate}
+Тож у всіх випадках $\card{A} \leq \omega$.
+\end{proof}
+\noindent
+Справді, ординал $\omega$ посідає особливе місце. Хоча зліченних ординалів багато, маємо такий наслідок:
+
+\begin{cor}
+Ординал $\omega$~--- єдиний зліченний нескінченний кардинал.
+\end{cor}
+
+\begin{proof}
+Нехай $\cardfont{a}$~--- зліченний нескінченний кардинал. Оскільки кардинал $\cardfont{a}$ нескінченний, то $\omega \leq \cardfont{a}$. Оскільки $\cardfont{a}$~--- зліченний кардинал, то $\cardfont{a} =
+\card{\cardfont{a}} \leq \omega$. Тож за трихотомією $\cardfont{a} = \omega$. \end{proof}
+
+Звісно, кардиналів нескінченно багато. Тож можна запитати: \emph{скільки є кардиналів?} Ось результати, які показують, що нам, можливо, варто переглянути це питання.
+
+\begin{prop}\ollabel{unioncardinalscardinal}
+Якщо кожен елемент множини $X$ є кардиналом, то $\bigcup X$ є кардиналом.
+\end{prop}
+
+\begin{proof}
+Легко перевірити, що $\bigcup X$~--- ординал. Нехай $\alpha \in
+\bigcup X$~--- ординал; тоді $\alpha \in \cardfont{b} \in X$ для деякого кардинала $\cardfont{b}$. Оскільки $\cardfont{b}$ є кардиналом, то $\cardless{\alpha}{\cardfont{b}}$. Оскільки $\cardfont{b} \subseteq
+\bigcup X$, то маємо $\cardle{\cardfont{b}}{\bigcup X}$, а отже, $\cardneq{\alpha}{\bigcup X}$. Узагальнивши, дістаємо, що $\bigcup X$ є кардиналом.
+\end{proof}
+
+\begin{thm}\ollabel{lem:NoLargestCardinal}
+Найбільшого кардинала не існує.
+\end{thm}
+
+\begin{proof}
+Для будь-якого кардинала $\cardfont{a}$ з теореми Кантора
+(\olref[sfr][siz][car]{thm:cantor}) і \refcase{g}\olref[cardinals][cardsasords]{lem:CardinalsExist} випливає, що $\cardfont{a} < \card{\Pow{\cardfont{a}}}$.
+\end{proof}
+
+\begin{thm}
+Множини всіх кардиналів не існує.
+\end{thm}
+
+\begin{proof}
+Припустімо супротивне: $C = \Setabs{\cardfont{a}}{\cardfont{a} \text{
+є кардиналом}}$. Тепер за \refcase{i}\olref{unioncardinalscardinal} маємо, що $\bigcup C$ є кардиналом, тож за \refcase{i}\olref{lem:NoLargestCardinal} існує кардинал $\cardfont{b} > \bigcup C$. За означенням $\cardfont{b} \in C$, тож $\cardfont{b} \subseteq \bigcup{C}$, а отже, $\cardfont{b} \leq \bigcup C$~--- суперечність.
+\end{proof}
+
+Зіставте цей результат і з парадоксом Рассела, і з парадоксом Буралі-Форті. 
+
+\end{document}

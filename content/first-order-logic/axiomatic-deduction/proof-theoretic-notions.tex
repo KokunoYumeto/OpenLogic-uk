@@ -1,0 +1,141 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{axd}{ptn}}
+      {\olfileid[uk]{pl}{axd}{ptn}}
+
+\olsection{Поняття теорії доведення}
+
+\begin{explain}
+Ми вже означили низку важливих семантичних понять
+(\iftag{FOL}{загальнозначущість}{тавтологія}, логічний наслідок,
+виконуваність), а тепер так само означимо відповідні
+\emph{поняття теорії доведення} (proof-theoretic notion).
+Означаємо їх не через виконання речень у структурах, а через
+вивідність чи невивідність певних формул. Те, що ці поняття
+збігаються, стало важливим відкриттям. У цьому й полягає зміст
+теореми про \emph{коректність} і \emph{теореми про повноту}
+(soundness and completeness theorems).
+\end{explain}
+
+\begin{defn}[Вивідність]
+Формулу~$!A$ називаємо \emph{вивідною} (derivable) з множини
+$\Gamma$ і пишемо $\Gamma \Proves !A$, якщо існує виведення
+з~$\Gamma$, остання формула якого~--- $!A$.
+\end{defn}
+
+\begin{defn}[Теореми]
+Формулу~$!A$ називаємо \emph{теоремою} (theorem), якщо існує
+виведення формули $!A$ з порожньої множини. Пишемо $\Proves !A$,
+якщо $!A$~--- теорема, і $\Proves/ !A$, якщо ні.
+\end{defn}
+
+\begin{defn}[Несуперечливість]
+Множина формул $\Gamma$ є \emph{несуперечливою} (consistent)
+тоді й лише тоді, коли $\Gamma\Proves/ \lfalse$. В іншому разі
+вона \emph{суперечлива} (inconsistent).
+\end{defn}
+
+\begin{prop}[Рефлексивність]
+\ollabel{prop:reflexivity}
+Якщо $!A \in \Gamma$, то $\Gamma \Proves !A$.
+\end{prop}
+
+\begin{proof}
+  Сама формула~$!A$ є виведенням формули~$!A$ з~$\Gamma$.
+\end{proof}
+
+\begin{prop}[Монотонність]
+\ollabel{prop:monotonicity}
+Якщо $\Gamma \subseteq \Delta$ і $\Gamma \Proves !A$, то $\Delta
+\Proves !A$.
+\end{prop}
+
+\begin{proof}
+Будь-яке виведення формули $!A$ з $\Gamma$ є також виведенням
+формули $!A$ з~$\Delta$.
+\end{proof}
+
+\begin{prop}[Транзитивність]
+\ollabel{prop:transitivity}
+Якщо $\Gamma \Proves !A$ і $\{!A\} \cup \Delta \Proves
+!B$, то $\Gamma \cup \Delta \Proves !B$.
+\end{prop}
+
+\begin{proof}
+  Припустімо, що $\{!A\} \cup \Delta \Proves !B$. Отже, існує
+  виведення $!B_1$, \dots, $!B_l = !B$ із множини~$\{!A\} \cup
+  \Delta$. Деякі кроки в цьому виведенні будуть правильними за
+  правилом, що спирається на попередній рядок~$!B_i = !A$.
+  За умовою існує виведення формули~$!A$ з~$\Gamma$, тобто
+  виведення~$!A_1$, \dots, $!A_k = !A$, у якому кожна формула
+  $!A_i$ є аксіомою, елементом множини~$\Gamma$ або правильним
+  кроком за правилом виведення. Тепер розгляньмо послідовність
+\[
+  !A_1, \dots, !A_k = !A, !B_1, \dots, !B_l = !B.
+  \]
+  Це правильне виведення формули~$!B$ з множини $\Gamma \cup \Delta$,
+  оскільки кожен рядок $B_i = !A$ тепер обґрунтовано тим самим
+  правилом, що й рядок~$!A_k = !A$.
+\end{proof}
+
+Зауважте, що це, зокрема, означає: якщо $\Gamma \Proves !A$ і $!A
+\Proves !B$, то $\Gamma \Proves !B$. Звідси також випливає, що
+якщо $!A_1,
+\dots, !A_n \Proves !B$ і $\Gamma \Proves !A_i$ для кожного~$i$,
+то $\Gamma \Proves !B$.
+
+\begin{prop}
+\ollabel{prop:incons}
+Множина $\Gamma$ суперечлива тоді й лише тоді, коли
+$\Gamma \Proves !A$ для кожної формули~$!A$.
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+Доведіть \refcase{a}\olref[fol][axd][ptn]{prop:incons}.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Доведіть \refcase{a}\olref[pl][axd][ptn]{prop:incons}.
+\end{prob}
+\tagendprob
+
+\begin{prop}[Компактність]
+\ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item Якщо $\Gamma \Proves !A$, то існує така скінченна підмножина
+    $\Gamma_0
+    \subseteq \Gamma$, що $\Gamma_0 \Proves !A$.
+  \item Якщо кожна скінченна підмножина множини~$\Gamma$
+    несуперечлива, то й множина $\Gamma$ несуперечлива.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item Якщо $\Gamma \Proves !A$, то існує скінченна послідовність
+      формул $!A_1$, \dots,~$!A_n$, у якій $!A \ident !A_n$ і кожна
+      формула $!A_i$ є логічною аксіомою, належить до множини~$\Gamma$
+      або випливає з попередніх формул за правилом modus ponens.
+      Візьмімо за $\Gamma_0$ множину тих формул $!A_i$, які належать
+      до~$\Gamma$. Те саме виведення є й виведенням із~$\Gamma_0$,
+      тож $\Gamma_0 \Proves !A$.
+    \item Це контрапозиція пункту~(1) для окремого випадку $!A
+      \ident \lfalse$.
+\end{enumerate}
+\end{proof}
+
+\end{document}

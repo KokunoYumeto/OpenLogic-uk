@@ -1,0 +1,200 @@
+% Part: normal-modal-logic
+% Chapter: frame-definability
+% Section: properties-accessibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{frd}{acc}
+
+\olsection{Властивості відношень досяжності}
+
+Виявляється, багато модальних формул характеризують прості й навіть
+знайомі властивості відношення досяжності. В одному напрямі це означає,
+що в кожній моделі з певною властивістю істинна відповідна формула
+(і всі результати підстановки в неї). Почнімо з п’яти класичних
+прикладів видів відношень досяжності та формул, істинність яких
+вони гарантують.
+
+\begin{thm}\ollabel{thm:soundschemas}
+  Нехай $\mModel{M} = \tuple{W, R, V}$~--- модель. Якщо відношення
+  $R$ має властивість із лівого стовпця \refcase{g}\olref{tab:five},
+  то кожен окремий випадок формули з правого стовпця істинний
+  у моделі~$\mModel{M}$.
+\end{thm}
+
+\begin{table}[t]
+\begin{tabular}{| l || l |}
+      \hline
+      {\emph{Якщо $R$ є \dots}} & {\emph{то \dots істинна в~$\mModel{M}$:}} \\
+      \hline \hline
+      \emph{серійним (serial)}: $\forall u \exists v Ruv$ & \hbox to.43\textwidth
+           {$\Box p \lif \Diamond p$ \hfill (\Ax{D})} \\
+      \hline
+      \emph{рефлексивним (reflexive)}: $\forall w Rww$  
+      & \hbox to.43\textwidth
+          {$\Box p \lif p$ \hfill (\Ax{T})} \\
+      \hline
+      \emph{симетричним (symmetric)}: &  \hbox to .43\textwidth
+           {$p \lif \Box\Diamond p$ \hfill (\Ax{B})} \\
+           $\forall u\forall v(Ruv \lif Rvu)$ & \\
+      \hline
+      \emph{транзитивним (transitive)}: & \hbox to.43\textwidth
+           {$\Box p \lif \Box \Box p$ \hfill (\Ax{4})} \\
+      $\forall u \forall v \forall w ((Ruv \land Rvw) \lif Ruw)$ & \\
+      \hline 
+      \emph{евклідовим (euclidean)}: & \hbox to .43\textwidth
+        {$\Diamond p \lif \Box\Diamond p$ \hfill (\Ax{5})} \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif Ruv)$ &\\
+      \hline
+    \end{tabular}
+    \caption{П’ять фактів про відповідність.}
+    \ollabel{tab:five}
+  \end{table} 
+
+
+\begin{proof}
+  Ось як міркуємо для \Ax{B}: щоб показати, що схема істинна в моделі,
+  треба показати, що всі її окремі випадки істинні в усіх світах
+  моделі. Тож нехай $!A \lif \Box\Diamond !A$~--- окремий випадок
+  схеми \Ax{B}, а $w \in W$~--- довільний світ. Припустімо, що
+  антецедент $!A$ істинний у світі $w$, і покажімо, що формула
+  $\Box \Diamond
+  !A$ істинна у світі $w$. Тож треба показати, що формула $\Diamond !A$
+  істинна в усіх світах $w'$, досяжних зі світу $w$. Для будь-якого
+  світу $w'$, для якого $Rww'$, за припущенням про симетричність
+  маємо також $Rw'w$ (див. \refcase{a}\olref{fig:Bsymm}). Оскільки
+  $\mSat{M}{!A}[w]$, то маємо $\mSat{M}{\Diamond !A}[w']$. Оскільки
+  $w'$ був довільним світом, для якого $Rww'$, то маємо
+  $\mSat{M}{\Box\Diamond!A}[w]$.
+
+  Решту випадків залишаємо як вправу.
+\end{proof}
+
+\begin{prob}
+  Доповніть доведення \refcase{g}\olref[nml][frd][acc]{thm:soundschemas}.
+\end{prob}
+
+\begin{figure}
+  \begin{center}
+\begin{tikzpicture}[modal]
+      \node[world] (w1) [label={below:$\mSat{{}}{\formula{A}}$\\
+          $\mSat{{}}{\Box\Diamond \formula{A}}$}] {$w$}; 
+      \node[world] (w2) [label=below:{$\mSat{{}}{\Diamond \formula{A}}$},
+        right=of w1] {$w'$}; 
+      \draw[->, bend left] (w1) to (w2); 
+      \draw[->, bend left] (w2) to (w1); 
+    \end{tikzpicture}
+  \end{center}
+\caption{Міркування, що спирається на симетричність.}
+\ollabel{fig:Bsymm}
+\end{figure}
+
+Зауважте, що для \refcase{g}\olref{thm:soundschemas} обернені
+твердження не справджуються: неправда, що якщо схема істинна в
+моделі, то відношення досяжності цієї моделі має відповідну
+властивість. У випадку \Ax{T} і рефлексивних моделей легко навести
+приклад моделі, у якій не справджується вже сама формула \Ax{T}:
+нехай $W = \{w\}$ і $V(p) = \emptyset$. За таких умов відношення
+$R$ нерефлексивне, але $\mSat{M}{\Box
+  p}[w]$ і $\mSat/{M}{p}[w]$. Проте ми маємо тут лише один окремий
+випадок \Ax{T}, хибний у моделі~$\mModel{M}$; інші окремі випадки,
+наприклад $\Box \lnot p \lif \lnot p$, істинні. Важче навести
+приклад, де \emph{кожен результат підстановки} у формулу~\Ax{T}
+істинний у моделі~$\mModel{M}$, а модель $\mModel{M}$ нерефлексивна.
+Але є й такі моделі:
+
+\begin{prop}\ollabel{prop:reflexive}
+  Нехай $\mModel{M} = \tuple{W, R, V}$~--- модель, у якій $W = \{u, v
+  \}$, а світи $u$ і $v$ пов’язані відношенням $R$: тобто маємо
+  і $Ruv$, і $Rvu$. Припустімо, що для всіх $p$ справджується
+  $u \in V(p) \Leftrightarrow v
+  \in V(p)$. Маємо таке:
+  \begin{enumerate}
+  \item Для всіх формул $!A$ маємо $\mSat{M}{!A}[u]$ тоді й лише
+    тоді, коли $\mSat{M}{!A}[v]$ (скористайтеся індукцією за
+    побудовою формули $!A$).
+  \item Кожен окремий випадок~\Ax{T} істинний у моделі $\mModel{M}$.
+  \end{enumerate}
+  Оскільки модель $\mModel{M}$ нерефлексивна (вона, власне,
+  \emph{антирефлексивна} (irreflexive)), то обернене твердження
+  до \refcase{g}\olref{thm:soundschemas} у випадку \Ax{T} не
+  справджується (подібні міркування можна навести для деяких~--- хоча
+  й не всіх~--- інших схем, про які йдеться в~\refcase{l}\olref{thm:soundschemas}).
+\end{prop}
+
+\begin{prob}
+  Доведіть кожен висновок \refcase{g}\olref[nml][frd][acc]{prop:reflexive}.
+\end{prob}
+
+Хоча ми зосередимося на п’яти класичних формулах \Ax{D},
+\Ax{T}, \Ax{B}, \Ax{4} і \Ax{5}, у~\refcase{l}\olref{tab:anotherfive}
+наведемо ще кілька властивостей відношень досяжності. Відношення
+досяжності~$R$ частково функціональне (partially functional), якщо
+з кожного світу досяжний щонайбільше один світ. Якщо з кожного світу
+досяжний рівно один світ, то називаємо відношення функціональним
+(functional). (Отже, функціональні відношення~--- це саме ті, що
+водночас серійні й частково функціональні). Їх називають
+«функціональними», бо відношення досяжності діє як (часткова)
+функція. Відношення слабко щільне (weakly dense), якщо щоразу, коли
+справджується $Ruv$, існує світ~$w$ «між» світами $u$ і~$v$.
+Отже, слабко щільні відношення в певному сенсі протилежні транзитивним:
+за транзитивного відношення, якщо зі світу~$u$ можна дістатися
+світу $v$ обхідним шляхом через світ~$w$, то зі світу $u$ можна
+дістатися світу $v$ і безпосередньо; за слабко щільного відношення,
+якщо зі світу~$u$ можна дістатися світу $v$ безпосередньо, то можна
+дістатися й обхідним шляхом через деякий світ~$w$. Відношення слабко
+напрямлене (weakly directed), якщо щоразу, коли з деякого світу~$w$
+можна дістатися світів $u$ і~$v$, то і зі світу $u$, і зі світу~$v$
+можна дістатися до одного й того самого світу~$t$. Це іноді називають
+«властивістю ромба» (diamond property) або «конфлюентністю».
+
+\begin{table}[t]
+\begin{tabular}{| p{.50\textwidth} || p{.43\textwidth} |}
+      \hline
+      {\emph{Якщо $R$ є \dots}} & {\emph{то \dots істинна в~$\mModel{M}$:}} \\
+      \hline \hline
+      \emph{частково функціональним}: & 
+      \multirow{2}{*}{$\Diamond p \lif \Box p$} \\
+      $ \forall w \forall u \forall v ((Rwu \land Rwv) \lif u =v )$ & \\
+      \hline
+      \multirow{2}{*}{\emph{функціональним}: $\forall w \exists v \forall u(Rwu \liff \eq[u][v]) $} 
+      & \multirow{2}{*}{$\Diamond p \liff \Box p$} \\
+      & \\
+      \hline
+      \emph{слабко щільним}: &  \multirow{2}{*}{$\Box \Box p \lif
+        \Box p$} \\
+      $\forall u\forall v(Ruv \lif \exists w(Ruw \land Rwv))$ & \\
+      \hline
+      \emph{слабко зв’язним (weakly connected)}: &
+      \multirow{3}{*}{\hbox to.43\textwidth{$
+        \begin{array}{@{}l@{}}
+          \Box ((p \land \Box p) \lif q) \lor {} \\
+          \qquad \Box ((q \land \Box q) \lif p)
+        \end{array}$ \hfill (\Ax{L})}
+      } \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif {}$ &\\
+      \qquad $(Ruv \lor u=v \lor Rvu))$ & \\
+      \hline 
+      \emph{слабко напрямленим}: & \multirow{3}{*}{\hbox to .43\textwidth
+        {$\Diamond\Box p \lif \Box\Diamond p$\hfill (\Ax{G})}} \\
+      $\forall w \forall u \forall v ((Rwu \land Rwv) \lif {}$ & \\
+      \qquad $\exists t (Rut \land Rvt))$ & \\
+      \hline
+    \end{tabular}
+    \caption{Ще п’ять фактів про відповідність.}
+    \ollabel{tab:anotherfive}
+  \end{table} 
+
+\begin{prob}
+  Нехай $\mModel{M} = \tuple{W, R, V}$~--- модель. Покажіть, що
+  якщо відношення $R$ має властивість із лівого стовпця
+  \refcase{g}\olref[nml][frd][acc]{tab:anotherfive}, то кожен
+  окремий випадок відповідної формули з правого стовпця істинний
+  у моделі~$\mModel{M}$.
+\end{prob}
+
+
+
+\end{document}

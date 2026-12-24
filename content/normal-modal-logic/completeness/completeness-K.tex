@@ -1,0 +1,70 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: completeness-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{com}{cmk}
+
+\olsection{Визначення й повнота для \Log{K}}
+
+Тепер усе готово, щоб за допомогою канонічної моделі довести
+повноту. Повнота випливає з того, що в канонічній моделі
+для~$\Sigma$ істинні рівно ті формули, які вивідні в системі
+$\Sigma$. Кажемо, що моделі з такою властивістю \emph{визначають}
+(determine) систему~$\Sigma$.
+
+\begin{defn}
+  Модель $\mModel{M}$ \emph{визначає} нормальну модальну
+  логіку~$\Sigma$ рівно за такої умови: для всіх формул~$!A$ маємо
+  $\mSat{M}{!A}$ тоді й лише тоді, коли $\Sigma
+  \Proves !A$.
+\end{defn}
+
+\begin{thm}[Визначення]\ollabel{thm:determination}
+  $\mSat{M^\Sigma}{!A}$ тоді й лише тоді, коли $\Sigma \Proves !A$.
+\end{thm}
+
+\begin{proof}
+  Якщо $\mSat{M^\Sigma}{!A}$, то для кожної повної
+  $\Sigma$-несуперечливої множини $\Delta$ маємо
+  $\mSat{M^\Sigma}{!A}[\Delta]$. Отже, за лемою про істинність
+  $!A \in
+  \Delta$ для кожної повної $\Sigma$-несуперечливої множини $\Delta$,
+  звідки за \refcase{i}\olref[lin]{cor:provability-characterization}
+  (за умови $\Gamma =
+  \emptyset$) маємо $\Sigma \Proves !A$.
+
+  Навпаки, якщо $\Sigma \Proves !A$, то за
+  пунктом~\olref[ccs]{prop:ccs-closed} \refcase{g}\olref[ccs]{prop:ccs-properties}
+  кожна повна $\Sigma$-несуперечлива множина $\Delta$ містить
+  формулу~$!A$, а отже, за лемою про істинність
+  $\mSat{M^\Sigma}{!A}[\Delta]$ для кожного світу~$\Delta \in
+  W^\Sigma$, тобто $\mSat{M^\Sigma}{!A}$.
+\end{proof}
+
+Оскільки канонічна модель для \Log{K} визначає~\Log{K}, то відразу
+дістаємо як наслідок повноту~\Log{K}:
+
+\begin{cor}\ollabel{cor:Kcomplete}
+  Базова модальна логіка \Log{K} повна відносно класу всіх моделей,
+  тобто якщо $\Entails !A$, то $\Log{K}
+  \Proves !A$.
+\end{cor}
+
+\begin{proof}
+  Доведімо контрапозицію: якщо $\Log{K} \Proves/ !A$, то за теоремою
+  про визначення $\mSat/{M^{\Log{K}}}{!A}$, а отже, формула $!A$
+  не є загальнозначущою.
+\end{proof}
+
+У загальному випадку, коли йдеться про повноту системи $\Sigma$
+відносно класу моделей, наприклад про повноту системи \Log{KTB4}
+відносно класу рефлексивних, симетричних і транзитивних моделей,
+одного лише визначення замало. Треба ще показати, що канонічна
+модель для системи $\Sigma$ належить до цього класу. А з побудови
+канонічної моделі це не очевидно~--- та й не завжди це так!
+
+\end{document}

@@ -1,0 +1,134 @@
+% Part:sets-functions-relations
+% Chapter: size-of-sets
+% Section: zig-zag
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sfr}{siz}{zigzag}
+
+\olsection{Метод зигзага Кантора}
+
+\begin{explain}
+Ми вже розглянули кілька «легких» переліків. Тепер розгляньмо
+щось трохи складніше. Візьмімо множину пар натуральних
+чисел\oliflabeldef{sfr:set:pai:sec}{, яку ми означили
+в~\refcase{l}\olref[set][pai]{sec} так:}{, означену так:}
+\[
+\Nat \times \Nat = \Setabs{\tuple{n,m}}{n,m \in \Nat}
+\]
+Ці впорядковані пари можна розмістити в \emph{таблиці} (array)
+ось так:
+\[
+\begin{array}{ c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \dots \\
+\hline
+\mathbf 0 & \tuple{0,0} & \tuple{0,1} & \tuple{0,2} & \tuple{0,3} & \dots \\
+\hline
+\mathbf 1 & \tuple{1,0} & \tuple{1,1} & \tuple{1,2} & \tuple{1,3} & \dots \\
+\hline
+\mathbf 2 & \tuple{2,0} & \tuple{2,1} & \tuple{2,2} & \tuple{2,3} & \dots \\
+\hline
+\mathbf 3 & \tuple{3,0} & \tuple{3,1} & \tuple{3,2} & \tuple{3,3} & \dots \\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \ddots\\
+\end{array}
+\]
+Ясно, що кожна впорядкована пара з множини $\Nat \times \Nat$
+з’явиться в таблиці рівно один раз. Зокрема, пара $\tuple{n,m}$
+стоятиме в $n$-му рядку та $m$-му стовпці. Але як розташувати
+елементи такої таблиці в «одновимірному» списку? Розташування
+чисел у таблиці нижче показує один спосіб це зробити (хоча,
+звісно, є чимало інших):
+\[
+\begin{array}{ c | c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \mathbf 4 &\dots \\
+\hline
+\mathbf 0 & 0  & 1& 3 & 6& 10 &\ldots \\
+\hline
+\mathbf 1 &2 & 4& 7 & 11 & \dots &\ldots \\
+\hline
+\mathbf 2 & 5 & 8 & 12 & \ldots & \dots&\ldots \\
+\hline
+\mathbf 3 & 9 & 13 & \ldots & \ldots & \dots & \ldots \\
+\hline
+\mathbf 4 & 14 & \ldots & \ldots & \ldots & \dots & \ldots \\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots&\ldots & \ddots\\
+\end{array}
+\]
+\noindent
+Такий спосіб називаємо \emph{методом зигзага Кантора}
+(Cantor’s zig-zag method). За ним множину $\Nat \times \Nat$
+перелічуємо так:
+\[
+\tuple{0,0}, \tuple{0,1}, \tuple{1,0}, \tuple{0,2}, \tuple{1,1},
+\tuple{2,0}, \tuple{0,3}, \tuple{1,2}, \tuple{2,1}, \tuple{3,0}, \dots
+\]
+Звідси дістаємо таке твердження:
+\end{explain}
+
+\begin{prop}\ollabel{natsquaredenumerable}
+Множина $\Nat \times \Nat$ зліченна.
+\end{prop}
+
+\begin{proof}
+Нехай функція $f \colon \Nat \to \Nat\times\Nat$ ставить кожному
+$k \in \Nat$ у відповідність пару $\tuple{n,m} \in \Nat \times \Nat$,
+для якої число $k$ стоїть у $n$-му рядку та $m$-му стовпці
+таблиці Кантора, заповненої зигзагом.
+\end{proof}
+
+\begin{explain}
+Цей прийом ще й доволі вдало узагальнюється. Наприклад, за його
+допомогою можна перелічити множину впорядкованих трійок натуральних
+чисел, тобто:
+\[
+\Nat \times \Nat \times \Nat = \Setabs{\tuple{n,m,k}}{n,m,k \in \Nat}
+\]
+Розглядаємо множину $\Nat \times \Nat \times \Nat$ як декартів
+добуток множини $\Nat \times \Nat$ на множину $\Nat$, тобто
+\[
+\Nat^3 = (\Nat \times \Nat) \times \Nat =
+\Setabs{\tuple{\tuple{n,m},k}}{n, m, k
+  \in \Nat }
+\]
+тож можна перелічити множину $\Nat^3$ за допомогою таблиці,
+позначивши одну вісь елементами переліку множини $\Nat$, а
+другу~--- елементами переліку множини $\Nat^2$:
+\[
+\begin{array}{ c | c | c | c | c | c}
+& \mathbf 0 & \mathbf 1 & \mathbf 2 & \mathbf 3 & \dots \\
+\hline
+\mathbf{\tuple{0,0}} & \tuple{0,0,0} & \tuple{0,0,1} & \tuple{0,0,2} & \tuple{0,0,3} & \dots \\
+\hline
+\mathbf{\tuple{0,1}} & \tuple{0,1,0} & \tuple{0,1,1} & \tuple{0,1,2} & \tuple{0,1,3} & \dots \\
+\hline
+\mathbf{\tuple{1,0}} & \tuple{1,0,0} & \tuple{1,0,1} & \tuple{1,0,2} & \tuple{1,0,3} & \dots \\
+\hline
+\mathbf{\tuple{0,2}} & \tuple{0,2,0} & \tuple{0,2,1} & \tuple{0,2,2} & \tuple{0,2,3} & \dots\\
+\hline
+\vdots & \vdots & \vdots & \vdots & \vdots & \ddots \\
+\end{array}
+\]
+Отже, прийомом на кшталт методу зигзага Кантора можна так само
+дістати перелік множини~$\Nat^3$. І можна йти далі, дістаючи
+переліки множин $\Nat^n$ для будь-якого натурального числа $n$.
+Тож маємо:
+\end{explain}
+
+\begin{prop}
+Множина $\Nat^n$ зліченна для кожного $n \in \Nat$.
+\end{prop}
+
+\begin{prob}\label{sfr:siz:zigzag:prob:posint-n}
+Покажіть, що множина $(\PosInt)^n$ зліченна для кожного $n \in \Nat$.
+\end{prob}
+
+\begin{prob}\label{sfr:siz:zigzag:prob:posint-star}
+  Покажіть, що множина $(\PosInt)^*$ зліченна. Можете вважати,
+  що \zcref{sfr:siz:zigzag:prob:posint-n} уже розв’язана.
+\end{prob}
+
+\end{document}

@@ -1,0 +1,64 @@
+% Part: model-theory
+% Chapter: basics
+% Section: theory-of-m
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mod}{bas}{thm}
+
+\section{Теорія структури}
+
+У кожній структурі~$\Struct{M}$ одні речення істинні, інші хибні.
+Множину всіх речень, істинних у цій структурі, називаємо її
+\emph{теорією} (theory). Ця множина справді є теорією, бо кожен її
+логічний наслідок має бути істинний в усіх моделях цієї множини,
+зокрема й у структурі~$\Struct{M}$.
+
+\begin{defn}
+Для структури~$\Struct M$ \emph{теорія} структури $\Struct{M}$~---
+це множина $\Theory{M}$ речень, істинних у $\Struct{M}$, тобто $\Theory{M} =
+  \Setabs{!A}{\Sat{M}{!A}}$.
+\end{defn}
+
+Термін «теорія» ми також уживаємо неформально на позначення множин
+речень, для яких задумано певну інтерпретацію, незалежно від того,
+чи дедуктивно замкнені ці множини.
+
+\begin{prop}
+Для будь-якої структури $\Struct{M}$ множина $\Theory{M}$ повна.
+\end{prop}
+
+\begin{proof}
+Для будь-якого речення~$!A$ або $\Sat{M}{!A}$, або $\Sat{M}{\lnot !A}$,
+тож або $!A \in \Theory{M}$, або $\lnot !A \in \Theory{M}$.
+\end{proof}
+
+\begin{prop}\ollabel{prop:equiv}
+Якщо $\Struct{N} \models !A$ для кожного $!A \in \Theory{M}$, то
+$\Struct{M} \elemequiv \Struct{N}$.
+\end{prop}
+
+\begin{proof}
+Оскільки $\Sat{N}{!A}$ для всіх $!A \in \Theory{M}$, то $\Theory{M} \subseteq
+\Theory{N}$. Якщо $\Sat{N}{!A}$, то $\Sat/{N}{\lnot !A}$, тож $\lnot !A
+\notin \Theory{M}$. Оскільки множина $\Theory{M}$ повна, то $!A \in
+\Theory{M}$. Отже, $\Theory{N} \subseteq \Theory{M}$, і маємо
+$\Struct{M} \elemequiv \Struct{N}$.
+\end{proof}
+
+\begin{rem}\ollabel{remark:R}
+Розгляньмо структуру $\Struct{R} = \langle\Real, <\rangle$: її носій~---
+множина $\Real$ дійсних чисел, а мова містить лише двомісний предикатний
+символ, який інтерпретуємо як відношення $<$ на дійсних числах.
+Ясно, що структура $\Struct{R}$ незліченна. Проте, оскільки теорія
+$\Theory{R}$ очевидно несуперечлива, то за теоремою Льовенгейма--Сколема
+вона має зліченну модель, скажімо, $\Struct{S}$, а за \refcase{i}\olref{prop:equiv}
+маємо $\Struct{R}
+  \equiv \Struct{S}$. До того ж структури $\Struct{R}$ і $\Struct{S}$
+не ізоморфні, а це показує, що в загальному випадку обернене
+твердження до \refcase{g}\olref[iso]{thm:isom} не справджується.
+\end{rem}
+
+\end{document}

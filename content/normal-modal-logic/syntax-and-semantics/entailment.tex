@@ -1,0 +1,93 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: entailment
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{syn}{ent}
+
+\olsection{Логічний наслідок}
+
+\begin{explain}
+  Спираючись на означення істинності у світі, можемо означити
+  відношення логічного наслідку між формулами. Формула~$!A$ є
+  логічним наслідком формули~$!B$ тоді й лише тоді, коли щоразу,
+  коли істинна формула $!B$, істинна й формула $!A$. Тут «щоразу»
+  означає і «хоч би яку модель ми розглядали», і «хоч би який світ
+  у цій моделі ми розглядали».
+\end{explain}
+
+\begin{defn}
+  Нехай $\Gamma$~--- множина формул, а $!A$~--- формула.
+  Формула~$!A$ \emph{є логічним наслідком} (entail) множини $\Gamma$,
+  що записуємо як $\Gamma \Entails !A$, тоді й лише тоді, коли
+  для кожної моделі $\mModel{M} = \tuple{W, R, V}$ і кожного світу
+  $w \in W$ справджується таке: якщо $\mSat{M}{!B}[w]$ для кожної
+  формули $!B \in \Gamma$, то $\mSat{M}{!A}[w]$. Якщо множина
+  $\Gamma$ містить лише одну формулу~$!B$, то пишемо $!B \Entails !A$.
+\end{defn}
+
+\begin{ex}
+  Щоб показати, що одна формула є логічним наслідком іншої, треба
+  міркувати про всі моделі, спираючись на означення $\mSat{M}{}[w]$.
+  Наприклад, щоб показати, що $p \lif \Diamond p \Entails \Box\lnot p \lif \lnot p$,
+  можна міркувати так. Розгляньмо модель $\mModel{M} = \tuple{W, R,
+    V}$ і світ $w \in W$ та припустімо, що $\mSat{M}{p \lif \Diamond
+    p}[w]$. Треба показати, що $\mSat{M}{\Box\lnot p \lif \lnot
+    p}[w]$. Припустімо супротивне. Тоді маємо $\mSat{M}{\Box\lnot p}[w]$
+  і $\mSat/{M}{\lnot p}[w]$. Оскільки $\mSat/{M}{\lnot p}[w]$, то
+  $\mSat{M}{
+    p}[w]$. За припущенням $\mSat{M}{p \lif \Diamond p}[w]$, отже,
+  $\mSat{M}{\Diamond p}[w]$. За означенням $\mSat{M}{\Diamond
+    p}[w]$ існує світ $w'$, для якого $Rww'$ і $\mSat{M}{p}[w']$.
+  Оскільки також $\mSat{M}{\Box \lnot p}[w]$, то маємо
+  $\mSat{M}{\lnot p}[w']$. Дістали суперечність.
+
+  Щоб показати, що формула~$!A$ не є логічним наслідком формули~$!B$,
+  треба навести контрприклад, тобто модель $\mModel{M} = \tuple{W, R,
+    V}$, і показати, що в деякому світі~$w \in W$ маємо
+  $\mSat{M}{!B}[w]$, але $\mSat/{M}{!A}[w]$. Покажімо, що
+  $p \lif \Diamond p \Entails/
+  \Box p \lif p$. Розгляньмо модель на~\refcase{l}\olref{fig:counterex}.
+  Маємо $\mSat{M}{\Diamond p}[w_1]$, а отже,
+  $\mSat{M}{p \lif
+    \Diamond p}[w_1]$. Проте оскільки $\mSat{M}{\Box p}[w_1]$, але
+  $\mSat/{M}{p}[w_1]$, то маємо $\mSat/{M}{\Box p \lif p}[w_1]$.
+  \begin{figure}
+  \begin{center}
+\begin{tikzpicture}[modal]
+      \node[world] (w1) [label=right:\mFalse{p}]{$w_1$}; 
+      \node[world] (w2) [label=right:\mTrue{p}, above left=of w1]{$w_2$}; 
+      \node[world] (w3) [label=right:\mTrue{p}, above right=of w1] {$w_3$};
+      \draw[->] (w1) to (w2);
+      \draw[->] (w1) to (w3);
+    \end{tikzpicture}
+  \end{center}
+  \caption{Контрприклад до твердження $p \lif \Diamond p
+  \Entails \Box p \lif p$.}
+  \ollabel{fig:counterex}
+  \end{figure}
+  
+  Часто досить зовсім простих контрприкладів. Модель $\mModel{M'} =
+  \{W', R', V'\}$, у якій $W' = \{w\}$, відношення $R' = \emptyset$,
+  а $V'(p) =
+  \emptyset$, теж є контрприкладом: оскільки $\mSat/{M'}{p}[w]$,
+  то $\mSat{M'}{p \lif \Diamond p}[w]$. Оскільки зі світу~$w$ не
+  досяжний жоден світ, маємо $\mSat{M'}{\Box p}[w]$, а отже,
+  $\mSat/{M'}{\Box p
+    \lif p}[w]$.
+\end{ex}
+
+\begin{prob}
+  Покажіть, що $\Box (!A \land !B) \Entails \Box !A$.
+\end{prob}
+
+\begin{prob}
+  Покажіть, що $\Box (p \lif q) \Entails/ p \lif \Box q$ і
+  $p \lif \Box
+  q \Entails/\Box (p \lif q)$.
+\end{prob}
+
+\end{document}

@@ -1,0 +1,109 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: quantifier-rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{tab}{qrl}
+
+\olsection{Правила для кванторів}
+
+\subsection{Правила для $\lforall$}
+
+\begin{defish}
+\AxiomC{\sFmla{\True}{\lforall[x][!A(x)]}}
+\RightLabel{\TRule{\True}{\forall}}
+\UnaryInfC{\sFmla{\True}{!A(t)}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\False}{\lforall[x][!A(x)]}}
+\RightLabel{\TRule{\False}{\lforall}}
+\UnaryInfC{\sFmla{\False}{!A(a)}}
+\DisplayProof
+\end{defish}
+
+У правилі \TRule{\True}{\lforall} терм $t$ замкнений (тобто не містить
+змінних). У правилі \TRule{\False}{\lforall} символ константи~$a$ не
+повинен входити в жодну формулу гілки над кроком за правилом
+\TRule{\False}{\lforall}. Називаємо $a$ \emph{власною змінною}
+(eigenvariable) кроку за правилом \TRule{\False}{\forall}.\footnote{Ми
+вживаємо термін «власна змінна», хоча $a$ в наведеному вище правилі~---
+символ константи. На це є історичні причини.}
+
+\subsection{Правила для $\lexists$}
+
+\begin{defish}
+\AxiomC{\sFmla{\True}{\lexists[x][!A(x)]}}
+\RightLabel{\TRule{\True}{\lexists}}
+\UnaryInfC{\sFmla{\True}{!A(a)}}
+\DisplayProof
+\hfill
+\AxiomC{\sFmla{\False}{\lexists[x][!A(x)]}}
+\RightLabel{\TRule{\False}{\lexists}}
+\UnaryInfC{\sFmla{\False}{!A(t)}}
+\DisplayProof
+\end{defish}
+
+І тут терм~$t$ замкнений, а $a$~--- символ константи, який не входить
+у гілку вище кроку за правилом~\TRule{\True}{\lexists}. Називаємо
+$a$ \emph{власною змінною} кроку за правилом \TRule{\True}{\lexists}.
+
+Вимогу, щоб власна змінна не входила в гілку вище кроку за правилом
+\TRule{\False}{\lforall} чи \TRule{\True}{\lexists}, називаємо
+\emph{умовою на власну змінну} (eigenvariable condition).
+
+\begin{explain}
+Нагадаємо домовленість: якщо у формулі $!A$ змінна~$x$ вільна, то
+позначаємо це записом~$!A(x)$. У тому самому контексті $!A(t)$~---
+скорочений запис для~$\Subst{!A}{t}{x}$. Тож правило
+\TRule{\False}{\lexists} можна також записати так:
+\begin{prooftree}
+  \AxiomC{\sFmla{\False}{\lexists[x][!A]}}
+  \RightLabel{\TRule{\False}{\lexists}}
+  \UnaryInfC{\sFmla{\False}{\Subst{!A}{t}{x}}}
+\end{prooftree}
+Зауважте, що терм $t$ може вже входити у формулу~$!A$. Наприклад,
+$!A$ може бути формулою~$\Atom{\Obj P}{t,x}$. Отже, вивести
+$\sFmla{\False}{\Atom{\Obj
+P}{t,t}}$ із~$ \sFmla{\False}{\lexists[x][\Atom{\Obj P}{t,x}]}$~---
+це правильне застосування правила~\TRule{\False}{\lexists}. Проте
+за умовами на власну змінну в правилах \TRule{\False}{\lforall}
+і~\TRule{\True}{\lexists} символ константи~$a$ не повинен входити
+у формулу~$!A$. Тож правильно вивести
+$\sFmla{\False}{\Atom{\Obj P}{a,a}}$ з
+$\sFmla{\False}{\lforall[x][\Atom{\Obj P}{a,x}]}$
+за правилом~$\TRule{\False}{\lforall}$ не можна.
+\end{explain}
+
+\begin{explain}
+У правилах \TRule{\True}{\lforall} та \TRule{\False}{\lexists} немає
+обмежень на терм~$t$. Натомість у правилах \TRule{\True}{\lexists} і
+\TRule{\False}{\lforall} умова на власну змінну вимагає, щоб символ
+константи~$a$ ніде не входив у гілки вище відповідного кроку виведення.
+Ця умова потрібна, щоб система була коректною. Без цієї умови ми мали б
+таку замкнену таблицю для формули
+$\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]$:
+\begin{center}
+\begin{tableau}{}
+  [\sFmla{\False}{\lexists[x][\formula{A}(x)] \lif \lforall[x][\formula{A}(x)]}, just=\TAss
+    [\sFmla{\True}{\lexists[x][\formula{A}(x)]},
+      just={\TRule{\False}{\lif}[1]}
+      [\sFmla{\False}{\lforall[x][\formula{A}(x)]},
+        just={\TRule{\False}{\lif}[1]}
+        [\sFmla{\True}{\formula{A}(a)},
+          just={\TRule{\True}{\lexists}[2]}
+          [\sFmla{\False}{\formula{A}(a)},
+            just={\TRule{\False}{\lforall}[3]}, close]
+        ]
+      ]
+    ]
+  ]
+\end{tableau}
+\end{center}
+Проте формула $\lexists[x][\formula{A}(x)] \lif
+\lforall[x][\formula{A}(x)]$ не загальнозначуща.
+\end{explain}
+
+\end{document}

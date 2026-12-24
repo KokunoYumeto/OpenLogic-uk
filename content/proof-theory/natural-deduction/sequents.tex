@@ -1,0 +1,170 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: sequents
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{nat}{seq}
+
+\olsection{Природне виведення із секвенціями: \Log{N2c} і~\Log{N2i}}
+
+Виведення~$\delta$ в системі \Log{G1c} або \Log{G1i} показує, що
+його кінцева формула~$!A$ випливає з відкритих припущень цього
+виведення. Якщо $\Gamma$~--- множина формул~$!B$, для яких $!B^x$
+є відкритим припущенням у виведенні~$\delta$, то це можна записати
+так: $\delta \Proves \Gamma
+\Sequent !A$. Це наводить на думку, що систему природного виведення
+можна сформулювати й для секвенцій. У такій системі в кожній
+секвенції видно, від яких відкритих припущень залежить формула
+праворуч, тобто які припущення відкриті в підвиведенні, що
+закінчується цією секвенцією. Це природне виведення із секвенціями
+(natural deduction with sequents), або природне виведення
+«у стилі секвенцій», а отримані системи назвемо \Log{N2c} та~\Log{N2i}.
+
+Щоб відповідність між системами \Log{N1} і \Log{N2} була тіснішою,
+вважатимемо, що множини~$\Gamma$ ліворуч складаються з формул
+з мітками~$x:!B$. Оскільки правила системи \Log{N1} працюють лише
+з формулами в засновках, тобто з кінцевими формулами безпосередніх
+підвиведень, то правила системи \Log{N2} працюють лише із сукцедентом
+секвенції. Тож формули з мітками ліворуч у секвенціях можна називати
+просто контекстом (context).
+
+У виведеннях системи \Log{N2} замість припущень найвище стоять
+секвенції-аксіоми вигляду
+\[x:!A \Sequent !A.\]
+Правила точно відповідають правилам системи \Log{N1}; їх наведено
+в \refcase{l}\olref{tab:N2}.
+
+\subfile{rules-N2}
+
+Оскільки треба (як і в системах \Log{N1c} та \Log{N1i}), щоб за
+правилами \Intro{\lif}, \Intro{\lnot}, \Elim{\lor} та \Elim{\lexists}
+можна було, але не обов’язково було знімати припущення, то в системах
+\Log{N2c} і~\Log{N2i} вважаємо застосування відповідних правил
+правильними й тоді, коли відповідних формул $!A$, $!B$ та
+$!A(a)$ немає в контексті потрібного засновку.
+
+\begin{prop}
+Якщо $\delta$~--- виведення формули~$!A$ в системі~\Log{N1c} або
+\Log{N1i}, то в системі~\Log{N2c} (\Log{N2i}) існує
+виведення~$\delta'$ секвенції $\Gamma \Sequent !A$, де $\Gamma$~---
+множина всіх формул~$x:!B$, для яких $!B^x$ є відкритим припущенням
+виведення~$\delta$.
+\end{prop}
+
+\begin{proof}
+  Індукцією за $n=\pheight{\delta}$. Якщо $n=0$, то виведення
+  $\delta$ складається з одного відкритого припущення~$!A^x$.
+  Тоді $\Gamma = \{x:!A\}$, а секвенція $\Gamma
+  \Sequent !A$~--- аксіома системи \Log{N2c} або~\Log{N2i}.
+
+  Якщо $n>0$, то розрізняємо випадки за останнім кроком у
+  виведенні~$\delta$. Розглянемо лише один випадок, а решту залишимо
+  як вправи.
+
+  Припустімо, що останній крок~--- $\Intro{\lif}$. Тоді виведення
+  $\delta$ закінчується так:
+\[
+  \AxiomC{$\Discharge{!B}{x}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \DischargeRule{\Intro{\lif}}{x}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \]
+  За індуктивним припущенням у системі~\Log{N2c} (\Log{N2i}) є
+  виведення~$\delta_1'$ секвенції $\Gamma' \Sequent !C$, де
+  $\Gamma'$~--- відкриті припущення виведення~$\delta_1$ з мітками.
+  Якщо $!B^x$ є відкритим припущенням виведення $\delta_1$, то на
+  кроці \Intro{\lif} його знімаємо, а відкритими припущеннями
+  виведення~$\delta$ є $\Gamma =
+  \Gamma' \setminus \{x:!B\}$. Інакше кажучи, $\delta_1'$~---
+  виведення секвенції~$x:!B, \Gamma \Sequent !C$, а за виведення
+  $\delta'$ можна взяти
+\[
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  Якщо $!B^x$ не є відкритим припущенням виведення~$\delta_1$, то
+  крок \Intro{\lif} не знімає жодного припущення, а відкриті
+  припущення виведень $\delta$ та $\delta_1$ ті самі. Оскільки в
+  системах~\Log{N2c} і~\Log{N2i} формула контексту $x:!B$ не
+  обов’язково має бути в засновку правила \Intro{\lif}, то за
+  виведення $\delta'$ можна взяти
+\[
+  \AxiomC{}
+  \RightLabel{$\delta_1'$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+
+  Випадки, коли виведення $\delta$ закінчується застосуванням
+  іншого правила, подібні.
+\end{proof}
+
+\begin{prop}
+Якщо $\delta$~--- виведення секвенції $\Gamma
+\Sequent !A$ в системі \Log{N2c} або \Log{N2i}, то в системі
+\Log{N1c} (\Log{N1i}) існує виведення~$\delta'$ з кінцевою
+формулою~$!A$ і відкритими припущеннями $!B^x$ для кожної формули
+з міткою $x:!B \in \Gamma$.
+\end{prop}
+
+\begin{proof}
+  Знову міркуємо індукцією за висотою~$n$ виведення~$\delta$.
+  Якщо $n=0$, то виведення $\delta$~--- це аксіома $x:!A \Sequent !A$.
+  Виведення~$\delta'$~--- припущення~$!A^x$.
+
+  Якщо $n>0$, то розрізняємо випадки за останнім кроком у
+  виведенні~$\delta$. Наприклад, якщо останній крок~--- $\Intro{\lif}$,
+  то виведення $\delta$ закінчується так:
+\[
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$x:!B, \Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \quad\text{ або }\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \Deduce$\Gamma \fCenter !C$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter !B \lif !C$
+  \DisplayProof
+  \]
+  За індуктивним припущенням існує виведення формули~$!C$ в
+  системі~\Log{N1c} (\Log{N1i}). У першому випадку $!B^x$ є
+  відкритим припущенням виведення~$\delta'$, а в другому~--- ні.
+  За виведення~$\delta'$ можна взяти
+\[
+  \bottomAlignProof
+  \AxiomC{$\Discharge{!B}{x}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \DischargeRule{\Intro{\lif}}{x}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \quad\text{ або }\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \RightLabel{\Intro{\lif}}
+  \UnaryInfC{$!B \lif !C$}
+  \DisplayProof
+  \]
+  відповідно.
+\end{proof}
+
+\end{document}

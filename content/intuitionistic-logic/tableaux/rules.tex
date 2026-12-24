@@ -1,0 +1,151 @@
+% Part: intuitionistic-logic
+% Chapter: tableaux
+% Section: rules
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{tab}{rul}
+
+\olsection{Правила для інтуїціоністської логіки}
+
+Правила для логічних зв’язок $\land$ і $\lor$ ті самі, що й у
+звичайних пропозиційних таблицях із формулами зі знаком, тільки
+тепер додаємо префікси. У кожному випадку, застосовуючи правило
+до формули зі знаком $\sFmla{S}{!A}[\sigma]$, дістаємо нові
+формули з тим самим префіксом~$\sigma$. Інтуїтивно це має бути
+ясно: якщо, наприклад, формула $!A
+\land !B$ істинна у світі, який називає префікс~$\sigma$, то й
+формули $!A$ та $!B$ істинні у світі~$\sigma$ (а не в якомусь
+іншому світі). Правила для $\land$ і $\lor$ зібрано
+в \refcase{l}\olref{tab:prop-rules}.
+
+\begin{table}
+\[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\land}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\True}{!B}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\land}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\False}{!B}[\sigma]$}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lor}}
+    \UnaryInfC{$\sFmla{\True}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lor}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+  \end{array}\]
+  \caption{Правила аналітичних таблиць із префіксами для $\land$ і $\lor$}
+  \ollabel{tab:prop-rules}
+\end{table}
+
+Умова замикання подібна до умови у звичайних аналітичних таблицях,
+хоча ми вимагаємо, щоб збігалися не лише формули, а й префікси.
+Насправді умову можна дещо послабити: оскільки в інтуїціоністських
+моделях формули, ставши істинними, лишаються істинними, то формула
+$!A$ не може бути істинною у світі з префіксом~$\sigma$ і водночас
+хибною у світі з якимось досяжним префіксом~$\sigma.{*}$. Тож
+гілка замкнена (closed), якщо містить обидві формули зі знаком
+\[
+\sFmla{\True}{!A}[\sigma] \quad\text{і}\quad \sFmla{\False}{!A}[\sigma.{*}]
+\]
+для деякого префікса $\sigma$ й формули~$!A$. Зауважте: якщо
+знаки поміняти місцями, тобто якщо
+\[
+\sFmla{\False}{!A}[\sigma] \quad\text{і}\quad \sFmla{\True}{!A}[\sigma.{*}]
+\]
+містяться на гілці, то гілка замкнена лише тоді, коли $*$~---
+порожня послідовність.
+
+До того ж гілка замкнена, якщо містить~$\sFmla{\True}{\bot}[\sigma]$.
+
+Правила запису припущень теж ті самі, що й для звичайних таблиць,
+з одним винятком: для припущень завжди беремо префікс~$1$.
+(Байдуже, який префікс беремо, аби він був той самий для всіх
+припущень.) Тож, наприклад, кажемо, що
+\[
+!B_1, \dots, !B_n \Proves !A
+\]
+тоді й лише тоді, коли існує замкнена таблиця для припущень
+\[
+\sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1],
+\sFmla{\False}{!A}[1].
+\]
+
+Для імплікації~$\lif$ правила відрізняються від правил класичних і
+модальних таблиць. Правило $\TRule{\lif}{\True}$ продовжує гілку,
+що містить $\sFmla{\True}{!A \lif !B}[\sigma]$, додаючи
+$\sFmla{\True}{!A}[\sigma.{*}]$ і $\sFmla{\False}{!B}[\sigma.{*}]$ на
+двох різних гілках. Застосувати правило можна лише для
+префікса~$\sigma.{*}$, який \emph{уже} входить до гілки, де
+застосовуємо це правило. Назвімо такий префікс «використаним» (used)
+на цій гілці. (Оскільки серед префіксів $\sigma.{*}$ є і сам префікс
+$\sigma$, то правило завжди можна застосувати, додавши на окремих
+гілках формули з префіксом і знаком $\sFmla{\True}{!A}[\sigma]$ і
+$\sFmla{\False}{!B}[\sigma]$.)
+
+Правило $\TRule{\lif}{\False}$ продовжує гілку, що містить
+$\sFmla{\False}{!A \lif !B}[\sigma]$, додаючи на цю саму гілку
+обидві формули: $\sFmla{\True}{!A}[\sigma.n]$ і
+$\sFmla{\False}{!B}[\sigma.n]$, де $\sigma.n$~--- новий для цієї
+гілки префікс.
+
+Правила для $\lnot$ означаємо аналогічно (користуючись означенням
+$\lnot !A$ як $!A \lif \lfalse$).
+
+Правила подано в \refcase{l}\olref{tab:rules-lif-lnot}.
+
+\begin{table}
+\[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\True}{\lnot}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma.{*}]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\False}{\lnot}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+    \DisplayProof
+    \\[1ex]
+    \text{$\sigma.{*}$ використано} & \text{$\sigma.n$ новий}\\
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lif}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma.{*}] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma.{*}]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lif}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma.n]}
+    \DisplayProof
+    \\[1ex]
+    \text{$\sigma.{*}$ використано} & \text{$\sigma.n$ новий}\\
+    \hline
+  \end{array}\]
+  \caption{Правила аналітичних таблиць із префіксами для $\lnot$ і $\lif$}
+  \ollabel{tab:rules-lif-lnot}
+\end{table}
+
+\end{document}

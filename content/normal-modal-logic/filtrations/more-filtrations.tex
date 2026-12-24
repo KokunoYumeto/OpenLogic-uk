@@ -1,0 +1,102 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: more-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{fil}{acc}
+
+\olsection{Фільтрації та властивості відношення досяжності}
+
+Як ми вже зауважили, фільтрації універсальних, серійних і рефлексивних моделей завжди зберігають відповідну властивість: універсальність, серійність або рефлексивність. Але не кожна фільтрація симетричної чи транзитивної моделі є відповідно симетричною чи транзитивною. У деяких випадках, проте, можна означити фільтрації так, щоб ця властивість зберігалася. Для цього зробімо так само, як в означенні найгрубішої фільтрації, але додаймо до означення відношення~$R^*$ ще кілька умов. Нехай множина $\Gamma$ замкнена відносно підформул. Розгляньмо наведені в \refcase{l}\olref{tab:Cn-filtrations} відношення~$C_i(u,v)$ між світами $u$ і $v$ у моделі $\mModel{M} =\tuple{W, R, V}$. Можна означити відношення $R^*[u][v]$, поєднуючи ці умови. Наприклад, якщо встановимо, що $R^*[u][v]$ справджується тоді й лише тоді, коли справджується умова $C_1(u,v)$, то дістанемо саме найгрубішу фільтрацію. Якщо ж встановимо, що $R^*[u][v]$ справджується тоді й лише тоді, коли справджуються обидві умови, $C_1(u,v)$ і $C_2(u, v)$, то дістанемо іншу фільтрацію. Вона «тонша» за найгрубішу, бо менше пар світів задовольняють і умову $C_1(u,v)$, і умову $C_2(u,v)$, ніж саму лише умову $C_1(u,v)$.
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{|ll|}
+    \hline
+    \multirow{2}{*}{$C_1(u,v)$:}
+    \iftag{prvBox}{&
+      якщо $\Box!A \in \Gamma$ і $\mSat{M}{\Box!A}[u]$,
+      то $\mSat{M}{!A}[v]$;\iftag{prvDiamond}{ і}{}\\}{}
+    \iftag{prvDiamond}{&
+      якщо $\Diamond!A \in \Gamma$ і $\mSat{M}{!A}[v]$,
+      то $\mSat{M}{\Diamond!A}[u]$; \\}{}
+    \hline
+    \multirow{2}{*}{$C_2(u,v)$:}
+    \iftag{prvBox}{&
+      якщо $\Box!A \in \Gamma$ і $\mSat{M}{\Box!A}[v]$,
+      то $\mSat{M}{!A}[u]$;\iftag{prvDiamond}{ і}{}\\}{}
+    \iftag{prvDiamond}{&
+      якщо $\Diamond!A \in \Gamma$ і $\mSat{M}{!A}[u]$,
+      то $\mSat{M}{\Diamond!A}[v]$; \\}{}
+    \hline
+    \multirow{2}{*}{$C_3(u,v)$:}
+    \iftag{prvBox}{&
+      якщо $\Box!A \in \Gamma$ і $\mSat{M}{\Box!A}[u]$,
+      то $\mSat{M}{\Box!A}[v]$;\iftag{prvDiamond}{ і}{}\\}{}
+    \iftag{prvDiamond}{&
+      якщо $\Diamond!A \in \Gamma$ і $\mSat{M}{\Diamond!A}[v]$,
+      то $\mSat{M}{\Diamond!A}[u]$; \\}{}
+    \hline
+    \multirow{2}{*}{$C_4(u,v)$:}
+    \iftag{prvBox}{&
+      якщо $\Box!A \in \Gamma$ і $\mSat{M}{\Box!A}[v]$,
+      то $\mSat{M}{\Box!A}[u]$;\iftag{prvDiamond}{ і}{}\\}{}
+    \iftag{prvDiamond}{&
+      якщо $\Diamond!A \in \Gamma$ і $\mSat{M}{\Diamond!A}[u]$,
+      то $\mSat{M}{\Diamond!A}[v]$; \\}{}
+    \hline
+    \end{tabular}
+  \caption{Умови на можливі світи, за якими означаємо фільтрації.}
+  \ollabel{tab:Cn-filtrations}
+\end{table}
+
+\begin{thm}\ollabel{thm:more-filtrations}
+  Нехай $\mModel{M} =\tuple{W,R,V}$~--- модель, а множина $\Gamma$ замкнена відносно підформул. Нехай $W^*$ і $V^*$ означено так, як у \refcase{l}\olref[fil]{defn:filtration}. Тоді:
+  \begin{enumerate}
+  \item Припустімо, що $R^*[u][v]$ справджується тоді й лише тоді, коли $C_1(u, v) \land
+    C_2(u,v)$. Тоді відношення $R^*$ симетричне, а $\mModel{M^*} =
+    \tuple{W^*,R^*,V^*}$ є фільтрацією, якщо модель $\mModel{M}$ симетрична.
+  \item Припустімо, що $R^*[u][v]$ справджується тоді й лише тоді, коли $C_1(u, v)
+    \land C_3(u,v)$. Тоді відношення $R^*$ транзитивне, а $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ є фільтрацією, якщо модель $\mModel{M}$ транзитивна.
+  \item Припустімо, що $R^*[u][v]$ справджується тоді й лише тоді, коли $C_1(u, v) \land C_2(u,v)
+    \land C_3(u,v) \land C_4(u,v)$. Тоді відношення $R^*$ симетричне й транзитивне, а $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ є фільтрацією, якщо модель $\mModel{M}$ симетрична й транзитивна.
+  \item Припустімо, що відношення $R^*$ означено так: $R^*[u][v]$ справджується тоді й лише тоді, коли $C_1(u,
+    v) \land C_3(u,v) \land C_4(u,v)$. Тоді відношення $R^*$ транзитивне й евклідове, а $\mModel{M^*}=\tuple{W^*,R^*,V^*}$ є фільтрацією, якщо модель $\mModel{M}$ транзитивна й евклідова.
+  \end{enumerate}
+\end{thm}
+
+\begin{proof}
+  \begin{enumerate}
+    \item Відразу видно, що відношення $R^*$ симетричне, оскільки $C_1(u,v)
+      \Leftrightarrow C_2(v,u)$ і $C_2(u,v) \Leftrightarrow
+      C_1(v,u)$. Тож лишилося показати, що якщо модель $\mModel{M}$ симетрична, то модель $\mModel{M^*}$ є фільтрацією через множину~$\Gamma$. Умова $C_1(u,v)$ гарантує, що
+      \iftag{prvBox}{%
+        \iftag{prvDiamond}{%
+          умови з пунктів~\olref[fil]{defn:filtration-R2} і
+          \olref[fil]{defn:filtration-R3}
+          \refcase{g}\olref[fil]{defn:filtration} задоволено}{%
+          умову з пункту~\olref[fil]{defn:filtration-R2}
+          \refcase{g}\olref[fil]{defn:filtration} задоволено}}{%
+        умову з пункту~\olref[fil]{defn:filtration-R3}
+        \refcase{g}\olref[fil]{defn:filtration} задоволено}.
+      Тож треба лише перевірити умову з пункту~\olref[fil]{defn:filtration-R1}
+      \refcase{g}\olref[fil]{defn:filtration}, тобто що з $Ruv$ випливає $R^*[u][v]$.
+
+      Тож припустімо, що $Ruv$. Щоб показати, що $R^*[u][v]$, треба встановити, що справджуються умови $C_1(u,v)$ і $C_2(u,v)$. Для умови $C_1$: \iftag{prvBox}{якщо $\Box!A
+        \in\Gamma$ і $\mSat{M}{\Box!A}[u]$, то також $\mSat{M}{!A}[v]$ (оскільки $Ruv$).\iftag{prvDiamond}{ Так само,
+        }{}}{}\iftag{prvDiamond}{якщо $\Diamond!A \in \Gamma$ і $\mSat{M}{!A}[v]$, то $\mSat{M}{\Diamond!A}[u]$, оскільки $Ruv$.}{} Для умови $C_2$: \iftag{prvBox}{якщо $\Box!A \in \Gamma$ і $\mSat{M}{\Box!A}[v]$, то з $Ruv$ за симетричністю випливає $Rvu$, тож $\mSat{M}{!A}[u]$.\iftag{prvDiamond}{ Так само,
+        }{}}{}\iftag{prvDiamond}{якщо $\Diamond!A \in\Gamma$ і $\mSat{M}{!A}[u]$, то $\mSat{M}{\Diamond!A}[v]$ (оскільки за симетричністю маємо $Rvu$).}{}
+    \item Вправа.
+    \item Вправа.
+    \item Вправа.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[nml][fil][acc]{thm:more-filtrations}.
+\end{prob}
+
+\end{document}

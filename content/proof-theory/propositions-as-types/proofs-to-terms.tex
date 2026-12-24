@@ -1,0 +1,77 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: proofs-to-terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{pty}{pt}
+
+\olsection{Перетворення виведень на терми доведення}
+
+Перетворити виведення в природному виведенні на терм доведення, тобто перекласти виведення з~\Log{N2i} у~\Log{tN2i}, надзвичайно просто. Досить у кожній секвенції виведення записати терм доведення зліва від формули, що стоїть праворуч. Дістанемо секвенції вигляду $\Gamma \Sequent M :
+!A$. Казатимемо, що терм $M$ \emph{засвідчує} (witness) формулу~$!A$ в контексті~$\Gamma$. Який саме терм доведення записати, цілком визначають правила \Log{tN2i}.
+
+\begin{prop}
+Кожному виведенню~$\delta$ секвенції $\Gamma \Sequent !A$ у \Log{N2i} відповідає виведення~$\delta'$ секвенції $\Gamma \Sequent N : !A$ у \Log{tN2i}. Терм доведення $N$ однозначно визначено виведенням~$\delta$.
+\end{prop}
+
+\begin{proof}
+Доводимо індукцією за висотою виведення~$\delta$. Якщо $\delta$~--- аксіома $x:!A \Sequent !A$, то $\delta'$~--- аксіома~$x:!A \Sequent
+x:!A$. Якщо $\delta$ закінчується застосуванням правила виведення, то за індуктивним припущенням маємо для кожного засновку терм доведення, а також виведення в \Log{tN2i} відповідної секвенції з цим термом. Застосовуємо відповідне правило \Log{tN2i}; саме це правило виведення в \Log{tN2i} визначає відповідний терм доведення.
+\end{proof}
+
+\begin{ex}
+  Розгляньмо дуже просте виведення формули $(!A \land !B)
+  \lif (!B \land !A)$ у \Log{N1i}:
+\[
+  \AxiomC{$\Discharge{!A\land !B}{x}$}
+  \RightLabel{\Elim\land[2]}
+  \UnaryInfC{$!B$}
+  \AxiomC{$\Discharge{!A\land !B}{x}$}
+  \RightLabel{\Elim\land[1]}
+  \UnaryInfC{$!A$}
+  \RightLabel{\Intro\land}
+  \BinaryInfC{$!B \land !A$}
+  \DischargeRule{\Intro\lif}{x}
+  \UnaryInfC{$(!A \land !B) \lif (!B \land !A)$}
+  \DisplayProof
+  \]
+  У \Log{N2i} воно має такий вигляд:
+\[
+  \Axiom$x : !A\land !B \fCenter !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter !B$
+  \Axiom$x : !A\land !B \fCenter !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+  Ставимо у відповідність терми доведення згори вниз. Терми доведення аксіом~--- це просто та сама змінна, що стоїть у контексті,~$x$. Тоді крокам $\Elim\land[i]$ відповідають терми доведення $\proj{2}{x}$ та~$\proj{1}{x}$. Коли застосовуємо \Intro{\land}, сполучаємо ці два терми доведення: $\pair{\proj{2}{x}}{\proj{1}{x}}$. Нарешті, за правилом \Intro{\lif} виконуємо $\lambd$-абстракцію: зв’язуємо змінну~$x$ і записуємо, що $x$ позначала припущення~$!A \land
+  !B$: $\lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}]$.
+  Отже, виведення в \Log{tN2i} має вигляд:
+\[
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[2]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{2}{x} : !B$
+  \Axiom$x : !A\land !B \fCenter x: !A\land !B$
+  \RightLabel{\Elim\land[1]}
+  \UnaryInf$x : !A\land !B \fCenter \proj{1}{x} : !A$
+  \RightLabel{\Intro\land}
+  \BinaryInf$x : !A\land !B \fCenter \pair{\proj{2}{x}}{\proj{1}{x}} : 
+    !B \land !A$
+  \RightLabel{\Intro\lif}
+  \UnaryInf$\fCenter \lambd[\typeof{x}{!A \land
+  !B}][\pair{\proj{2}{x}}{\proj{1}{x}}] : (!A \land !B) \lif (!B \land !A)$
+  \DisplayProof
+  \]
+\end{ex}
+
+
+\end{document}

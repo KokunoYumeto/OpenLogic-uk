@@ -1,0 +1,158 @@
+% Part: incompleteness
+% Chapter: incompleteness-provability
+% Section: lob-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{inc}{inp}{lob}
+
+\olsection{Теорема Льоба}
+
+Ґеделеве речення для теорії~$\Th{T}$~--- це нерухома точка
+формули $\lnot
+\OProv[\Th{T}](y)$, тобто речення~$!G$ таке, що
+\[
+\Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G}) \liff !G.
+\]
+Це речення не вивідне, бо якщо $\Th{T} \Proves !G$, то (a) за
+умовою вивідності~(1) маємо $\Th{T} \Proves \OProv[\Th{T}](\gn{!G})$,
+а (b) з $\Th{T}
+\Proves !G$ разом із $\Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G})
+\liff !G$ дістаємо $\Th{T} \Proves \lnot \OProv[\Th{T}](\gn{!G})$,
+тож теорія $\Th{T}$ була б суперечливою. Тепер природно запитати,
+що можна сказати про нерухому точку формули $\OProv[\Th{T}](y)$,
+тобто про речення~$!H$ таке, що
+\[
+\Th{T} \Proves \OProv[\Th{T}](\gn{!H}) \liff !H.
+\]
+Якби це речення було вивідне, то за умовою~(1) мали б
+$\Th{T} \Proves \OProv[\Th{T}](\gn{!H})$, але той самий висновок
+дістанемо, якщо застосуємо modus ponens до наведеної рівносильності.
+Отже, не дістаємо, що теорія $\Th{T}$ суперечлива, принаймні
+не тим самим міркуванням, що й для ґеделевого речення. Звісно,
+це не показує, що теорія $\Th{T}$ \emph{таки} виводить~$!H$.
+
+Тут можна просунутися, якщо трохи узагальнити запитання.
+Імплікація зліва направо в рівносильності для нерухомої точки,
+$\OProv[\Th{T}](\gn{!H}) \lif !H$,~--- окремий випадок загальної
+схеми, яку називають \emph{принципом рефлексії} (reflection principle):
+$\OProv[\Th{T}](\gn{!A}) \lif !A$. Назва така, бо схема в певному
+сенсі виражає, що теорія $\Th{T}$ може «рефлексувати» над тим, що
+здатна вивести. По суті, вона каже для довільного речення~$!A$:
+«Якщо теорія $\Th{T}$ може вивести~$!A$, то~$!A$ істинне».
+Звісно, це істинно лише для коректних теорій, і звідси можна
+гадати, що в загальному випадку теорії виводитимуть не кожен
+окремий випадок схеми. То які окремі випадки може вивести теорія
+(досить сильна й така, що задовольняє умови вивідності)?
+Певна річ, усі ті, де саме речення $!A$ вивідне. І це все,
+як показує наступний результат.
+
+\begin{thm}\ollabel{thm:lob}
+Нехай $\Th{T}$~--- аксіоматизовна теорія, що розширює $\Th{Q}$.
+Припустімо, що формула $\OProv[\Th{T}](y)$ задовольняє умови
+P1--P3 з \refcase{g}\olref[prc]{sec}. Якщо теорія $\Th{T}$
+виводить $\OProv[\Th{T}](\gn{!A}) \lif !A$, то насправді
+вона виводить $!A$.
+\end{thm}
+
+Інакше кажучи, якщо $\Th{T} \Proves/ !A$, то $\Th{T} \Proves/
+\OProv[\Th{T}](\gn{!A}) \lif !A$. Цей результат відомий як
+теорема Льоба.
+
+\begin{explain}
+Підказку до доведення теореми Льоба дає дотепне доведення того,
+що Санта-Клаус існує. (Якщо вам не до вподоби цей висновок, можете
+підставити замість нього будь-який інший, який забажаєте.) Ось воно:
+\begin{enumerate}
+\item Нехай $X$~--- речення «Якщо $X$ істинне, то Санта-Клаус існує».
+\item Припустімо, що $X$ істинне.
+\item Тоді справджується те, що в ньому сказано, тобто маємо:
+  якщо $X$ істинне, то Санта-Клаус існує.
+\item Оскільки ми припускаємо, що $X$ істинне, то за modus ponens
+  із (2) і~(3) можемо виснувати, що Санта-Клаус існує.
+\item Нам вдалося вивести (4), «Санта-Клаус існує», з
+  припущення~(2), «$X$ істинне». Доведенням імплікації ми показали:
+  «Якщо $X$ істинне, то Санта-Клаус існує».
+\item Але це саме речення~$X$. Отже, ми показали, що $X$ істинне.
+\item Але тоді за наведеним вище міркуванням (2)--(4)
+  Санта-Клаус існує.
+\end{enumerate}
+Якщо формалізувати цей задум, замінивши «істинне» на «вивідне»,
+а «Санта-Клаус існує» на~$!A$, то дістанемо доведення теореми
+Льоба. Прийом полягає в тому, щоб застосувати лему про нерухому
+точку до формули~$\OProv[\Th{T}](y) \lif !A$. Нерухома точка
+цієї формули відповідає реченню~$X$ у попередньому начерку.
+\end{explain}
+
+\begin{proof}[Доведення \refcase{g}\olref{thm:lob}]
+Припустімо, що $!A$~--- речення, для якого теорія $\Th{T}$
+виводить $\OProv[\Th{T}](\gn{!A}) \lif !A$. Нехай $!B(y)$~---
+формула~$\OProv[\Th{T}](y)
+\lif !A$. За допомогою леми про нерухому точку знайдімо
+речення~$!D$ таке, що теорія $\Th{T}$ виводить $!D \liff !B(\gn{!D})$.
+Тоді в теорії $\Th{T}$ вивідна кожна з таких формул:
+\begin{align}
+  & !D \liff (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-1}\\
+  & \qquad \text{речення $!D$~--- нерухома точка формули~$!B(y)$}\notag \\
+  & !D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A) \ollabel{L-2}\\
+  & \qquad\text{з \refcase{g}\olref{L-1}}\notag\\
+  & \OProv[\Th{T}](\gn{!D \lif (\OProv[\Th{T}](\gn{!D}) \lif !A)}) \ollabel{L-3}\\
+  & \qquad \text{з \refcase{g}\olref{L-2} за умовою P1}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D}) \lif !A})
+  \ollabel{L-4}\\
+  &\qquad \text{з \refcase{g}\olref{L-3} за умовою P2}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \lif (\OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \lif \OProv[\Th{T}](\gn{!A})) \ollabel{L-5}\\
+  &\qquad \text{з \refcase{g}\olref{L-4}, ще раз за P2} \notag\\
+& \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{\OProv[\Th{T}](\gn{!D})}) \ollabel{L-6}\\
+  & \qquad\text{за умовою вивідності P3} \notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif \OProv[\Th{T}](\gn{!A}) \ollabel{L-7} \\
+  &\qquad\text{з \refcase{g}\olref{L-5} і \refcase{g}\olref{L-6}}\notag\\
+  & \OProv[\Th{T}](\gn{!A}) \lif !A \ollabel{L-8}\\
+  &\qquad\text{за припущенням теореми} \notag\\
+  & \OProv[\Th{T}](\gn{!D}) \lif !A \ollabel{L-9}\\
+  &\qquad\text{з \refcase{g}\olref{L-7} і \refcase{g}\olref{L-8}}\notag\\
+  & (\OProv[\Th{T}](\gn{!D}) \lif !A) \lif !D \ollabel{L-10}\\
+  & \qquad \text{з \refcase{g}\olref{L-1}}\notag \\
+  & !D \ollabel{L-11}\\
+  & \qquad\text{з \refcase{g}\olref{L-9} і \refcase{g}\olref{L-10}}\notag \\
+  & \OProv[\Th{T}](\gn{!D}) \ollabel{L-12}\\
+  & \qquad\text{з \refcase{g}\olref{L-11} за умовою~P1}\notag \\
+  & !A \qquad\qquad\text{з \refcase{g}\olref{L-9} і \refcase{g}\olref{L-12}}\notag
+\end{align}
+\end{proof}
+
+За допомогою теореми Льоба можна коротко довести другу теорему
+про неповноту (для теорій з предикатом вивідності, що задовольняє
+умови P1--P3): якщо $\Th{T} \Proves
+\OProv[\Th{T}](\gn{\lfalse}) \lif \lfalse$, то $\Th{T} \Proves \lfalse$.
+Якщо теорія $\Th{T}$ несуперечлива, то $\Th{T} \Proves/ \lfalse$.
+Тож $\Th{T}
+\Proves/ \OProv[\Th{T}](\gn{\lfalse}) \lif \lfalse$, тобто
+$\Th{T} \Proves/
+\OCon[\Th{T}]$. Теоремою Льоба можна також скористатися, щоб
+показати, що~$!H$, нерухома точка формули $\OProv[\Th{T}](x)$,
+вивідне. Справді, оскільки
+\begin{align*}
+  \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \liff !H\\
+  \intertext{то, зокрема,}
+    \Th{T} & \Proves \OProv[\Th{T}](\gn{!H}) \lif !H
+\end{align*}
+то за теоремою Льоба маємо $\Th{T} \Proves !H$.
+
+
+\begin{prob}
+Нехай $\Th{T}$~--- обчислювано аксіоматизована теорія, а
+$\OProv[\Th{T}]$~--- предикат вивідності для $\Th{T}$. Розгляньмо
+такі чотири твердження:
+\begin{enumerate}
+\item Якщо $T \Proves !A$, то $T \Proves \OProv[\Th{T}](\gn{!A})$.
+\item $T \Proves !A \lif \OProv[\Th{T}](\gn{!A})$.
+\item Якщо $T \Proves \OProv[\Th{T}](\gn{!A})$, то $T \Proves !A$.
+\item $T \Proves \OProv[\Th{T}](\gn{!A}) \lif !A$
+\end{enumerate}
+За яких умов кожне з цих тверджень істинне?
+\end{prob}
+
+\end{document}

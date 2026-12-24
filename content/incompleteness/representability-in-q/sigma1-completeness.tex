@@ -1,0 +1,282 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: sigma1-completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{inc}{inp}{s1c}
+\olsection{\texorpdfstring{$\Sigma_1$}{Sigma-1}-повнота}
+
+Попри неповноту $\Th{Q}$ та її несуперечливих аксіоматизовних
+розширень, ми вже бачили, що $\Th{Q}$ таки доводить багато основних
+фактів про нумерали. Насправді можна піти значно далі. Щоб зрозуміти,
+що саме можна довести в~$\Th{Q}$, введемо поняття формул класів
+$\Delta_0$, $\Sigma_1$ і $\Pi_1$. Грубо кажучи, формула класу
+$\Sigma_1$ має вигляд $\lexists[x][!B(x)]$, де формулу $!B$ побудовано
+лише за допомогою логічних зв’язок і обмежених кванторів. Покажемо,
+що якщо $!A$~--- речення класу $\Sigma_1$, істинне в $\Struct{N}$,
+то $\Th{Q} \Proves !A$ (\olref{thm:sigma1-completeness}).
+
+\begin{defn}
+\ollabel{defn:bd-quant}
+\emph{Формула з обмеженим квантором існування} (bounded existential
+formula)~--- це формула вигляду $\lexists[x][(x < t \land !A(x))]$,
+де $t$~--- будь-який терм. За домовленістю записуємо її як
+$\bexists{x < t}{!A(x)}$.
+\emph{Формула з обмеженим квантором загальності} (bounded universal
+formula)~--- це формула вигляду $\lforall[x][(x < t \lif !A(x))]$,
+де $t$~--- будь-який терм. За домовленістю записуємо її як
+$\bforall{x < t}{!A(x)}$.
+\end{defn}
+
+\begin{defn}
+\ollabel{defn:delta0-sigma1-pi1-frm}
+Формула $!B$ належить до класу $\Delta_0$, якщо її побудовано
+з атомарних формул лише за допомогою логічних зв’язок та обмеженої
+квантифікації.
+Формула $!A$ належить до класу $\Sigma_1$, якщо $!A \ident \lexists[x][!B(x)]$,
+де формула $!B$ належить до класу $\Delta_0$.
+Формула $!A$ належить до класу $\Pi_1$, якщо $!A \ident \lforall[x][!B(x)]$,
+де формула $!B$ належить до класу $\Delta_0$.
+\end{defn}
+
+\begin{lem}
+\ollabel{lem:q-proves-clterm-id}
+Припустімо, що $t$~--- замкнений терм, для якого $\Value{t}{N} = n$.
+Тоді $\Th{Q} \Proves \eq[t][\num n]$.
+\end{lem}
+
+\begin{proof}
+Доведемо це індукцією за складністю терма~$t$. У базі індукції
+маємо $\Value{\Obj 0}{N} = 0$, а $\Th{Q} \Proves \eq[\Obj 0][\num 0]$,
+оскільки $\num 0 \ident \Obj 0$.
+Для кроку індукції нехай $t_1$ і $t_2$~--- такі терми, що
+$\Value{t_1}{N} = n_1$, $\Value{t_2}{N} = n_2$,
+$\Th{Q} \Proves \eq[t_1][\num n_1]$ і
+$\Th{Q} \Proves \eq[t_2][\num n_2]$.
+
+Тоді $\Value{(t_1')}{N} = n_1 + 1$. Застосувавши правила для рівності
+в логіці першого порядку до індуктивного припущення та формули
+$\eq[\num{n_1}'][\num{n_1}']$, дістаємо, що $\Th{Q} \Proves
+\eq[t_1'][{\num n_1}']$. Тож за означенням нумералів маємо
+$\Th{Q} \Proves \eq[t_1'][\num{n_1 + 1}]$.
+
+Для сум маємо
+\[
+      \Value{(t_1 + t_2)}{N}
+    = \Value{t_1}{N} + \Value{t_2}{N}
+    = n_1 + n_2.
+\]
+За індуктивним припущенням і правилами для рівності маємо
+$\Th{Q} \Proves \eq[t_1 + t_2][\num{n_1} + t_2]$, а тоді,
+застосувавши правила для рівності ще раз, дістаємо
+$\Th{Q} \Proves \eq[t_1 + t_2][\num{n_1} + \num{n_2}]$.
+За \refcase{i}\olref[inc][req][bre]{lem:q-proves-add} маємо
+$\Th{Q} \Proves \eq[\num{n_1} + \num{n_2}][\num{n_1 + n_2}]$,
+тож $\Th{Q} \Proves \eq[t_1 + t_2][\num{n_1 + n_2}]$.
+
+Так само міркуємо й для~$\times$, скориставшись
+\refcase{i}\olref[inc][req][bre]{lem:q-proves-mult}.
+Цим вичерпано всі замкнені терми арифметики, тож
+$\Th{Q} \Proves \eq[t][\num n]$ для всіх замкнених термів~$t$,
+для яких $\Value{t}{N} = n$.
+\end{proof}
+
+\begin{prob}
+Докладно доведіть ту частину \refcase{g}\olref{lem:q-proves-clterm-id},
+що стосується~$\times$.
+\end{prob}
+
+\begin{lem}
+\ollabel{lem:atomic-completeness}
+Припустімо, що $t_1$ і $t_2$~--- замкнені терми. Тоді
+\begin{enumerate}
+\item якщо $\Value{t_1}{N} = \Value{t_2}{N}$,
+то $\Th{Q} \Proves \eq[t_1][t_2]$;
+\item якщо $\Value{t_1}{N} \neq \Value{t_2}{N}$,
+то $\Th{Q} \Proves \eq/[t_1][t_2]$;
+\item якщо $\Value{t_1}{N} < \Value{t_2}{N}$,
+то $\Th{Q} \Proves t_1 < t_2$;
+\item якщо $\Value{t_2}{N} \leq \Value{t_1}{N}$,
+то $\Th{Q} \Proves \lnot(t_1 < t_2)$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Маючи терми $t_1$ і $t_2$, покладімо $n = \Value{t_1}{N}$ і
+$m = \Value{t_2}{N}$.
+
+Припустімо, що $!A \ident t_1 = t_2$. За
+\refcase{i}\olref{lem:q-proves-clterm-id} маємо
+$\Th{Q} \Proves \eq[t_1][\num n]$ і $\Th{Q} \Proves \eq[t_2][\num n]$.
+Якщо $n = m$, то $\Th{Q} \Proves \eq[\num n][\num m]$, звідки
+за транзитивністю рівності $\Th{Q} \Proves \eq[t_1][t_2]$.
+Якщо $n \neq m$, то $\Th{Q} \Proves \eq/[\num n][\num m]$, і знову
+за транзитивністю рівності $\Th{Q} \Proves \eq/[t_1][t_2]$.
+
+Тепер нехай $!A \ident t_1 < t_2$. В обох випадках спиратимемося
+на аксіому~$!Q_8$, за якою $x < y \liff \lexists[z][\eq[z' + x][y]]$
+для всіх $x,y$.
+
+Припустімо, що $\Sat{N}{t_1 < t_2}$. Тоді існує таке $k \in \Nat$,
+що $n + k + 1 = m$. За \refcase{i}\olref{lem:q-proves-clterm-id}
+маємо $\Th{Q} \Proves \eq[t_1][\num n]$ і
+$\Th{Q} \Proves \eq[t_2][\num m]$, а за першою частиною цієї леми
+$\Th{Q} \Proves \eq[\num n + {\num k}'][\num m]$.
+За транзитивністю рівності звідси випливає, що
+$\Th{Q} \Proves \eq[{\num k}' + t_1][t_2]$, тож
+$\Th{Q} \Proves \lexists[z][\eq[z' + t_1][t_2]]$.
+За напрямом справа наліво аксіоми~$!Q_8$ маємо $\Th{Q} \Proves t_1 < t_2$.
+
+Припустімо натомість, що $\Sat/{N}{t_1 < t_2}$, тобто $m \leq n$.
+Працюймо в~$\Th{Q}$ і припустімо, що $t_1 < t_2$. За напрямом зліва
+направо аксіоми~$!Q_8$ існує таке~$z$, що $\eq[z' + t_1][t_2]$.
+Оскільки $\Th{Q} \Proves \eq[t_1][\num n]$ і
+$\Th{Q} \Proves \eq[t_2][\num m]$, то маємо $\eq[z' + \num n][\num m]$.
+Зовнішньою індукцією за~$m$ із застосуванням аксіоми~$!Q_5$ дістаємо
+$\eq[z' + \num{n - m}][\Obj 0]$. Якщо $m = n$, то
+$\eq/[z'][\Obj 0]$, що дає суперечність за аксіомою~$!Q_3$.
+Якщо $m < n$, то, знову застосувавши аксіому~$!Q_5$, маємо
+$\eq[(z' + \num{n - m - 1})'][\Obj 0]$, і це дає суперечність
+за аксіомою~$!Q_3$. Тож $\Th{Q} \Proves \lnot(t_1 < t_2)$.
+\end{proof}
+
+\begin{lem}
+\ollabel{lem:bounded-quant-equiv}
+Припустімо, що $!A$~--- формула, $t$~--- замкнений терм, а
+$k=\Value{t}{N}$. Тоді
+\begin{enumerate}
+\item $\Th{Q} \Proves \bforall{x<t}{!A(x)}$ тоді й лише тоді, коли
+$\Th{Q} \Proves
+    !A(\num 0) \land \dots \land !A(\num{k-1})$.
+\item $\Th{Q} \Proves \bexists{x<t}{!A(x)}$ тоді й лише тоді, коли
+$\Th{Q} \Proves
+    !A(\num 0) \lor \dots \lor !A(\num{k-1})$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Доведемо випадок обмеженого квантора загальності.
+Якщо $\Value{t}{N} = 0$, то ліва частина рівносильності довідна
+в~$\Th{Q}$, бо за \refcase{i}\olref[inc][req][min]{lem:less-zero}
+немає $x<\num 0$. Так само за порожню кон’юнкцію можна взяти
+просто формулу $\ltrue$, яка теж довідна в~$\Th{Q}$. Тому припустімо, що
+$\Value{t}{N} = k+1$ для деякого натурального числа~$k$. За
+\refcase{i}\olref{lem:q-proves-clterm-id} можемо вважати, що працюємо
+з формулою вигляду $\bforall{x<\num{k+1}}{!A(x)}$.
+
+Припустімо, що $\Th{Q} \Proves \bforall{x<\num{k+1}}{!A(x)}$,
+і нехай $n \leq k$. Оскільки за \refcase{i}\olref{lem:atomic-completeness}
+маємо $\Th{Q} \Proves \num n < \num{k+1}$, то за правилами логіки
+дістаємо $\Th{Q} \Proves !A(\num n)$. Застосувавши цей факт $k+1$
+разів, для кожного $n \leq k$, дістаємо $\Th{Q} \Proves !A(\num 0)
+    \land \dots \land !A(\num k)$, що й треба було довести.
+
+Для оберненого напряму припустімо, що $\Th{Q} \Proves
+    !A(\num 0) \land \dots \land !A(\num k)$. Працюючи в $\Th{Q}$,
+припустімо, що $x < \num{k+1}$. За
+\refcase{i}\olref[inc][req][min]{lem:less-nsucc} маємо
+$x = \num 0 \lor \dots \lor x = \num k$, тож за правилами логіки
+випливає~$!A(x)$, а звідси й загальне твердження
+$\bforall{x<\num{k+1}}{!A(x)}$.
+
+Для формул з обмеженим квантором існування рівносильність доводиться
+так само.
+\end{proof}
+
+\begin{prob}
+Докладно доведіть випадок квантора існування в
+\refcase{l}\olref{lem:bounded-quant-equiv}.
+\end{prob}
+
+\begin{lem}
+\ollabel{lem:delta0-completeness}
+Якщо $!A$~--- речення класу $\Delta_0$, істинне в $\Struct{N}$, то
+$\Th{Q} \Proves !A$.
+\end{lem}
+
+\begin{proof}
+Доведемо це індукцією за складністю формули.
+Базу індукції дає \olref{lem:atomic-completeness}, тож перейдімо
+до кроку індукції. Для простоти розіб’ємо випадок заперечення
+на підвипадки залежно від будови формули, до якої застосовано
+заперечення.
+
+\begin{enumerate}
+\item Припустімо, що формула $(!A \land !B)$ істинна в $\Struct{N}$,
+тож формули $!A$ й $!B$ істинні в~$\Struct{N}$. За індуктивним
+припущенням маємо $\Th{Q} \Proves !A$ і $\Th{Q} \Proves !B$,
+тож за правилами логіки $\Th{Q} \Proves (!A \land !B)$.
+\item Припустімо, що формула $\lnot (!A \land !B)$ істинна
+в $\Struct{N}$, тож формула $\lnot !A$ або $\lnot !B$ істинна
+в $\Struct{N}$. Без обмеження загальності припустімо, що істинна
+перша. За індуктивним припущенням маємо $\Th{Q} \Proves \lnot !A$,
+а отже, за правилами логіки $\Th{Q} \Proves \lnot (!A \land !B)$.
+\item Припустімо, що формула $(!A \lor !B)$ істинна в $\Struct{N}$,
+тож формула $!A$ істинна в $\Struct{N}$ або формула $!B$ істинна
+в $\Struct{N}$. Без обмеження загальності припустімо, що справджується
+перше. За індуктивним припущенням маємо $\Th{Q} \Proves !A$,
+а отже, за правилами логіки $\Th{Q} \Proves (!A \lor !B)$.
+\item Припустімо, що формула $\lnot(!A \lor !B)$ істинна в $\Struct{N}$,
+тож формули $\lnot !A$ і $\lnot !B$ істинні в $\Struct{N}$. Тоді
+за індуктивним припущенням маємо $\Th{Q} \Proves \lnot !A$ і
+$\Th{Q} \Proves \lnot !B$. Звідси за правилами логіки дістаємо
+$\Th{Q} \Proves \lnot(!A \lor !B)$.
+\item Припустімо, що формула $\bforall{x<t}{!A(x)}$ істинна
+в~$\Struct{N}$, де $t$~--- замкнений терм, а $k=\Value{t}{N}$.
+За індуктивним припущенням і правилами логіки, якщо формула
+$!A(\num n)$ істинна в~$\Struct{N}$ для всіх $n < \Value{t}{N}$,
+то $\Th{Q} \Proves
+!A(\num 0) \land \dots \land !A(\num{k-1})$.
+За \refcase{i}\olref{lem:bounded-quant-equiv} звідси випливає, що
+$\Th{Q} \Proves \bforall{x<t}{!A(x)}$.
+\item Випадок обмеженого квантора існування, коли маємо речення
+вигляду $\bexists{x < t}{!A(x)}$, розглядаємо так само, як випадок
+обмеженого квантора загальності.
+\item Припустімо, що формула $\lnot \bforall{x<t}{!A(x)}$ істинна
+в~$\Struct{N}$, де $t$~--- замкнений терм. Це речення рівносильне
+реченню $\bexists{x<t}{\lnot !A(x)}$, причому рівносильність вивідна
+в~$\Th{Q}$. Тож можна застосувати міркування для обмежених
+кванторів існування.
+\item Так само припустімо, що формула $\lnot \bexists{x<t}!A(x)$
+істинна в $\Struct{N}$, де $t$~--- замкнений терм. Це речення
+рівносильне в $\Th{Q}$ реченню $\bforall{x<t}{\lnot!A(x)}$, тож можна
+застосувати міркування для обмежених кванторів загальності.
+\item Нарешті, припустімо, що формула $\lnot !A$ істинна в $\Struct{N}$.
+Лишилися тільки випадки, коли $!A$~--- атомарна формула і коли
+$\lnot !A \ident \lnot\lnot !B$ для деякого речення $!B$ класу
+$\Delta_0$. Якщо $!A$~--- атомарна формула, то за
+\refcase{i}\olref{lem:atomic-completeness} маємо $\Th{Q} \Proves \lnot !A$.
+Якщо $\lnot !A \ident \lnot\lnot !B$, то за правилами логіки ця
+формула рівносильна~$!B$, причому рівносильність довідна в~$\Th{Q}$.
+Формула $!B$ істинна в~$\Struct{N}$, бо формула $\lnot !A$ істинна
+в~$\Struct{N}$. Тому за індуктивним припущенням маємо
+$\Th{Q} \Proves \lnot !A$.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Докладно доведіть випадок квантора існування в
+\refcase{l}\olref{lem:delta0-completeness}.
+\end{prob}
+
+\begin{thm}
+\ollabel{thm:sigma1-completeness}
+Якщо $!A$~--- речення класу $\Sigma_1$, істинне в~$\Struct{N}$,
+то $\Th{Q} \Proves !A$.
+\end{thm}
+
+\begin{proof}
+Якщо $\lexists{x}!A(x)$~--- речення класу $\Sigma_1$, істинне
+в~$\Struct{N}$, то існують такі натуральне число~$n$ і присвоєння~$s$,
+що $s(x) = n$ і $\Sat{N}{!A(x)}[s]$. Зі стандартних фактів про
+відношення виконання випливає, що $\Sat{N}{!A(\num n)}$. Але
+$!A(\num n)$~--- формула класу $\Delta_0$, тож за
+\refcase{i}\olref{lem:delta0-completeness} маємо
+$\Th{Q} \Proves !A(\num n)$, а отже, за правилами логіки маємо також
+$\Th{Q} \Proves \lexists[x][!A(x)]$.
+\end{proof}
+
+\end{document}

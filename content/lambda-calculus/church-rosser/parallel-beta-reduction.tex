@@ -1,0 +1,170 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: parallel-beta-reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{cr}{pb}
+
+\olsection{Паралельна $\beta$-редукція}
+
+Введемо поняття \emph{паралельної $\beta$-редукції} (parallel
+beta-reduction) й доведемо, що це відношення має властивість
+Черча--Россера.
+
+\begin{defn}[Паралельна $\beta$-редукція, $\bredpar$] \ollabel{defn:bredpar}
+  Паралельну редукцію ($\bredpar$) термів означаємо індуктивно так:
+  \begin{enumerate}
+    \item \ollabel{defn:bredpar1} $x \bredpar x$.
+    \item \ollabel{defn:bredpar2} Якщо $N \xrightarrow{\beta} N'$, то
+      $\lambd[x][N] \bredpar
+      \lambd[x][N']$.
+    \item \ollabel{defn:bredpar3} Якщо $P \bredpar P'$ і $Q \bredpar Q'$,
+      то $PQ \bredpar
+      P'Q'$.
+    \item \ollabel{defn:bredpar4} Якщо $N \bredpar N'$ і $Q \bredpar Q'$,
+      то $(\lambd[x][N])Q \bredpar \Subst{N'}{Q'}{x}$.
+  \end{enumerate}
+\end{defn}
+
+Паралельна $\beta$-редукція дає змогу за один крок стягнути
+будь-яку кількість редексів у термі. Від $\beta$-редукції вона
+відрізняється тим, що можна стягувати лише редекси, які входять
+до початкового терма, а не ті, що виникають унаслідок паралельної
+$\beta$-редукції. Наприклад, терм
+$(\lambd[f][fx])(\lambd[y][y])$ можна паралельно $\beta$-редукувати
+лише до нього самого або до $(\lambd[y][y])x$, але не далі до~$x$,
+хоча він і $\beta$-редукується до~$x$: цей редекс виникає лише після
+одного кроку паралельної $\beta$-редукції. Проте другий крок
+паралельної $\beta$-редукції дає~$x$.
+
+\begin{thm}\ollabel{thm:refl}
+  $M \bredpar M$.
+\end{thm}
+
+\begin{proof}
+  Вправа.
+\end{proof}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[lam][cr][pb]{thm:refl}.
+\end{prob}
+
+\begin{defn}[Повний $\beta$-розвиток]\ollabel{defn:bcd}
+  \emph{Повний $\beta$-розвиток} (beta-complete development)
+  $\bcd{M}$ терма $M$ означаємо індуктивно так:
+\begin{align}
+    \bcd{x} &= x \ollabel{defn:bcd1} \\
+    \bcd{(\lambd[x][N])} &= \lambd[x][\bcd{N}] \ollabel{defn:bcd2}\\
+    \bcd{(PQ)} &= \bcd{P}\bcd{Q} && \text{якщо $P$ не є $\lambd$-абстракцією} 
+    \ollabel{defn:bcd3} \\
+    \bcd{((\lambd[x][N])Q)} &= \Subst{\bcd{N}}{\bcd{Q}}{x} \ollabel{defn:bcd4}
+  \end{align}
+\end{defn}
+
+Повний $\beta$-розвиток терма, як підказує назва,~--- це «повна
+паралельна редукція». Якщо за паралельної $\beta$-редукції ми
+ще можемо не стягувати той чи інший редекс, то за повного розвитку
+вибору немає: маємо стягнути їх усі. Тож повний розвиток терма
+$(\lambd[f][fx])(\lambd[y][y])$~--- це $(\lambd[y][y])x$, а не
+сам початковий терм.
+
+\begin{editorial}
+  З цим означенням є проблема: ми ще не показали, як рекурсивно
+  означувати функції на ($\lambd$-)термах. Виправимо згодом.
+\end{editorial}
+
+\begin{lem}\ollabel{lem:comp}
+  Якщо $M \bredpar M'$ і $R \bredpar R'$, то $\Subst{M}{R}{y}
+  \bredpar \Subst{M'}{R'}{y}$.
+\end{lem}
+
+\begin{proof}
+  Індукцією за виведенням $M \bredpar M'$.
+  \begin{enumerate}
+    \item Останній крок виконано за пунктом~\olref{defn:bredpar1}:
+      вправа.
+    \item Останній крок виконано за пунктом~\olref{defn:bredpar2}.
+      Тож $M$~--- це $\lambd[x][N]$, а $M'$~--- це $\lambd[x][N']$,
+      де $N \bredpar N'$. Треба довести, що
+      $\Subst{(\lambd[x][N])}{R}{y} \bredpar
+      \Subst{(\lambd[x][N'])}{R'}{y}$, тобто що
+      $\lambd[x][\Subst{N}{R}{y}] \bredpar
+      \lambd[x][\Subst{N'}{R}{y}]$. Це безпосередньо випливає
+      з пункту~\olref{defn:bredpar2} та індуктивного припущення.
+    \item Останній крок виконано за пунктом~\olref{defn:bredpar3}:
+      вправа.
+    \item Останній крок виконано за пунктом~\olref{defn:bredpar4}.
+      Терм $M$~--- це $(\lambd[x][N])Q$, а $M'$~--- це
+      $\Subst{N'}{Q'}{x}$. Треба довести, що
+      $\Subst{((\lambd[x][N])Q)}{R}{y} \bredpar
+      \Subst{\Subst{N'}{Q'}{x}}{R'}{y}$, тобто що
+      $(\lambd[x][\Subst{N}{R}{y}])\Subst{Q}{R}{y} \bredpar
+      \Subst{\Subst{N'}{R'}{y}}{\Subst{Q'}{R'}{y}}{x}$.
+      Це випливає з пункту~\olref{defn:bredpar4} та індуктивного
+      припущення.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[lam][cr][pb]{lem:comp}.
+\end{prob}
+
+\begin{lem}\ollabel{lem:cont}
+  Якщо $M \bredpar M'$, то $M' \bredpar \bcd{M}$.
+\end{lem}
+\begin{proof}
+  Індукцією за виведенням $M \bredpar M'$.
+  \begin{enumerate}
+    \item Останнє правило записано в пункті~\olref{defn:bredpar1}:
+      вправа.
+    \item Останнє правило записано в пункті~\olref{defn:bredpar2}.
+      Терм $M$~--- це $\lambd[x][N]$, а $M'$~--- це $\lambd[x][N']$,
+      причому $N \bredpar N'$. Треба показати, що $\lambd[x][N'] \bredpar
+      \bcd{(\lambd[x][N])}$, тобто, за \refcase{i}\olref{defn:bcd2},
+      що $\lambd[x][N'] \bredpar
+      \lambd[x][\bcd{N}]$. Це випливає з пункту~\olref{defn:bredpar2}
+      та індуктивного припущення.
+    \item Останнє правило записано в пункті~\olref{defn:bredpar3}.
+      Терм $M$~--- це $PQ$, а $M'$~--- це $P'Q'$ для деяких термів
+      $P$, $Q$, $P'$ та $Q'$, причому $P \bredpar P'$ і
+      $Q \bredpar Q'$. За індуктивним припущенням маємо $P'
+      \bredpar \bcd{P}$ і $Q' \bredpar \bcd{Q}$.
+      \begin{enumerate}
+        \item Якщо $P$ має вигляд $\lambd[x][N]$ для деяких $x$ і
+          $N$, то $P'$ неодмінно має вигляд $\lambd[x][N']$ для
+          деякого $N'$, такого, що $N \bredpar N'$. За індуктивним
+          припущенням маємо $N' \bredpar \bcd{N}$ і $Q' \bredpar \bcd{Q}$.
+          Тож $(\lambd[x][N'])Q' \bredpar
+          \Subst{\bcd{N}}{\bcd{Q}}{x}$ за пунктом~\olref{defn:bredpar4}.
+        \item Якщо $P$ не є $\lambd$-абстракцією, то $P'Q' \bredpar
+          \bcd{P}\bcd{Q}$ за пунктом~\olref{defn:bredpar3}, а
+          права частина~--- це $\bcd{PQ}$ за \refcase{i}\olref{defn:bcd3}.
+      \end{enumerate}
+    \item Останнє правило записано в пункті~\olref{defn:bredpar4}.
+      Терм $M$~--- це $(\lambd[x][N])Q$, а $M'$~--- це
+      $\Subst{N'}{Q'}{x}$ для деяких $x$, $N$, $Q$, $N'$ і~$Q'$,
+      причому $N \bredpar N'$ і $Q \bredpar Q'$. За індуктивним
+      припущенням знаємо, що $N' \bredpar \bcd{N}$ і
+      $Q' \bredpar \bcd{Q}$. За \refcase{i}\olref{lem:comp} маємо
+      $\Subst{N'}{Q'}{x} \bredpar \Subst{\bcd{N}}{\bcd{Q}}{x}$,
+      а права частина тут~--- це саме $\bcd{((\lambd[x][N])Q)}$.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[lam][cr][pb]{lem:cont}.
+\end{prob}
+
+\begin{thm}\ollabel{thm:cr}
+  Відношення $\bredpar$ має властивість Черча--Россера.
+\end{thm}
+
+\begin{proof}
+  Безпосередньо випливає з \refcase{g}\olref{lem:cont}.
+\end{proof}
+
+\end{document}
+

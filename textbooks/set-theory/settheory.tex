@@ -1,0 +1,266 @@
+\preto\OLEndChapterHook{\IfFileExists{include/summary-\thechapter}
+        {\section*{Підсумок}\addcontentsline{toc}{section}{Підсумок}
+        \let\emph\textbf\input{include/summary-\thechapter}\let\emph\textit}{}}
+
+\problemsperchapter
+
+\allowdisplaybreaks
+
+\frontmatter
+
+\OLPfrontmatter
+
+\input{include/preface}
+
+\mainmatter
+
+\part{Прелюдія}
+
+\olchapter{his}{set}{Історія й міфологія}
+
+Щоб зрозуміти філософську вагу теорії множин, варто мати бодай якесь уявлення, чому вона взагалі виникла. А для цього варто трохи поміркувати про історію й міфологію математики. Тож перш ніж братися до самої теорії множин, почнемо з дуже короткої «історії». Лапки тут не випадкові: ця історія дуже коротка, вкрай вибіркова й подекуди спірна.
+
+\olimport*[history/set-theory]{infinitesimals}
+\olimport*[history/set-theory]{limits}
+\olimport*[history/set-theory]{pathologies}
+\olimport*[history/set-theory]{mythology}
+
+\section{Путівник}
+
+Один з уроків попереднього параграфа такий: історію математики здебільшого писали переможці. А вони мали свої інтереси, які обстоювали; і філософські, і математичні. Серйозно вивчати історію математики справді важко (і воно того варте), а сова Мінерви вилітає лише в сутінках.
+
+Та хоч там як, безперечно, що «патологічні» результати спонукали розробити захопливі нові математичні засоби й переглянути вимоги до математичної строгості. Наприклад, вони змусили певним чином осмислити континуум («дійсну пряму»), а функції розглядати як відображення, задані точка за точкою. І зрештою, щоб розвинути всі ці засоби повною мірою, знадобилася строга теорія множин. У решті книги ми розповімо дещо про те, як її будують.
+
+У \refcase{l}\olref[sfr][][]{part} викладемо один із варіантів \emph{наївної} теорії множин (naïve set theory), якої з лишком вистачає, щоб розвинути всю щойно описану математику. На це піде трохи часу. Але до кінця \refcase{g}\olref[sfr][][]{part} ми вже зможемо зрозуміти, як трактувати дійсні числа як певні множини, а функції на них~--- зокрема криві, що заповнюють простір,~--- як \emph{інші} множини.
+
+А от \emph{наївність} цієї теорії множин виявиться в \refcase{l}\olref[sth][][]{part}, коли ми натрапимо на теоретико-множинні парадокси й відчуємо потребу описувати все значно точніше. Тут нам і доведеться побудувати аксіоматичну теорію множин, у якій можна буде відтворити всі наші наївні результати й водночас (сподіваємося) уникнути парадоксів. (Сова математичної строгості теж вилітає лише в сутінках.)
+
+\OLEndChapterHook
+
+\olpart{sfr}{Наївна теорія множин}
+
+\section*{Вступ до \refcase{g}\olref[sfr][][]{part}}
+
+У \refcase{l}\olref[sfr][][]{part} ми розглядатимемо множини наївно, неформально. \Olref[sfr][set][]{chap} познайомить нас з основною ідеєю: множини~--- це сукупності, які розглядаємо екстенсіонально. Там же запровадимо кілька найпростіших операцій. Далі в \refcase{l}\zcref[range]{sfr:rel::chap,sfr:fun::chap} пояснимо, як теорія множин дає нам змогу говорити про відношення, а отже, і про функції.
+
+\zcref[S,range]{sfr:siz::chap,sfr:infinite::chap} далі познайомлять нас із деякими з перших здобутків наївної теорії множин. У \refcase{l}\olref[sfr][siz][]{chap} з’ясуємо, як порівнювати множини за розміром. У \refcase{l}\olref[sfr][arith][]{chap} розглянемо, як можна звести цілі, раціональні й дійсні числа до теорії множин та елементарної арифметики. У \refcase{l}\olref[sfr][infinite][]{chap} розглянемо, як можна побудувати елементарну арифметику в самій теорії множин.
+
+Повторімо: все це робитимемо \emph{наївно}. Але все, що ми зробимо в \refcase{l}\olref[sfr][][]{part}, можна зробити цілком строго у формальній теорії множин, яку запровадимо в \refcase{l}\olref[sth][][]{part}.
+
+\olchapter{sfr}{set}{Перші кроки}
+
+\olimport*[sets-functions-relations/sets]{basics}
+\olimport*[sets-functions-relations/sets]{subsets}
+\olimport*[sets-functions-relations/sets]{important-sets}
+\olimport*[sets-functions-relations/sets]{unions-and-intersections}
+\olimport*[sets-functions-relations/sets]{pairs-and-products}
+\olimport*[sets-functions-relations/sets]{russells-paradox}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{rel}{Відношення}
+
+\olimport*[sets-functions-relations/relations]{relations-as-sets}
+\olimport*[sets-functions-relations/relations]{reflections}
+\olimport*[sets-functions-relations/relations]{special-properties}
+\olimport*[sets-functions-relations/relations]{equivalence-relations}
+\olimport*[sets-functions-relations/relations]{orders}
+\olimport*[sets-functions-relations/relations]{operations}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{fun}{Функції}
+
+\olimport*[sets-functions-relations/functions]{function-basics}
+\olimport*[sets-functions-relations/functions]{function-kinds}
+\olimport*[sets-functions-relations/functions]{functions-relations}
+\olimport*[sets-functions-relations/functions]{inverses}
+\olimport*[sets-functions-relations/functions]{composition}
+
+\OLEndChapterHook
+
+\olchapter{sfr}{siz}{Розмір множин}
+
+\olimport*[sets-functions-relations/size-of-sets]{introduction}
+\olimport*[sets-functions-relations/size-of-sets]{enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{zig-zag}
+\olimport*[sets-functions-relations/size-of-sets]{pairing}
+\olimport*[sets-functions-relations/size-of-sets]{non-enumerability-alt}
+\olimport*[sets-functions-relations/size-of-sets]{reduction-alt}
+\olimport*[sets-functions-relations/size-of-sets]{equinumerous-sets}
+\olimport*[sets-functions-relations/size-of-sets]{comparing-size}
+\olimport*[sets-functions-relations/size-of-sets]{schroder-bernstein}
+\olimport*[history/set-theory]{cantor-plane}
+\olimport*[history/set-theory]{hilbert-curve}
+
+\OLEndChapterHook
+
+\olsetchapter{nosection}
+\chapter{Арифметизація}
+
+У \refcase{l}\olref[his][set][]{chap} ми трохи розглянули історичне тло, щоб зрозуміти, \emph{чому} в нас узагалі є теорія множин. Далі в \refcase{l}\zcref[range]{sfr:set::chap,sfr:siz::chap} ми розібрали кілька принципів наївної теорії множин. Отже, тепер ми розуміємо, наївно, як будувати відношення й функції, порівнювати розміри множин і робити \emph{щось у цьому дусі}.
+
+Тепер, маючи все це за плечима, можемо взятися за деякі з перших здобутків теорії множин: звести (у певному розумінні) цілі розділи математики до теорії множин та арифметики. Така мета цього розділу.
+
+\olimport*[sets-functions-relations/arithmetization]{arithmetization}
+
+\chapter{Нескінченні множини}
+
+У попередньому розділі ми показали, як побудувати чимало всього~--- цілі, раціональні й дійсні числа,~--- якщо виходити з деяких положень наївної теорії множин і мати натуральні числа. Питання цього розділу таке: чи можемо ми за допомогою теорії множин побудувати й \emph{саму} множину натуральних чисел?
+
+\olimport*[sets-functions-relations/infinite]{infinite}
+\olresetchapter
+
+\OLEndPartHook
+
+\olpart{sth}{Ітеративна концепція}
+
+\section*{Вступ до \refcase{g}\olref[sth][][]{part}}
+
+У \refcase{l}\olref[sfr][][]{part} ми говорили про множини наївно, неформально. Тепер час висловлюватися точніше й побудувати формальну теорію множин. Така мета \refcase{g}\olref[sth][][]{part}.
+
+Наша формальна теорія~--- теорія першого порядку з єдиним предикатом, двомісним предикатом $\in$. Задамо кілька аксіом, які визначають, як поводиться відношення належності. Утім, вводитимемо їх лише тоді, коли вони нам знадобляться, і щоразу розглядатимемо, як їх можна обґрунтувати. Отож аксіоми з’являтимуться \emph{впродовж} усіх подальших розділів.
+
+Утім, читачеві може стати в пригоді список усіх аксіом в одному місці. Тож ось \emph{усі} аксіоми, які ми розглянемо в \refcase{l}\olref[sth][][]{part}. Як і в \refcase{l}\olref[sfr][][]{part}, малі й великі букви добираємо лише з огляду на зручність читання:
+
+\begin{defish}
+\emph{Об’ємність.}
+\[\forall A \forall B(\forall x(x \in A \liff x \in B) \lif A = B)\]
+\end{defish}
+
+\begin{defish}
+\emph{Об’єднання.}
+\[
+\forall A \exists U \forall x(x \in U \liff (\exists b \in A)x \in b),
+\]
+тобто об’єднання $\bigcup A$ існує для будь-якої множини~$A$.
+\end{defish}
+
+\begin{defish}
+\emph{Пара.}
+\[
+\forall a \forall b \exists P \forall x (x \in P \liff
+(x = a \lor x = b)),
+\]
+тобто пара $\{a, b\}$ існує для будь-яких $a$ і~$b$.
+\end{defish}
+
+\begin{defish}
+\emph{Булеан.}
+\[
+\forall A \exists P \forall x(x \in P \liff (\forall z \in x)z \in A),
+\]
+тобто булеан $\Pow{A}$ існує для будь-якої множини~$A$.
+\end{defish}
+
+\begin{defish}
+\emph{Нескінченність.}
+\begin{multline*}
+\exists I((\exists o \in I)\forall x(x \notin o) \land {}\\
+(\forall x \in I)(\exists s \in I)\forall z(z \in s \liff (z \in x \lor z = x))),
+\end{multline*}
+тобто існує множина, яка містить порожню множину $\emptyset$ як елемент і замкнена відносно відображення $x \mapsto x \cup \{x\}$.
+\end{defish}
+
+\begin{defish}
+\emph{Фундованість.}
+\[
+\forall A(\forall x\, x \notin A \lor (\exists b \in A)(\forall x \in A)x \notin b),
+\]
+тобто $A = \emptyset$ або $(\exists b \in A)A\cap b = \emptyset$.
+\end{defish}
+
+\begin{defish}
+\emph{Цілкове впорядкування.}
+Для кожної множини $A$ існує відношення, яке цілком упорядковує множину $A$.
+(Записувати цю аксіому в логіці першого порядку~--- така морока, що краще й не братися.)
+\end{defish}
+
+\begin{defish}
+\emph{Схема виділення.}
+Для будь-якої формули $\phi(x)$, яка не містить символу~«$S$»:
+\[
+\forall A \exists S \forall x(x \in S \liff (\phi(x) \land x \in A)),
+\]
+тобто множина $\Setabs{x \in A}{\phi(x)}$ існує для будь-якої множини~$A$.
+\end{defish}
+
+\begin{defish}
+\emph{Схема заміни.} Для будь-якої формули $\phi(x, y)$, яка не містить символу~«$B$»:
+\[
+\forall A((\forall x \in A)\lexists![y][\phi(x,y)] \lif \exists B \forall y (y \in B \liff (\exists x \in A)\phi(x,y))),
+\]
+тобто множина $\Setabs{y}{(\exists x \in A)\phi(x,y)}$ існує для будь-якої множини $A$, якщо формула $\phi$ «функціональна».
+\end{defish}
+
+В обох схемах формули можуть містити параметри. Справді, у всій \refcase{l}\olref[sth][][]{part} ми дотримуємося домовленості, що будь-яка формула може містити параметри. (Що означає, що формула може містити параметри, нагадуємо в \refcase{l}\olref[sfr][infinite][induction]{sec}.)
+
+\begin{description}
+\item[$\Zminus$]~--- це об’ємність, об’єднання, пара, булеан, нескінченність і схема виділення.
+\item[$\Z$]~--- це $\Zminus$ разом з аксіомою фундованості.
+\item[$\ZFminus$]~--- це $\Z$ разом зі схемою заміни.
+\item[$\ZF$]~--- це $\ZFminus$ разом з аксіомою фундованості.
+\item[$\ZFC$]~--- це $\ZF$ разом з аксіомою цілкового впорядкування.
+\end{description}
+
+\olimport*[set-theory/story]{story}
+
+\chapter{Кроки до $\Z$}
+
+У попередньому розділі ми розглянули ітеративну концепцію множини. У цьому розділі спробуємо дістати з неї більшість аксіом теорії множин Цермело, тобто~$\Z$. Цим підходом ми \emph{цілковито} завдячуємо працям \citet{Boolos1971}, \citet{Scott1974} і
+\citet{Shoenfield:AST}.
+
+\olsetchapter{nosection}
+\olimport*[set-theory/z]{z}
+\olresetchapter
+
+\olimport*[set-theory/ordinals]{ordinals}
+
+\olimport*[set-theory/spine]{spine}
+
+\olimport*[set-theory/replacement]{replacement}
+
+\olimport*[set-theory/ord-arithmetic]{ord-arithmetic}
+
+\olimport*[set-theory/cardinals]{cardinals}
+
+\chapter{Арифметика кардиналів}
+
+У \refcase{l}\olref[sth][cardinals][]{chap} ми побудували теорію кардиналів. Тепер окреслимо теорію арифметики кардиналів. У цьому розділі ми коротко підсумуємо деякі елементарні факти, а тоді вкажемо на кілька труднощів, які, як виявиться, захопливі й багаті на філософський зміст.
+
+\olsetchapter{nosection}
+\olimport*[set-theory/card-arithmetic]{card-arithmetic}
+\olresetchapter
+
+\olimport*[set-theory/choice]{choice}
+
+\stopproblems
+\def\ifproblems#1{}
+
+\appendix
+\part*{Додаток}\addcontentsline{toc}{part}{Додаток}
+\def\figurename{Рис.}
+\setlength{\olphotowidth}{.45\textwidth}
+
+\chapter{Біографії}
+
+\olimport*[history/biographies]{georg-cantor}
+
+\olimport*[history/biographies]{kurt-goedel}
+
+\olimport*[history/biographies]{bertrand-russell}
+
+\olimport*[history/biographies]{alfred-tarski}
+
+\olimport*[history/biographies]{ernst-zermelo}
+
+\backmatter
+
+\clearpage
+
+\photocredits
+
+\bibliographystyle{\olpath/bib/natbib-oup}
+\bibliography{\olpath/bib/open-logic}
+
+\olimport*{\olpath/locale/\ollangid/content/open-logic-about}

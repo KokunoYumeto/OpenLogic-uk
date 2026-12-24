@@ -1,0 +1,69 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{spine}{Valphabasic}
+\olsection{Основні властивості етапів}
+
+Щоб показати, яке значення має означення множин $V_\alpha$ для основ теорії, наведемо кілька основних результатів про ці множини. Почнімо з означення:\footnote{Усталеної назви для «потентний» немає; цю назву вживає \citet{ButtonLT1}.}
+\begin{defn}
+	Множину $A$ називаємо \emph{потентною} (potent) тоді й лише тоді, коли $\forall x((\exists y \in A)x \subseteq y \lif x \in A)$.
+\end{defn}
+\begin{lem}\ollabel{Valphabasicprops}
+Для кожного ординала $\alpha$:
+\begin{enumerate}
+	\item\ollabel{Valphatrans} Кожна множина $V_\alpha$ транзитивна.
+	\item\ollabel{Valphapotent} Кожна множина $V_\alpha$ потентна.
+	\item\ollabel{Valphacum} Якщо $\gamma \in \alpha$, то $V_\gamma
+	\in V_\alpha$ (а отже, за пунктом~\olref{Valphatrans}, і $V_\gamma \subseteq V_\alpha$).
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Доведемо це (одночасною) трансфінітною індукцією. Припустімо для індукції, що пункти \olref{Valphatrans}--\olref{Valphacum} справджуються для кожного ординала $\beta < \alpha$.
+
+Випадок $\alpha = \emptyset$ тривіальний.
+
+Припустімо, що $\alpha = \ordsucc{\beta}$. Щоб довести пункт~\olref{Valphacum}, зауважмо: якщо $\gamma \in \alpha$, то за індуктивним припущенням $V_\gamma \subseteq V_\beta$, тож $V_\gamma \in \Pow{V_\beta} = V_\alpha$. Щоб довести пункт~\olref{Valphapotent}, припустімо, що $A \subseteq B \in V_\alpha$, тобто $A
+\subseteq B \subseteq V_\beta$; тоді $A \subseteq V_\beta$, тож $A \in
+V_\alpha$. Щоб довести пункт~\olref{Valphatrans}, зауважмо: якщо $x \in A \in
+V_\alpha$, то маємо $A \subseteq V_\beta$, звідки $x \in V_\beta$, а звідси $x
+\subseteq V_\beta$, оскільки множина $V_\beta$ за індуктивним припущенням транзитивна; отже, $x
+\in V_\alpha$.
+
+Припустімо, що $\alpha$~--- граничний ординал. Щоб довести пункт~\olref{Valphacum}, зауважмо: якщо $\gamma \in \alpha$, то $\gamma \in \ordsucc{\gamma} \in \alpha$, тож за припущенням $V_\gamma \in V_{\ordsucc{\gamma}}$, а отже, $V_\gamma \in \bigcup_{\beta \in \alpha} V_\beta = V_\alpha$. Щоб довести пункти \olref{Valphatrans} і \olref{Valphapotent}, досить зауважити, що об’єднання транзитивних множин транзитивне, а об’єднання потентних~--- потентне.
+\end{proof}
+
+\begin{lem}\ollabel{Valphanotref}
+Для кожного ординала $\alpha$ маємо $V_\alpha \notin V_\alpha$.
+\end{lem}
+
+\begin{proof}
+Доведемо трансфінітною індукцією. Очевидно, $V_\emptyset \notin V_\emptyset$.
+
+Якщо $V_{\ordsucc{\alpha}} \in V_{\ordsucc{\alpha}} = \Pow{V_\alpha}$, то $V_{\ordsucc{\alpha}} \subseteq V_\alpha$; а оскільки за \refcase{i}\olref{Valphabasicprops} маємо $V_\alpha
+\in V_{\ordsucc{\alpha}}$, то $V_\alpha \in V_\alpha$. Навпаки, якщо $V_\alpha \notin V_\alpha$, то $V_{\ordsucc{\alpha}} \notin V_{\ordsucc{\alpha}}$.
+
+Якщо $\alpha$~--- граничний ординал і $V_\alpha \in V_\alpha = \bigcup_{\beta \in
+\alpha}V_\beta$, то $V_\alpha \in V_\beta$ для деякого $\beta \in
+\alpha$; але тоді ще й $V_\beta \in V_\alpha$, тож $V_\beta \in
+V_\beta$ за \refcase{i}\olref{Valphabasicprops} (застосованою двічі). Навпаки, якщо $V_\beta
+\notin V_\beta$ для всіх $\beta \in \alpha$, то $V_\alpha \notin
+V_\alpha$.
+\end{proof}
+
+\begin{cor}
+Для будь-яких ординалів $\alpha, \beta$ маємо: $\alpha \in \beta$ тоді й лише тоді, коли $V_\alpha \in V_\beta$.
+\end{cor}
+
+\begin{proof}
+\Olref{Valphabasicprops} дає один напрям. Навпаки, припустімо, що $V_\alpha \in V_\beta$. Тоді за \refcase{i}\olref{Valphanotref} маємо $\alpha \neq \beta$; до того ж $\beta \notin \alpha$, бо інакше мали б $V_\beta \in V_\alpha$, а отже, $V_\beta \in V_\beta$ за \refcase{i}\olref{Valphabasicprops} (застосованою двічі), що суперечить \refcase{d}\olref{Valphanotref}. Тож за трихотомією $\alpha \in \beta$.
+\end{proof}
+\noindent
+Усе це дає нам змогу вважати кожну множину $V_\alpha$ етапом ієрархії з номером $\alpha$. Ось чому.
+
+Наші множини $V_\alpha$, звісно, можна уявити як результат \emph{ітеративного} (iterative) процесу, адже наше використання ординалів відбиває саму ідею ітерації. До того ж якщо один етап утворюється раніше за інший, тобто $V_\beta \in V_\alpha$, тобто $\beta \in \alpha$, то наш процес утворення множин є \emph{кумулятивним} (cumulative), оскільки $V_\beta \subseteq V_\alpha$. Нарешті, ми й справді утворюємо \emph{всі} можливі сукупності множин, наявних на будь-якому попередньому етапі, оскільки кожен етап-наступник $V_{\ordsucc{\alpha}}$ є булеаном свого попередника $V_\alpha$.
+
+Коротко кажучи, з теорією $\ZFminus$ ми \emph{майже} довели до кінця виклад нашого бачення кумулятивно-ітеративної ієрархії множин. (Хоча, звісно, нам ще треба обґрунтувати схему заміни.)
+
+\end{document}

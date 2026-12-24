@@ -1,0 +1,225 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: henkin-expansion
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{com}{hen}
+
+\olsection{Збагачення Генкіна}
+
+\begin{explain}
+Одна з труднощів у доведенні теореми про повноту полягає в тому,
+що всі формули з кванторами з повної несуперечливої множини~$\Gamma$
+мають бути істинними в моделі, яку ми з цієї множини побудуємо.
+Щоб це забезпечити, скористаємося прийомом Леона Генкіна. По суті,
+прийом полягає в тому, що збагачуємо мову нескінченною кількістю
+символів констант і для кожної формули $!A(x)$ з однією вільною
+змінною додаємо формулу вигляду
+\iftag{prvEx}
+      {$\lexists[x][!A(x)] \lif !A(c)$}
+      {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c)$},
+де $c$~--- один із нових символів констант. Коли побудуємо
+структуру, яка задовольняє множину~$\Gamma$, цей прийом
+гарантуватиме, що кожне
+\iftag{prvEx}
+{істинне речення з квантором існування матиме свідка}
+{хибне речення з квантором загальності матиме контрприклад}
+серед нових констант.
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:lang-exp}
+Якщо множина $\Gamma$ несуперечлива в мові $\Lang L$, а мову
+$\Lang L'$ отримано з мови $\Lang L$ додаванням зліченної
+нескінченної множини нових символів констант $\Obj d_0$,
+$\Obj d_1$, \dots, то множина $\Gamma$ несуперечлива й у
+мові~$\Lang L'$.
+\end{prop}
+
+\begin{defn}[Насичена множина]
+Множина $\Gamma$ формул мови $\Lang {L}$ є \emph{насиченою}
+(saturated) тоді й лише тоді, коли для кожної формули~$!A(x) \in \Frm[L]$
+з однією вільною змінною~$x$ існує такий символ константи~$c \in \Lang{L}$,
+що
+\iftag{prvEx}
+      {$\lexists[x][!A(x)] \lif !A(c) \in \Gamma$}
+      {$\lnot\lforall[x][!A(x)] \lif \lnot !A(c) \in \Gamma$}.
+\end{defn}
+
+У доведенні наступної теореми скористаємося таким означенням.
+
+\begin{defn}
+\ollabel{defn:henkin-exp}
+Нехай $\Lang L'$~--- мова з \refcase{g}\olref{prop:lang-exp}.
+Зафіксуймо перелік $!A_0(x_0)$, $!A_1(x_1)$, \dots усіх
+формул~$!A_i(x_i)$ мови~$\Lang L'$, у яких одна змінна ($x_i$)
+входить вільно. Означмо речення~$!D_n$ індукцією за~$n$.
+
+Нехай $c_0$~--- перший серед доданих до мови~$\Lang{L}$ символів
+констант $\Obj d_i$, який не входить до формули~$!A_0(x_0)$.
+Якщо речення $!D_0$, \dots,~$!D_{n-1}$ уже означено, то нехай
+$c_n$~--- перший серед нових символів констант~$\Obj d_i$,
+який не входить ні до речень $!D_0$, \dots,~$!D_{n-1}$, ні
+до формули~$!A_n(x_n)$.
+
+Тепер нехай $!D_{n}$~--- формула \iftag{prvEx}
+{$\lexists[x_{n}][!A_{n}(x_{n})] \lif
+  !A_{n}(c_{n})$}{$\lnot\lforall[x_{n}][!A_{n}(x_{n})] \lif \lnot
+  !A_{n}(c_{n})$}.
+\end{defn}
+
+\begin{lem}
+\ollabel{lem:henkin}
+Кожну несуперечливу множину~$\Gamma$ можна розширити до насиченої
+несуперечливої множини~$\Gamma'$.
+\end{lem}
+
+\begin{proof}
+Візьмімо несуперечливу множину речень~$\Gamma$ у мові~$\Lang{L}$
+і збагатімо мову, додавши зліченну нескінченну множину нових
+символів констант. Так дістанемо мову~$\Lang{L'}$. За
+\refcase{i}\olref{prop:lang-exp} множина $\Gamma$ лишається
+несуперечливою і в багатшій мові. Далі нехай формули $!D_i$~---
+такі, як у \refcase{l}\olref{defn:henkin-exp}. Покладімо
+\begin{align*}
+\Gamma_0 & = \Gamma \\
+\Gamma_{n+1} & = \Gamma_n \cup \{!D_n \}
+\end{align*}
+тобто $\Gamma_{n+1} = \Gamma \cup \{ !D_0, \dots, !D_n \}$,
+і нехай $\Gamma' = \bigcup_{n} \Gamma_n$. Ясно, що множина
+$\Gamma'$ насичена.
+
+Якби множина $\Gamma'$ була суперечливою, то для деякого $n$
+суперечливою була б і множина $\Gamma_n$ (вправа: поясніть, чому).
+Тож, щоб показати несуперечливість множини $\Gamma'$, досить
+індукцією за~$n$ показати, що кожна множина~$\Gamma_n$ несуперечлива.
+
+База індукції тут зводиться просто до твердження, що множина
+$\Gamma_0 = \Gamma$ несуперечлива, а це умова теореми. Для кроку
+індукції припустімо, що множина $\Gamma_{n}$ несуперечлива,
+але множина $\Gamma_{n+1} =
+\Gamma_n \cup \{!D_n\}$ суперечлива. Нагадаємо, що $!D_n$~--- це
+\iftag{prvEx}
+{$\lexists[x_{n}][!A_{n}(x_n)] \lif !A_{n}(c_{n})$}
+{$\lnot\lforall[x_{n}][!A_{n}(x_n)] \lif \lnot !A_{n}(c_{n})$},
+де $!A_n(x_n)$~--- формула мови $\Lang{L'}$, у якій вільно входить
+лише змінна~$x_n$. З огляду на те, як ми вибрали~$c_n$ (див.
+\refcase{a}\olref{defn:henkin-exp}), символ $c_n$ не входить
+ні до формули~$!A_n(x_n)$, ні до множини~$\Gamma_n$.
+
+Якщо множина $\Gamma_n \cup \{!D_n\}$ суперечлива, то $\Gamma_n
+\Proves \lnot !D_n$, а отже, справджуються обидва твердження:
+\iftag{prvEx}{
+\[
+\Gamma_n \Proves \lexists[x_n][!A_n(x_n)]
+\qquad
+\Gamma_n \Proves \lnot !A_n(c_n)
+\]
+}{
+\[
+\Gamma_n \Proves \lnot\lforall[x_n][!A_n(x_n)]
+\qquad
+\Gamma_n \Proves !A_n(c_n)
+\]
+}
+Оскільки символ $c_n$ не входить ні до множини
+$\Gamma_n$, ні до формули~$!A_n(x_n)$, то можна застосувати
+\refcase{a}\tagrefs{prfAX/{fol:axd:qpr:thm:strong-generalization},prfSC/{fol:seq:qpr:thm:strong-generalization},prfND/{fol:ntd:qpr:thm:strong-generalization},prfTab/{fol:tab:qpr:thm:strong-generalization}}.
+З твердження \iftag{prvEx}
+{$\Gamma_n \Proves \lnot !A_n(c_n)$}
+{$\Gamma_n \Proves !A_n(c_n)$}
+дістаємо
+\iftag{prvEx}
+{$\Gamma_n \Proves \lforall[x_n][\lnot !A_n(x_n)]$}
+{$\Gamma_n \Proves \lforall[x_n][!A_n(x_n)]$}.
+Отже, маємо обидва твердження:
+\iftag{prvEx}
+{$\Gamma_n \Proves \lexists[x_n][!A_n(x_n)]$ і
+$\Gamma_n \Proves \lforall[x_n][\lnot !A_n(x_n)]$}
+{$\Gamma_n \Proves \lnot\lforall[x_n][!A_n(x_n)]$ і
+$\Gamma_n \Proves \lforall[x_n][!A_n(x_n)]$},
+тож сама множина $\Gamma_n$ суперечлива.
+\iftag{prvEx}
+{(Зауважте, що
+\iftag{prvAll}
+{$\lforall[x_n][\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}
+{формулу $\lforall[x_n][\lnot !A_n]$ означено як
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)]$ і
+  $\lnot\lexists[x_n][\lnot\lnot !A_n(x_n)] \Proves
+  \lnot\lexists[x_n][!A_n(x_n)]$}.)}{}
+Суперечність: за припущенням множина $\Gamma_n$ несуперечлива.
+Отже, множина $\Gamma_n \cup \{ !D_n\}$ несуперечлива.
+\end{proof}
+
+\begin{explain}
+Тепер покажемо, що \emph{повні} (complete) несуперечливі множини,
+які є насиченими, мають таку властивість:
+\iftag{prvAll}{множина містить речення з квантором загальності
+  тоді й лише тоді, коли містить усі його окремі випадки}{}\iftag{defAll,defEx}{}{, і }\iftag{prvEx}{множина містить речення
+  з квантором існування тоді й лише тоді, коли містить принаймні
+  один його окремий випадок}{}. Скористаємося цим, щоб показати,
+що в структурі, яку побудуємо з повної несуперечливої насиченої
+множини, всі речення цієї множини з кванторами істинні.
+\end{explain}
+
+\begin{prop}\ollabel{prop:saturated-instances}
+Припустімо, що множина $\Gamma$ повна, несуперечлива й насичена.
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$\lexists[x][!A(x)] \in \Gamma$ тоді й лише тоді, коли
+  $!A(t) \in \Gamma$ принаймні для одного замкненого терма~$t$.}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \in \Gamma$ тоді й лише тоді, коли
+  $!A(t) \in \Gamma$ для всіх замкнених термів~$t$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{tagenumerate}{prvEx,prvAll}
+  \tagitem{prvEx}{%
+    \iftag{probEx}{Вправа.}{Спершу припустімо, що $\lexists[x][!A(x)]
+      \in \Gamma$. Оскільки множина $\Gamma$ насичена, то
+      $(\lexists[x][!A(x)] \lif !A(c)) \in \Gamma$ для деякого
+      символу константи~$c$. За пунктом~(1)
+      \refcase{g}\tagrefs{prfAX/{fol:axd:ppr:prop:provability-lif},prfSC/{fol:seq:ppr:prop:provability-lif},prfND/{fol:ntd:ppr:prop:provability-lif},prfTab/{fol:tab:ppr:prop:provability-lif}}
+      і пунктом~\olref[ccs]{prop:ccs-prov-in}
+      \refcase{g}\olref[ccs]{prop:ccs} маємо $!A(c)
+      \in \Gamma$.
+
+    Для оберненого напряму насиченість не потрібна: припустімо, що
+    $!A(t) \in \Gamma$. За пунктом~(1)
+      \refcase{g}\tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}
+      маємо $\Gamma \Proves \lexists[x][!A(x)]$. За
+    пунктом~\olref[ccs]{prop:ccs-prov-in} \refcase{g}\olref[ccs]{prop:ccs} маємо
+$\lexists[x][!A(x)] \in \Gamma$.}}{}
+  \tagitem{prvAll}{%
+    \iftag{probAll}{Вправа.}{Припустімо, що $!A(t) \in \Gamma$ для
+      всіх замкнених термів~$t$. Припустімо супротивне:
+      $\lforall[x][!A(x)] \notin \Gamma$. Оскільки множина $\Gamma$
+      повна, то $\lnot\lforall[x][!A(x)] \in \Gamma$. За насиченістю
+      маємо
+      \iftag{prvEx}{$(\lexists[x][\lnot !A(x)] \lif \lnot !A(c)) \in
+        \Gamma$}{$(\lnot\lforall[x][!A(x)] \lif \lnot !A(c)) \in
+        \Gamma$} для деякого символу константи~$c$. Оскільки
+      $c$~--- замкнений терм, то за припущенням $!A(c) \in \Gamma$.
+      Але це означало б, що множина $\Gamma$ суперечлива.
+      (Вправа: наведіть виведення, яке показує, що множина формул
+\[
+      \lnot \lforall[x][!A(x)],
+      \iftag{prvEx}{\lexists[x][\lnot !A(x)] \lif \lnot
+        !A(c)}{\lnot\lforall[x][!A(x)] \lif \lnot
+        !A(c)}, !A(c)
+      \]
+      суперечлива.)
+
+      Для оберненого напряму насиченість не потрібна: припустімо,
+      що $\lforall[x][!A(x)] \in \Gamma$. За пунктом~(2)
+      \refcase{g}\tagrefs{prfAX/{fol:axd:qpr:prop:provability-quantifiers},prfSC/{fol:seq:qpr:prop:provability-quantifiers},prfND/{fol:ntd:qpr:prop:provability-quantifiers},prfTab/{fol:tab:qpr:prop:provability-quantifiers}}
+      маємо $\Gamma \Proves !A(t)$. За
+      \refcase{i}\olref[ccs]{prop:ccs} дістаємо $!A(t) \in \Gamma$.}}{}
+  \end{tagenumerate}
+\end{proof}
+
+\end{document}

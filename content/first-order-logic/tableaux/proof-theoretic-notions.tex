@@ -1,0 +1,199 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{tab}{ptn}}
+      {\olfileid[uk]{pl}{tab}{ptn}}
+
+\olsection{Поняття теорії доведення}
+
+\begin{editorial}
+У цьому параграфі зібрано означення відношення довідності та означення
+несуперечливості для таблиць.
+\end{editorial}
+
+\begin{explain}
+Ми вже означили низку важливих семантичних понять (загальнозначущість,
+логічний наслідок, виконуваність). Тепер так само означимо відповідні
+\emph{поняття теорії доведення} (proof-theoretic notion). Ці поняття
+означаємо не через виконання речень у структурах, а через існування
+певних замкнених таблиць. Важливим відкриттям стало те, що ці поняття
+збігаються. У цьому й полягає зміст \emph{теорем про коректність і про
+повноту} (soundness theorem, completeness theorem).
+\end{explain}
+
+
+\begin{defn}[Теореми]
+Речення~$!A$ є \emph{теоремою} (theorem), якщо для формули зі знаком~$\sFmla{\False}{!A}$ існує замкнена аналітична таблиця. Пишемо
+$\Proves !A$, якщо речення $!A$ є теоремою, і $\Proves/ !A$, якщо ні.
+\end{defn}
+
+\begin{defn}[Вивідність]
+Речення $!A$ \emph{вивідне з} (derivable from) множини речень~$\Gamma$,
+що записуємо як $\Gamma \Proves !A$, тоді й лише тоді, коли існує
+скінченна множина $\{!B_1, \dots, !B_n\} \subseteq \Gamma$ і замкнена
+аналітична таблиця для множини
+\[
+\{
+  \sFmla{\False}{!A},
+  \sFmla{\True}{!B_1}, \dots,
+  \sFmla{\True}{!B_n}
+  \}.
+\]
+Якщо речення $!A$ не вивідне з множини $\Gamma$, то пишемо $\Gamma \Proves/
+!A$.
+\end{defn}
+
+\begin{defn}[Несуперечливість]
+Множина речень~$\Gamma$ є \emph{суперечливою} (inconsistent) тоді й
+лише тоді, коли існує скінченна множина $\{!B_1, \dots, !B_n\} \subseteq \Gamma$
+і замкнена аналітична таблиця для множини
+\[
+\{
+  \sFmla{\True}{!B_1}, \dots,
+  \sFmla{\True}{!B_n}  
+  \}.
+\]
+Якщо множина $\Gamma$ не є суперечливою, то кажемо, що вона
+\emph{несуперечлива} (consistent).
+\end{defn}
+
+\begin{prop}[Рефлексивність]
+\ollabel{prop:reflexivity}
+Якщо $!A \in \Gamma$, то $\Gamma \Proves !A$.
+\end{prop}
+
+\begin{proof}
+Якщо $!A \in \Gamma$, то множина $\{!A\}$ є скінченною підмножиною
+множини~$\Gamma$, а така таблиця замкнена:
+\begin{oltableau}
+  [\sFmla{\False}{\formula{A}}, just = \TAss
+    [\sFmla{\True}{\formula{A}}, just = \TAss,close]
+  ]
+\end{oltableau}
+\end{proof}
+
+
+\begin{prop}[Монотонність]
+\ollabel{prop:monotonicity}
+Якщо $\Gamma \subseteq \Delta$ і $\Gamma \Proves !A$, то $\Delta
+\Proves !A$.
+\end{prop}
+
+\begin{proof}
+Будь-яка скінченна підмножина множини~$\Gamma$ є також скінченною
+підмножиною множини~$\Delta$.
+\end{proof}
+
+\begin{prop}[Транзитивність]
+\ollabel{prop:transitivity}
+Якщо $\Gamma \Proves !A$ і $\{!A\} \cup
+\Delta \Proves !B$, то $\Gamma \cup \Delta \Proves !B$.
+\end{prop}
+
+\begin{proof}
+Якщо $\{!A\} \cup \Delta \Proves !B$, то існує така скінченна підмножина
+$\Delta_0 =
+\{!C_1, \dots, !C_n\} \subseteq \Delta$, що множина
+\begin{align*}
+\{\sFmla{\False}{!B}, & \sFmla{\True}{!A}, \sFmla{\True}{!C_1},
+\dots, \sFmla{\True}{!C_n}\}
+\intertext{має замкнену таблицю. Якщо $\Gamma \Proves !A$, то існують такі речення $!D_1$, \dots, $!D_m \in \Gamma$, що множина}
+\{\sFmla{\False}{!A}, & \sFmla{\True}{!D_1},
+\dots, \sFmla{\True}{!D_m}\}
+\end{align*}
+має замкнену таблицю. \iftag{FOL}{Можемо вважати, що жоден символ
+константи, використаний як власна змінна в одній із цих таблиць, не
+входить до припущень іншої. (Якщо такий символ усе ж входить до
+припущень іншої таблиці, то замінимо його на новий символ константи
+всюди в таблиці, де він слугує власною змінною. Припущення цієї таблиці
+не зміняться, оскільки за умовою на власну змінну вони не містять
+цього символу.)}{}
+
+Тепер розгляньмо таблицю з припущеннями
+\[
+\sFmla{\False}{!B},
+\sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_n},
+\sFmla{\True}{!D_1}, \dots, \sFmla{\True}{!D_m}.
+\]
+Застосуймо правило \Cut{} до речення~$!A$. Дістанемо дві гілки: одна
+містить формулу $\sFmla{\True}{!A}$, а інша~--- формулу
+$\sFmla{\False}{!A}$. Отже, усі формули зі знаком із множини
+\[
+\{\sFmla{\False}{!B}, \sFmla{\True}{!A},
+\sFmla{\True}{!C_1}, \dots, \sFmla{\True}{!C_n}\}
+\]
+наявні на першій гілці. Оскільки для цих припущень існує замкнена
+таблиця, то можемо приєднати її до цієї гілки; кожна гілка, що
+проходить через формулу $\sFmla{\True}{!A}$, замкнеться. Усі формули
+зі знаком із множини
+\[
+\{\sFmla{\False}{!A}, \sFmla{\True}{!D_1}, \dots,
+\sFmla{\True}{!D_m}\}
+\]
+наявні на іншій гілці, тож можемо добудувати й цей бік, щоб дістати
+замкнену таблицю. Ця таблиця показує, що $\Gamma \cup \Delta \Proves !B$.
+\end{proof}
+
+Зауважте, що звідси, зокрема, випливає: якщо $\Gamma \Proves !A$ і $!A
+\Proves !B$, то $\Gamma \Proves !B$. Звідси також випливає, що коли $!A_1,
+\dots, !A_n \Proves !B$ і $\Gamma \Proves !A_i$ для кожного~$i$, то
+$\Gamma \Proves !B$.
+
+\begin{prop}
+\ollabel{prop:incons}
+Множина $\Gamma$ суперечлива тоді й лише тоді, коли $\Gamma \Proves !A$
+для кожного речення~$!A$.
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+Доведіть \refcase{a}\olref[fol][tab][ptn]{prop:incons}
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Доведіть \refcase{a}\olref[pl][tab][ptn]{prop:incons}
+\end{prob}
+\tagendprob
+
+\begin{prop}[Компактність]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item Якщо $\Gamma \Proves !A$, то існує скінченна підмножина $\Gamma_0
+    \subseteq \Gamma$, для якої $\Gamma_0 \Proves !A$.
+  \item Якщо кожна скінченна підмножина множини~$\Gamma$ несуперечлива,
+    то множина $\Gamma$ несуперечлива.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item Якщо $\Gamma \Proves !A$, то існує скінченна підмножина
+      $\Gamma_0 = \{!B_1, \dots, !B_n\}$ і замкнена таблиця для такої
+      множини:
+\[
+      \{\sFmla{\False}{!A}, \sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+      \]
+      Ця таблиця також показує, що $\Gamma_0 \Proves !A$.
+    \item Якщо множина $\Gamma$ суперечлива, то для деякої скінченної
+      підмножини $\Gamma_0 = \{!B_1, \dots, !B_n\}$ маємо замкнену
+      таблицю з такими припущеннями:
+\[
+      \{\sFmla{\True}{!B_1}, \dots, \sFmla{\True}{!B_n}\}
+      \]
+      Ця замкнена таблиця показує, що множина $\Gamma_0$ суперечлива.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

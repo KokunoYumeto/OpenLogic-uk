@@ -1,0 +1,166 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: tautological-instances
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{syn}{tau}
+
+\olsection{Окремі випадки тавтологій}
+
+\begin{explain}
+Формула без модальностей є тавтологією (tautology), якщо вона істинна
+за кожного присвоєння значень істинності. Ясно, що кожна тавтологія
+істинна в кожному світі кожної моделі. Але для формул, що містять
+$\Box$ і~$\Diamond$, поняття тавтології не означено. Чи загальнозначуща,
+наприклад, формула $\Box p \lor \lnot \Box p$~--- окремий випадок
+принципу виключеного третього? Тут допоможе поняття \emph{окремого
+випадку тавтології} (tautological instance): це формула, яку дістаємо
+підстановкою в тавтологію (без модальностей). Те, що кожен окремий
+випадок тавтології загальнозначущий, не дивує, але все ж потребує
+доведення.
+\end{explain}
+
+\begin{defn}
+  Модальна формула~$!B$ є \emph{окремим випадком тавтології} тоді й
+  лише тоді, коли існує тавтологія без модальностей~$!A$ з пропозиційними
+  змінними $p_1$, \dots,~$p_n$ та існують формули $!D_1$,
+  \dots,~$!D_n$ такі, що $!B \ident \SSubst{!A}{\subst{!D_1}{p_1},
+    \dots, \subst{!D_n}{p_n}}$.
+\end{defn}
+
+\begin{lem}\ollabel{lem:valid-taut}
+  Припустімо, що $!A$~--- формула без модальностей, пропозиційні
+  змінні якої~--- це $p_1$, \dots, $p_n$, а $!D_1$, \dots,
+  $!D_n$~--- модальні формули. Для будь-якої оцінки $\pAssign{v}$,
+  будь-якої моделі $\mModel{M} = \tuple{W, R, V}$ і будь-якого світу
+  $w \in W$, для яких $\pAssign{v}(p_i) = \True$ тоді й лише тоді,
+  коли $\mSat{M}{!D_i}[w]$, маємо $\pSat{v}{!A}$ тоді й лише тоді, коли
+  $\mSat{M}{\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
+      \subst{!D_n}{p_n}}}[w]$.
+\end{lem}
+
+\begin{proof}
+  Індукцією за побудовою формули $!A$.
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{Маємо і $\pSat/{v}{\lfalse}$,
+      і $\mSat/{M}{\lfalse}[w]$}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{Маємо і $\pSat{v}{\ltrue}$,
+      і $\mSat{M}{\ltrue}[w]$}.}{}
+  \item \indcase{!A}{p_i}{%
+\begin{align*}
+      \pSat{v}{p_i} \Leftrightarrow {} & \pAssign{v}(p_i) = \True \\
+      & \qquad \text{за означенням $\pSat{v}{p_i}$}\\
+      \Leftrightarrow {} & \mSat{M}{!D_i}[w] \\
+      &\qquad \text{за припущенням}\\
+      \Leftrightarrow {} & \mSat{M}{\SSubst{p_i}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+      &\qquad \text{оскільки $\SSubst{p_i}{\subst{!D_1}{p_1}, \dots, \subst{!D_n}{p_n}} \ident !D_i$}.
+      \end{align*}
+  }
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{%
+\begin{align*}
+        \pSat{v}{\lnot !B} \Leftrightarrow {} & \pSat/{v}{!B}\\
+        &\qquad \text{за означенням $\pSat{v}{}$};\\
+        \Leftrightarrow {} & \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{за індуктивним припущенням}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{за означенням $\pSat{v}{}$}.
+      \end{align*}
+  }}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{%
+\begin{align*}
+        \pSat{v}{!B \land !C} \Leftrightarrow {} &
+        \pSat{v}{!B} \text{ і } \pSat{v}{!C}\\
+        &\qquad \text{за означенням $\pSat{v}{}$}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ і } \\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{за індуктивним припущенням}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \land !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{за означенням $\mSat{M}{}[w]$}.
+      \end{align*}
+  }}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{%
+\begin{align*}
+        \pSat{v}{!B \lor !C} \Leftrightarrow{} &
+        \pSat{v}{!B} \text{ або } \pSat{v}{!C}\\
+        &\qquad \text{за означенням $\pSat{v}{}$};\\
+        \Leftrightarrow{} & \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ або }\\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{за індуктивним припущенням}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \lor !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{за означенням $\mSat{M}{}[w]$}.
+      \end{align*}
+  }}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{%
+\begin{align*}
+        \pSat{v}{!B \lif !C} \Leftrightarrow{} &
+        \pSat/{v}{!B} \text{ або } \pSat{v}{!C}\\
+        &\qquad \text{за означенням $\pSat{v}{}$}\\
+        \Leftrightarrow{} &
+        \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ або }\\
+        & \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{за індуктивним припущенням}\\
+        \Leftrightarrow{} &
+        \mSat{M}{\SSubst{(!B \lif !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{за означенням $\mSat{M}{}[w]$}.
+      \end{align*}
+  }}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{%
+\begin{align*}
+        \pSat{v}{!B \lif !C} \Leftrightarrow {} &
+        \text{або } \pSat{v}{!B} \text{ і } \pSat{v}{!C},\\
+        & \text{або } \pSat/{v}{!B} \text{ і } \pSat/{v}{!C}\\
+        &\qquad \text{за означенням $\pSat{v}{}$}\\
+        \Leftrightarrow {} &
+        \text{або } \mSat{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ і }\\
+        & \qquad \mSat{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w],\\
+        &  \text{ або } \mSat/{M}{\SSubst{!B}{\subst{!D_1}{p_1}, \dots,
+            \subst{!D_n}{p_n}}}[w] \text{ і }\\
+        & \qquad \mSat/{M}{\SSubst{!C}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad\text{за індуктивним припущенням}\\
+        \Leftrightarrow {} &
+        \mSat{M}{\SSubst{(!B \liff !C)}{\subst{!D_1}{p_1}, \dots,
+          \subst{!D_n}{p_n}}}[w]\\
+        &\qquad \text{за означенням $\mSat{M}{}[w]$}.
+      \end{align*}
+  }}{}
+  \end{enumerate}
+  \end{proof}
+
+\begin{prop}\ollabel{prop:valid-taut}
+  Усі окремі випадки тавтологій загальнозначущі.
+\end{prop}
+
+\begin{proof}
+  Доведімо контрапозицію. Припустімо, що формула $!A$ така, що
+  $\mSat/{M}{\SSubst{!A}{\subst{!D_1}{p_1}, \dots,
+  \subst{!D_n}{p_n}}}[w]$ для деякої моделі $\mModel{M}$ і деякого
+  світу~$w$. Означмо оцінку $\pAssign{v}$ так, щоб $\pAssign{v}(p_i) =
+  \True$ тоді й лише тоді, коли $\mSat{M}{!D_i}[w]$ (а змінним
+  $q \notin \{p_1, \dots, p_n \}$ оцінка $\pAssign{v}$ ставить
+  у відповідність довільні значення). За \refcase{i}\olref{lem:valid-taut}
+  маємо $\pSat/{v}{!A}$, тож формула $!A$ не є тавтологією.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,135 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: Semantic Notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{syn}{sem}
+\olsection{Семантичні поняття}
+
+\begin{explain}
+Маючи означення структур для мов першого порядку, можемо означити деякі основні семантичні властивості речень і відношення між ними. Найпростіше з цих понять~--- \emph{загальнозначущість} (validity) речення. Речення загальнозначуще, якщо воно виконується в кожній структурі. Загальнозначущі речення~--- це ті, що виконуються незалежно від того, як інтерпретовано їхні нелогічні символи. Тому загальнозначущі речення називають також \emph{логічними істинами} (logical truth)~--- вони істинні, тобто виконуються, у будь-якій структурі. Отже, їхня істинність залежить лише від логічних символів, що в них входять, і від їхньої синтаксичної побудови, але не від нелогічних символів чи їхньої інтерпретації.
+\end{explain}
+
+\begin{defn}[Загальнозначущість]
+Речення $!A$ \emph{загальнозначуще}, $\Entails !A$, тоді й лише тоді, коли $\Sat{M}{!A}$ для кожної структури~$\Struct M$.
+\end{defn}
+
+\begin{defn}[Логічний наслідок]
+Речення~$!A$ \emph{є логічним наслідком} (entailment) множини речень~$\Gamma$, $\Gamma
+\Entails !A$, тоді й лише тоді, коли для кожної структури~$\Struct M$, у якій
+$\Sat{M}{\Gamma}$, маємо $\Sat{M}{!A}$.
+\end{defn}
+
+
+\begin{defn}[Виконуваність]
+Множину речень~$\Gamma$ називаємо \emph{виконуваною} (satisfiable), якщо $\Sat{M}{\Gamma}$ для деякої структури~$\Struct M$. Якщо множина $\Gamma$ не є виконуваною, то називаємо її \emph{невиконуваною} (unsatisfiable).
+\end{defn}
+
+\begin{prop}
+Речення $!A$ загальнозначуще тоді й лише тоді, коли $\Gamma \Entails !A$ для кожної множини речень~$\Gamma$.
+\end{prop}
+
+\begin{proof}
+Для прямого напряму нехай речення $!A$ загальнозначуще, а $\Gamma$~--- множина речень. Нехай $\Struct M$~--- структура, в якій
+$\Sat{M}{\Gamma}$. Оскільки речення $!A$ загальнозначуще, то $\Sat{M}{!A}$, звідси $\Gamma
+\Entails !A$.
+
+Для контрапозиції оберненого напряму нехай речення $!A$ незагальнозначуще, тож існує структура~$\Struct M$, у якій $\Sat/{M}{!A}$. Якщо $\Gamma
+= \{ \ltrue \}$, то, оскільки $\ltrue$ загальнозначуще, маємо $\Sat{M}{\Gamma}$. Отже, є структура~$\Struct M$, у якій $\Sat{M}{\Gamma}$, але
+$\Sat/{M}{!A}$, тож речення $!A$ не є логічним наслідком множини $\Gamma$.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:entails-unsat}
+$\Gamma \Entails !A$ тоді й лише тоді, коли множина $\Gamma \cup \{\lnot !A\}$ невиконувана.
+\end{prop}
+
+\begin{proof}
+Для прямого напряму припустімо, що $\Gamma \Entails !A$. Припустімо супротивне: існує структура~$\Struct M$, у якій $\Sat{M}{\Gamma
+  \cup \{ \lnot !A \}}$. Оскільки $\Sat{M}{\Gamma}$ і $\Gamma \Entails
+!A$, то $\Sat{M}{!A}$. Крім того, оскільки $\Sat{M}{\Gamma\cup \{ \lnot !A \}}$,
+то $\Sat{M}{\lnot !A}$. Тож маємо і $\Sat{M}{!A}$, і $\Sat/{M}{!A}$~--- суперечність. Отже, такої структури~$\Struct M$ не існує, тож множина
+$\Gamma \cup \{ \lnot !A \}$ невиконувана.
+
+Для оберненого напряму припустімо, що множина $\Gamma \cup \{ \lnot !A \}$ невиконувана. Тож для кожної структури~$\Struct M$ маємо
+$\Sat/{M}{\Gamma}$ або $\Sat{M}{!A}$. Отже, для кожної структури
+$\Struct M$, у якій $\Sat{M}{\Gamma}$, маємо $\Sat{M}{!A}$, тож $\Gamma \Entails
+!A$.
+\end{proof}
+
+\begin{prob}
+\begin{enumerate}
+\item Покажіть, що $\Gamma \Entails \bot$ тоді й лише тоді, коли множина $\Gamma$ невиконувана.
+\item Покажіть, що $\Gamma \cup \{!A\} \Entails \bot$ тоді й лише тоді, коли $\Gamma \Entails \lnot !A$.
+\item Припустімо, що символ $c$ не входить ні у формулу $!A$, ні в речення множини $\Gamma$. Покажіть, що
+  $\Gamma \Entails \lforall[x][!A]$ тоді й лише тоді, коли $\Gamma \Entails
+  \Subst{!A}{c}{x}$.
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+Якщо $\Gamma \subseteq \Gamma'$ і $\Gamma \Entails !A$, то $\Gamma'
+\Entails !A$.
+\end{prop}
+
+\begin{proof}
+Припустімо, що $\Gamma \subseteq \Gamma'$ і $\Gamma \Entails !A$. Нехай
+$\Struct M$~--- структура, в якій $\Sat{M}{\Gamma'}$. Звідси $\Sat{M}{\Gamma}$,
+а оскільки $\Gamma \Entails !A$, то дістаємо $\Sat{M}{!A}$. Отже,
+якщо $\Sat{M}{\Gamma'}$, то $\Sat{M}{!A}$, тож $\Gamma' \Entails !A$.
+\end{proof}
+
+
+\begin{thm}[Семантична теорема дедукції]
+\ollabel{thm:sem-deduction}
+$\Gamma \cup \{!A\} \Entails !B$ тоді й лише тоді, коли $\Gamma \Entails !A \lif !B$.
+\end{thm}
+
+\begin{proof}
+Для прямого напряму нехай $\Gamma \cup \{ !A \} \Entails !B$, а
+$\Struct M$~--- структура, в якій $\Sat{M}{\Gamma}$. Якщо
+$\Sat{M}{!A}$, то $\Sat{M}{\Gamma \cup \{ !A \} }$. Тож оскільки речення $!B$ є логічним наслідком множини $\Gamma
+\cup \{ !A \}$, дістаємо $\Sat{M}{!B}$. Тому
+$\Sat{M}{!A \lif !B}$, а отже, $\Gamma \Entails !A \lif !B$.
+
+Для оберненого напряму нехай $\Gamma \Entails !A \lif !B$, а
+$\Struct M$~--- структура, в якій $\Sat{M}{\Gamma \cup \{ !A
+  \}}$. Звідси $\Sat{M}{\Gamma}$, тож $\Sat{M}{!A \lif !B}$, а оскільки
+$\Sat{M}{!A}$, то $\Sat{M}{!B}$. Отже, якщо $\Sat{M}{\Gamma \cup \{
+  !A \} }$, то $\Sat{M}{!B}$, тож $\Gamma \cup \{ !A \} \Entails !B$.
+\end{proof}
+
+\begin{prop}\ollabel{prop:quant-terms}
+  Нехай $\Struct{M}$~--- структура, $!A(x)$~--- формула з однією вільною змінною~$x$, а $t$~--- замкнений терм. Маємо:
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{$!A(t) \Entails \lexists[x][!A(x)]$}{}
+    \tagitem{prvAll}{$\lforall[x][!A(x)] \Entails !A(t)$}{}
+  \end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{%
+      \iftag{probEx}{Вправа.}{Припустімо, що $\Sat{M}{!A(t)}$. Нехай $s$~--- присвоєння, для якого $s(x) = \Value{t}{M}$. Маємо
+        $\Sat{M}{!A(t)}[s]$, оскільки $!A(t)$~--- речення. За
+        \refcase{i}\olref[ext]{prop:ext-formulas} маємо $\Sat{M}{!A(x)}[s]$. За
+        \refcase{i}\olref[ass]{prop:sat-quant} маємо
+        $\Sat{M}{\lexists[x][!A(x)]}$.}}{}
+    \tagitem{prvAll}{%
+      \iftag{probAll}{Вправа.}{Припустімо, що
+        $\Sat{M}{\lforall[x][!A(x)]}$. Нехай $s$~--- присвоєння, для якого $s(x) = \Value{t}{M}$. За
+        \refcase{i}\olref[ass]{prop:sat-quant} маємо $\Sat{M}{!A(x)}[s]$. За
+        \refcase{i}\olref[ext]{prop:ext-formulas} маємо $\Sat{M}{!A(t)}[s]$. За
+        \refcase{i}\olref[ass]{prop:sentence-sat-true} маємо $\Sat{M}{!A(t)}$, оскільки
+        $!A(t)$~--- речення.}}{}
+  \end{tagenumerate}
+\end{proof}
+
+\begin{probtag}{probEx,probAll}
+  Завершіть доведення \refcase{g}\olref[fol][syn][sem]{prop:quant-terms}.
+\end{probtag}  
+
+\end{document}

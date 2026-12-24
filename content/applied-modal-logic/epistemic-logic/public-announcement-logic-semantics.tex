@@ -1,0 +1,125 @@
+% Part: applied-modal-logic
+% Chapter: epistemic-logic
+% Section: public-announcement-logic-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{aml}{el}{psm}
+
+\olsection{Семантика логіки публічних оголошень}
+
+Реляційні моделі для логік публічних оголошень ті самі, що й для
+епістемічних логік. А от семантика оператора публічного оголошення~---
+дещо нове.
+
+\begin{defn}\ollabel{defn:mmodels} \emph{Істинність формули~$!A$
+  у світі~$w$} (truth at a world) у моделі~$\mModel M = \tuple{W, R, V}$,
+  у символах $\mSat{M}{!A}[w]$, означаємо індуктивно так:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{Ніколи не виконується $\mSat{M}{\lfalse}[w]$}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{Завжди виконується $\mSat{M}{\ltrue}[w]$}.}{}
+  \item $\mSat{M}{p}[w]$ тоді й лише тоді, коли $w \in V(p)$
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    $\mSat/{M}{!B}[w]$}.}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    $\mSat{M}{!B}[w]$ і $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    $\mSat{M}{!B}[w]$ або $\mSat{M}{!C}[w]$} (можливо, обидві умови).}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    $\mSat/{M}{!B}[w]$ або $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    або справджуються і $\mSat{M}{!B}[w]$, і $\mSat{M}{!C}[w]$, або
+    не справджується ні $\mSat{M}{!B}[w]$, ні $\mSat{M}{!C}[w]$}.}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Knows_a !B}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    $\mSat{M}{!B}[w']$ для всіх світів $w' \in W$, для яких $R_a ww'$}
+  \item\ollabel{defn:sub:mmodels-pal}
+    \indcase{!A}{[!B] !C}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    з $\mSat{M}{!B}[w]$ випливає $\mSat{M \mid !B}{!C}[w]$}
+
+  
+  Тут $\mModel M \mid !B = \tuple{W', R', V'}$ означаємо так:
+  \begin{enumerate}
+    \item $W' = \Setabs{ u \in W}{\mSat{M}{!B}[u]}$. Отже, світи моделі
+      $\mModel M \mid !B$~--- це ті світи моделі~$\mModel M$, у яких
+      справджується формула $!B$.
+    \item $R'_a = R_a \cap (W' \times W')$. Відношення досяжності кожного
+      агента просто звужуємо до світів, які залишилися в множині~$W'$.
+    \item $V'(p) = \Setabs{ u \in W'}{u \in V(p) }$. Так само оцінки
+      пропозиційних змінних у світах лишаються тими самими: так ми
+      передаємо думку, що інформаційні події не змінюють значень
+      істинності пропозиційних змінних.
+  \end{enumerate}
+  
+  \end{enumerate}
+\end{defn}
+
+Отже, особливість логік публічних оголошень у тому, що іноді з’ясувати,
+чи істинна формула в моделі~$\mModel M$, можна, лише звернувшись до
+іншої моделі, а не до самої моделі~$\mModel M$.
+
+Зауважте також, що за нашою семантикою оператор оголошення діє як
+оператор $\Box$. Тож якщо формулу~$!A$ не можна правдиво оголосити
+в деякому світі, то формула $[!A]!B$ тривіально справджуватиметься
+в цьому світі~--- так само, як у кінцевих світах справджуються всі
+формули, що починаються символом $\Box$.
+
+\begin{figure}
+  \begin{center}
+\begin{tikzpicture}[modal]
+      \node[world] (w1) [label={below left:$p, \lnot q$}]{$w_1$}; 
+      \node[world] (w2) [left=of w1, label={left:$\lnot p, \lnot q$}]{$w_2$}; 
+      \node[world] (w3) [above=of w1, label={right:$p, q$}] {$w_3$};
+      \draw[<->] (w1) to [swap] node {$b$} (w2);
+      \draw[->,loop below] (w1) to node {$a, b$} (w1);
+      \draw[<->] (w1) to [swap] node {$a$} (w3);
+      \draw[->,loop above] (w2) to node {$a, b$} (w2) ;
+      \draw[->,loop above] (w3) to node {$a, b$} (w3) ;
+      
+      \node[world](v1)[right of=w1, xshift=1.25in, label={right:$p, \lnot q$}]{$w'_1$};
+      \node[world](v3)[above of=v1,label={right:$p,q$}]{$w'_3$};
+      \draw[<->] (v1) to node {$a$} (v3);
+      \draw[->,loop below] (v1) to node {$a,b$} (v1);
+      \draw[->,loop above] (v3) to node {$a,b$} (v3) ;
+      
+      \node(m)[below=of w1]{$\mModel M$};
+      \node(m')[below=of v1]{$\mModel M \mid p$}; 
+
+      \draw[-,dotted] (w1) to node {\footnotesize announcement of $p$}(v1) ;
+     
+    \end{tikzpicture}
+  \end{center}
+  \caption{До й після публічного оголошення формули $p$.}
+  \ollabel{fig:announcement-example}
+\end{figure}
+
+Публічне оголошення формули можна розуміти як зменшення моделі, тобто
+як її звуження до світів, у яких формула була істинною.
+\Olref{fig:announcement-example} показує на прикладі, що змінює
+публічне оголошення~$p$. У цій моделі прикметно те, що завдяки
+оголошенню агент~$b$ дізнається, що~$p$, а агент~$a$~--- ні
+(бо агент $a$ вже знав, що~$p$ істинна).
+
+Формальніше, маємо $\mSat{M}{\lnot \Knows_b p}[w_1]$, але $\mSat{M
+\mid p}{\Knows_b p}[w'_1]$. Звідси випливає, що $\mSat{M}{[p] \Knows_b
+p}[w_1]$. Але про результат оголошення можна висловити ще сильніші
+твердження. Справді, $\mSat{M}{[p]\CKnows_{\{a,b\}} p}[w_1]$.
+Інакше кажучи, після оголошення формула $p$ стає \emph{спільним знанням}
+(common knowledge).
+
+Можна, однак, запитати, чи справджується це в загальному випадку
+і чи правдиве оголошення~$!A$ \emph{завжди} робить формулу $!A$ спільним
+знанням. Можливо, відповідь здивує: ні. Ба більше, можна правдиво
+оголосити формули, які перестануть бути істинними, щойно їх оголосять.
+Наприклад, розгляньмо, до чого приводить оголошення $p \land \lnot \Knows_b p$
+у світі~$w_1$ моделі на \refcase{l}\olref{fig:announcement-example}.
+Справді, $\mModel M \mid p$ і
+$\mModel M \mid (p \land \lnot \Knows_b p)$~--- та сама модель.
+Проте, як ми вже зауважили, $\mSat{M \mid p}{\Knows_b
+p}[w'_1]$. Тому $\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot
+(p \land \lnot \Knows_b p)}[w'_1]$, тож ця формула стає хибною,
+щойно її оголосять. 
+
+\end{document}

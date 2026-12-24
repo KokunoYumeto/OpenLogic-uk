@@ -1,0 +1,158 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: primitive-recursive-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{ldf}{prf}
+\olsection{Примітивно рекурсивні функції $\lambd$-означувані}
+
+Нагадаємо, що примітивно рекурсивні функції~--- це функції, які можна
+означити з базових функцій $\Zero$, $\Succ$ і $\Proj{n}{i}$ за допомогою
+композиції та примітивної рекурсії.
+
+\begin{lem}
+  \ollabel{lem:basic}
+  Базові примітивно рекурсивні функції $\Zero$ і $\Succ$, а також
+  функції проєкції~$\Proj{n}{i}$ є $\lambd$-означуваними.
+\end{lem}
+
+\begin{proof}
+  Їх $\lambd$-означують такі терми:
+\begin{align*}
+  \fn{Zero} & \ident \lambd[a][\lambd[fx][x]]\\
+  \fn{Succ} & \ident \lambd[a][\lambd[fx][f (a f x)]] \\
+  \fn{Proj}^n_i & \ident \lambd[x_0\dots x_{n-1}][x_i]
+\end{align*}
+\end{proof}
+
+\begin{lem}
+  \ollabel{lem:comp}
+  Припустімо, що $k$-місну функцію~$f$ та $n$-місні функції
+  $g_0$, \dots,~$g_{k-1}$ можна $\lambd$-означити термами
+  $F$, $G_0$, \dots, $G_{k-1}$, а функцію $h$ означено з них
+  за допомогою композиції. Тоді функція $h$ є $\lambd$-означуваною.
+\end{lem}
+
+\begin{proof}
+  Функцію $h$ можна $\lambd$-означити термом
+\[
+  H \ident \lambd[x_0 \dots x_{n-1}][F\, (G_0 x_0 \dots
+    x_{n-1}) \dots (G_{k-1} x_0 \dots x_{n-1})]
+  \]
+  Перевірити цей факт залишаємо як вправу.
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[lam][ldf][prf]{lem:comp}:
+  покажіть, що $H\num{n_0}\dots\num{n_{n-1}} \red \num{h(n_0, \dots,
+    n_{n-1})}$.
+\end{prob}
+
+Зауважте, що в \refcase{l}\olref{lem:comp} ми не вимагали, щоб функції
+$f$ і $g_0$, \dots,~$g_{k-1}$ були примітивно рекурсивними; потрібно лише,
+щоб вони були тотальними й $\lambd$-означуваними.
+
+\begin{lem}\ollabel{lem:prim}
+  Припустімо, що $f$~--- $n$-місна функція, а~$g$~--- $n+2$-місна,
+  їх можна $\lambd$-означити термами $F$ і~$G$, а функцію~$h$
+  означено з $f$ і $g$ за допомогою примітивної рекурсії. Тоді
+  функція $h$ теж $\lambd$-означувана.
+\end{lem}
+
+\begin{proof}
+  Нагадаємо, що функцію $h$ означено так:
+\begin{align*}
+    h(x_1, \dots, x_n, 0) &= f(x_1, \dots, x_n)\\
+    h(x_1, \dots, x_n, y+1) & = g(x_1, \dots, x_n, y, h(x_1, \dots, x_n, y)).
+  \end{align*}
+  Неформально кажучи, примітивно рекурсивне означення повторює
+  застосування функції $g$ рівно $y$ разів, беручи за початкове значення
+  $f(x_1,
+  \dots, x_n)$. Це нагадує означення нумералів Черча, які теж означено
+  як ітератори.
+
+  Для простоти наведемо означення й доведення для одного додаткового
+  аргументу~$x$. $\lambd$-означенням функції $h$ є такий терм:
+\begin{align*}
+    H \ident & \lambd[x][\lambd[y][\fn{Snd} (y
+        D \tuple{\num{0}, F x})]]
+    \intertext{де }
+    D \ident & \lambd[p][\tuple{\fn{Succ} (\fn{Fst}\, p), (G x
+          (\fn{Fst}\, p) (\fn{Snd}\, p))}]
+  \end{align*}
+  Стан ітерації зберігаємо у вигляді пари: її перша компонента~---
+  поточне значення $y$, а друга~--- відповідне значення~$h$. На кожному
+  кроці ітерації утворюємо пару нових значень $y$ і $h$; коли ітерація
+  завершується, видаємо другу компоненту пари, і це остаточне значення
+  функції $h$. Тепер доведемо, що ця побудова справді зображує примітивну
+  рекурсію.
+
+  Хочемо довести, що для будь-яких $n$ і $m$ маємо $H\,\num{n}\,\num{m} \red
+  \num{h(n,m)}$. Для цього спершу покажемо, що якщо $D_n \ident
+  \Subst{D}{\num{n}}{x}$, то $D_n^m \tuple{\num{0}, F\, \num{n}} \red
+  \tuple{\num{m}, \num{h(n, m)}}$. Доведемо це індукцією за~$m$.
+
+  Якщо $m=0$, то хочемо дістати $D_n^0 \tuple{\num{0}, F\, \num{n}} \red
+  \tuple{\num{0}, \num{h(n, 0)}}$. Але терм $D_n^0 \tuple{\num{0}, F\,
+    \num{n}}$~--- це просто $\tuple{\num{0}, F\, \num{n}}$. Оскільки
+  терм $F$ є $\lambd$-означенням функції~$f$, то ця пара редукується до
+  $\tuple{\num{0},
+    \num{f(n)}}$, а оскільки $f(n) = h(n, 0)$, то це
+  $\tuple{\num{0},
+    \num{h(n,0)}}$.
+
+  Тепер припустімо, що $D_n^m \tuple{\num{0}, F\, \num{n}} \red
+  \tuple{\num{m}, \num{h(n, m)}}$. Хочемо показати, що
+  $D_n^{m+1} \tuple{\num{0}, F\, \num{n}} \red
+  \tuple{\num{m+1}, \num{h(n, m+1)}}$.
+\begin{align*}
+    D_n^{m+1} \tuple{\num{0}, F\, \num{n}}
+    & \ident D_n(D_n^{m} \tuple{\num{0}, F\, \num{n}})\\
+    & \red D_n\,\tuple{\num{m}, \num{h(n, m)}} \text{\qquad (за індуктивним припущенням)}\\
+    & \ident (\lambd[p][
+      \tuple{
+        \fn{Succ} (\fn{Fst}\, p), (G \, \num{n} (\fn{Fst}\, p) (\fn{Snd}\, p))
+    }]) \tuple{\num{m}, \num{h(n,m)}}\\
+    & \redone
+    \tuple{\fn{Succ} (\fn{Fst}\, \tuple{\num{m}, \num{h(n,m)}}),\\
+      & \qquad (G \, \num{n} (\fn{Fst}\, \tuple{\num{m}, \num{h(n,m)}}) (\fn{Snd}\, \tuple{\num{m}, \num{h(n,m)}}))}\\
+    & \red 
+    \tuple{\fn{Succ}\, \num{m}, (G \, \num{n} \,\num{m} \, \num{h(n,m)})}\\
+    & \red \tuple{\num{m+1}, \num{g(n, m, h(n, m))}}
+  \end{align*}
+  Оскільки $g(n, m, h(n, m)) = h(n, m+1)$, то маємо, що й треба було
+  довести.
+
+  Нарешті, розгляньмо
+\begin{align*}
+    H\,\num n\,\num m &\ident \lambd[x][\lambd[y][\fn{Snd} (y
+        (\lambd[p].\tuple{\fn{Succ} (\fn{Fst}\, p), (G\, x\,
+          (\fn{Fst}\, p)\, (\fn{Snd}\, p))}) \tuple{\num{0}, F x})]]\\
+    & \qquad\,\num n\, \num m\\
+    & \red \fn{Snd} (\num m \,
+    \underbrace{(\lambd[p].\tuple{\fn{Succ} (\fn{Fst}\, p), (G \,\num n\,
+      (\fn{Fst}\, p) (\fn{Snd}\, p))})}_{D_n} \tuple{\num{0}, F \num n})\\
+    & \ident \fn{Snd} (\num m \, D_n\, \tuple{\num{0}, F \num n})\\
+    & \red \fn{Snd} \,(D_n^m  \tuple{\num{0}, F \num n})\\
+    & \red \fn{Snd} \,\tuple{\num{m}, \num{h(n, m)}} \\
+    & \red \num{h(n,m)}. 
+  \end{align*}
+\end{proof}
+
+
+\begin{prop}
+  Кожна примітивно рекурсивна функція є $\lambd$-означуваною.
+\end{prop}
+
+\begin{proof}
+  За \refcase{i}\olref{lem:basic} усі базові функції є
+  $\lambd$-означуваними, а за \refcase{i}\olref{lem:comp} та
+  \refcase{i}\olref{lem:prim} множина $\lambd$-означуваних функцій
+  замкнена відносно композиції й примітивної рекурсії.
+\end{proof}
+
+\end{document}
+

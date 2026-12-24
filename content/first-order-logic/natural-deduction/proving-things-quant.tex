@@ -1,0 +1,252 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: proving-things-quant
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{ntd}{prq}
+
+\olsection{Виведення з кванторами}
+
+\begin{ex}
+Працюючи з кванторами, маємо стежити, щоб не порушити умови на власну
+змінну, а для цього іноді треба погратися з порядком деяких кроків
+виведення. Загалом варто спершу взятися за правила з умовою на власну
+змінну (відповідні кроки стоятимуть нижче в готовому виведенні).
+
+Погляньмо, як побудувати виведення формули
+$\lexists[x][\lnot !A(x)] \lif \lnot \lforall[x][!A(x)]$.
+Починаємо як звичайно й пишемо:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree}
+Спершу запишімо, що потрібно, аби обґрунтувати останній крок за
+правилом \Intro{\lif}.
+\begin{prooftree}
+\AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
+\DeduceC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree}
+Оскільки не видно, яке правило застосувати до формули
+$\lnot \lforall[x][!A(x)]$, то побудуємо виведення так, щоб
+скористатися правилом \Elim{\lexists}. Тут треба зважити на умову
+на власну змінну й вибрати константу, яка не входить ані у формулу
+$\lexists[x][\lnot !A(x)]$, ані у висновок, ані в жодне інше
+незняте припущення. (Тож підійде будь-який символ константи~$a$,
+який не входить у формулу~$!A(x)$.)
+\begin{prooftree}
+\AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
+\AxiomC{$\Discharge{\lnot !A(a)}{2}$}
+\DeduceC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Elim{\lexists}}{2}
+\BinaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$\lexists[x][\lnot !A(x)] \lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree}
+Щоб вивести $\lnot \lforall[x][!A(x)]$, спробуймо застосувати
+правило \Intro{\lnot}: для цього треба вивести суперечність, можливо,
+взявши $\lforall[x][!A(x)]$ як додаткове припущення. Звісно, для цієї
+суперечності може знадобитися припущення $\lnot !A(a)$, яке знімемо
+на кроці за правилом \Elim{\lexists}. Це можна записати так:
+\begin{prooftree}
+\AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
+\AxiomC{$\Discharge{\lnot !A(a)}{2}, \Discharge{\lforall[x][!A(x)]}{3}$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{3}
+\UnaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Elim{\lexists}}{2}
+\BinaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree}
+Схоже, ми вже близькі до суперечності. Найпростіше застосувати правило
+\Elim{\lforall}, у якому немає умови на власну змінну. Оскільки замість
+змінної~$x$, зв’язаної квантором загальності, можна підставити будь-який
+терм на наш вибір, то найкраще й далі користуватися~$a$: так ми дійдемо
+до суперечності.
+\begin{prooftree}
+\AxiomC{$\Discharge{\lexists[x][\lnot !A(x)]}{1}$}
+\AxiomC{$\Discharge{\lnot !A(a)}{2}$}
+\AxiomC{$\Discharge{\lforall[x][!A(x)]}{3}$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(a)$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{3}
+\UnaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Elim{\lexists}}{2}
+\BinaryInfC{$\lnot \lforall[x][!A(x)]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$\lexists[x][\lnot !A(x)]\lif \lnot \lforall[x][!A(x)]$}
+\end{prooftree}
+
+Тепер важливо ще раз перевірити, чи не порушили ми умови на власну
+змінну, особливо у виведеннях із кванторами. З усіх застосованих правил
+лише \Elim{\exists} має умову на власну змінну, а власна змінна~$a$
+не входить ні у висновок, ні в жодне з припущень, від яких цей висновок
+залежить. Отже, виведення правильне.
+\end{ex}
+
+\begin{ex}
+Іноді ми виводимо одну формулу з інших формул. У таких випадках можуть
+лишитися незняті припущення. Важливо не випускати з уваги ні припущень,
+ні кінцевої мети.
+
+Погляньмо, як побудувати виведення формули
+$\lexists[x][!C(x,b)]$ з припущень $\lexists[x][(!A(x) 
+\land !B(x))]$ та $\lforall[x][(!B(x) \lif !C(x,b))]$.
+Як завжди, пишемо висновок унизу.
+\begin{prooftree}
+\AxiomC{}
+\UnaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree}
+
+Маємо два засновки. Щоб скористатися першим, тобто спробувати знайти
+виведення формули $\lexists[x][!C(x, b)]$ з формули
+$\lexists[x][(!A(x)
+  \land !B(x))]$, застосуємо правило \Elim{\lexists}. Оскільки воно
+має умову на власну змінну, то застосуємо його першим. Оскільки
+припущення містять символ константи~$b$, то мусимо взяти інший,
+скажімо,~$a$. Дістаємо таке:
+\begin{prooftree}
+\AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
+\AxiomC{$\Discharge{!A(a) \land !B(a)}{1}$}
+\DeduceC{$\lexists[x][!C(x,b)]$}
+\DischargeRule{\Elim{\lexists}}{1}
+\BinaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree}
+В обох припущеннях, з якими працюємо, є~$!B$. Тепер, можливо, варто
+застосувати правило \Elim{\land}, щоб виділити формулу~$!B(a)$.
+\begin{prooftree}
+\AxiomC{$\lexists[x][(!A(x) \land !B(x)])$}
+\AxiomC{$\Discharge{!A(a) 
+\land !B(a)}{1}$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!B(a)$}
+\DeduceC{$\lexists[x][!C(x,b)]$}
+\DischargeRule{\Elim{\lexists}}{1}
+\BinaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree}
+
+Друге припущення, з яким маємо працювати,~--- це~$\lforall[x][(!B(x) \lif
+  !C(x,b))]$. Оскільки тут немає умови на власну змінну, то можемо
+за правилом \Elim{\lforall} підставити замість змінної $x$ символ
+константи~$a$ й дістати формулу $!B(a) \lif !C(a, b)$. Тепер маємо
+і $!B(a) \lif !C(a,b)$, і $!B(a)$. Далі досить просто застосувати
+правило \Elim{\lif}.
+\begin{prooftree}
+\AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
+\AxiomC{$\lforall[x][(!B(x) \lif !C(x,b))]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(a) \lif !C(a,b)$}
+\AxiomC{$\Discharge{!A(a) 
+\land !B(a)}{1}$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!B(a)$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C(a,b)$}
+\DeduceC{$\lexists[x][!C(x,b)]$}
+\DischargeRule{\Elim{\lexists}}{1}
+\insertBetweenHyps{\hspace{-5em}}
+\BinaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree}
+Ми вже зовсім близько!{} Досить одного застосування правила
+\Intro{\lexists}, і мети досягнуто.
+\begin{prooftree}
+\AxiomC{$\lexists[x][(!A(x) \land !B(x))]$}
+\AxiomC{$\lforall[x][(!B(x) \lif !C(x,b))]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!B(a) \lif !C(a,b)$}
+\AxiomC{$\Discharge{!A(a) 
+\land !B(a)}{1}$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!B(a)$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!C(a,b)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!C(x,b)]$}
+\DischargeRule{\Elim{\lexists}}{1}
+\insertBetweenHyps{\hspace{-5em}}
+\BinaryInfC{$\lexists[x][!C(x,b)]$}
+\end{prooftree}
+На кожному кроці ми стежили, щоб не порушити умов на власну змінну,
+і тому можемо бути певні, що це правильне виведення.
+\end{ex}
+
+\begin{ex}
+Побудуйте виведення формули
+$\lnot\lforall[x][!A(x)]$ з припущень $\lforall[x][!A(x)] 
+\lif \lexists[y][!B(y)]$ і $\lnot\lexists[y][!B(y)]$.
+Починаємо як завжди: пишемо потрібну формулу внизу.
+\begin{prooftree}
+\AxiomC{}
+\UnaryInfC{$\lnot\lforall[x][!A(x)]$}
+\end{prooftree}
+В останньому рядку виведення стоїть заперечення, тож спробуймо застосувати
+правило \Intro{\lnot}. Для цього треба з’ясувати, як вивести
+суперечність.
+\begin{prooftree}
+\AxiomC{$\Discharge{\lforall[x][!A(x)]}{1}$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot\lforall[x][!A(x)]$}
+\end{prooftree}
+Поки що все гаразд. Можна застосувати правило \Elim{\lforall}, але
+не очевидно, чи це наблизить нас до мети. Натомість скористаймося
+одним із наших припущень. Формула $\lforall[x][!A(x)] \lif \lexists[y][!B(y)]$
+разом із формулою $\lforall[x][!A(x)]$ дасть змогу застосувати правило
+\Elim{\lif}.
+\begin{prooftree}
+\AxiomC{$\lforall[x][!A(x)] \lif \lexists[y][!B(y)]$}
+\AxiomC{$\Discharge{\lforall[x][!A(x)]}{1}$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$\lexists[y][!B(y)]$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot\lforall[x][!A(x)]$}
+\end{prooftree}
+У нас лишилося ще одне припущення. Схоже, саме воно допоможе дійти
+до суперечності за правилом \Elim{\lnot}.
+\begin{prooftree}
+\AxiomC{$\lnot\lexists[y][!B(y)]$}
+\AxiomC{$\lforall[x][!A(x)] \lif \lexists[y][!B(y)]$}
+\AxiomC{$\Discharge{\lforall[x][!A(x)]}{1}$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$\lexists[y][!B(y)]$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot\lforall[x][!A(x)]$}
+\end{prooftree}
+\end{ex}
+
+\begin{prob}
+Наведіть виведення, які показують, що:
+\begin{enumerate}
+\item $\Proves (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
+\lforall[z][(!A(z) \land !B(z))]$.
+\item $\Proves (\lexists[x][!A(x)] \lor \lexists[y][!B(y)]) \lif
+\lexists[z][(!A(z) \lor !B(z))]$.
+\item $\lforall[x][(!A(x) \lif !B)] \Proves \lexists[y][!A(y)] \lif !B$.
+\item $\lforall[x][\lnot !A(x)] \Proves \lnot\lexists[x][!A(x)]$.
+\item $\Proves \lnot\lexists[x][!A(x)] \lif \lforall[x][\lnot !A(x)]$.
+\item $\Proves \lnot\lexists[x][\lforall[y][((!A(x,y) \lif \lnot
+!A(y,y)) \land (\lnot !A(y,y) \lif !A(x,y)))]]$.
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+Наведіть виведення, які показують, що:
+\begin{enumerate}
+\item $\Proves \lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]$.
+\item $(\lforall[x][!A(x)] \lif !B) \Proves \lexists[y][(!A(y) \lif !B)]$.
+\item $\Proves \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$.
+\end{enumerate}
+(У кожному з цих виведень потрібне правило~$\FalseCl$.)
+\end{prob}
+
+\end{document}

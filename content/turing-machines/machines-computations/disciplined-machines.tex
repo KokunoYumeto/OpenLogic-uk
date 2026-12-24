@@ -1,0 +1,71 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: disciplined-machines
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{tur}{mac}{dis}
+\olsection{Дисципліновані машини}
+
+\begin{explain}
+У \refcase{l}\olref[hal]{sec} ми розглядали машини Тюрінга, у яких для зупинки відведено лише один стан~$h$. Якщо така машина взагалі зупиняється, то неодмінно в стані~$h$. Отже, машини лише з одним станом зупинки більш «дисципліновані», ніж ми вимагаємо від машин Тюрінга загалом. На поведінку машин Тюрінга можна накласти й інші обмеження. Наприклад, ми не заборонили машинам Тюрінга стирати маркер краю з клітинки~$0$ чи намагатися зсунутися ліворуч із клітинки~$0$. (За нашим означенням у цьому випадку головка просто залишається на клітинці~$0$; за іншими означеннями машина зупиняється.) Так само іноді зручно вважати, що якщо машина Тюрінга взагалі зупиняється, то на клітинці~$1$.
+\end{explain}
+
+\begin{defn}\ollabel{defn:disciplined}
+Машину Тюрінга~$M$ називаємо \emph{дисциплінованою} (disciplined) тоді й лише тоді, коли
+\begin{enumerate}
+    \item у ній для зупинки відведено лише один стан~$h$,
+    \item якщо вона взагалі зупиняється, то зупиняється, оглядаючи клітинку~$1$,
+    \item вона ніколи не стирає символ $\TMendtape$ з клітинки~$0$,
+    \item вона ніколи не намагається зсунутися ліворуч із клітинки~$0$.
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+Ми вже говорили, що з будь-якої машини Тюрінга можна зробити машину, яка поводиться так само, але має спеціально відведений стан зупинки. Досить додати новий стан~$h$ і команду $\delta(q, \sigma) = \tuple{h, \sigma, N}$ для будь-якої пари $\tuple{q,\sigma}$, для якої значення початкової функції $\delta$ невизначене. З будь-якої машини Тюрінга~$M$ можна зробити дисципліновану машину Тюрінга~$M'$, яка зупиняється на тих самих входах і видає той самий вихід, хоча доводити це марудно. Наприклад, якщо машина Тюрінга зупиняється не на клітинці~$1$, то можна додати команди, за якими головка зсуватиметься ліворуч, доки не знайде маркер краю, потім зсунеться на одну клітинку праворуч, і машина зупиниться. Як упоратися з іншими умовами, залишаємо вам для роздумів.
+\end{explain}
+
+\begin{ex}
+    На \refcase{l}\olref{fig:adder-disc} ми перетворюємо машину-суматор із \refcase{g}\olref[una]{ex:adder} на дисципліновану машину.
+    \begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+  \node[state]         (C) [below right of=B] {$q_2$};
+  \node[state]         (D) [below left of=C] {$q_3$};
+  \node[state]         (H) [left of=D] {$h$};
+
+  \path (A) edge node {\TMtrans{\TMblank}{\TMstroke}{\TMstay}} (B)
+           edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+            edge node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (C)
+        (C) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMleft}} (D)
+        (D) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (D)
+        edge node {\TMtrans{\TMendtape}{\TMendtape}{\TMright}} (H);
+\end{tikzpicture}
+\]
+\caption{Дисциплінована машина-суматор}
+\ollabel{fig:adder-disc}
+\end{figure}
+\end{ex}
+
+\begin{prop}\ollabel{prop:disciplined} Для кожної машини Тюрінга~$M$ існує дисциплінована машина Тюрінга~$M'$, яка зупиняється з виходом~$O$, якщо машина $M$ зупиняється з виходом~$O$, і не зупиняється, якщо машина $M$ не зупиняється.
+Зокрема, кожну функцію $f\colon\Nat^n \to \Nat$, яку може обчислити машина Тюрінга, може обчислити й дисциплінована машина Тюрінга.
+\end{prop}
+
+\begin{prob}\label{tur:mac:dis:prob:disc-succ}
+Наведіть дисципліновану машину, яка обчислює функцію $f(x) = x+1$.
+\end{prob}
+
+
+\begin{prob}\label{tur:mac:dis:prob:copier}
+Знайдіть дисципліновану машину, яка на вході $\TMstroke^n$ видає вихід $\TMstroke^n \concat \TMblank \concat \TMstroke^n$.
+\end{prob}
+
+\end{document}

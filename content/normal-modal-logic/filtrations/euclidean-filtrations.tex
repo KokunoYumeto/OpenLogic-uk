@@ -1,0 +1,103 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: euclidean-filtrations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{fil}{euc}
+
+\olsection{Фільтрації евклідових моделей}
+
+Підхід із \refcase{g}\olref[acc]{sec} не працює для евклідових моделей або моделей, які водночас серійні й евклідові. Розгляньмо модель угорі на \refcase{l}\olref{fig:ser-eucl}: вона і евклідова, і серійна. Нехай $\Gamma = \{p, \Box p \}$. У фільтрації через множину $\Gamma$ маємо $[w_1] = [w_3]$, бо $w_1$ і $w_3$~--- єдині світи, у яких істинні ті самі формули з множини~$\Gamma$. У будь-якій фільтрації буде й стрілка, успадкована від моделі $\mModel{M}$, як показано на \refcase{l}\olref{fig:ser-eucl2}. Ця модель не евклідова. До того ж ми не можемо додати до неї стрілки так, щоб зробити її евклідовою. Довелося б додати стрілки в обох напрямах між світами $[w_2]$ і $[w_4]$, а потім і між світами $w_2$ та~$w_5$. Але формула $\Box
+p$ має бути істинною у світі~$w_2$, тоді як змінна $p$ хибна у світі~$w_5$.
+
+\begin{figure}[htpb]
+  \centering
+\begin{tikzpicture}[modal]
+    \node[world] (w1)
+          [label={left: \mFalse{p}},
+            label={below: $\mSat{{}}{\Box p}$}] {$w_1$}; 
+    \node[world] (w2)
+          [label={right: \mTrue{p}},
+            label = {below: $\mSat{{}}{\Box p}$},
+            right=of w1] {$w_2$}; 
+    \draw[->] (w1) to (w2);
+    \draw[reflexive above] (w2) to (w2);  
+    \node[world] (w3)
+          [label={left: \mFalse{p}},
+            label={below: $\mSat{{}}{\Box p}$},
+            below=of w1] {$w_3$}; 
+    \node[world] (w4)
+          [label={right:\mTrue{p}},
+            label={below: $\mSat/{{}}{\Box p}$},
+            right=of w3] {$w_4$};
+    \draw[->] (w3) to (w4);
+    \draw[reflexive above] (w4) to (w4);     
+    \node[world] (w5)
+          [label={right: \mFalse{p}},
+            label=below:$\mSat/{{}}{\Box p}$,
+            right=of w4] {$w_5$}; 
+    \draw[->, bend left] (w4) to (w5);
+    \draw[->, bend left] (w5) to (w4);
+    \draw[reflexive above] (w5) to (w5);     
+  \end{tikzpicture}
+  \caption{Серійна й евклідова модель.}
+  \ollabel{fig:ser-eucl}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+\begin{tikzpicture}[modal,every text node part/.style={align=center}]
+    \node[world] (w1)
+          [label={left: \mFalse{p}},
+            label={right:$[w_1]=[w_3]$},
+            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$}; 
+    \node[world] (w2)
+         [label={right: \mTrue{p}},
+           label = {below: $\mSat{{}}{\Box p}$},
+           right=of w1, yshift=1.5cm] {$[w_2]$}; 
+    \draw[->] (w1) to (w2);
+    \node[world] (w4)
+         [label={right:\mTrue{p}},
+           label={below: $\mSat/{{}}{\Box p}$},
+           right=of w1,yshift=-1.5cm] {$[w_4]$};
+    \draw[->] (w1) to (w4);
+    \draw[reflexive above] (w4) to (w4);     
+    \node[world] (w5)
+         [label={right: \mFalse{p}},
+             label=below:$\mSat/{{}}{\Box p}$,
+             right=of w4] {$[w_5]$}; 
+    \draw[->, bend left] (w4) to (w5);
+    \draw[->, bend left] (w5) to (w4);
+    \draw[reflexive above] (w5) to (w5);     
+  \end{tikzpicture}
+  \caption{Фільтрація моделі, зображеної на \refcase{l}\olref{fig:ser-eucl}.}
+  \ollabel{fig:ser-eucl2}
+\end{figure}
+
+Зокрема, щоб одержати евклідову фільтрацію, не досить розглядати фільтрації через довільні замкнені відносно підформул множини $\Gamma$. Натомість треба розглядати множини $\Gamma$, які \emph{модально замкнені} (modally closed) (див. \refcase{a}\olref[pre]{defn:modallyclosed}). Такі множини речень нескінченні, тож із них не дістаємо відразу ні властивості скінченної моделі, ні розв’язності відповідної системи.
+
+\begin{thm}\ollabel{thm:modal-closed-filt}
+  Нехай множина $\Gamma$ модально замкнена, $\mModel{M}=\tuple{W,R,V}$, а $\mModel{M^*} = \tuple{W^*,R^*,V^*}$~--- найгрубіша фільтрація моделі $\mModel{M}$.
+  \begin{enumerate}
+  \item Якщо модель $\mModel{M}$ симетрична, то й модель $\mModel{M^*}$ симетрична.
+  \item Якщо модель $\mModel{M}$ транзитивна, то й модель $\mModel{M^*}$ транзитивна.
+  \item Якщо модель $\mModel{M}$ евклідова, то й модель $\mModel{M^*}$ евклідова.
+  \end{enumerate}
+\end{thm}
+
+\begin{proof}
+\begin{enumerate}
+  \item Вправа. Скористайтеся тим, що аксіоми \Ax{B} і $\Ax{B_\Diamond}$ загальнозначущі в усіх симетричних моделях.
+  \item Якщо модель $\mModel{M^*}$ є найгрубішою фільтрацією, то за означенням $R^*[u][v]$ справджується тоді й лише тоді, коли справджується $C_1(u,v)$. Щоб довести транзитивність, припустімо, що справджуються умови $C_1(u,v)$ і $C_1(v,w)$. Треба показати, що справджується $C_1(u,w)$. \iftag{prvBox}{Припустімо, що $\mSat{M}{\Box !A}[u]$. Тоді $\mSat{M}{\Box\Box!A}[u]$, оскільки аксіома \Ax{4} загальнозначуща в усіх транзитивних моделях. Оскільки за замкненістю $\Box\Box!A \in \Gamma$, то за умовою $C_1(u,v)$ також $\mSat{M}{\Box!A}[v]$, а за умовою $C_1(v,w)$ також $\mSat{M}{!A}[w]$. }{}\iftag{prvDiamond}{Припустімо, що $\mSat{M}{!A}[w]$. Тоді $\mSat{M}{\Diamond !A}[v]$ за умовою $C_1(v,w)$, оскільки за модальною замкненістю $\Diamond !A \in \Gamma$. За умовою $C_1(u,v)$ дістаємо $\mSat{M}{\Diamond\Diamond !A}[u]$, оскільки за модальною замкненістю $\Diamond\Diamond!A \in \Gamma$. Оскільки аксіома $\Ax{4}_\Diamond$ загальнозначуща в усіх транзитивних моделях, то $\mSat{M}{\Diamond!A}[u]$.}{}
+  \item Вправа. Скористайтеся тим, що і аксіома \Ax{5}, і аксіома $\Ax{5_\Diamond}$ загальнозначущі в усіх евклідових моделях.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[nml][fil][euc]{thm:modal-closed-filt}.
+\end{prob}
+
+\end{document}

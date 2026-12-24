@@ -1,0 +1,149 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{ordinals}{basic}
+\olsection{Основні властивості ординалів}
+
+Ми вже зауважили, що перші кілька ординалів~--- це натуральні числа. Головна причина, з якої ми будуємо теорію ординалів,~--- поширити принцип індукції, що справджується на натуральних числах. Підійдемо до цього через низку елементарних результатів.
+
+\begin{lem}\ollabel{ordmemberord}
+Кожен елемент ординала є ординалом.
+\end{lem}
+
+\begin{proof}
+Нехай $\alpha$~--- ординал і $b \in \alpha$. Оскільки ординал $\alpha$ транзитивний, то $b \subseteq \alpha$. Тож відношення $\in$ цілком упорядковує множину $b$, бо $\in$ цілком упорядковує ординал $\alpha$.
+
+Щоб побачити, що множина $b$ транзитивна, припустімо, що $x \in c \in b$. Маємо $c \in \alpha$, бо $b
+\subseteq \alpha$. Знов-таки, оскільки ординал $\alpha$ транзитивний, то $c \subseteq
+\alpha$, а отже, $x \in \alpha$. Тож $x, c, b \in \alpha$. Але відношення $\in$ цілком упорядковує ординал $\alpha$, тому $\in$ є транзитивним відношенням на ординалі $\alpha$ за \refcase{i}\olref[sth][ordinals][wo]{wo:strictorder}. Тож оскільки $x
+\in c \in b$, то $x \in b$. Узагальнюючи, маємо $c \subseteq b$
+\end{proof}
+
+\begin{cor}\ollabel{ordissetofsmallerord}
+$\alpha = \Setabs{\beta \in \alpha}{\beta \text{ є ординалом}}$ для будь-якого ординала~$\alpha$
+\end{cor}
+
+\begin{proof}
+Безпосередньо випливає з \refcase{g}\olref{ordmemberord}.
+\end{proof}
+
+У загальних рисах два наступні головні результати~--- \olref{ordinductionschema} і \olref{ordtrichotomy}~--- кажуть нам, що й самі ординали цілком упорядковано за належністю:
+
+\begin{thm}[Трансфінітна індукція]\ollabel{ordinductionschema}
+Для будь-якої формули $\phi(x)$:
+\[
+	\text{якщо }\exists \alpha \phi(\alpha)\text{, то }\exists \alpha(\phi(\alpha)
+	\land  (\forall \beta \in \alpha) \lnot \phi(\beta))
+\]
+де квантори в цьому записі неявно обмежено ординалами.
+\end{thm}
+
+\begin{proof}
+Припустімо, що $\phi(\alpha)$ для деякого ординала $\alpha$. Якщо $ (\forall \beta
+\in \alpha) \lnot \phi(\beta)$, то доведення закінчено. Інакше, оскільки $\alpha$~--- ординал, у ньому є $\in$-найменший елемент, для якого справджується властивість $\phi$, і за \refcase{i}\olref{ordmemberord} цей елемент є ординалом.
+\end{proof}
+\noindent
+Зверніть увагу, що \refcase{a}\olref{ordinductionschema} можна так само записати як схему:
+\[
+\text{якщо }\forall \alpha((\forall \beta \in \alpha)\phi(\beta) \lif 
+\phi(\alpha))\text{, то }\forall \alpha\phi(\alpha)
+\]
+досить узяти $\lnot\phi(\alpha)$ у \refcase{l}\olref{ordinductionschema}, а потім виконати елементарні логічні перетворення.
+
+\begin{thm}[Трихотомія]\ollabel{ordtrichotomy}
+$\alpha \in \beta \lor \alpha = \beta \lor \beta \in \alpha$ для будь-яких ординалів $\alpha$ і $\beta$.
+\end{thm}
+
+\begin{proof}
+Доведемо подвійною індукцією, тобто двічі скористаємося \refcase{i}\olref{ordinductionschema}. Кажемо, що $x$ \emph{порівнянний} (comparable) з $y$ тоді й лише тоді, коли $x \in y \lor x = y \lor y \in x$.
+
+Для першої індукції припустімо, що кожен ординал у~$\alpha$ порівнянний із \emph{кожним} ординалом. Для другої індукції припустімо, що $\alpha$ порівнянний із кожним ординалом у~$\beta$. Покажемо, що $\alpha$ порівнянний із~$\beta$. Індукцією за~$\beta$ звідси випливатиме, що $\alpha$ порівнянний із кожним ординалом. А отже, індукцією за~$\alpha$ матимемо, що \emph{кожен} ординал порівнянний із \emph{кожним} ординалом, що й треба було довести. Досить припустити, що $\alpha \notin \beta$ і $\beta \notin
+\alpha$, і показати, що $\alpha = \beta$.
+
+Щоб показати, що $\alpha \subseteq \beta$, зафіксуймо $\gamma \in \alpha$; за \refcase{i}\olref{ordmemberord} це ординал. Тож за першим індуктивним припущенням $\gamma$ порівнянний із $\beta$. Але якщо $\gamma
+= \beta$ або $\beta \in \gamma$, то $\beta \in \alpha$ (за потреби тут використовуємо транзитивність ординала $\alpha$), усупереч нашому припущенню; отже, $\gamma \in \beta$. Узагальнюючи, маємо $\alpha \subseteq
+\beta$.
+
+Точнісінько таке саме міркування за другим індуктивним припущенням показує, що $\beta \subseteq \alpha$. Отже, $\alpha = \beta$.
+\end{proof}\noindent Тож іноді писатимемо $\alpha <\beta$ замість $\alpha \in \beta$, бо відношення $\in$ поводиться як відношення порядку. Глибоких підстав для цього немає: так звичніше, та й написати $\alpha \leq \beta$ легше, ніж $\alpha \in
+\beta \lor \alpha = \beta$.\footnote{Можна було б написати $\alpha
+\mathrel{\underline{\in}} \beta$, але це було б геть нестандартно.}
+
+Ось два безпосередні наслідки останніх результатів. У першому з них уже скористаємося новим позначенням:
+
+\begin{cor}\ollabel{ordordered}
+Якщо $\exists \alpha\phi(\alpha)$, то $\exists \alpha(\phi(\alpha)
+\land \forall \beta(\phi(\beta) \lif \alpha \leq \beta))$.
+До того ж для будь-яких ординалів $\alpha, \beta, \gamma$ маємо і $\alpha
+\notin \alpha$, і $\alpha \in \beta \in \gamma \lif \alpha \in
+\gamma$.
+\end{cor}
+
+\begin{proof}
+Так само, як у \refcase{l}\olref[wo]{wo:strictorder}.
+\end{proof}
+
+\begin{prob}
+Доповніть «точнісінько таке саме міркування» в доведенні \refcase{g}\olref[sth][ordinals][basic]{ordtrichotomy}.
+\end{prob}
+
+\begin{cor}\ollabel{corordtransitiveord}
+Множина $A$ є ординалом тоді й лише тоді, коли $A$ є транзитивною множиною ординалів.
+\end{cor}
+
+\begin{proof}
+\emph{Зліва направо.} За \refcase{i}\olref{ordmemberord}. \emph{Справа наліво.}
+Якщо $A$~--- транзитивна множина ординалів, то відношення $\in$ цілком упорядковує множину $A$ за \refcase{i}\olref{ordinductionschema} та \refcase{i}\olref{ordtrichotomy}.
+\end{proof}
+
+Щойно ми пояснили зміст \refcase{g}\olref{ordinductionschema} й \refcase{g}\olref{ordtrichotomy} так: відношення $\in$ цілком упорядковує ординали. Проте з такими твердженнями треба бути \emph{дуже обережними} з огляду на такий результат:
+
+\begin{thm}[Парадокс Буралі-Форті]\ollabel{buraliforti}
+Не існує множини всіх ординалів
+\end{thm}
+
+\begin{proof}
+Припустімо супротивне: нехай $O$~--- множина всіх ординалів. Якщо $\alpha \in
+\beta \in O$, то за \refcase{i}\olref{ordmemberord} об’єкт $\alpha$ є ординалом, тож $\alpha \in O$. Отже, множина $O$ транзитивна, а тому за \refcase{i}\olref{corordtransitiveord} множина $O$ є ординалом. Звідси $O \in O$, що суперечить \refcase{d}\olref{ordordered}.
+\end{proof}
+\noindent
+Цей результат названо на честь \citeauthor{Burali-Forti1897}. Та в 1899 році саме Кантор~--- у листі до Дедекінда~--- першим ясно побачив \emph{суперечність} у припущенні, що існує множина всіх ординалів. Як пояснює ван Гейєноорт:
+\begin{quote}
+  Сам Буралі-Форті вважав, що ця суперечність дає змогу встановити за допомогою \emph{reductio ad absurdum}, що природний порядок ординалів є лише частковим порядком.
+  \citep[с.~105]{Heijenoort1967}
+\end{quote}
+Не спиняючись на помилці Буралі-Форті, підсумуймо сказане. Ординали~--- це множини, кожна з яких цілком упорядкована за належністю; усі разом вони теж цілком упорядковані за належністю (хоча разом не утворюють множини).
+
+На завершення наведемо ще кілька основних властивостей ординалів, які випливають із \refcase{g}\olref{ordinductionschema} і \refcase{g}\olref{ordtrichotomy}.
+
+\begin{prop}
+Будь-яка строго спадна послідовність ординалів скінченна.
+\end{prop}
+
+\begin{proof}
+У будь-якій нескінченній строго спадній послідовності ординалів $\alpha_0 > \alpha_1 > \alpha_2 > \ldots$ немає $<$-мінімального елемента, а це суперечить \refcase{d}\olref{ordinductionschema}.
+\end{proof}
+
+\begin{prop}\ollabel{ordinalsaresubsets}
+$\alpha \subseteq \beta \lor \beta \subseteq \alpha$ для будь-яких ординалів $\alpha, \beta$.
+\end{prop}
+
+\begin{proof}
+Якщо $\alpha \in \beta$, то $\alpha \subseteq \beta$, бо ординал $\beta$ транзитивний. Так само, якщо $\beta \in \alpha$, то $\beta \subseteq
+\alpha$. А якщо $\alpha = \beta$, то і $\alpha \subseteq \beta$, і $\beta \subseteq \alpha$. Отже, за \refcase{i}\olref{ordtrichotomy} твердження доведено.
+\end{proof}
+
+\begin{prop}\ollabel{ordisoidentity}
+$\alpha = \beta$ тоді й лише тоді, коли $\ordeq{\alpha}{\beta}$, для будь-яких ординалів $\alpha, \beta$.
+\end{prop}
+
+\begin{proof}
+Ординали~--- цілкові порядки, тож це безпосередньо випливає з трихотомії (\olref[basic]{ordtrichotomy}) та \refcase{g}\olref[iso]{wellordnotinitial}.
+\end{proof}
+
+\begin{prob}\ollabel{probunionordinalsordinal}
+Доведіть, що якщо кожен елемент множини $X$ є ординалом, то $\bigcup X$ є ординалом.
+\end{prob}
+
+\end{document}

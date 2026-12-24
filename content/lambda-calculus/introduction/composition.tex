@@ -1,0 +1,30 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: composition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{int}{com}
+\olsection{$\lambd$-означувані функції замкнені відносно композиції}
+
+\begin{lem}
+$\lambd$-означувані функції замкнені відносно композиції.
+\end{lem}
+
+\begin{proof}
+Припустімо, що функцію $f$ задано композицією функцій $h$, $g_0,$
+\dots,~$g_{k-1}$. Припустімо, що функції $h$, $g_0$, \dots,~$g_{k-1}$
+$\lambd$-означено термами $H$, $G_0$, \dots,~$G_{k-1}$ відповідно.
+Треба знайти терм~$F$, який $\lambd$-означує~$f$. Але терм~$F$
+можна задати просто так:
+\[
+F(x_0, \dots, x_{l-1}) = H(G_0(x_0, \dots, x_{l-1}),
+\dots, G_{k-1}(x_0, \dots, x_{l-1})).
+\]
+Інакше кажучи, мова лямбда-числення добре підходить для того, щоб
+зображувати композицію.
+\end{proof}
+
+\end{document}

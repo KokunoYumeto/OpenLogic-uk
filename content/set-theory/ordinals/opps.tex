@@ -1,0 +1,76 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{ordinals}{opps}
+\olsection{Ординали-наступники й граничні ординали}
+
+У кількох наступних розділах ми часто користуватимемося ординалами. Тож варто ввести кілька простих понять.
+
+\begin{defn}
+Для будь-якого ординала $\alpha$ його \emph{наступник} (successor)~--- це $\ordsucc{\alpha}
+=\alpha \cup \{\alpha\}$. Кажемо, що $\alpha$ є \emph{ординалом-наступником} (successor ordinal), якщо $\ordsucc{\beta} = \alpha$ для деякого ординала~$\beta$. Називаємо $\alpha$ \emph{граничним ординалом} (limit ordinal) тоді й лише тоді, коли $\alpha$ не є ні порожньою множиною, ні ординалом-наступником.
+\end{defn}
+\noindent
+Наступний результат показує, що це саме те поняття \emph{наступника}, яке нам потрібне:
+
+\begin{prop}
+Для будь-якого ординала $\alpha$:
+\begin{enumerate}
+	\item $\alpha \in \ordsucc{\alpha}$;
+	\item $\ordsucc{\alpha}$ є ординалом;
+	\item не існує ординала $\beta$, для якого $\alpha \in \beta \in
+	\ordsucc{\alpha}$.
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Тривіально, що $\alpha \in \alpha \cup \{\alpha\} = \ordsucc{\alpha}$.
+Так само $\ordsucc{\alpha}$ є транзитивною множиною ординалів, а отже, за \refcase{i}\olref[basic]{corordtransitiveord} є ординалом.
+І неможливо, щоб $\alpha \in \beta \in \ordsucc{\alpha}$, бо в такому разі маємо $\beta \in \alpha$ або $\beta = \alpha$, що суперечить \refcase{d}\olref[basic]{ordordered}.
+\end{proof}
+\noindent
+Звідси також дістаємо варіант доведення трансфінітною індукцією:
+
+\begin{thm}[Проста трансфінітна індукція]\ollabel{simpletransrecursion}
+Нехай формула $\phi(x)$ задовольняє всі такі умови:
+\begin{enumerate}
+	\item $\phi(\emptyset)$;
+	\item для будь-якого ординала $\alpha$, якщо $\phi(\alpha)$, то $\phi(\ordsucc{\alpha})$;
+	\item якщо $\alpha$~--- граничний ординал і $(\forall \beta \in
+	\alpha)\phi(\beta)$, то $\phi(\alpha)$.
+\end{enumerate}
+За цих умов $\forall \alpha \phi(\alpha)$.
+\end{thm}
+
+\begin{proof}
+Доведемо контрапозицію. Тож припустімо, що існує деякий ординал, для якого справджується $\lnot\phi$; нехай $\gamma$~--- найменший такий ординал. За цим вибором або $\gamma = \emptyset$, або $\gamma = \ordsucc{\alpha}$ для деякого $\alpha$, для якого справджується $\phi(\alpha)$, або $\gamma$~--- граничний ординал і $(\forall
+\beta \in \gamma)\phi(\beta)$.
+\end{proof}
+\noindent
+Наостанок ще одне позначення, яке згодиться далі:
+
+\begin{defn}\ollabel{defsupstrict}
+Якщо $X$~--- множина ординалів, то $\supstrict(X) = \bigcup_{\alpha
+\in X} \ordsucc{\alpha}$.
+\end{defn}
+\noindent
+Тут «lsub» означає «найменша строга верхня межа» (least strict upper bound).\footnote{У деяких книжках для цього вживають «$\text{sup}(X)$». Але в інших «$\text{sup}(X)$» позначає найменшу \emph{нестрогу} верхню межу (least non-strict upper bound), тобто просто $\bigcup X$. Якщо множина $X$ має найбільший елемент $\alpha$, то ці поняття розходяться: найменша \emph{строга} верхня межа~--- це $\ordsucc{\alpha}$, а найменша \emph{нестрога} верхня межа~--- просто $\alpha$.} Пояснення цьому дає такий результат:
+
+\begin{prop}
+Якщо $X$~--- множина ординалів, то $\supstrict(X)$ є найменшим ординалом, більшим за кожен ординал у множині $X$.
+\end{prop}
+
+\begin{proof}
+Нехай $Y = \Setabs{\ordsucc{\alpha}}{\alpha \in X}$, тож $\supstrict(X) = \bigcup Y$. Оскільки ординали транзитивні й кожен елемент ординала є ординалом, то $\supstrict(X)$ є транзитивною множиною ординалів, а отже, за \refcase{i}\olref[basic]{corordtransitiveord} є ординалом.
+
+Якщо $\alpha \in X$, то $\ordsucc{\alpha} \in Y$, тож $\ordsucc{\alpha}
+\subseteq \bigcup Y = \supstrict(X)$, а звідси $\alpha \in
+\supstrict(X)$. Отже, $\supstrict(X)$ строго більший за кожен ординал у множині $X$.
+
+Навпаки, якщо $\alpha \in \supstrict(X)$, то $\alpha \in
+\ordsucc{\beta} \in Y$ для деякого елемента $\beta \in X$, тож $\alpha \leq
+\beta \in X$. Отже, $\supstrict(X)$~--- \emph{найменша} строга верхня межа множини $X$.
+\end{proof}
+
+\end{document}

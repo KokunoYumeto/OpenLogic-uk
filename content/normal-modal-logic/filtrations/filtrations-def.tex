@@ -1,0 +1,106 @@
+% Part: normal-modal-logic
+% Chapter: filtrations
+% Section: filtrations-def
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{fil}{fil}
+
+\olsection{Фільтрації}
+
+Замість означувати «єдину» фільтрацію моделі $\mModel{M}$ через множину $\Gamma$, означмо, за яких умов модель~$\mModel{M^*}$ є фільтрацією моделі~$\mModel{M}$. Кожна фільтрація має ту саму множину світів~$W^*$ і ту саму оцінку~$V^*$. А от відношення досяжності~$R^*$ у різних фільтраціях можуть бути різними. Проте щоб модель вважалася фільтрацією, відношення $R^*$ має задовольняти кілька умов. Це саме ті умови, які нам знадобляться, щоб довести головний результат: $\mSat{M}{!A}[w]$ тоді й лише тоді, коли $\mSat{M^*}{!A}[{[w]}]$, за умови, що $!A \in
+\Gamma$.
+
+\begin{defn}\ollabel{defn:filtration}
+  Нехай множина $\Gamma$ замкнена відносно підформул, а $\mModel{M} = \tuple{W,
+    R, V}$. \emph{Фільтрація моделі $\mModel{M}$ через множину $\Gamma$} (filtration)~--- це будь-яка модель $\mModel{M^*} = \tuple{W^*,R^*,V^*}$, для якої:
+  \begin{enumerate}
+  \item $W^* = \Setabs{[w]}{w \in W}$;
+  \item \ollabel{defn:filtration-R}%
+    для будь-яких світів $u,v \in W$:
+    \begin{enumerate}
+    \item \ollabel{defn:filtration-R1}%
+      якщо $Ruv$, то $R^*[u][v]$;
+    \tagitem{prvBox}{\ollabel{defn:filtration-R2}%
+      якщо $R^*[u][v]$, то для будь-якої формули $\Box !A \in \Gamma$, якщо $\mSat{M}{\Box!A}[u]$, то $\mSat{M}{!A}[v]$}{};
+    \tagitem{prvDiamond}{\ollabel{defn:filtration-R3}%
+      якщо $R^*[u][v]$, то для будь-якої формули $\Diamond !A \in \Gamma$, якщо $\mSat{M}{!A}[v]$, то $\mSat{M}{\Diamond!A}[u]$.}{}
+    \end{enumerate}
+  \item $V^*(p) = \Setabs{[u]}{u \in V(p)}$.
+  \end{enumerate}
+\end{defn}
+
+Варто замислитися, що таке $V^*(p)$: це множина класів еквівалентності~$[w]$ усіх світів~$w$, у яких змінна $p$ істинна в моделі~$\mModel{M}$. З одного боку, якщо $w \in V(p)$, то за цим означенням $[w] \in
+V^*(p)$. Проте не обов’язково справджується обернене твердження, що якщо $[w] \in V^*(p)$, то $w \in V(p)$. Якщо $[w] \in V^*(p)$, то гарантовано лише, що $[w] = [u]$ для \emph{деякого} світу~$u \in V(p)$. Звісно, рівність $[w] = [u]$ означає, що $w \equiv u$. Тож якщо $[w] \in
+V^*(p)$, то можемо дійти (лише) такого висновку: $w \equiv u$ для деякого світу $u \in
+V(p)$.
+
+\begin{thm}\ollabel{thm:filtrations}
+  Якщо $\mModel{M^*}$ є фільтрацією моделі $\mModel{M}$ через множину $\Gamma$, то для кожної формули $!A \in \Gamma$ і кожного світу $w \in W$ маємо $\mSat{M}{!A}[w]$ тоді й лише тоді, коли $\mSat{M^*}{!A}[{[w]}]$.
+\end{thm}
+
+\begin{proof}
+  Доведемо це індукцією за побудовою формули $!A$, скориставшись тим, що множина $\Gamma$ замкнена відносно підформул. Оскільки $!A \in \Gamma$ і множина $\Gamma$ замкнена відносно підформул, то всі підформули формули~$!A$ теж $\in
+  \Gamma$. Тож на кожному кроці індукції індуктивне припущення можна застосувати до підформул формули~$!A$.
+  \begin{enumerate}
+    \tagitem{prvFalse}{\indcase{!A}{\lfalse}{Не справджується ні $\mSat{M}{\indfrm}[w]$, ні $\mSat{M^*}{\indfrm}[{[w]}]$.}}{}
+    \tagitem{prvTrue}{\indcase{!A}{\ltrue}{Справджуються і $\mSat{M}{\indfrm}[w]$, і $\mSat{M^*}{\indfrm}[{[w]}]$.}}{}
+    \item \indcase{!A}{p}{Напрям зліва направо очевидний: $\mSat{M}{\indfrm}[w]$ лише якщо $w \in V(p)$, звідки випливає $[w]
+      \in V^*(p)$, тобто $\mSat{M^*}{\indfrm}[{[w]}]$. Навпаки, припустімо, що $\mSat{M^*}{\indfrm}[{[w]}]$, тобто $[w] \in
+      V^*(p)$. Тоді для деякого світу $v \in V(p)$ маємо $w \equiv v$. Звісно, тоді також $\mSat{M}{p}[v]$. Оскільки $w \equiv v$, то у світах $w$ і $v$ істинні ті самі формули з множини~$\Gamma$. Оскільки за припущенням $p
+      \in \Gamma$ і $\mSat{M}{p}[v]$, то $\mSat{M}{\indfrm}[w]$.}
+
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}
+         {\iftag{probNot}{Вправа.}
+         {$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли $\mSat/{M}{!B}[w]$. За індуктивним припущенням маємо: $\mSat/{M}{!B}[w]$ тоді й лише тоді, коли $\mSat/{M^*}{!B}[{[w]}]$. Нарешті, $\mSat/{M^*}{!B}[{[w]}]$ тоді й лише тоді, коли $\mSat{M^*}{\indfrm}[{[w]}]$.}}}{}
+        
+    \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}
+          {\iftag{probAnd}{Вправа.}
+          {$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли $\mSat{M}{!B}[w]$ і $\mSat{M}{!C}[w]$. За індуктивним припущенням маємо: $\mSat{M}{!B}[w]$ тоді й лише тоді, коли $\mSat{M^*}{!B}[{[w]}]$, а $\mSat{M}{!C}[w]$ тоді й лише тоді, коли $\mSat{M^*}{!C}[{[w]}]$. А $\mSat{M^*}{\indfrm}[{[w]}]$ тоді й лише тоді, коли $\mSat{M^*}{!B}[{[w]}]$ і $\mSat{M^*}{!C}[{[w]}]$.}}}{}
+
+    \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}
+          {\iftag{probOr}{Вправа.}
+          {$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли $\mSat{M}{!B}[w]$ або $\mSat{M}{!C}[w]$. За індуктивним припущенням маємо: $\mSat{M}{!B}[w]$ тоді й лише тоді, коли $\mSat{M^*}{!B}[{[w]}]$, а $\mSat{M}{!C}[w]$ тоді й лише тоді, коли $\mSat{M^*}{!C}[{[w]}]$. А $\mSat{M^*}{\indfrm}[{[w]}]$ тоді й лише тоді, коли $\mSat{M^*}{!B}[{[w]}]$ або $\mSat{M^*}{!C}[{[w]}]$.}}}{}
+
+    \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}
+          {\iftag{probIf}{Вправа.}
+          {$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли $\mSat/{M}{!B}[w]$ або $\mSat{M}{!C}[w]$. За індуктивним припущенням маємо: $\mSat{M}{!B}[w]$ тоді й лише тоді, коли $\mSat{M^*}{!B}[{[w]}]$, а $\mSat{M}{!C}[w]$ тоді й лише тоді, коли $\mSat{M^*}{!C}[{[w]}]$. А $\mSat{M^*}{\indfrm}[{[w]}]$ тоді й лише тоді, коли $\mSat/{M^*}{!B}[{[w]}]$ або $\mSat{M^*}{!C}[{[w]}]$.}}}{}
+
+    \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}
+          {\iftag{probIff}{Вправа.}
+          {$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли $\mSat{M}{!B}[w]$ і $\mSat{M}{!C}[w]$ або ж $\mSat/{M}{!B}[w]$ і $\mSat/{M}{!C}[w]$. За індуктивним припущенням маємо: $\mSat{M}{!B}[w]$ тоді й лише тоді, коли $\mSat{M^*}{!B}[{[w]}]$, а $\mSat{M}{!C}[w]$ тоді й лише тоді, коли $\mSat{M^*}{!C}[{[w]}]$. А $\mSat{M^*}{\indfrm}[{[w]}]$ тоді й лише тоді, коли $\mSat{M^*}{!B}[{[w]}]$ і $\mSat{M^*}{!C}[{[w]}]$ або ж $\mSat/{M^*}{!B}[{[w]}]$ і $\mSat/{M^*}{!C}[{[w]}]$.}}}{}
+
+    \tagitem{prvBox}{\indcase{!A}{\Box !B}
+          {\iftag{probBox}{Вправа.}
+          {Припустімо, що $\mSat{M}{\indfrm}[w]$. Щоб показати, що $\mSat{M^*}{\indfrm}[{[w]}]$, візьмімо світ $v$, для якого $R^*[w][v]$. З пункту~\olref{defn:filtration-R2} \refcase{g}\olref{defn:filtration} випливає, що $\mSat{M}{!B}[v]$, а за індуктивним припущенням $\mSat{M^*}{!B}[{[v]}]$. Оскільки світ $v$ був довільний, то звідси випливає $\mSat{M^*}{\indfrm}[{[w]}]$.
+
+          Навпаки, припустімо, що $\mSat{M^*}{\indfrm}[{[w]}]$, і нехай $v$~--- довільний світ, для якого $Rwv$. З пункту~\olref{defn:filtration-R1} \refcase{g}\olref{defn:filtration} маємо $R^*[w][v]$, тож $\mSat{M^*}{!B}[{[v]}]$. За індуктивним припущенням $\mSat{M}{!B}[v]$, а оскільки світ $v$ був довільний, то $\mSat{M}{\indfrm}[w]$.}}}{}
+    
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}
+          {\iftag{probDiamond}{Вправа.}
+          {Припустімо, що $\mSat{M}{\indfrm}[w]$. Тоді для деякого світу $v \in W$ справджуються $Rwv$ і $\mSat{M}{!B}[v]$. За індуктивним припущенням $\mSat{M^*}{!B}[{[v]}]$, а за пунктом~\olref{defn:filtration-R1} \refcase{g}\olref{defn:filtration} маємо $R^*[w][v]$. Отже, $\mSat{M^*}{\indfrm}[{[w]}]$.
+
+          Тепер припустімо, що $\mSat{M^*}{\indfrm}[{[w]}]$. Тоді для деякого світу $[v]
+          \in W^*$, для якого $R^*[w][v]$, маємо $\mSat{M^*}{!B}[{[v]}]$. За індуктивним припущенням $\mSat{M}{!B}[v]$. За пунктом~\olref{defn:filtration-R3} \refcase{g}\olref{defn:filtration} маємо $\mSat{M}{\indfrm}[w]$.}}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[nml][fil][fil]{thm:filtrations}
+\end{prob}
+
+Те, що справджується для істинності у світах моделі, справджується і для істинності в моделі та загальнозначущості в класі моделей.
+
+\begin{cor}
+  Нехай множина $\Gamma$ замкнена відносно підформул. Тоді:
+  \begin{enumerate}
+  \item Якщо $\mModel{M^*}$ є фільтрацією моделі $\mModel{M}$ через множину $\Gamma$, то для будь-якої формули $!A \in \Gamma$ маємо $\mSat{M}{!A}$ тоді й лише тоді, коли $\mSat{M^*}{!A}$.
+  \item Якщо $\mClass{C}$~--- клас моделей, а $\Gamma(\mClass{C})$~--- клас фільтрацій моделей із класу $\mClass{C}$ через множину $\Gamma$, то будь-яка формула~$!A \in \Gamma$ загальнозначуща в класі $\mClass{C}$ тоді й лише тоді, коли вона загальнозначуща в класі $\Gamma(\mClass{C})$.
+  \end{enumerate}
+\end{cor}
+
+
+
+\end{document}

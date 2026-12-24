@@ -1,0 +1,52 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: terms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{syn}{trm}
+\olsection{Терми}
+
+Терми лямбда-числення будуємо індуктивно, маючи нескінченний запас
+змінних $\Obj{v_0}$, $\Obj{v_1}$, \dots, символ~«$\lambd$» і
+дужки. Буквами $x$, $y$, $z$, \dots{} позначатимемо змінні, а
+буквами $M$, $N$, $P$, \dots{}~--- терми.
+
+\begin{defn}[Терми] \ollabel{defn:term}
+Множину \emph{термів} (term) лямбда-числення означаємо індуктивно так:
+\begin{enumerate}
+  \item \ollabel{defn:term-var} Якщо $x$~--- змінна, то $x$ є
+    термом.
+  \item \ollabel{defn:term-abs} Якщо $x$~--- змінна, а $M$~---
+    терм, то $(\lambd[x][M])$ є термом.
+  \item \ollabel{defn:term-app} Якщо $M$ і $N$ обидва є термами,
+    то $(MN)$ є термом.
+\end{enumerate}
+\end{defn}
+
+Якщо терм $(\lambd[x][M])$ утворено за пунктом~\olref{defn:term-abs},
+то кажемо, що це результат \emph{абстракції} (abstraction).
+Змінну $x$ у $\lambd[x]$ називаємо \emph{параметром} (parameter).
+Терм $(MN)$, утворений за пунктом~\olref{defn:term-app}, є
+результатом \emph{застосування} (application).
+
+В означених вище термах розставлено всі дужки. Запис може вийти
+доволі громіздким, як показує терм
+$(\lambd[x][((\lambd[x][x])(\lambd[x][(xx)]))])$. Ми запровадимо
+домовленості, які дадуть змогу обходитися без дужок. Проте
+офіційне означення дає змогу легко з’ясувати, як побудовано терм
+за \refcase{i}\olref{defn:term}. Наприклад, останнім кроком побудови
+терма $(\lambd[x][((\lambd[x][x])(\lambd[x][(xx)]))])$ неодмінно
+є абстракція з параметром~$x$. Унаслідок цієї абстракції терм
+утворюється з $((\lambd[x][x])(\lambd[x][(xx)]))$, а це
+застосування двох термів. Кожен із цих двох термів є результатом
+абстракції, і так далі.
+
+\begin{prob}
+Опишіть побудову терма $(\lambd[g][((\lambd[x][(g (x x))])
+  (\lambd[x][(g (x x))]))])$.
+\end{prob}
+
+\end{document}

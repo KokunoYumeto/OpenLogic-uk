@@ -1,0 +1,87 @@
+% Section: truth-in-model
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{syn}{tru}
+
+\olsection{Істинність у моделі}
+
+Іноді нас цікавить, які формули істинні в кожному світі певної
+моделі. Введімо для цього позначення.
+
+\begin{defn}
+  Формула~$!A$ \emph{істинна в моделі} $M = \tuple{W, R,
+    V}$ (true in a model), що записуємо як $\mSat{M}{!A}$, тоді й лише
+  тоді, коли $\mSat{M}{!A}[w]$ для кожного $w \in W$.
+\end{defn}
+
+\begin{prop}\ollabel{prop:truthfacts}
+  \begin{enumerate}
+  \item Якщо $\mSat{M}{!A}$, то $\mSat/{M}{\lnot !A}$, але \emph{не}
+    навпаки.
+  \item Якщо $\mSat{M}{!A \lif !B}$, то $\mSat{M}{!A}$ лише якщо
+    $\mSat{M}{!B}$, але \emph{не} навпаки.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Якщо $\mSat{M}{!A}$, то формула $!A$ істинна в усіх світах
+    множини $W$. Оскільки $W \neq \emptyset$, не може справджуватися
+    $\mSat{M}{\lnot!A}$: інакше формула $!A$ мусила б бути водночас
+    істинною і хибною в деякому світі.
+
+    З іншого боку, якщо $\mSat/{M}{\lnot !A}$, то формула $!A$ істинна
+    в деякому світі $w \in W$. Звідси не випливає, що
+    $\mSat{M}{!A}[w]$ для \emph{кожного}~$w \in W$. Наприклад,
+    у моделі на~\refcase{l}\olref[rel]{fig:simple} маємо
+    $\mSat/{M}{\lnot p}$, а також $\mSat/{M}{p}$.
+  \item Припустімо, що $\mSat{M}{!A \lif !B}$ і $\mSat{M}{!A}$.
+    Щоб показати, що $\mSat{M}{!B}$, візьмімо довільний світ $w \in W$.
+    Маємо $\mSat{M}{!A \lif !B}[w]$ і $\mSat{M}{!A}[w]$, тож
+    $\mSat{M}{!B}[w]$. Оскільки світ $w$ був довільний, то
+    $\mSat{M}{!B}$.
+
+    Щоб показати, що обернене твердження не справджується, треба
+    знайти модель $\mModel{M}$, у якій $\mSat{M}{!A}$ лише якщо
+    $\mSat{M}{!B}$, але $\mSat/{M}{!A \lif !B}$. Розгляньмо знову
+    модель на~\refcase{l}\olref[rel]{fig:simple}: $\mSat/{M}{p}$,
+    тож (через порожність) $\mSat{M}{p}$ лише якщо $\mSat{M}{q}$.
+    Однак $\mSat/{M}{p \lif
+      q}$, бо змінна $p$ істинна, а змінна $q$ хибна у світі~$w_1$.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Розгляньте таку модель $\mModel{M}$ для мови, у якій є лише
+  пропозиційні змінні $p_1$, $p_2$ і $p_3$:
+  \begin{center}
+\begin{tikzpicture}[modal]
+      \node[world] (w1) [label={[align=right]left:\mTrue{p_1}\\\mFalse{p_2}\\\mFalse{p_3}}]
+            {$w_1$} ; 
+      \node[world] (w2) [label={[align=right]right:\mTrue{p_1}\\\mTrue{p_2}\\\mFalse{p_3}},
+        below right=of w1]  {$w_2$}; 
+      \node[world] (w3) [label={[align=right]right:\mTrue{p_1}\\\mTrue{p_2}\\\mTrue{p_3}},
+        above right=of w2] {$w_3$};
+      \draw[reflexive above] (w3) to (w3); 
+      \draw[->] (w1) to (w2);
+      \draw[->] (w2) to (w3);
+      \draw[->] (w1) to (w3); 
+    \end{tikzpicture}
+  \end{center}
+  Чи істинні наведені формули й схеми в моделі $\mModel{M}$,
+  тобто чи істинні вони в кожному світі моделі $\mModel{M}$?
+  Поясніть.
+  \begin{enumerate}
+  \item $p\lif \Diamond p$ (для атомарної формули $p$);
+  \item $!A\lif \Diamond !A$ (для довільної формули $!A$);
+  \item $\Box p \lif p$ (для атомарної формули $p$);
+  \item $\lnot p \lif \Diamond \Box p$ (для атомарної формули $p$);
+  \item $\Diamond \Box !A$ (для довільної формули $!A$);
+  \item $\Box \Diamond p$ (для атомарної формули $p$).
+  \end{enumerate}
+\end{prob}
+
+\end{document}

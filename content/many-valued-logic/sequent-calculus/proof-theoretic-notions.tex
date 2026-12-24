@@ -1,0 +1,170 @@
+% Part: many-valued-logics
+% Chapter: sequent-calculus
+% Section: proof-theoretic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mvl}{seq}{prf}
+
+\olsection{Поняття теорії доведення}
+
+\begin{explain}
+Ми вже означили низку важливих семантичних понять (загальнозначущість,
+логічний наслідок, виконуваність). Так само тепер означимо відповідні
+\emph{поняття теорії доведення} (proof-theoretic notions). У цих
+означеннях спираємося не на виконання речень у структурах, а на
+вивідність чи невивідність певних секвенцій. Важливим відкриттям
+стало те, що ці поняття збігаються. Саме про цей збіг і йдеться
+в теоремі про \emph{коректність} і \emph{повноту} (soundness and
+completeness theorem).
+\end{explain}
+
+\begin{defn}[Теореми]
+Речення~$!A$ називаємо \emph{теоремою} (theorem), якщо в численні~$\Log{LK}$
+існує виведення секвенції $\quad \Sequent !A$. Якщо речення $!A$ є
+теоремою, то пишемо $\Proves
+!A$, а якщо ні, то $\Proves/ !A$.
+\end{defn}
+
+\begin{defn}[Вивідність]
+Речення~$!A$ \emph{вивідне з} множини речень~$\Gamma$ (derivable from),
+що записуємо як $\Gamma \Proves !A$, тоді й лише тоді, коли існують
+скінченна підмножина~$\Gamma_0 \subseteq \Gamma$ і послідовність
+$\Gamma_0'$ речень із множини~$\Gamma_0$ такі, що в численні $\Log{LK}$
+можна вивести секвенцію $\Gamma_0' \Sequent !A$. Якщо речення $!A$
+не вивідне з множини $\Gamma$, то пишемо $\Gamma \Proves/ !A$.
+\end{defn}
+
+Завдяки правилам скорочення, послаблення й перестановки порядок і
+кількість речень у послідовності~$\Gamma_0'$ не мають значення:
+якщо секвенція $\Gamma_0' \Sequent !A$ вивідна, то вивідна й секвенція
+$\Gamma_0'' \Sequent !A$ для будь-якої послідовності $\Gamma_0''$,
+що містить ті самі речення, що й послідовність~$\Gamma_0'$. Наприклад,
+якщо $\Gamma_0 = \{!B, !C\}$, то обидві послідовності, $\Gamma_0' = \tuple{!B, !B, !C}$
+і $\Gamma_0'' =
+\tuple{!C, !C, !B}$, містять лише речення з множини~$\Gamma_0$. Якщо
+вивідна секвенція з однією з цих послідовностей, то вивідна й
+секвенція з другою, наприклад:
+\begin{prooftree}
+  \AxiomC{}
+  \Deduce$!B, !B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Contraction}}
+  \UnaryInf$!B, !C \fCenter !A$
+  \RightLabel{\LeftR{\Exchange}}
+  \UnaryInf$!C, !B \fCenter !A$
+  \RightLabel{\LeftR{\Weakening}}
+  \UnaryInf$!C, !C, !B \fCenter !A$
+\end{prooftree}
+Відтепер, якщо $\Gamma_0$~--- скінченна множина речень, то записом
+$\Gamma_0 \Sequent !A$ позначатимемо будь-яку секвенцію, антецедент
+якої є послідовністю речень із множини~$\Gamma_0$. За потреби
+без окремої згадки додаватимемо кроки скорочення, перестановки й
+послаблення.
+
+\begin{defn}[Несуперечливість]
+Множину речень~$\Gamma$ називаємо \emph{суперечливою} (inconsistent)
+тоді й лише тоді, коли існує скінченна підмножина~$\Gamma_0 \subseteq \Gamma$
+така, що в численні $\Log{LK}$ можна вивести секвенцію
+$\Gamma_0 \Sequent \quad$. Якщо множина $\Gamma$ не є суперечливою,
+тобто якщо для кожної скінченної підмножини $\Gamma_0 \subseteq \Gamma$
+в численні $\Log{LK}$ не можна вивести секвенцію $\Gamma_0 \Sequent \quad$,
+то називаємо цю множину \emph{несуперечливою} (consistent).
+\end{defn}
+
+\begin{prop}[Рефлексивність]
+\ollabel{prop:reflexivity}
+Якщо $!A \in \Gamma$, то $\Gamma \Proves !A$.
+\end{prop}
+
+\begin{proof}
+Початкова секвенція $!A \Sequent !A$ вивідна, і $\{!A\}
+\subseteq \Gamma$.
+\end{proof}
+
+\begin{prop}[Монотонність]
+\ollabel{prop:monotonicity}
+Якщо $\Gamma \subseteq \Delta$ і $\Gamma \Proves !A$, то $\Delta
+\Proves !A$.
+\end{prop}
+
+\begin{proof}
+Припустімо, що $\Gamma \Proves !A$, тобто існує скінченна множина $\Gamma_0
+\subseteq \Gamma$ така, що секвенція $\Gamma_0 \Sequent !A$ вивідна.
+Оскільки $\Gamma \subseteq \Delta$, то $\Gamma_0$ є також скінченною
+підмножиною множини~$\Delta$. Тож виведення секвенції $\Gamma_0
+\Sequent !A$ показує також, що $\Delta \Proves !A$.
+\end{proof}
+
+\begin{prop}[Транзитивність]
+\ollabel{prop:transitivity}
+Якщо $\Gamma \Proves !A$ і $\{!A\} \cup \Delta \Proves
+!B$, то $\Gamma \cup \Delta \Proves !B$.
+\end{prop}
+
+\begin{proof}
+Якщо $\Gamma \Proves !A$, то існують скінченна підмножина $\Gamma_0 \subseteq \Gamma$
+і виведення~$\pi_0$ секвенції $\Gamma_0 \Sequent !A$. Якщо $\{!A\}
+\cup \Delta \Proves !B$, то для деякої скінченної підмножини $\Delta_0
+\subseteq \Delta$ існує виведення~$\pi_1$ секвенції $!A, \Delta_0
+\Sequent !B$. Розгляньмо таке виведення:
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\pi_0$}
+  \Deduce$\Gamma_0 \fCenter !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$!A, \Delta_0 \fCenter !B$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_0, \Delta_0 \fCenter !B$
+\end{prooftree}
+Оскільки $\Gamma_0 \cup \Delta_0 \subseteq \Gamma \cup \Delta$, то
+це виведення показує, що $\Gamma \cup \Delta \Proves !B$.
+\end{proof}
+
+Зауважте, що звідси, зокрема, випливає: якщо $\Gamma \Proves !A$
+і $!A
+\Proves !B$, то $\Gamma \Proves !B$. Звідси випливає також, що якщо $!A_1,
+\dots, !A_n \Proves !B$ і $\Gamma \Proves !A_i$ для кожного~$i$, то
+$\Gamma \Proves !B$.
+
+\begin{prop}
+\ollabel{prop:incons}
+Множина $\Gamma$ суперечлива тоді й лише тоді, коли $\Gamma \Proves {!A}$
+для кожного речення~$!A$.
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref{prop:incons}.
+\end{prob}
+
+\begin{prop}[Компактність]
+  \ollabel{prop:proves-compact}
+  \begin{enumerate}
+  \item Якщо $\Gamma \Proves !A$, то існує скінченна підмножина $\Gamma_0
+    \subseteq \Gamma$ така, що $\Gamma_0 \Proves !A$.
+  \item Якщо кожна скінченна підмножина множини~$\Gamma$ несуперечлива,
+    то множина $\Gamma$ несуперечлива.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item Якщо $\Gamma \Proves !A$, то існує скінченна підмножина
+      $\Gamma_0 \subseteq \Gamma$ така, що секвенція $\Gamma_0
+      \Sequent !A$ має виведення. Тому $\Gamma_0
+      \Proves !A$.
+    \item Якщо множина $\Gamma$ суперечлива, то існує скінченна
+      підмножина~$\Gamma_0 \subseteq \Gamma$ така, що в численні $\Log{LK}$
+      можна вивести секвенцію $\Gamma_0 \Sequent \quad$. А отже,
+      $\Gamma_0$~--- скінченна підмножина множини~$\Gamma$, і вона
+      суперечлива.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

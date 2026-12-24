@@ -1,0 +1,303 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: proving-things
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{ntd}{pro}}
+      {\olfileid[uk]{pl}{ntd}{pro}}
+
+\olsection{Приклади виведень}
+
+\begin{ex}
+Побудуймо виведення речення $(!A \land !B) \lif !A$.
+
+Почнімо з того, що запишемо потрібний висновок унизу виведення.
+\begin{prooftree}
+\AxiomC{}
+\UnaryInfC{$(!A\land !B) \lif !A$}
+\end{prooftree}
+
+Далі треба з’ясувати, який крок виведення може дати речення такого
+вигляду. Головна зв’язка висновку~--- $\lif$, тож спробуймо дістати
+висновок за правилом \Intro{\lif}. Найкраще в міру роботи записувати
+потрібні припущення й ставити мітки біля правил виведення: так наприкінці
+виведення легко буде побачити, чи знято всі припущення.
+\begin{prooftree}
+\AxiomC{$\Discharge{!A \land !B}{1}$}
+\DeduceC{$!A$}
+\DischargeRule{\Intro{\lif}}{1} 
+\UnaryInfC{$(!A\land !B) \lif !A$}
+\end{prooftree}
+
+Тепер треба вписати кроки від припущення $!A \land !B$ до речення $!A$.
+Оскільки маємо справу лише з однією логічною зв’язкою, $\land$, то
+мусимо застосувати правило усунення $\land$. Дістаємо таке виведення:
+\begin{prooftree}
+\AxiomC{$\Discharge{!A \land !B}{1}$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A$}
+\DischargeRule{\Intro{\lif}}{1} 
+\UnaryInfC{$(!A\land !B) \lif !A$}
+\end{prooftree}
+Тепер маємо правильне виведення речення $(!A \land
+!B) \lif !A$.
+\end{ex}
+
+\begin{ex}
+Тепер побудуймо виведення формули $(\lnot !A \lor !B)
+\lif (!A \lif !B)$.
+
+Почнімо з того, що запишемо потрібний висновок унизу виведення.
+\begin{prooftree}
+\AxiomC{}
+\UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
+\end{prooftree}
+Щоб знайти логічне правило, яке могло б дати такий висновок, подивімося
+на логічні зв’язки у висновку: $\lnot$, $\lor$ і $\lif$. Поки що нас
+цікавить лише перше входження $\lif$, бо це головна зв’язка висновку.
+Зв’язки $\lnot$, $\lor$ і друге входження $\lif$ містяться в області дії
+іншої зв’язки, тож ними займемося згодом. Тому почнімо з правила
+\Intro{\lif}. Правильне застосування правила має такий вигляд:
+\begin{prooftree}
+\AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
+\DeduceC{$!A \lif !B$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
+\end{prooftree}
+Далі можна піти двома шляхами. Можемо й далі йти знизу вгору й пошукати
+ще одне застосування правила \Intro{\lif}, а можемо піти згори вниз
+і застосувати правило \Elim{\lor}. Застосуймо друге з цих правил.
+Припущення $\lnot !A \lor !B$ буде крайнім лівим засновком правила
+\Elim{\lor}. Щоб правильно застосувати \Elim{\lor}, треба, щоб два
+інші засновки були тотожні висновку $!A \lif !B$, але кожен із них,
+своєю чергою, можна вивести з іншого припущення, а саме з одного з
+двох членів диз’юнкції $\lnot !A \lor !B$. Тож виведення матиме
+такий вигляд:
+\begin{prooftree}
+\AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
+\AxiomC{$\Discharge{\lnot !A}{2}$}
+\DeduceC{$!A \lif !B$}
+\AxiomC{$\Discharge{!B}{2}$}
+\DeduceC{$!A \lif !B$}
+\DischargeRule{\Elim{\lor}}{2}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Intro{\lif}}{1} 
+\UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
+\end{prooftree}
+
+У кожній із двох гілок праворуч хочемо вивести $!A
+\lif !B$. Найкраще зробити це за правилом \Intro{\lif}.
+\begin{prooftree}
+\AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
+\AxiomC{$\Discharge{\lnot !A}{2}, \Discharge{!A}{3}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{3}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{$\Discharge{!B}{2}, \Discharge{!A}{4}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{4}
+\UnaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lor}}{2}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Intro{\lif}}{1} 
+\UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
+\end{prooftree}
+
+Щоб заповнити дві пропущені частини виведення, посередині треба вивести
+$!B$ із $\lnot !A$ та $!A$, а праворуч~--- з $!A$ та $!B$. Почнімо
+з першої. Речення $\lnot
+!A$ та $!A$ є двома засновками правила \Elim{\lnot}:
+\begin{prooftree}
+\AxiomC{$\Discharge{\lnot !A}{2}$}
+\AxiomC{$\Discharge{!A}{3}$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\DeduceC{$!B$}
+\end{prooftree}
+За правилом \FalseInt{} можна дістати $!B$ як висновок і завершити
+гілку.
+\begin{prooftree}
+\AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
+\AxiomC{$\Discharge{\lnot !A}{2}$}
+\AxiomC{$\Discharge{!A}{3}$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B$}
+\DischargeRule{\Intro{\lif}}{3}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{$\Discharge{!B}{2}, \Discharge{!A}{4}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{4}
+\UnaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lor}}{2}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Intro{\lif}}{1} 
+\UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
+\end{prooftree}
+
+Тепер погляньмо на крайню праву гілку. Тут важливо розуміти, що
+означення виведення \emph{дозволяє знімати припущення}, але
+\emph{не вимагає} цього. Інакше кажучи, якщо можемо вивести $!B$
+з одного з припущень, $!A$ чи $!B$, не користуючись іншим, то
+все гаразд. А вивести $!B$ із~$!B$ тривіально: саме речення $!B$
+вже є таким виведенням, жодних кроків виведення не потрібно.
+Тож можемо просто викреслити припущення~$!A$.
+\begin{prooftree}
+\AxiomC{$\Discharge{\lnot !A \lor !B}{1}$}
+\AxiomC{$\Discharge{\lnot !A}{2}$}
+\AxiomC{$\Discharge{!A}{3}$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\RightLabel{\FalseInt}
+\UnaryInfC{$!B$}
+\DischargeRule{\Intro{\lif}}{3}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{$\Discharge{!B}{2}$}
+\RightLabel{\Intro{\lif}}
+\UnaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lor}}{2}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Intro{\lif}}{1} 
+\UnaryInfC{$(\lnot !A \lor !B) \lif (!A \lif !B)$}
+\end{prooftree}
+Зауважте, що в готовому виведенні на крайньому правому кроці за
+правилом \Intro{\lif} насправді не знімаємо жодного припущення.
+\end{ex}
+
+\begin{ex}
+Досі правило \FalseCl{} нам не знадобилося. Воно особливе тим, що
+дає змогу зняти припущення, яке не є підформулою висновку правила.
+Воно тісно пов’язане з правилом \FalseInt{}. Насправді правило
+\FalseInt{}~--- окремий випадок правила \FalseCl{}: є логіка, яку
+називають «інтуїціоністською логікою» і в якій дозволено лише
+\FalseInt{}. Правило \FalseCl{}~--- останній засіб, якщо ніщо інше
+не допомагає. Наприклад, припустімо, що хочемо вивести $!A \lor \lnot !A$.
+Зазвичай ми б спробували вивести $!A \lor \lnot !A$ за правилом
+$\Intro{\lor}$. Але для цього довелося б вивести $!A$ або $\lnot !A$
+без жодного припущення, а це неможливо. На допомогу приходить \FalseCl{}!
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \DeduceC{$\lfalse$}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A \lor \lnot !A$}
+\end{prooftree}
+Тепер шукаємо виведення $\lfalse$ з $\lnot(!A \lor
+\lnot !A)$. Оскільки $\lfalse$ є висновком правила $\Elim{\lnot}$,
+то можна спробувати застосувати це правило:
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \DeduceC{$\lnot !A$}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A \lor \lnot !A$}
+\end{prooftree}
+Наша стратегія пошуку виведення для~$\lnot !A$ підказує застосувати
+правило~$\Intro{\lnot}$:
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}, \Discharge{!A}{2}$}
+  \DeduceC{$\lfalse$}
+  \DischargeRule{\Intro{\lnot}}{2}
+  \UnaryInfC{$\lnot !A$}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A \lor \lnot !A$}
+\end{prooftree}
+Тут легко дістати $\lfalse$, якщо застосувати правило $\Elim{\lnot}$
+до припущення $\lnot(!A \lor \lnot !A)$ і до речення $!A \lor \lnot !A$,
+яке дістаємо з нового припущення $!A$ за правилом~$\Intro{\lor}$:
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \AxiomC{$\Discharge{!A}{2}$}
+  \RightLabel{\Intro{\lor}}
+  \UnaryInfC{$!A \lor \lnot !A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro{\lnot}}{2}
+  \UnaryInfC{$\lnot !A$}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A \lor \lnot !A$}
+\end{prooftree}
+Праворуч діємо так само, тільки $!A$ дістаємо за правилом~\FalseCl{}:
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \AxiomC{$\Discharge{!A}{2}$}
+  \RightLabel{\Intro{\lor}}
+  \UnaryInfC{$!A \lor \lnot !A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro{\lnot}}{2}
+  \UnaryInfC{$\lnot !A$}
+  \AxiomC{$\Discharge{\lnot(!A \lor \lnot !A)}{1}$}
+  \AxiomC{$\Discharge{\lnot !A}{3}$}
+  \RightLabel{\Intro{\lor}}
+  \UnaryInfC{$!A \lor \lnot !A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\FalseCl}{3}
+  \UnaryInfC{$!A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A \lor \lnot !A$}
+\end{prooftree}
+\end{ex}
+
+\begin{prob}
+Наведіть виведення, які показують, що:
+\begin{enumerate}
+\item $!A \land (!B \land !C) \Proves (!A \land !B) \land !C$.
+\item $!A \lor (!B \lor !C) \Proves (!A \lor !B) \lor !C$.
+\item $!A \lif (!B \lif !C) \Proves !B \lif (!A \lif !C)$.
+\item $!A \Proves \lnot\lnot !A$.
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+Наведіть виведення, які показують, що:
+\begin{enumerate}
+\item $(!A \lor !B) \lif !C \Proves !A \lif !C$.
+\item $(!A \lif !C) \land (!B \lif !C) \Proves (!A \lor !B) \lif !C$.
+\item $\Proves \lnot(!A \land \lnot !A)$.
+\item $!B \lif !A \Proves \lnot !A \lif \lnot !B$.
+\item $\Proves (!A \lif \lnot !A) \lif \lnot !A$.
+\item $\Proves \lnot(!A \lif !B) \lif \lnot !B$.
+\item $!A \lif !C \Proves \lnot (!A \land \lnot !C)$.
+\item $!A \land \lnot !C \Proves \lnot (!A \lif !C)$.
+\item $!A \lor !B, \lnot !B \Proves !A$.
+\item $\lnot !A \lor \lnot !B \Proves \lnot(!A \land !B)$.
+\item $\Proves (\lnot !A \land \lnot !B) \lif\lnot(!A \lor !B)$.
+\item $\Proves \lnot(!A \lor !B) \lif (\lnot !A \land \lnot !B)$.
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+Наведіть виведення, які показують, що:
+\begin{enumerate}
+\item $\lnot(!A \lif !B) \Proves !A$.
+\item $\lnot(!A \land !B) \Proves \lnot !A \lor \lnot !B$.
+\item $!A \lif !B \Proves \lnot !A \lor !B$.
+\item $\Proves \lnot \lnot !A \lif !A$.
+\item $!A \lif !B, \lnot !A \lif !B \Proves !B$.
+\item $(!A \land !B) \lif !C \Proves (!A \lif !C) \lor (!B \lif !C)$.
+\item $(!A \lif !B) \lif !A \Proves !A$.
+\item $\Proves (!A \lif !B) \lor (!B \lif !C)$.
+\end{enumerate}
+(У кожному з цих виведень потрібне правило~$\FalseCl$.)
+\end{prob}
+
+\end{document}

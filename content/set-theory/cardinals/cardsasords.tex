@@ -1,0 +1,76 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{cardinals}{cardsasords}
+\olsection{Кардинали як ординали}
+
+Власне, у теорії кардиналів ми просто (без жодного сорому) скористаємося нашою теорією ординалів. Тобто просто означимо кардинали як певні ординали. А саме запропонуємо таке:
+
+\begin{defn}\ollabel{defcardinalasordinal}
+Якщо множину $A$ можна цілком упорядкувати, то $\card{A}$~--- це найменший ординал $\gamma$ такий, що $\cardeq{A}{\gamma}$. Для будь-якого ординала $\gamma$ кажемо, що $\gamma$ є \emph{кардиналом} (cardinal) тоді й лише тоді, коли $\gamma = \card{\gamma}$.
+\end{defn}
+
+Щойно ми вжили вислів «множину $A$ можна цілком упорядкувати». Як майже завжди в математиці, цей модальний зворот~--- лише нестрогий спосіб передати твердження про існування: сказати «множину $A$ можна цілком упорядкувати»~--- це просто сказати «існує відношення, яке цілком упорядковує множину~$A$».
+
+Але з \refcase{i}\olref{defcardinalasordinal} є одна заковика. Нам хотілося б, щоб \emph{кожна} множина мала розмір, тобто щоб $\card{A}$ існував для кожної множини~$A$. Проте щойно наведене означення починається з умовного висловлення: «\emph{Якщо} множину $A$ можна цілком упорядкувати\ldots». Якщо існує множина $A$, яку не можна цілком упорядкувати, то наше означення просто не задасть об’єкта~$\card{A}$.
+
+Тож, щоб користуватися \refcase{i}\olref{defcardinalasordinal}, нам потрібна гарантія, що кожну множину можна цілком упорядкувати. На жаль, у теорії~$\ZF$ такої гарантії немає. Тож якщо хочемо скористатися \refcase{i}\olref{defcardinalasordinal}, не лишається нічого іншого, як додати нову аксіому, наприклад:
+\begin{axiom}[Цілкове впорядкування]
+Кожну множину можна цілком упорядкувати.
+\end{axiom}
+Чи прийнятна аксіома цілкового впорядкування, обговоримо в \refcase{l}\olref[choice][]{chap}. Відтепер, утім, просто користуватимемося нею. З її допомогою доволі легко довести, що кардинали (у розумінні \refcase{g}\olref{defcardinalasordinal}) існують і поводяться як слід:
+
+\begin{lem}\ollabel{lem:CardinalsExist}
+Для кожної множини $A$:
+\begin{enumerate}
+	\item\ollabel{cardaexists} $\card{A}$ існує і єдиний;
+	\item\ollabel{cardaapprox} $\cardeq{\card{A}}{A}$;
+	\item\ollabel{cardaidem} $\card{A}$ є кардиналом, тобто $\card{A} = \card{\card{A}}$;
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Візьмімо довільну множину $A$. За аксіомою цілкового впорядкування існує цілковий порядок $\tuple{A, R}$. За \refcase{i}\olref[ordinals][ordtype]{thmOrdinalRepresentation} порядок $\tuple{A,
+R}$ ізоморфний єдиному ординалу $\beta$. Тож $\cardeq{A}{\beta}$. За трансфінітною індукцією існує єдиний найменший ординал $\gamma$ такий, що $\cardeq{A}{\gamma}$. Отже, $\card{A}
+= \gamma$, що й доводить пункти \olref{cardaexists} і \olref{cardaapprox}. Щоб довести пункт~\olref{cardaidem}, зауважмо: якщо $\delta \in \gamma$, то $\cardless{\delta}{A}$, бо саме так ми вибрали $\gamma$, тож і $\cardless{\delta}{\gamma}$, оскільки рівнопотужність є відношенням еквівалентності
+(\olref[sfr][siz][equ]{equinumerosityisequi}). Отже, $\gamma =
+\card{\gamma}$.
+\end{proof}
+
+Ось результат, що гарантує принцип Кантора й дещо понад це.
+(Зауважте, що кардинали успадковують свій порядок від ординалів, тобто $\cardfont{a} < \cardfont{b}$ тоді й лише тоді, коли $\cardfont{a} \in \cardfont{b}$. У формулюванні результату позначатимемо об’єкти, про які знаємо, що вони є кардиналами, фрактурними буквами. Це доволі звично. Інший поширений варіант~--- уживати грецькі букви, оскільки кардинали є ординалами, але брати їх із середини алфавіту, наприклад $\kappa, \lambda$.):
+\begin{lem}\ollabel{lem:CardinalsBehaveRight}
+Для будь-яких множин $A$ і $B$:
+\begin{align*}
+	\cardeq{A}{B} &\text{ тоді й лише тоді, коли } \card{A} = \card{B}\\
+	\cardle{A}{B} &\text{ тоді й лише тоді, коли } \card{A} \leq \card{B}\\
+	\cardless{A}{B}&\text{ тоді й лише тоді, коли } \card{A} < \card{B}
+\end{align*}
+\end{lem}
+
+\begin{proof}
+Доведемо напрям зліва направо в другому твердженні (решта випадків подібні, їх залишаємо як вправу). Отже, розгляньмо таку діаграму:
+\begin{center}
+\begin{tikzpicture}
+	\node (nodea) {$A$};
+	\node[right = 6em of nodea] (nodeb) {$B$};
+	\node[below = 2em of nodea] (nodecarda) {$\card{A}$};
+	\node[below = 2em of nodeb] (nodecardb) {$\card{B}$};
+	\draw[->] (nodea)--(nodeb);
+	\draw[<->] (nodea)--(nodecarda);
+	\draw[<->] (nodeb)--(nodecardb);
+	\draw[->, dashed] (nodecarda)--(nodecardb);
+\end{tikzpicture}
+\end{center}
+Двобічні стрілки позначають бієкції, існування яких гарантує \olref{lem:CardinalsExist}. Оскільки ми припускаємо, що $\cardle{A}{B}$, то існує ін’єкція $A\to B$. Тепер, ідучи за стрілками від $\card{A}$ до $A$, далі до $B$ й до $\card{B}$, дістаємо ін’єкцію $\card{A} \to \card{B}$ (пунктирна стрілка).
+\end{proof}\noindent
+За допомогою \refcase{g}\olref{lem:CardinalsBehaveRight} можна також ще раз довести теорему Шредера--Бернштейна. Вона стверджує, що якщо $\cardle{A}{B}$ і $\cardle{B}{A}$, то $\cardeq{A}{B}$. Ми сформулювали це твердження в \refcase{l}\olref[sfr][siz][sb]{thm:schroder-bernstein}, але вперше довели його~--- доклавши певних зусиль~--- у \refcase{l}\olref[sfr][infinite][card-sb]{sec}. Тепер розгляньмо таке:
+
+\begin{proof}[Повторне доведення теореми Шредера--Бернштейна]
+Якщо $\cardle{A}{B}$ і $\cardle{B}{A}$, то за \refcase{i}\olref{lem:CardinalsBehaveRight} маємо $\card{A} \leq \card{B}$ і $\card{B} \leq \card{A}$. Тож $\card{A} = \card{B}$ і $\cardeq{A}{B}$ за трихотомією та \refcase{i}\olref{lem:CardinalsBehaveRight}.
+\end{proof}
+\noindent
+Хоча це дуже просте доведення, воно неявно спирається і на схему заміни (щоб довести \refcase{a}\olref[ordinals][ordtype]{thmOrdinalRepresentation}), і на аксіому цілкового впорядкування (щоб справджувалася \olref{lem:CardinalsBehaveRight}). Натомість доведення з \refcase{g}\olref[sfr][infinite][card-sb]{sec} набагато менше залежало від інших результатів (власне, його можна провести в теорії~$\Zminus$).
+
+\end{document}

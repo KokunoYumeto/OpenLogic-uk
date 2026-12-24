@@ -1,0 +1,239 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: complete-sets
+
+% Definition of complete consistent sets. Properties of complete sets required
+% for completeness proved are in provability.tex in the
+% chapter on the proof system used.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{com}{ccs}}
+      {\olfileid[uk]{pl}{com}{ccs}}
+
+\olsection{Повні несуперечливі множини речень}
+
+\begin{defn}[Повна множина]
+\ollabel{def:complete-set} Множина речень~$\Gamma$ є
+\emph{повною} (complete) тоді й лише тоді, коли для будь-якого
+речення~$!A$ маємо $!A \in
+\Gamma$ або $\lnot !A \in \Gamma$.
+\end{defn}
+
+\begin{explain}
+Повні множини речень не залишають запитань без відповіді.
+Про будь-яке речення~$!A$ множина $\Gamma$ «каже», істинне воно
+чи хибне. Повні множини важливі не лише для доведення теореми
+про повноту. Наприклад, повна й аксіоматизовна теорія завжди
+розв’язна.
+\end{explain}
+
+\begin{explain}
+Повні несуперечливі множини важливі для доведення повноти, бо ми
+можемо гарантувати, що кожна несуперечлива множина речень~$\Gamma$
+є підмножиною деякої повної несуперечливої множини~$\Gamma^*$.
+Повна несуперечлива множина містить для кожного речення~$!A$ або
+$!A$, або його заперечення $\lnot !A$, але не обидва. Це
+справджується, зокрема, для \iftag{FOL}{атомарних
+речень}{пропозиційних змінних}, тож із повної несуперечливої
+множини\iftag{FOL}{ у мові, належно збагаченій символами
+констант}{} можна побудувати \iftag{FOL}{структуру}{оцінку}, у якій
+\iftag{FOL}{інтерпретацію предикатних символів}{значення істинності
+пропозиційних змінних} означаємо залежно від того, які
+\iftag{FOL}{атомарні речення}{пропозиційні змінні} належать
+до~$\Gamma^*$. Далі можна показати, що всі речення з~$\Gamma^*$
+(а отже, і всі речення з~$\Gamma$) істинні
+\iftag{FOL}{у цій структурі}{за цієї оцінки}. Щоб довести цей
+останній факт, треба, щоб $\lnot !A \in \Gamma^*$ тоді й лише
+тоді, коли $!A \notin \Gamma^*$, щоб $(!A \lor !B) \in
+\Gamma^*$ тоді й лише тоді, коли $!A \in \Gamma^*$ або $!B \in \Gamma^*$,
+і так далі.
+\end{explain}
+
+Далі ми часто користуватимемося, не згадуючи про це, рефлексивністю,
+монотонністю й транзитивністю відношення $\Proves$ (див.
+\iftag{FOL}{%
+  \refcase{a}\tagrefs{prfSC/{fol:seq:ptn:sec},prfND/{fol:ntd:ptn:sec},prfAX/{fol:axd:ptn:sec},prfTab/{fol:tab:ptn:sec}}}{%
+  \refcase{a}\tagrefs{prfSC/{pl:seq:ptn:sec},prfND/{pl:ntd:ptn:sec},prfAX/{pl:axd:ptn:sec},prfTab/{pl:tab:ptn:sec}}}).
+
+\begin{prop}
+\ollabel{prop:ccs}
+Припустімо, що множина $\Gamma$ повна й несуперечлива. Маємо:
+\begin{enumerate}
+\item \ollabel{prop:ccs-prov-in} Якщо $\Gamma \Proves !A$, то $!A \in
+  \Gamma$.
+
+\tagitem{prvAnd}{\ollabel{prop:ccs-and} $!A \land !B \in \Gamma$
+  тоді й лише тоді, коли і $!A \in \Gamma$, і $!B \in \Gamma$.}{}
+
+\tagitem{prvOr}{\ollabel{prop:ccs-or} $!A \lor !B \in \Gamma$ тоді й
+  лише тоді, коли $!A \in \Gamma$ або $!B \in \Gamma$.}{}
+
+\tagitem{prvIf}{\ollabel{prop:ccs-if} $!A \lif !B \in \Gamma$ тоді й
+  лише тоді, коли $!A \notin \Gamma$ або $!B \in \Gamma$.}{}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+У всіх наведених далі випадках припустімо, що множина $\Gamma$
+повна й несуперечлива.
+\begin{enumerate}
+\item Якщо $\Gamma \Proves !A$, то $!A \in \Gamma$.
+
+Припустімо, що $\Gamma \Proves !A$. Припустімо супротивне:
+$!A
+\notin \Gamma$. Оскільки множина $\Gamma$ повна, то
+$\lnot !A \in \Gamma$. За
+\iftag{FOL}{%
+  \refcase{i}\tagrefs{prfSC/{fol:seq:prv:prop:explicit-inc},
+    prfND/{fol:ntd:prv:prop:explicit-inc},
+    prfAX/{fol:axd:prv:prop:explicit-inc},
+    prfTab/{fol:tab:prv:prop:explicit-inc}}}{%
+  \refcase{i}\tagrefs{prfSC/{pl:seq:prv:prop:explicit-inc},
+    prfND/{pl:ntd:prv:prop:explicit-inc},
+    prfAX/{pl:axd:prv:prop:explicit-inc},
+    prfTab/{pl:tab:prv:prop:explicit-inc}}},
+множина $\Gamma$ суперечлива. Це суперечить припущенню, що
+множина $\Gamma$ несуперечлива. Отже, не може бути, що
+$!A \notin
+\Gamma$, тож $!A \in \Gamma$.
+
+\tagitem{defAnd}{}{%
+\iftag{probAnd}{Вправа.}{%
+$!A \land !B \in \Gamma$ тоді й лише тоді, коли і $!A \in \Gamma$,
+і $!B \in \Gamma$:
+
+Для прямого напряму припустімо, що $!A \land !B \in \Gamma$.
+За пунктом~(1)
+\iftag{FOL}{%
+  \refcase{g}\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land},
+    prfND/{fol:ntd:ppr:prop:provability-land},
+    prfAX/{fol:axd:ppr:prop:provability-land},
+    prfTab/{fol:tab:ppr:prop:provability-land}}}{%
+  \refcase{g}\tagrefs{prfSC/{pl:seq:ppr:prop:provability-land},
+    prfND/{pl:ntd:ppr:prop:provability-land},
+    prfAX/{pl:axd:ppr:prop:provability-land},
+    prfTab/{pl:tab:ppr:prop:provability-land}}},
+маємо $\Gamma \Proves !A$ і $\Gamma \Proves !B$. За
+пунктом~\olref{prop:ccs-prov-in} маємо $!A \in \Gamma$ і
+$!B \in \Gamma$, що й треба було довести.
+
+Для оберненого напряму нехай $!A \in \Gamma$ і $!B \in
+\Gamma$. За пунктом~(2)
+\iftag{FOL}{%
+  \refcase{g}\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land},
+    prfND/{fol:ntd:ppr:prop:provability-land},
+    prfAX/{fol:axd:ppr:prop:provability-land},
+    prfTab/{fol:tab:ppr:prop:provability-land}}}{%
+  \refcase{g}\tagrefs{prfSC/{pl:seq:ppr:prop:provability-land},
+    prfND/{pl:ntd:ppr:prop:provability-land},
+    prfAX/{pl:axd:ppr:prop:provability-land},
+    prfTab/{pl:tab:ppr:prop:provability-land}}},
+маємо $\Gamma \Proves !A \land !B$. За пунктом~\olref{prop:ccs-prov-in} маємо
+$!A \land
+!B \in \Gamma$.}}
+
+\tagitem{defOr}{}{%
+\iftag{probOr}{Вправа.}{%
+Спершу покажемо, що якщо $!A \lor !B \in \Gamma$, то $!A \in
+\Gamma$ або $!B \in \Gamma$. Припустімо, що $!A \lor !B \in \Gamma$,
+але $!A
+\notin \Gamma$ і $!B \notin \Gamma$. Оскільки множина $\Gamma$
+повна, то $\lnot !A \in \Gamma$ і $\lnot !B \in \Gamma$.
+За пунктом (1)
+\iftag{FOL}{%
+  \refcase{g}\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},
+    prfND/{fol:ntd:ppr:prop:provability-lor},
+    prfAX/{fol:axd:ppr:prop:provability-lor},
+    prfTab/{fol:tab:ppr:prop:provability-lor}}}{%
+  \refcase{g}\tagrefs{prfSC/{pl:seq:ppr:prop:provability-lor},
+    prfND/{pl:ntd:ppr:prop:provability-lor},
+    prfAX/{pl:axd:ppr:prop:provability-lor},
+    prfTab/{pl:tab:ppr:prop:provability-lor}}},
+множина $\Gamma$ суперечлива. Дістали суперечність.
+Отже, $!A
+\in \Gamma$ або $!B \in \Gamma$.
+
+Для оберненого напряму припустімо, що $!A \in \Gamma$ або $!B \in
+\Gamma$. За пунктом (2)
+\iftag{FOL}{%
+  \refcase{g}\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},
+    prfND/{fol:ntd:ppr:prop:provability-lor},
+    prfAX/{fol:axd:ppr:prop:provability-lor},
+    prfTab/{fol:tab:ppr:prop:provability-lor}}}{%
+  \refcase{g}\tagrefs{prfSC/{pl:seq:ppr:prop:provability-lor},
+    prfND/{pl:ntd:ppr:prop:provability-lor},
+    prfAX/{pl:axd:ppr:prop:provability-lor},
+    prfTab/{pl:tab:ppr:prop:provability-lor}}},
+маємо $\Gamma \Proves !A \lor !B$. За пунктом~\olref{prop:ccs-prov-in}
+маємо $!A \lor
+!B \in \Gamma$, що й треба було довести.}}
+
+\tagitem{defIf}{}{%
+\iftag{probIf}{Вправа.}{%
+Для прямого напряму припустімо, що $!A \lif !B \in \Gamma$,
+і припустімо супротивне: $!A \in \Gamma$ і $!B \notin \Gamma$.
+За цих припущень маємо $!A \lif !B \in \Gamma$ і $!A \in \Gamma$.
+За пунктом (1)
+\iftag{FOL}{%
+  \refcase{g}\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},
+    prfND/{fol:ntd:ppr:prop:provability-lif},
+    prfAX/{fol:axd:ppr:prop:provability-lif},
+    prfTab/{fol:tab:ppr:prop:provability-lif}}}{%
+  \refcase{g}\tagrefs{prfSC/{pl:seq:ppr:prop:provability-lif},
+    prfND/{pl:ntd:ppr:prop:provability-lif},
+    prfAX/{pl:axd:ppr:prop:provability-lif},
+    prfTab/{pl:tab:ppr:prop:provability-lif}}},
+маємо $\Gamma \Proves !B$. Але за пунктом~\olref{prop:ccs-prov-in}
+звідси маємо $!B \in
+\Gamma$, що суперечить припущенню, що $!B \notin \Gamma$.
+
+Для оберненого напряму спершу розгляньмо випадок, у якому
+$!A \notin
+\Gamma$. Оскільки множина $\Gamma$ повна, то $\lnot !A \in \Gamma$.
+За пунктом (2)
+\iftag{FOL}{%
+  \refcase{g}\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},
+    prfND/{fol:ntd:ppr:prop:provability-lif},
+    prfAX/{fol:axd:ppr:prop:provability-lif},
+    prfTab/{fol:tab:ppr:prop:provability-lif}}}{%
+  \refcase{g}\tagrefs{prfSC/{pl:seq:ppr:prop:provability-lif},
+    prfND/{pl:ntd:ppr:prop:provability-lif},
+    prfAX/{pl:axd:ppr:prop:provability-lif},
+    prfTab/{pl:tab:ppr:prop:provability-lif}}},
+маємо $\Gamma \Proves !A \lif !B$. Знову за
+пунктом~\olref{prop:ccs-prov-in} дістаємо, що $!A \lif !B \in \Gamma$,
+як і треба.
+
+Тепер розгляньмо випадок, у якому $!B \in \Gamma$. Знову за
+пунктом (2)
+\iftag{FOL}{%
+  \refcase{g}\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif},
+    prfND/{fol:ntd:ppr:prop:provability-lif},
+    prfTab/{fol:tab:ppr:prop:provability-lif},
+    prfAX/{fol:axd:ppr:prop:provability-lif}}}{%
+  \refcase{g}\tagrefs{prfSC/{pl:seq:ppr:prop:provability-lif},
+    prfND/{pl:ntd:ppr:prop:provability-lif},
+    prfTab/{pl:tab:ppr:prop:provability-lif},
+    prfAX/{pl:axd:ppr:prop:provability-lif}}},
+маємо $\Gamma \Proves !A \lif !B$. За пунктом~\olref{prop:ccs-prov-in} маємо
+$!A \lif !B \in \Gamma$.}}
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[fol][com][ccs]{prop:ccs}.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[pl][com][ccs]{prop:ccs}.
+\end{prob}
+\tagendprob
+
+\end{document}

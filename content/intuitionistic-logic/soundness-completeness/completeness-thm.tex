@@ -1,0 +1,49 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: completeness-thm
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{sc}{cpl}
+
+\olsection{Теорема про повноту}
+
+\begin{thm}\ollabel{thm:completeness}
+  Якщо $\Gamma \Entails !A$, то $\Gamma \Proves !A$.
+\end{thm}
+
+\begin{proof}
+  Доведемо контрапозицію. Припустімо, що $\Gamma \Proves/ !A$. Тож за
+  \refcase{i}\olref[lin]{lem:lindenbaum} існує проста множина~$\Gamma^*
+  \supseteq \Gamma$ така, що $\Gamma^* \Proves/ !A$. Розгляньмо
+  канонічну модель~$\mModel{M(\Gamma^*)}$ для множини $\Gamma^*$,
+  означену в \refcase{l}\olref[mod]{defn:canonical-model}. Для
+  будь-якої формули $!B \in \Gamma$ маємо $\Gamma^*
+  \Proves !B$. Зауважте, що $\Gamma^*(\emptyseq) = \Gamma^*$.
+  За \refcase{i}\olref[tru]{lem:truth} про істинність маємо
+  $\mSat{M(\Gamma^*)}{!B}[\emptyseq]$ для всіх формул $!B \in \Gamma$,
+  а також $\mSat/{M(\Gamma^*)}{!A}[\emptyseq]$. Звідси випливає, що $\Gamma
+  \Entails/ !A$.
+\end{proof}
+
+\begin{prob}
+  Покажіть, що коли формула $!A$ містить лише пропозиційні змінні, $\lor$
+  і~$\land$, то $\Entails/ !A$. Звідси зробіть висновок, що в
+  інтуїціоністській логіці $\lif$ не можна означити через $\lor$ і~$\land$.
+\end{prob}
+  
+\begin{prob}
+  За допомогою теореми про повноту доведіть, що коли $\Proves !A \lor !B$, то
+  $\Proves !A$ або $\Proves !B$. (Вказівка: припустіть, що $\mSat/{M_1}{!A}$
+  і $\mSat/{M_2}{!B}$, та побудуйте нову модель $\mModel{M}$ таку, що
+  $\mSat/{M}{!A \lor !B}$.)
+\end{prob}
+  
+\begin{prob}
+  Покажіть, що коли $\mModel{M}$~--- реляційна модель із лінійним
+  порядком, то $\mSat{M}{(!A \lif !B)\lor(!B \lif !A)}$.
+\end{prob}
+
+\end{document}

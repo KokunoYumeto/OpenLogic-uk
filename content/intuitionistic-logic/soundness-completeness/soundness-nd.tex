@@ -1,0 +1,166 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: soundness-nd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{sc}{snd}
+
+\olsection{Коректність природного виведення}
+
+Тепер доведемо коректність природного виведення щодо реляційної
+семантики, тобто покажемо, що якщо формула вивідна з множини
+припущень, то вона є логічним наслідком цієї множини.
+
+\begin{thm}[Коректність]
+  \ollabel{thm:soundness}
+  Якщо $\Gamma \Proves !A$, то $ \Gamma \Entails !A$.
+\end{thm}
+
+\begin{proof}
+  Доведемо, що якщо $\Gamma \Proves !A$, то $\Gamma \Entails !A$.
+  Доведення проведемо індукцією за побудовою виведення
+  формули~$!A$ з множини~$\Gamma$.
+
+  \begin{enumerate}
+  \item Якщо виведення складається лише з припущення~$!A$, то
+    маємо $!A \Proves !A$ і хочемо показати, що $!A \Entails !A$.
+    Припустімо, що $\mSat{M}{!A}[w]$. Тоді тривіально
+    $\mSat{M}{!A}[w]$.
+
+  \item Виведення закінчується застосуванням правила $\Intro{\land}$:
+    \iftag{probAnd}{Вправа.}{Виведення засновку $!B$ з незнятих
+      припущень~$\Gamma$ та засновку~$!C$ з незнятих
+      припущень~$\Delta$ показують, що $\Gamma \Proves
+      !B$ і $\Delta \Proves !C$. За індуктивним припущенням маємо
+      $\Gamma \Entails !B$ і $\Delta \Entails !C$. Треба показати,
+      що $\Gamma \cup \Delta \Entails !A \land !B$, оскільки незняті
+      припущення всього виведення~--- це $\Gamma$ разом із $\Delta$.
+      Тож припустімо, що $\mSat{M}{\Gamma
+        \cup \Delta}[w]$. Тоді маємо й $\mSat{M}{\Gamma}[w]$.
+      Оскільки $\Gamma
+      \Entails !B$, то $\mSat{M}{!B}[w]$. Так само
+      $\mSat{M}{!C}[w]$. Тож $\mSat{M}{!B \land !C}[w]$.}
+
+  \item Виведення закінчується застосуванням правила $\Elim{\land}$:
+    \iftag{probAnd}{Вправа.}{Виведення засновку $!B
+        \land !C$ з незнятих припущень $\Gamma$ показує, що
+        $\Gamma \Proves !B \land !C$. За індуктивним припущенням маємо
+        $\Gamma \Entails !B \land !C$. Треба показати, що $\Gamma
+        \Entails !B$. Тож припустімо, що $\mSat{M}{\Gamma}[w]$.
+        Оскільки $\Gamma
+        \Entails !B \land !C$, то $\mSat{M}{!B \land !C}[w]$.
+        Тоді маємо й $\mSat{M}{!B}[w]$. Так само, якщо застосування
+        правила $\Elim\land$ дає висновок~$!C$, то
+        $\Gamma \Entails !C$.}
+
+  \item Виведення закінчується застосуванням правила $\Intro{\lor}$:
+    \iftag{probOr}{Вправа.}{Припустімо, що засновок~--- формула $!B$,
+      а незняті припущення виведення, яке закінчується формулою~$!B$,~---
+      це $\Gamma$. Тоді маємо $\Gamma \Proves !B$, а за індуктивним припущенням маємо $\Gamma \Entails !B$. Треба показати, що
+      $\Gamma \Entails !B \lor !C$. Припустімо, що $\mSat{M}{\Gamma}[w]$.
+      Оскільки $\Gamma \Entails !B$, то $\mSat{M}{!B}[w]$. Але
+      тоді маємо й $\mSat{M}{!B
+        \lor !C}[w]$. Так само, якщо засновок~--- формула~$!C$,
+      то маємо $\Gamma \Entails !C$.}
+
+  \item Виведення закінчується застосуванням правила~$\Elim{\lor}$:
+    \iftag{probOr}{Вправа.}{Виведення, що закінчуються засновками,
+      виводять формулу $!B \lor !C$ з незнятих припущень~$\Gamma$,
+      формулу $!D$ з незнятих припущень $\Delta_1 \cup \{!B\}$ та
+      формулу $!D$ з незнятих припущень~$\Delta_2 \cup \{!C\}$.
+      Тож маємо $\Gamma \Proves
+      !B \lor !C$, а також $\Delta_1 \cup \{!B\} \Proves !D$ і
+      $\Delta_2
+      \cup \{!C\} \Proves !D$. За індуктивним припущенням маємо
+      $\Gamma
+      \Entails !B \lor !C$, а також $\Delta_1 \cup \{!B\} \Entails !D$
+      і $\Delta_2 \cup \{!C\} \Entails !D$. Треба довести, що
+      $\Gamma \cup \Delta_1 \cup \Delta_2 \Entails !D$.
+
+    Припустімо, що $\mSat{M}{\Gamma \cup \Delta_1 \cup \Delta_2}[w]$.
+    Тоді $\mSat{M}{\Gamma}[w]$, а оскільки $\Gamma \Entails !B \lor !C$,
+    то $\mSat{M}{!B \lor !C}[w]$. За означенням $\mSat{M}{}$ маємо
+    $\mSat{M}{!B}[w]$ або $\mSat{M}{!C}[w]$. Тож розгляньмо два
+    випадки: (а)~$\mSat{M}{!B}[w]$. Тоді
+    $\mSat{M}{\Delta_1 \cup \{!B\}}[w]$. Оскільки
+    $\Delta_1 \cup \{!B\} \Entails !D$, то маємо $\mSat{M}{!D}[w]$.
+    (б)~$\mSat{M}{!C}[w]$. Тоді $\mSat{M}{\Delta_2 \cup \{!C\}}[w]$.
+    Оскільки $\Delta_2 \cup !C \Entails !D$, то маємо
+    $\mSat{M}{!D}[w]$. Тож в обох випадках $\mSat{M}{!D}[w]$,
+    що й треба було довести.}
+
+  \item Виведення закінчується застосуванням правила $\Intro{\lif}$
+    з висновком~$!B\lif
+    !C$. Тоді засновок~--- формула~$!C$, а незняті припущення
+    виведення, що закінчується цим засновком,~--- це $\Gamma \cup
+    \{!B\}$. Тож маємо $\Gamma \cup \{!B\} \Proves !C$, а за індуктивним припущенням маємо $\Gamma \cup \{!B\} \Entails !C$.
+    Треба показати, що $\Gamma \Entails !B \lif !C$.
+
+    Припустімо, що $\mSat{M}{\Gamma}[w]$. Хочемо показати, що для
+    всіх світів $w'$, для яких $Rww'$, якщо $\mSat{M}{!B}[w']$,
+    то $\mSat{M}{!C}[w']$. Тож припустімо, що $Rww'$ і
+    $\mSat{M}{!B}[w']$. За \refcase{i}\olref[sem][rel]{prop:true-monotonic}
+    маємо $\mSat{M}{\Gamma}[w']$. Оскільки
+    $\Gamma \cup \{!B\} \Entails !C$, то $\mSat{M}{!C}[w']$,
+    що й треба було довести.
+
+  \item Виведення закінчується застосуванням правила $\Elim{\lif}$
+    з висновком~$!C$. Засновки~--- формули $!B \lif !C$ і $!B$,
+    виведені з незнятих припущень $\Gamma$ та, відповідно, $\Delta$.
+    Тож маємо $\Gamma \Proves !B \lif !C$ і $\Delta
+    \Proves !B$. За індуктивним припущенням маємо
+    $\Gamma \Entails !B \lif !C$ і $\Delta \Entails !B$.
+    Треба показати, що $\Gamma \cup \Delta
+    \Entails !C$.
+
+    Припустімо, що $\mSat{M}{\Gamma \cup \Delta}[w]$. Оскільки
+    $\mSat{M}{\Gamma}[w]$ і $\Gamma \Entails !B \lif !C$, то
+    $\mSat{M}{!B \lif !C}[w]$. За означенням це значить, що
+    для всіх світів $w'$, для яких $Rww'$, якщо
+    $\mSat{M}{!B}[w']$, то $\mSat{M}{!C}[w']$. Оскільки
+    відношення $R$ рефлексивне, то світ $w$ належить до тих $w'$,
+    для яких $Rww'$. Тобто маємо, що якщо $\mSat{M}{!B}[w]$, то
+    $\mSat{M}{!C}[w]$. Оскільки $\mSat{M}{\Delta}[w]$ і
+    $\Delta
+    \Entails !B$, то $\mSat{M}{!B}[w]$. Тож $\mSat{M}{!C}[w]$,
+    що й треба було довести.
+
+  \item Виведення закінчується застосуванням правила $\FalseInt$
+    з висновком~$!A$. Засновок~--- формула $\lfalse$, а незняті
+    припущення виведення засновку~--- це~$\Gamma$. Тоді
+    $\Gamma \Proves
+    \lfalse$. За індуктивним припущенням маємо $\Gamma \Entails \lfalse$.
+    Треба показати, що $\Gamma \Entails !A$.
+
+    Доведімо від супротивного. Якщо $\Gamma \Entails/ !A$, то
+    існує модель~$\mModel{M}$ і світ~$w$, для якого
+    $\mSat{M}{\Gamma}[w]$ і $\mSat/{M}{!A}[w]$. Оскільки
+    $\Gamma \Entails \lfalse$, то $\mSat{M}{\lfalse}[w]$.
+    Але це неможливо, бо за означенням $\mSat/{M}{\lfalse}[w]$.
+    Тож $\Gamma \Entails !A$.
+  \item Виведення закінчується застосуванням правила $\Intro\lnot$: вправа.
+  \item Виведення закінчується застосуванням правила $\Elim\lnot$: вправа.
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Доповніть доведення \refcase{g}\olref[int][sc][snd]{thm:soundness}.
+  У випадках із правилами $\Intro\lnot$ та $\Elim\lnot$ скористайтеся
+  тим, як означено $\mSat{M}{\lnot !A}[w]$ в
+  \refcase{l}\olref[int][sem][rel]{defn:true-at-w}, тобто не
+  вважайте, що $\lnot !A$ означено через $!A \lif \lfalse$.
+\end{prob}
+
+\begin{prob}
+  Покажіть, що такі формули не вивідні в інтуїціоністській логіці:
+  \begin{enumerate}
+    \item $(!A \lif !B) \lor (!B \lif !A)$
+    \item $(\lnot\lnot !A \lif !A) \lif (!A \lor \lnot !A)$
+    \item $(!A \lif !B \lor !C) \lif \bigl((!A \lif !B)\lor(!A \lif !C)\bigr)$
+  \end{enumerate}
+\end{prob}
+
+\end{document}

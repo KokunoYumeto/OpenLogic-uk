@@ -1,0 +1,59 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: deduction-theorem-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{axd}{ddq}
+
+\olsection{Теорема дедукції з кванторами}
+
+\begin{thm}[Теорема дедукції]
+\ollabel{thm:deduction-thm-q} Якщо $\Gamma \cup \{!A\} \Proves !B$,
+то $\Gamma \Proves !A \lif !B$.
+\end{thm}
+
+\begin{proof}
+Знову доводимо індукцією за довжиною виведення формули $!B$
+з множини $\Gamma \cup \{!A\}$.
+
+Базу індукції доводимо так само, як у доведенні
+\refcase{g}\olref[ded]{thm:deduction-thm}.
+
+Для кроку індукції знову припустімо, що виведення формули $!B$
+з множини $\Gamma \cup \{!A\}$ закінчується кроком~$!B$, який
+обґрунтовано правилом виведення. Якщо це правило modus ponens, то
+діємо, як у доведенні \refcase{g}\olref[ded]{thm:deduction-thm}.
+Якщо правило виведення~--- \QR, то знаємо, що
+$!B \ident !C \lif \lforall[x][!D(x)]$, а раніше у виведенні стоїть
+формула вигляду $!C \lif !D(a)$, де символ $a$ не входить ні до
+формули~$!C$, ні до формули $!A$, ні до множини $\Gamma$. Отже,
+маємо
+\begin{align*}
+  \Gamma \cup \{!A\} & \Proves !C \lif !D(a),\\
+  \intertext{і тут можна застосувати індуктивне припущення, тобто маємо}
+    \Gamma & \Proves !A \lif (!C \lif !D(a)).\\
+  \intertext{З твердження}
+  & \Proves (!A \lif (!C \lif !D(a))) \lif ((!A \land !C) \lif !D(a))\\
+  \intertext{за правилом modus ponens дістаємо}
+  \Gamma & \Proves (!A \land !C) \lif !D(a).\\
+  \intertext{Оскільки умова на власну змінну й далі справджується, то можемо додати до цього виведення крок, обґрунтований правилом \QR, і дістати}
+    \Gamma & \Proves (!A \land !C) \lif \lforall[x][!D(x)].\\
+    \intertext{Маємо також}
+    & \Proves ((!A \land !C) \lif \lforall[x][!D(x)]) \lif (!A \lif (!C \lif \lforall[x][!D(x)])),\\
+    \intertext{тож за правилом modus ponens маємо}
+    \Gamma & \Proves !A \lif (!C \lif \lforall[x][!D(x)]),
+\end{align*}
+тобто $\Gamma \Proves !A \lif !B$.
+
+Випадок, у якому формулу $!B$ обґрунтовано правилом \QR, але
+вона має вигляд $\lexists[x][!D(x)] \lif !C$, залишаємо як вправу.
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[fol][axd][ddq]{thm:deduction-thm-q}.
+\end{prob}
+
+\end{document}

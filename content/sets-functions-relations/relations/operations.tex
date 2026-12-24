@@ -1,0 +1,84 @@
+% Part: sets-functions-relations
+% Chapter: relations
+% Section: operations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sfr}{rel}{ops}
+\olsection{Операції над відношеннями}
+
+Часто буває корисно змінювати відношення або поєднувати їх.
+У~\refcase{l}\olref[sfr][rel][ord]{prop:stricttopartial} ми розглядали
+\emph{об’єднання} (union) відношень~--- це просто об’єднання двох
+відношень як множин пар. Так само в~\refcase{l}\olref[sfr][rel][ord]{prop:partialtostrict}
+ми розглядали різницю відношень. Ось іще кілька операцій, які
+можна виконувати над відношеннями.
+
+\begin{defn}\ollabel{relationoperations}
+Нехай $R$ і $S$~--- відношення, а $A$~--- довільна множина.
+
+\emph{Обернене відношення} (inverse relation) до відношення $R$~--- це
+$R^{-1} = \Setabs{\tuple{y, x}}{\tuple{x,
+    y} \in R}$.
+
+\emph{Відносний добуток} (relative product) відношень $R$ і $S$~--- це
+$(R \mid S) =
+\{\tuple{x, z} : \exists y(Rxy \land Syz)\}$.
+
+\emph{Звуження} (restriction) відношення $R$ до множини $A$~--- це
+$\funrestrictionto{R}{A}= R
+\cap A^2$.
+
+\emph{Застосування} (application) відношення $R$ до множини $A$~--- це
+$\funimage{R}{A} = \{y :
+(\exists x \in A)Rxy\}$
+\end{defn}
+
+\begin{ex}
+Нехай $S \subseteq \Int^2$~--- відношення наступника на множині~$\Int$,
+тобто $S = \Setabs{\tuple{x, y} \in \Int^2}{x + 1 = y}$, тож $Sxy$
+справджується тоді й лише тоді, коли $x + 1 = y$.
+
+Відношення $S^{-1}$~--- це відношення попередника на множині $\Int$,
+тобто $\Setabs{\tuple{x,y}\in\Int^2}{x -1 =y}$.
+
+Відносний добуток $S\mid S$~--- це
+$ \Setabs{\tuple{x,y}\in\Int^2}{x + 2 =y}$
+
+Звуження $\funrestrictionto{S}{\Nat}$~--- це відношення наступника
+на множині~$\Nat$.
+
+Застосування $\funimage{S}{\{1,2,3\}}$ дає множину $\{2, 3, 4\}$.
+\end{ex}
+
+\begin{defn}[Транзитивне замикання]
+Нехай $R \subseteq A^2$~--- бінарне відношення.
+
+\emph{Транзитивне замикання} (transitive closure) відношення~$R$~--- це
+$R^+ = \bigcup_{0 < n \in
+\Nat} R^n$, де степені означаємо рекурсивно: $R^1 = R$ і
+$R^{n+1} = R^n
+\mid R$.
+
+\emph{Рефлексивне транзитивне замикання} (reflexive transitive closure)
+відношення $R$~--- це $R^* = R^+ \cup
+\Id{A}$.
+\end{defn}
+
+\begin{ex}
+Візьмімо відношення наступника $S \subseteq \Int^2$. Маємо $S^2xy$
+тоді й лише тоді, коли $x + 2 =
+y$, маємо $S^3xy$ тоді й лише тоді, коли $x + 3 = y$, і так далі.
+Тож $S^+xy$ тоді й лише тоді, коли $x + n = y$ для деякого $n \geq 1$.
+Інакше кажучи, $S^+xy$ тоді й лише тоді, коли $x < y$, а $S^*xy$
+тоді й лише тоді, коли $x \le
+y$.
+\end{ex}
+
+\begin{prob}
+Покажіть, що транзитивне замикання відношення $R$ справді транзитивне.
+\end{prob}
+
+\end{document}

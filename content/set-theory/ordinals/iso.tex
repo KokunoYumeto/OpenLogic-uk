@@ -1,0 +1,126 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{ordinals}{iso}
+\olsection{Ізоморфізми порядку}
+
+Щоб пояснити, \emph{наскільки} стійке поняття цілкового порядку, почнімо зі способу порівнювати цілкові порядки.
+
+\begin{defn}
+\emph{Цілковий порядок} (well-ordering)~--- це пара $\tuple{A, <}$, у якій відношення $<$ цілком упорядковує множину $A$. Цілкові порядки $\tuple{A, <}$ і $\tuple{B,
+\lessdot}$ \emph{ізоморфні як порядки} (order-isomorphic) {тоді й лише тоді, коли} існує бієкція $f \colon A \to B$ така, що $x < y$ тоді й лише тоді, коли $f(x) \lessdot  f(y)$. У цьому випадку пишемо $\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}$ й кажемо, що $f$~--- \emph{ізоморфізм порядку} (order-isomorphism).
+\end{defn}
+\noindent
+Далі для стислості говоритимемо «ізоморфізми», а не «ізоморфізми порядку». Інтуїтивно ізоморфізми~--- це бієкції, що зберігають структуру. Ось кілька простих фактів про ізоморфізми.
+
+\begin{lem}\ollabel{isoscompose}
+Композиції ізоморфізмів~--- це ізоморфізми, тобто якщо $f \colon A
+\to B$ і $g \colon B \to C$~--- ізоморфізми, то $(g \circ f)
+\colon A \to C$ теж ізоморфізм.
+\end{lem}
+\begin{prob}
+Доведіть \refcase{a}\olref[sth][ordinals][iso]{isoscompose}.
+\end{prob}
+\begin{proof}
+Залишаємо як вправу.
+\end{proof}
+\begin{cor}\ollabel{ordisoisequiv}
+	$\ordeq{X}{Y}$~--- відношення еквівалентності.
+\end{cor}
+\begin{prop}\ollabel{ordisounique}
+Якщо $\tuple{A, <}$ і $\tuple{B, \lessdot}$~--- ізоморфні цілкові порядки, то ізоморфізм між ними єдиний.
+\end{prop}
+
+\begin{proof}
+Нехай $f$ і $g$~--- ізоморфізми $A \to B$. Доведемо результат індукцією, тобто скористаємося \refcase{i}\olref[wo]{propwoinduction}.
+Зафіксуймо $a\in A$ і припустімо (для індукції), що $(\forall b < a)f(b) = g(b)$. Зафіксуймо $x \in B$.
+
+Якщо $x \lessdot f(a)$, то $f^{-1}(x) < a$, а отже, $g(f^{-1}(x)) \lessdot
+g(a)$, бо $f$ і $g$~--- ізоморфізми. Але оскільки $f^{-1}(x) < a$, то за нашим припущенням $x =f(f^{-1}(x)) = g(f^{-1}(x))$.
+Тож $x \lessdot g(a)$. Так само, якщо $x \lessdot g(a)$, то $x \lessdot
+f(a)$.
+
+Узагальнюючи, маємо $(\forall x \in B)(x \lessdot f(a) \liff x \lessdot
+g(a))$. За \refcase{i}\olref[sfr][rel][ord]{prop:extensionality-strictlinearorders} звідси випливає, що $f(a) = g(a)$. Отже, за \refcase{i}\olref[wo]{propwoinduction} маємо $(\forall
+a \in A)f(a) = g(a)$.
+\end{proof}\noindent
+Це вже дає певне уявлення про стійкість цілкових порядків. Але щоб пояснити її далі, зручно ввести ще кілька позначень.
+
+\begin{defn}
+Нехай $\tuple{A, <}$~--- цілковий порядок і $a \in A$. Покладемо $A_a = \Setabs{x \in A}{x
+< a}$. Кажемо, що $A_a$ є власним \emph{початковим відрізком} (initial segment) множини $A$ (і допускаємо, що сама множина $A$ є невласним початковим відрізком множини $A$). Нехай $<_a$~--- звуження відношення $<$ до початкового відрізка, тобто $\funrestrictionto{\mathord{<}}{A_a^2}$.
+\end{defn}
+\noindent
+За допомогою цих позначень можна сформулювати й довести, що жоден цілковий порядок не ізоморфний жодному зі своїх власних початкових відрізків.
+
+\begin{lem}\ollabel{wellordnotinitial}
+Якщо $\tuple{A, <}$~--- цілковий порядок і $a \in A$, то $\ordneq{\tuple{A, <}}{\tuple{A_a, <_a}}$
+\end{lem}
+
+\begin{proof}
+Припустімо супротивне: нехай $f \colon A \to A_a$~--- ізоморфізм. Оскільки $f$ є бієкцією й $A_a \subsetneq A$, то, скориставшись \refcase{i}\olref[wo]{wo:strictorder}, візьмімо за $b \in A$ саме $<$-найменший елемент множини $A$, для якого $b \neq f(b)$. Покажемо, що $(\forall x \in A)(x<b \liff x < f(b))$. Звідси за \refcase{i}\olref[sfr][rel][ord]{prop:extensionality-strictlinearorders} випливатиме, що $b =
+f(b)$, і ми дістанемо суперечність.
+
+Припустімо, що $x < b$. За вибором елемента $b$ маємо $x = f(x)$. А $f(x) <
+f(b)$, бо $f$~--- ізоморфізм. Тож $x < f(b)$.
+
+Припустімо, що $x < f(b)$. Маємо $f^{-1}(x) < b$, оскільки $f$~--- ізоморфізм, а тому $f^{-1}(x) = x$ за вибором елемента $b$. Тож $x < b$.
+\end{proof}
+
+Наступний результат, грубо кажучи, показує, що «початковий відрізок» ізоморфізму є ізоморфізмом:
+
+\begin{lem}\ollabel{wellordinitialsegment}
+Нехай $\tuple{A, <}$ і $\tuple{B, \lessdot}$~--- цілкові порядки. Якщо $f
+\colon A \to B$~--- ізоморфізм і $a \in A$, то $\funrestrictionto{f}{A_{a}} : A_a \to B_{f(a)}$~--- ізоморфізм.
+\end{lem}
+
+\begin{proof}
+Оскільки $f$~--- ізоморфізм, маємо:
+\begin{align*}
+	\funimage{f}{A_a} &= \funimage{f}{\Setabs{x \in A}{x < a}}\\
+	&= \funimage{f}{\Setabs{f^{-1}(y) \in A}{f^{-1}(y) < a}} \\
+	&= \Setabs{y \in B}{y \lessdot f(a)} \\
+	&=B_{f(a)} 
+\end{align*}
+А звуження $\funrestrictionto{f}{A_a}$ зберігає порядок, бо його зберігає функція $f$.
+\end{proof}
+
+Два наступні результати встановлюють, що цілкові порядки завжди порівнянні:
+
+\begin{lem}\ollabel{lemordsegments}
+Нехай $\tuple{A, <}$ і $\tuple{B, \lessdot}$~--- цілкові порядки. Якщо $\ordeq{\tuple{A_{a_1}, <_{a_1}}}{\tuple{B_{b_1}, \lessdot_{b_1}}}$
+і $\ordeq{\tuple{A_{{a_2}}, <_{a_2}}}{\tuple{B_{{b_2}},
+\lessdot_{b_2}}}$, то ${a_1}  < {a_2} \text{ тоді й лише тоді, коли }{b_1} \lessdot
+{b_2}$
+\end{lem}
+
+\begin{proof}
+Доведемо твердження \emph{зліва направо}; в оберненому напрямі міркування аналогічне.
+Припустімо, що і $\ordeq{\tuple{A_{a_1}, <_{a_1}}}{\tuple{B_{b_1},
+\lessdot_{b_1}}}$, і $\ordeq{\tuple{A_{{a_2}},
+<_{a_2}}}{\tuple{B_{{b_2}}, \lessdot_{b_2}}}$, а $f \colon
+A_{{a_2}} \to B_{{b_2}}$~--- наш ізоморфізм. Нехай ${a_1} < {a_2}$; за \refcase{i}\olref{wellordinitialsegment} маємо $\ordeq{\tuple{A_{a_1}, <_{a_1}}}{\tuple{B_{f({a_1})},
+\lessdot_{f({a_1})}}}$. Тож $\ordeq{\tuple{B_{b_1}, \lessdot_{b_1}}}{\tuple{B_{f({a_1})},
+\lessdot_{f({a_1})}}}$, а отже, ${b_1} = f({a_1})$ за \refcase{i}\olref{wellordnotinitial}. Тепер ${b_1} \lessdot {b_2}$, бо область визначення функції $f$~--- це $B_{{b_2}}$.
+\end{proof}
+
+\begin{thm}\ollabel{thm:woalwayscomparable}
+Для будь-яких двох цілкових порядків один ізоморфний початковому відрізку (не обов’язково власному) іншого.
+\end{thm}
+
+\begin{proof}
+Нехай $\tuple{A, <}$ і $\tuple{B, \lessdot}$~--- цілкові порядки. За допомогою схеми виділення покладемо
+\[
+	f = \Setabs{\tuple{a, b} \in A \times B}{
+		\ordeq{\tuple{A_a, <_a}}{\tuple{B_b, \lessdot_b}}}.
+\]
+За \refcase{i}\olref{lemordsegments} для всіх $\tuple{a_1, b_1}, \tuple{a_2, b_2} \in f$ маємо $a_1 < a_2$ тоді й лише тоді, коли $b_1 \lessdot b_2$. Тож $f \colon \dom{f} \to
+\ran{f}$~--- ізоморфізм.
+
+Якщо $a_2 \in \dom{f}$ і $a_1 < a_2$, то $a_1 \in \dom{f}$ за \refcase{i}\olref{wellordinitialsegment}; отже, $\dom{f}$~--- початковий відрізок множини $A$. Так само $\ran{f}$~--- початковий відрізок множини $B$. Припустімо супротивне: обидва ці відрізки \emph{власні}. Візьмімо за $a$ саме $<$-найменший елемент різниці $A \setminus \dom{f}$, тож $\dom{f} =
+A_a$, а за $b$~--- $\lessdot$-найменший елемент різниці $B \setminus
+\ran{f}$, тож $\ran{f} = B_b$. Отже, $f \colon A_a \to B_b$~--- ізоморфізм, а звідси $\tuple{a, b} \in f$. Суперечність.
+\end{proof}
+
+\end{document}

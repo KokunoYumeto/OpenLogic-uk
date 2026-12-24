@@ -1,0 +1,105 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: composition-representable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{inc}{req}{cmp}
+\olsection{Композиція зображувана в $\Th{Q}$}
+
+Припустімо, що функцію $h$ задано так:
+\[
+h(x_0,\dots,x_{l-1}) = f(g_0(x_0,\dots,x_{l-1}), \dots,
+g_{k-1}(x_0,\dots,x_{l-1})).
+\]
+Тут ми вже знайшли формули $!A_f, !A_{g_0}, \dots,
+!A_{g_{k-1}}$, що зображують функції $f$ і $g_0$,
+\dots,~$g_{k-1}$ відповідно. Треба знайти формулу~$!A_h$,
+яка зображує $h$.
+
+Почнімо з простого випадку, у якому всі функції $1$-місні, тобто
+розгляньмо $h(x) = f(g(x))$. Якщо формула $!A_f(y, z)$ зображує
+функцію~$f$, а формула $!A_g(x, y)$ зображує функцію~$g$, то нам
+потрібна формула~$!A_h(x, z)$, яка зображує функцію~$h$. Зауважте,
+що $h(x) = z$ тоді й лише тоді, коли існує таке~$y$, що і
+$z = f(y)$, і $y = g(x)$. (Якщо $h(x) = z$, то таким~$y$ є $g(x)$;
+якщо таке $y$ існує, то з рівностей $y = g(x)$ і $z = f(y)$
+випливає $z
+= f(g(x))$.) Це підказує, що формула $\lexists[y][(!A_g(x, y) \land !A_f(y,
+  z))]$ годиться на роль~$!A_h(x, z)$. Треба лише перевірити, що
+$\Th{Q}$ доводить потрібні формули.
+
+\begin{prop}
+\ollabel{prop:rep1}
+Якщо $h(n) = m$, то $\Th{Q} \Proves !A_h(\num{n}, \num{m})$.
+\end{prop}
+
+\begin{proof}
+Припустімо, що $h(n) = m$, тобто $f(g(n)) = m$. Нехай $k = g(n)$.
+Тоді
+\begin{align*}
+  \Th{Q} & \Proves !A_g(\num{n}, \num{k})
+  \intertext{оскільки формула $!A_g$ зображує функцію~$g$, і}
+  \Th{Q} & \Proves !A_f(\num{k}, \num{m})
+  \intertext{оскільки формула $!A_f$ зображує функцію~$f$. Отже,}
+  \Th{Q} & \Proves !A_g(\num{n}, \num{k}) \land !A_f(\num{k}, \num{m})
+  \intertext{а тому й}
+  \Th{Q} & \Proves \lexists[y][(!A_g(\num{n}, y) \land !A_f(y, \num{m}))],
+\end{align*}
+тобто $\Th{Q} \Proves !A_h(\num{n}, \num{m})$.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:rep2}
+Якщо $h(n) = m$, то $\Th{Q} \Proves \lforall[z][(!A_h(\num{n}, z) \lif
+  z = \num{m})]$.
+\end{prop}
+
+\begin{proof}
+Припустімо, що $h(n) = m$, тобто $f(g(n)) = m$. Нехай $k = g(n)$.
+Тоді
+\begin{align*}
+  \Th{Q} & \Proves \lforall[y][(!A_g(\num{n}, y) \lif \eq[y][\num{k}])]
+  \intertext{оскільки формула $!A_g$ зображує функцію~$g$, і}
+  \Th{Q} & \Proves \lforall[z][(!A_f(\num{k}, z) \lif \eq[z][\num{m}])]
+  \intertext{оскільки формула $!A_f$ зображує функцію~$f$. Досить зовсім простого логічного міркування, щоб показати, що також}
+  \Th{Q} & \Proves \lforall[z][(\lexists[y][(!A_g(\num{n}, y) \land
+      !A_f(y, z))] \lif \eq[z][\num{m}])].
+\end{align*}
+тобто $\Th{Q} \Proves \lforall[y][(!A_h(\num n, y) \lif \eq[y][\num m])]$.
+\end{proof}
+
+Та сама ідея працює й у складнішому випадку, коли арність функцій
+$f$ і~$g_i$ більша за~$1$.
+
+\begin{prop}
+\ollabel{prop:rep-composition}
+Якщо формула $!A_f(y_0, \dots, y_{k-1}, z)$ зображує функцію
+$f(y_0, \dots, y_{k-1})$ у~$\Th{Q}$, а формула
+$!A_{g_i}(x_0, \dots, x_{l-1}, y)$ зображує функцію
+$g_i(x_0, \dots, x_{l-1})$ у~$\Th{Q}$, то формула
+\begin{multline*}
+  \lexists[y_0\dots][\lexists[y_{k-1}][(!A_{g_0}(x_0,\dots,x_{l-1},y_0) \land
+      \dots \land {}]]\\
+  !A_{g_{k-1}}(x_0,\dots,x_{l-1},y_{k-1}) \land !A_f(y_0,\dots,y_{k-1},z))
+\end{multline*}
+зображує функцію
+\[
+h(x_0, \dots, x_{l-1}) = f(g_0(x_0, \dots, x_{l-1}), \dots, g_{k-1}(x_0,
+\dots, x_{l-1})).
+\]
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\begin{prob}
+Візьміть за зразок доведення \refcase{g}\olref[inc][req][cmp]{prop:rep1}
+і \refcase{g}\olref[inc][req][cmp]{prop:rep2} та докладно доведіть
+\refcase{a}\olref[inc][req][cmp]{prop:rep-composition}.
+\end{prob}
+
+\end{document}

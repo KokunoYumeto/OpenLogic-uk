@@ -1,0 +1,87 @@
+% Part: model-theory
+% Chapter: basics
+% Section: dlo
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mod}{bas}{dlo}
+\section{Щільні лінійні порядки}
+
+\begin{defn}
+\emph{Щільним лінійним порядком без крайніх елементів} (dense linear ordering without endpoints)
+називаємо структуру $\Struct{M}$ для мови, що містить лише один
+двомісний предикатний символ~$<$, у якій виконуються такі речення:
+\begin{enumerate}
+  \item $\lforall[x][\lnot x < x]$;
+  \item $\lforall[x][\lforall[y][\lforall[z][(x < y \lif (y < z \lif x
+    <z ))]]]$;
+  \item $\lforall[x][\lforall[y][(x< y \lor \eq[x][y] \lor y < x)]]$;
+  \item $\lforall[x][\lexists[y][x < y]]$;
+  \item $\lforall[x][\lexists[y][y < x]]$;
+  \item $\lforall[x][\lforall[y][(x < y \lif \lexists[z][(x < z \land
+        z < y))]]]$.
+\end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:cantorQ}
+Будь-які два зліченні щільні лінійні порядки без крайніх елементів
+ізоморфні.
+\end{thm}
+
+\begin{proof}
+Нехай $\Struct{M_1}$ і $\Struct{M_2}$~--- зліченні щільні лінійні
+порядки без крайніх елементів, де ${<_1} = \Assign{<}{M_1}$ і ${<_2} =
+  \Assign{<}{M_2}$, а $\PIso{I}$~--- множина всіх часткових ізоморфізмів
+між ними. Множина $\PIso{I}$ непорожня, бо маємо принаймні
+$\emptyset \in \PIso{I}$. Покажемо, що множина $\PIso{I}$ має
+властивість «туди й назад». Тоді $\Struct{M_1} \iso[p] \Struct{M_2}$,
+а теорема випливає з \refcase{g}\olref[pis]{thm:p-isom1}.
+
+Щоб перевірити умову «туди» для множини $\PIso{I}$, візьмімо $p \in
+  \PIso{I}$ і нехай $p(a_i) = b_i$ для $i = 1$, \dots,~$n$. Без обмеження
+загальності можна вважати, що $a_1 <_1 a_2 <_1 \cdots <_1
+  a_n$. Візьмімо $a \in \Domain{M_1}$. Якщо $a = a_i$ для деякого~$i$,
+то годиться $q = p$. Інакше знайдімо $b \in \Domain{M_2}$ так:
+\begin{enumerate}
+  \item Якщо $p = \emptyset$, то візьмімо довільний елемент $b \in \Domain{M_2}$.
+  \item Якщо $a <_1 a_1$, то візьмімо такий елемент $b \in \Domain{M_2}$, що $b <_2
+    b_1$.
+  \item Якщо $a_n <_1 a$, то візьмімо такий елемент $b \in \Domain{M_2}$, що $b_n <_2 b$.
+  \item Якщо $a_i <_1 a <_1 a_{i+1}$ для деякого $i$, то візьмімо такий
+    елемент $b \in
+   \Domain{M_2}$, що $b_i <_2 b <_2 b_{i+1}$.
+\end{enumerate}
+Завжди можна знайти елемент $b$ із потрібною властивістю, оскільки
+структура $\Struct{M_2}$~--- щільний лінійний порядок без крайніх
+елементів. Покладімо $q = p \cup \{ \langle a, b \rangle \}$. Тоді
+$q \in \PIso{I}$~--- шукане розширення функції $p$. Це доводить, що
+умова «туди» справджується. Умову «назад» перевіряємо так само. Тож
+$\Struct{M_1} \iso[p]
+  \Struct{M_2}$; за \refcase{i}\olref[pis]{thm:p-isom1} маємо $\Struct{M_1} \iso
+  \Struct{M_2}$.
+\end{proof}
+
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[mod][bas][dlo]{thm:cantorQ}:
+перевірте, що для множини $\PIso{I}$ справджується умова «назад».
+\end{prob}
+
+\begin{rem}
+Нехай $\Struct{S}$~--- довільний зліченний щільний лінійний порядок
+без крайніх елементів. Тоді (за \refcase{i}\olref{thm:cantorQ}) $\Struct{S} \iso
+  \Struct{Q}$, де $\Struct{Q} = (\Rat, <)$~--- зліченний щільний лінійний
+порядок, носієм якого є множина $\Rat$ раціональних чисел. Тепер знову
+розгляньмо структуру~$\Struct{R} =
+  (\Real, <)$ із \refcase{g}\olref[thm]{remark:R}. Ми бачили, що є
+зліченна структура~$\Struct{S}$, для якої $\Struct{R}
+  \elemequiv \Struct{S}$. Але структура $\Struct{S}$~--- зліченний
+щільний лінійний порядок без крайніх елементів, тож вона ізоморфна
+(а отже, й елементарно еквівалентна) структурі~$\Struct{Q}$. За
+транзитивністю елементарної еквівалентності маємо $\Struct{R} \elemequiv
+  \Struct{Q}$. (Можна було б показати це й безпосередньо: тим самим
+міркуванням за методом «туди й назад» встановити, що
+$\Struct{R} \iso[p] \Struct{Q}$.)
+\end{rem}
+\end{document}

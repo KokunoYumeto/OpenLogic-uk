@@ -1,0 +1,118 @@
+% Part: counterfactuals
+% Chapter: minimal-change-semantics
+% Section: true-false
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{con}{min}{tf}
+
+\olsection{Істинність і хибність контрфактичних висловлень}
+
+Контрфактична імплікація $!A \cif !B$ істинна (не через порожність),
+якщо в усіх найближчих світах, де істинна формула $!A$, істинна й
+формула $!B$, як показано на \refcase{l}\olref{fig:true}.
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{Контрфактична імплікація, істинна не через порожність}
+\ollabel{fig:true}
+\end{center}
+\end{figure}
+Контрфактична імплікація істинна у світі $w$ і тоді, коли в системі
+сфер навколо~$w$ зовсім немає сфер, що допускають $!A$. У такому
+разі вона істинна \emph{через порожність} (vacuously true;
+див. \refcase{a}\olref{fig:vacuous}).
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \proposition{0}{6.5}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.2,-1)}]{90}{1}{30}{4}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \spherepos{0}{7}{node {$\formula{A}$}}
+\end{tikzpicture}
+\caption{Контрфактична імплікація, істинна через порожність}
+\ollabel{fig:vacuous}
+\end{center}
+\end{figure}
+
+Хибною вона може бути у двох випадках. У першому формула $!B$
+істинна не в кожному з найближчих світів, де істинна формула $!A$,
+а лише в деяких із них. У цьому випадку формула $!A \cif
+\lnot !B$ теж хибна (див. \refcase{a}\olref{fig:false}).
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(1.6,0)}]{90}{1}{30}{3}}
+  \path (1.5,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{Хибна контрфактична імплікація, хибна протилежна}
+\ollabel{fig:false}
+\end{center}
+\end{figure}
+Якщо серед найближчих світів, у яких істинна формула $!A$, узагалі
+немає світів, у яких істинна формула $!B$, то імплікація $!A \cif !B$
+хибна. Але в цьому випадку в усіх найближчих світах, де істинна
+формула $!A$, істинна формула $\lnot !B$, тож імплікація
+$!A \cif \lnot !B$ істинна (див. \refcase{a}\olref{fig:false-opposite}).
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.7]\small
+  \spheresystem{5}
+  \draw (0,0) node {$w$};
+  \propositionintersect{0}{4}{40}{3.5}
+  {\tikzset{proposition/.append={smooth,tension=1.4}}
+  \proposition[shift={(-1,0)}]{90}{1}{30}{3}}
+  \path (-1,3) node[below] {$\formula{B}$};
+  \path (3,0) node {$\formula{A}$};
+\end{tikzpicture}
+\caption{Хибна контрфактична імплікація, істинна протилежна}
+\ollabel{fig:false-opposite}
+\end{center}
+\end{figure}
+
+На відміну від строгої імплікації, контрфактичні імплікації можуть
+бути нейтральними. Розгляньмо модель зі сферами на
+\refcase{l}\olref{fig:contingent}. У всіх найближчих до~$u$ світах,
+де істинна формула $!A$, істинна й формула $!B$, тож $\mSat{M}{!A \cif
+  !B}[u]$. Проте серед найближчих до~$v$ світів, у яких істинна
+формула $!A$, є й такі, у яких формула $!B$ хибна, тож
+$\mSat/{M}{!A \cif !B}[v]$.
+\begin{figure}
+\begin{center}
+\begin{tikzpicture}[scale=.6]\small
+  \spheresystem{7}
+  \spheresystem[shift={(0:3.1)},dashed]{4}
+  \propositionintersect{45}{4}{40}{4.5}
+  \begin{scope}
+    \clip \propositionplot{45}{4}{40}{4.5} ;
+    \spherelayer[shift={(0:3.1)}]{3}
+  \end{scope}
+  \proposition[shift={(1.4,-.5)}]{90}{1}{35}{5}
+  \path (0,0) node {$u$};
+  \path (0:3.1) node {$v$};
+  \spherepos{35}{9}{node {$\formula{A}$}}
+  \spherepos{80}{9}{node {$\formula{B}$}}
+\end{tikzpicture}
+\end{center}
+\caption{Нейтральна контрфактична імплікація}
+\ollabel{fig:contingent}
+\end{figure}
+\end{document}

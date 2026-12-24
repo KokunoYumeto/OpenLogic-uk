@@ -1,0 +1,40 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: introduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{inc}{tcp}{int}
+
+\olsection{Вступ}
+
+\begin{editorial}
+Цей параграф треба переписати.
+\end{editorial}
+
+Маємо таке:
+\begin{enumerate}
+\item означення того, що означає для функції бути зображуваною
+в $\Th{Q}$ (\olref[req][int]{defn:representable-fn});
+\item означення того, що означає для відношення бути зображуваним
+у $\Th{Q}$ (\olref[req][rel]{defn:representing-relations});
+\item теорему, за якою в $\Th{Q}$ зображувані саме обчислювані
+функції (\olref[req][int]{thm:representable-iff-comp});
+\item теорему, за якою в $\Th{Q}$ зображувані саме обчислювані
+відношення (\olref[req][rel]{thm:representing-rels}).
+\end{enumerate}
+
+{\em Теорія} (theory)~--- це дедуктивно замкнена множина речень,
+тобто така множина, що якщо з $T$ вивідне речення $!A$, то $!A$
+належить $T$. Мабуть, найкраще уявляти собі теорію як сукупність
+речень разом з усім, що з них випливає. Відтепер позначення
+$\Th{Q}$ вживатимемо для {\em теорії}, що складається з речень,
+вивідних із восьми аксіом, наведених у
+\refcase{l}\olref[req][int]{sec}. Нагадаємо, що формули $\Th{Q}$
+можна кодувати числами. Якщо $!A$~--- така формула, то нехай
+$\Gn{!A}$ позначає число, яке кодує формулу $!A$. За такого кодування
+можна тепер запитати, чи обчислювані ті чи інші множини формул.
+
+\end{document}

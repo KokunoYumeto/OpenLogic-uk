@@ -1,0 +1,170 @@
+% Part: computability
+% Chapter: recursive-functions
+% Section: pr-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{cmp}{rec}{prr}
+\olsection{Примітивно рекурсивні відношення}
+
+
+\begin{defn}
+Відношення $R(\vec x)$ називаємо примітивно рекурсивним (primitive
+recursive relation), якщо його характеристична функція
+\[
+\Char{R}(\vec x) = \left\{
+  \begin{array}{ll}
+  1 & \mbox{якщо справджується $R(\vec x)$} \\
+  0 & \mbox{в іншому разі}
+  \end{array}
+\right.
+\]
+примітивно рекурсивна.
+\end{defn}
+
+Інакше кажучи, під примітивно рекурсивним відношенням $R(\vec x)$
+розуміємо відношення вигляду $\Char{R}(\vec
+x) = 1$, де $\Char{R}$~--- примітивно рекурсивна функція, яка на
+будь-якому вході видає або 1, або 0. Наприклад, відношенню
+$\fn{IsZero}(x)$, яке справджується тоді й лише тоді, коли $x = 0$,
+відповідає функція $\Char{\fn{IsZero}}$, яку означено примітивною
+рекурсією так:
+\begin{align*}
+\Char{\fn{IsZero}}(0) & = 1,\\
+\Char{\fn{IsZero}}(x+1) & = 0.
+\end{align*}
+
+Має бути ясно, що відношення можна поєднувати композицією з іншими
+примітивно рекурсивними функціями. Отже, примітивно рекурсивними є також:
+\begin{enumerate}
+\item Відношення рівності $x = y$, яке задано через $\fn{IsZero}(\left|x -
+  y\right|)$.
+\item Відношення «менше» $x \leq y$, яке задано через $\fn{IsZero}(x
+  \tsub y)$.
+\end{enumerate}
+
+
+\begin{prop}
+  Множина примітивно рекурсивних відношень замкнена відносно булевих
+  операцій (Boolean operation), тобто якщо $P(\vec x)$ і $Q(\vec x)$
+  примітивно рекурсивні, то примітивно рекурсивні й такі відношення:
+  \begin{enumerate}
+  \item $\lnot P(\vec x)$
+  \item $P(\vec x) \land Q(\vec x)$
+  \item $P(\vec x) \lor Q(\vec x)$
+  \item $P(\vec x) \lif Q(\vec x)$
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  Припустімо, що $P(\vec x)$ і $Q(\vec x)$ примітивно рекурсивні,
+  тобто їхні характеристичні функції $\Char{P}$ і $\Char{Q}$
+  примітивно рекурсивні. Треба показати, що характеристичні функції
+  відношення $\lnot P(\vec x)$ та решти відношень теж примітивно
+  рекурсивні.
+\[
+  \Char{\lnot P}(\vec x) = \begin{cases}
+    0 & \text{якщо $\Char{P}(\vec x) = 1$}\\
+    1 & \text{в іншому разі}
+  \end{cases}
+  \]
+  Можемо означити $\Char{\lnot P}(\vec x)$ як $1 \tsub \Char{P}(\vec x)$.
+\[
+  \Char{P \land Q}(\vec x) = \begin{cases}
+    1 & \text{якщо $\Char{P}(\vec x) = \Char{Q}(\vec x) = 1$}\\
+    0 & \text{в іншому разі}
+  \end{cases}
+  \]
+  Можемо означити $\Char{P \land Q}(\vec x)$ як $\Char{P}(\vec x) \cdot
+  \Char{Q}(\vec x)$ або як $\fn{min}(\Char{P}(\vec x), \Char{Q}(\vec
+  x))$. Так само маємо:
+\begin{align*}
+    \Char{P \lor Q}(\vec x) & = \fn{max}(\Char{P}(\vec x), \Char{Q}(\vec x)) \text{ і}\\
+    \Char{P \lif Q}(\vec x) & = \fn{max}(1 \tsub
+  \Char{P}(\vec x), \Char{Q}(\vec x)).
+  \end{align*}
+\end{proof}
+
+\begin{prop}
+  Множина примітивно рекурсивних відношень замкнена відносно обмеженої
+  квантифікації (bounded quantification), тобто якщо $R(\vec x, z)$~---
+  примітивно рекурсивне відношення, то такими є й відношення
+\begin{align*}
+    & \bforall{z < y}{R(\vec x, z)} \text{ і}\\
+    & \bexists{z < y}{R(\vec x, z)}.
+  \end{align*}
+  Відношення $\bforall{z < y}{R(\vec x, z)}$ справджується для $\vec x$
+  і $y$ тоді й лише тоді, коли $R(\vec x, z)$ справджується для
+  кожного~$z$, меншого за~$y$. Так само тлумачимо й
+  $\bexists{z < y}{R(\vec x, z)}$.
+\end{prop}
+
+\begin{proof}
+  За домовленістю вважаємо $\bforall{z < 0}{R(\vec x, z)}$ істинною
+  формулою (з тривіальної причини: не існує $z$, меншого за~$0$),
+  а $\bexists{z < 0}{R(\vec x, z)}$~--- хибною. Обмежений квантор
+  загальності працює так само, як скінченний добуток або послідовне
+  взяття мінімуму. Тобто якщо $P(\vec x, y) \defiff \bforall{z <
+  y}{R(\vec x, z)}$, то $\Char{P}(\vec x, y)$ можна означити так:
+\begin{align*}
+    \Char{P}(\vec x, 0) & = 1\\
+    \Char{P}(\vec x, y+1) & =
+    \fn{min}(\Char{P}(\vec x, y), \Char{R}(\vec x, y)).
+  \end{align*}
+  Обмежену квантифікацію існування так само можна означити за допомогою
+  $\fn{max}$. А можна означити її через обмежену квантифікацію
+  загальності, скориставшись рівносильністю $\bexists{z < y}{R(\vec x, z)}
+  \liff \lnot \bforall{z < y}{\lnot R(\vec x, z)}$. Зауважте,
+  наприклад, що формула з обмеженим квантором вигляду $\bexists{x \leq y}{\dots
+  x\dots}$ рівносильна формулі $\bexists{x < y+1}{\dots x \dots}$.
+\end{proof}
+
+\begin{prob}
+  Покажіть, що тримісне відношення $x \equiv y \mod n$ (конгруенція
+  за модулем~$n$) примітивно рекурсивне.
+\end{prob}
+
+Ще одна корисна примітивно рекурсивна функція~--- умовна функція
+(conditional function) $\fn{cond}(x,y,z)$, яку задано так:
+\begin{align*}
+  \fn{cond}(x,y,z) & = \begin{cases}
+  y & \text{якщо $x = 0$} \\
+  z & \text{в іншому разі}.
+\end{cases}
+\intertext{Рекурсивно означаємо цю функцію так:}
+\fn{cond}(0,y,z) & = y,\\
+\fn{cond}(x+1,y,z) & = z.
+\end{align*}
+За її допомогою можна обґрунтувати означення примітивно рекурсивних
+функцій розбором випадків за примітивно рекурсивними відношеннями:
+
+\begin{prop}
+Якщо $g_0(\vec x)$, \dots,~$g_m(\vec x)$~--- примітивно рекурсивні
+функції, а $R_0(\vec
+x)$, \dots, $R_{m-1}(\vec x)$~--- примітивно рекурсивні відношення, то
+функція $f$, яку задано рівністю
+\[
+f(\vec x) = \begin{cases}
+    g_0(\vec x) & \text{якщо справджується $R_0(\vec{x})$} \\
+    g_1(\vec x) & \text{якщо $R_1(\vec{x})$ справджується, а $R_0(\vec{x})$ не справджується} \\
+    \vdots & \\
+    g_{m-1}(\vec x) & \text{якщо $R_{m-1}(\vec{x})$ справджується, а жодне з попередніх відношень не справджується}
+    \\
+    g_m(\vec x) & \mbox{в іншому разі}
+\end{cases}
+\]
+теж примітивно рекурсивна.
+\end{prop}
+
+\begin{proof}
+  Якщо $m = 1$, то це просто функція, яку задано так:
+\[
+  f(\vec x) = \fn{cond}(\Char{\lnot R_0}(\vec x),g_0(\vec x),g_1(\vec
+  x)).
+  \]
+  Якщо $m$ більше за $1$, то досить утворити композицію за
+  означеннями такого вигляду.
+\end{proof}
+\end{document}

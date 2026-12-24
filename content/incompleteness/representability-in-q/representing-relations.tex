@@ -1,0 +1,70 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: representing-relations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{inc}{req}{rel}
+
+\olsection{Зображення відношень}
+
+Пояснімо, що означає зображуваність для \emph{відношення}.
+
+\begin{defn}
+\ollabel{defn:representing-relations}
+Відношення $R(x_0,\dots,x_k)$ на натуральних числах називаємо
+{\em зображуваним у $\Th{Q}$} (representable), якщо існує така
+формула $!A_R(x_0,\dots,x_k)$, що якщо $R(n_0,\dots,n_k)$ істинне,
+то $\Th{Q}$ доводить формулу $!A_R(\num{n_0},\dots,\num{n_k})$,
+а якщо $R(n_0,\dots,n_k)$ хибне, то $\Th{Q}$ доводить формулу
+$\lnot !A_R(\num{n_0},
+\dots, \num{n_k})$.
+\end{defn}
+
+\begin{thm}
+\ollabel{thm:representing-rels}
+Відношення зображуване в $\Th{Q}$ тоді й лише тоді, коли воно
+обчислюване.
+\end{thm}
+
+\begin{proof}
+Для прямого напряму припустімо, що відношення $R(x_0,\dots,x_k)$
+зображує формула $!A_R(x_0,\dots,x_k)$. Ось алгоритм, який обчислює
+$R$: на вході $n_0$, \dots,~$n_k$ він одночасно шукає виведення
+формули $!A_R(\num{n_0}, \dots, \num{n_k})$ і виведення формули
+$\lnot !A_R(\num{n_0}, \dots, \num{n_k})$. За нашим припущенням пошук
+неодмінно знайде одне з двох виведень. Якщо знайдено перше, то
+алгоритм видає «так», а інакше~--- «ні».
+
+Для оберненого напряму припустімо, що відношення
+$R(x_0, \dots, x_k)$ обчислюване. За означенням це означає, що функція
+$\Char{R}(x_0, \dots, x_k)$ обчислювана. За
+\refcase{i}\olref[int]{thm:representable-iff-comp} функцію $\Char{R}$
+зображує деяка формула, скажімо, $!A_{\Char{R}}(x_0, \dots, x_k,
+y)$. Нехай $!A_R(x_0, \dots, x_k)$~--- це формула
+$!A_{\Char{R}}(x_0,
+\dots, x_k, \num{1})$. Тоді для будь-яких $n_0$, \dots,~$n_k$,
+якщо $R(n_0,
+\dots, n_k)$ істинне, то $\Char{R}(n_0, \dots, n_k) = 1$, і в цьому
+випадку $\Th{Q}$ доводить формулу $!A_{\Char{R}}(\num{n_0}, \dots, \num{n_k},
+\num{1})$. Тож $\Th{Q}$ доводить формулу $!A_R(\num{n_0}, \dots,
+\num{n_k})$. З іншого боку, якщо $R(n_0, \dots, n_k)$ хибне, то
+$\Char{R}(n_0, \dots, n_k) = 0$. Це означає, що $\Th{Q}$ доводить
+формулу
+\[
+\lforall[y][(!A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, y) \lif y =
+  \num{0})].
+\]
+Оскільки $\Th{Q}$ доводить формулу $\eq/[\num{0}][\num{1}]$, то
+$\Th{Q}$ доводить і $\lnot !A_{\Char{R}}(\num{n_0}, \dots, \num{n_k}, \num{1})$,
+а отже, і $\lnot !A_R(\num{n_0}, \dots, \num{n_k})$.
+\end{proof}
+
+\begin{prob}
+Покажіть, що якщо відношення $R$ зображуване в~$\Th{Q}$, то й функція
+$\Char{R}$ зображувана.
+\end{prob}
+
+\end{document}

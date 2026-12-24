@@ -1,0 +1,54 @@
+% Part: normal-modal-logic
+% Chapter: axioms-systems
+% Section: provability-properties
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{prf}{prp}
+
+\olsection{Властивості вивідності}
+
+\begin{prop}\ollabel{prop:derivabilityfacts}
+  Нехай $\Sigma$~--- модальна система, а $\Gamma$~--- множина
+  модальних формул. Справджуються такі властивості:
+  \begin{enumerate}
+  \item\ollabel{prop:derivabilityfacts-monotonicity}
+    \emph{Монотонність} (monotonicity): якщо
+    $\Gamma \Proves[\Sigma] !A$ і $\Gamma \subseteq \Delta$, то
+    $\Delta \Proves[\Sigma] !A$;
+  \item\ollabel{prop:derivabilityfacts-reflexivity}
+    \emph{Рефлексивність} (reflexivity): якщо $!A \in \Gamma$,
+    то $\Gamma
+    \Proves[\Sigma] !A$;
+  \item\ollabel{prop:derivabilityfacts-cut} \emph{Переріз} (cut):
+    якщо $\Gamma
+    \Proves[\Sigma] !A$ і $\Delta \cup \{!A\} \Proves[\Sigma] !B$,
+    то $\Gamma \cup \Delta \Proves[\Sigma] !B$;
+  \item\ollabel{prop:derivabilityfacts-deduction}
+    \emph{Теорема дедукції} (deduction theorem): $\Gamma \cup \{!B\}
+    \Proves[\Sigma] !A$ тоді й лише тоді, коли $\Gamma \Proves[\Sigma] !B \lif
+      !A$;
+  \item \ollabel{prop:derivabilityfacts-ruleT} \emph{Правило T} (rule T):
+    якщо $\Gamma \Proves[\Sigma] !A_1$ і \dots і $\Gamma
+    \Proves[\Sigma] !A_n$ та формула $!A_1 \to (!A_2 \lif \cdots (!A_n \lif
+    !B)\cdots)$ є окремим випадком тавтології, то $\Gamma
+    \Proves[\Sigma] !B$.
+  \end{enumerate}
+\end{prop}
+
+Доведення~--- легка вправа. З пункту~\olref{prop:derivabilityfacts-ruleT}
+\refcase{g}\olref{prop:derivabilityfacts} випливає, наприклад, що якщо
+$\Gamma \Proves[\Sigma] !A \lor !B$ і $\Gamma \Proves[\Sigma] \lnot !A$,
+то $\Gamma \Proves[\Sigma]
+!B$. Далі також писатимемо $\Gamma, !A \Proves[\Sigma] !B$
+замість $\Gamma \cup \{ !A\} \Proves[\Sigma] !B$.
+
+\begin{defn}
+  Множину $\Gamma$ називаємо \emph{дедуктивно замкненою}
+  (deductively closed) відносно системи $\Sigma$ тоді й лише тоді,
+  коли з $\Gamma \Proves[\Sigma] !A$ випливає $!A \in \Gamma$.
+\end{defn}
+
+\end{document}

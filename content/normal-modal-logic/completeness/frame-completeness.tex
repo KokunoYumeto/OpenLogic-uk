@@ -1,0 +1,245 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: frame-completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{com}{fra}
+
+\olsection{Повнота відносно фреймів}
+
+Теорему про повноту для \Log{K} можна поширити на інші модальні
+системи, якщо показати, що канонічна модель для логіки, яку
+розглядаємо, має відповідну властивість фрейму.
+
+\begin{thm}\ollabel{thm:completeframeprops}
+  Якщо нормальна модальна логіка $\Sigma$ містить одну з формул
+  у лівому стовпці \refcase{g}\olref{tab:correspondencetable},
+  то канонічна модель для~$\Sigma$ має відповідну властивість
+  із правого стовпця.
+\end{thm}
+
+\begin{table}[htp]
+  \centering
+\begin{tabular}{| l || l |}
+      \hline
+      \emph{Якщо $\Sigma$ містить \dots} & \emph{\dots то канонічна
+        модель для $\Sigma$ є:} \\
+      \hline \hline
+      \Ax{D}:\;\; $\Box!A \lif \Diamond !A$ & \quad серійною; \\
+      \hline
+      \Ax{T}:\;\; $\Box!A \lif !A$ &\quad  рефлексивною;\\
+      \hline
+      \Ax{B}: \;\;$!A \lif \Box\Diamond!A$ &\quad  симетричною; \\
+      \hline
+      \Ax{4}: \;\; $\Box!A \lif \Box\Box!A$ & \quad транзитивною; \\
+      \hline 
+      \Ax{5}: \;\; $\Diamond !A \lif \Box\Diamond!A$& \quad евклідовою.\\
+      \hline
+    \end{tabular}
+  \caption{Основні факти про відповідність.}
+  \ollabel{tab:correspondencetable}
+\end{table}
+
+\begin{proof}
+  Розгляньмо кожну властивість по черзі.
+
+  Припустімо, що $\Sigma$ містить \Ax{D}, і нехай $\Delta \in W^\Sigma$;
+  треба показати, що існує множина $\Delta'$, для якої $R^\Sigma
+  \Delta\Delta'$. Досить показати, що множина $\Box^{-1}\Delta$ є
+  $\Sigma$-несуперечливою, бо в такому разі за лемою Лінденбаума
+  існує повна $\Sigma$-несуперечлива множина $\Delta' \supseteq
+  \Box^{-1}\Delta$, і за означенням відношення $R^\Sigma$
+  \iftag{prvBox}{}{та за \refcase{i}\olref[mod]{lem:box-iff-diamond} }маємо
+  $R^\Sigma \Delta\Delta'$. Тож припустімо супротивне: множина
+  $\Box^{-1}\Delta$ \emph{не} є $\Sigma$-несуперечливою, тобто
+  $\Box^{-1}\Delta \Proves[\Sigma] \lfalse$. За
+  \refcase{i}\olref[mod]{lem:box2} маємо $\Delta \Proves[\Sigma] \Box\lfalse$,
+  а оскільки $\Sigma$ містить \Ax{D}, то також
+  $\Delta \Proves[\Sigma] \Diamond\lfalse$. Проте $\Sigma$~---
+  нормальна модальна логіка, тож $\Sigma \Proves \lnot\Diamond \lfalse$
+  (\olref[prf][nor]{prop:notDiamondBot}), звідки й $\Delta
+  \Proves[\Sigma] \lnot\Diamond \lfalse$, а це суперечить
+  несуперечливості множини~$\Delta$.
+
+  Тепер припустімо, що $\Sigma$ містить \Ax{T}, і нехай $\Delta \in
+  W^\Sigma$. Хочемо показати, що $R^\Sigma \Delta\Delta$,
+  тобто що\iftag{prvBox}{}{ за \refcase{i}\olref[mod]{lem:box-iff-diamond}}
+  $\Box^{-1}\Delta \subseteq \Delta$. Але якщо $\Box!A \in \Delta$,
+  то за \Ax{T} маємо також $!A \in \Delta$, як і треба.
+
+  Тепер припустімо, що $\Sigma$ містить \Ax{B} і що $R^\Sigma
+  \Delta\Delta'$ для множин $\Delta$, $\Delta' \in W^\Sigma$.
+  Треба показати, що $R^\Sigma \Delta'\Delta$, тобто що\iftag{prvBox}{
+    $\Box^{-1}\Delta' \subseteq \Delta$. За
+    \refcase{i}\olref[mod]{lem:box-iff-diamond} це рівносильно включенню}{}
+  $\Diamond\Delta \subseteq \Delta'$. Тож припустімо, що $!A \in \Delta$.
+  За \Ax{B} маємо також $\Box\Diamond!A \in \Delta$. З припущення,
+  що $R^\Sigma \Delta\Delta'$\iftag{prvBox}{}{, і з
+    \refcase{g}\olref[mod]{lem:box-iff-diamond}} випливає, що
+  $\Box^{-1}\Delta
+  \subseteq \Delta'$, а звідси $\Diamond!A \in \Delta'$, як і треба.
+
+  Тепер припустімо, що $\Sigma$ містить \Ax{4} і що $R^\Sigma
+  \Delta_1\Delta_2$ та $R^\Sigma \Delta_2\Delta_3$. Треба показати,
+  що $R^\Sigma \Delta_1\Delta_3$. З припущення\iftag{prvBox}{}{ та
+    \refcase{g}\olref[mod]{lem:box-iff-diamond}} маємо і
+  $\Box^{-1}\Delta_1
+  \subseteq \Delta_2$, і $\Box^{-1}\Delta_2 \subseteq \Delta_3$.
+  Щоб показати, що $R^\Sigma \Delta_1\Delta_3$, досить показати,
+  що $\Box^{-1}\Delta_1 \subseteq \Delta_3$. Тож нехай $!B \in
+  \Box^{-1}\Delta_1$, тобто $\Box!B \in \Delta_1$. За \Ax{4} маємо
+  також $\Box\Box!B \in \Delta_1$, а з припущення дістаємо,
+  по-перше, що $\Box!B \in \Delta_2$, а по-друге, що $!B \in \Delta_3$,
+  як і треба.
+
+  Тепер припустімо, що $\Sigma$ містить \Ax{5}, і припустімо,
+  що $R^\Sigma
+  \Delta_1\Delta_2$ та $R^\Sigma \Delta_1\Delta_3$. Треба показати,
+  що $R^\Sigma \Delta_2\Delta_3$. З першого припущення випливає
+  включення $\Box^{-1}\Delta_1 \subseteq \Delta_2$\iftag{prvBox}{}{ за
+    \refcase{i}\olref[mod]{lem:box-iff-diamond}}, а друге припущення
+  рівносильне включенню $\Diamond\Delta_3 \subseteq \Delta_1$\iftag{prvBox}{ за
+    \refcase{i}\olref[mod]{lem:box-iff-diamond}}{}. Щоб показати,
+  що $R^\Sigma
+  \Delta_2\Delta_3$,\iftag{prvBox}{ за
+    \refcase{i}\olref[mod]{lem:box-iff-diamond} досить}{ треба}
+  показати, що $\Diamond\Delta_3 \subseteq \Delta_2$. Тож нехай
+  $\Diamond!A \in
+  \Diamond\Delta_3$, тобто $!A \in \Delta_3$. За другим припущенням
+  маємо $\Diamond!A \in \Delta_1$, а за \Ax{5} маємо також
+  $\Box\Diamond!A \in
+  \Delta_1$. Але тепер із першого припущення випливає, що
+  $\Diamond!A \in
+  \Delta_2$, як і треба.
+\end{proof}
+
+Як наслідок дістаємо результати про повноту низки систем.
+Наприклад, знаємо, що $\Log{S5} = \Log{KT5} =
+\Log{KTB4}$ повна відносно класу всіх рефлексивних евклідових
+моделей, а це той самий клас, що й клас усіх рефлексивних,
+симетричних і транзитивних моделей.
+
+\begin{thm}\ollabel{thm:generaldet}
+  Нехай $\mClass{C}_\Ax{D}$, $\mClass{C}_\Ax{T}$,
+  $\mClass{C}_\Ax{B}$, $\mClass{C}_\Ax{4}$ і
+  $\mClass{C}_\Ax{5}$~--- класи всіх серійних, рефлексивних,
+  симетричних, транзитивних та евклідових моделей (відповідно).
+  За цих умов для довільних схем $!A_1$, \dots, $!A_n$ серед
+  \Ax{D}, \Ax{T}, \Ax{B}, \Ax{4} і \Ax{5} клас моделей
+  $\mClass{C} = \mClass{C}_{!A_1} \cap \dots
+  \cap \mClass{C}_{!A_n}$ визначає систему $\Log{K}!A_1 \dots !A_n$.
+\end{thm}
+
+\begin{prop}
+  Нехай $\Sigma$~--- нормальна модальна логіка. Маємо такі твердження:
+  \begin{enumerate}
+  \item\ollabel{prop:anotherfive-a}%
+    Якщо $\Sigma$ містить схему $\Diamond!A \lif \Box 
+    !A$, то канонічна модель для $\Sigma$ частково функціональна.
+  \item Якщо $\Sigma$ містить схему $\Diamond!A \liff \Box 
+    !A$, то канонічна модель для $\Sigma$ функціональна.
+  \item Якщо $\Sigma$ містить схему $\Box\Box!A \lif \Box 
+    !A$, то канонічна модель для $\Sigma$ слабко щільна.
+  \end{enumerate}
+  (означення цих властивостей фреймів див. у
+  \refcase{l}\olref[frd][acc]{tab:anotherfive}).
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Припустімо, що $\Sigma$ містить схему $\Diamond !A \lif
+    \Box !A$. Щоб показати, що відношення $R^\Sigma$ частково
+    функціональне, треба довести для довільних множин
+    $\Delta_1$, $\Delta_2$, $\Delta_3 \in
+    W^\Sigma$, що якщо $R^\Sigma \Delta_1\Delta_2$ і $R^\Sigma
+    \Delta_1\Delta_3$, то $\Delta_2=\Delta_3$. Оскільки $R^\Sigma
+    \Delta_1\Delta_2$, то маємо $\Box^{-1}\Delta_1 \subseteq \Delta_2$,
+    а оскільки $R^\Sigma \Delta_1\Delta_3$, то маємо також
+    $\Box^{-1}\Delta_1
+    \subseteq \Delta_3$\iftag{prvBox}{}{; обидва включення випливають із
+      \refcase{g}\olref[mod]{lem:box-iff-diamond}}. Рівність
+    $\Delta_2=\Delta_3$ випливатиме, якщо встановимо обидва
+    включення: $\Delta_2 \subseteq \Delta_3$ і $\Delta_3 \subseteq
+    \Delta_2$. Для першого включення нехай $!A \in \Delta_2$;
+    звідси $\Diamond!A \in \Delta_1$, а за схемою та дедуктивною
+    замкненістю множини $\Delta_1$ маємо також $\Box!A \in \Delta_1$,
+    звідки за припущенням, що $R^\Sigma \Delta_1\Delta_3$, дістаємо
+    $!A \in \Delta_3$. Друге включення доводимо так само.
+
+  \item Це безпосередньо випливає з пункту~\olref{prop:anotherfive-a}
+    і з доведення серійності в \refcase{l}\olref{thm:completeframeprops}.
+
+  \item Припустімо, що $\Sigma$ містить схему $\Box\Box!A \lif \Box!A$.
+    Щоб показати, що відношення $R^\Sigma$ слабко щільне, нехай $R^\Sigma
+    \Delta_1\Delta_2$. Треба показати, що існує повна
+    $\Sigma$-несуперечлива множина $\Delta_3$, для якої $R^\Sigma
+    \Delta_1\Delta_3$ і $R^\Sigma \Delta_3\Delta_2$. Покладімо:
+\[
+    \Gamma = \Box^{-1}\Delta_1 \cup \Diamond\Delta_2.
+    \]
+    Досить показати, що множина $\Gamma$ є $\Sigma$-несуперечливою,
+    бо за лемою Лінденбаума її можна буде розширити до повної
+    $\Sigma$-несуперечливої множини~$\Delta_3$, для якої
+    $\Box^{-1}\Delta_1
+    \subseteq \Delta_3$ і $\Diamond\Delta_2 \subseteq \Delta_3$,
+    тобто $R^\Sigma \Delta_1\Delta_3$\iftag{prvBox}{}{ (за
+      \refcase{i}\olref[mod]{lem:box-iff-diamond})} і $R^\Sigma
+    \Delta_3\Delta_2$\iftag{prvBox}{ (за
+      \refcase{i}\olref[mod]{lem:box-iff-diamond})}{}.
+
+    Припустімо супротивне: множина $\Gamma$ не є несуперечливою.
+    Тож існують формули $\Box!A_1$, \dots, $\Box!A_n \in \Delta_1$
+    і формули $!B_1$, \dots,~$!B_m \in \Delta_2$, для яких
+\[!A_1, \dots,
+    !A_n, \Diamond!B_1, \dots, \Diamond!B_m \Proves[\Sigma]
+    \lfalse.\]
+    Оскільки формула $\Diamond (!B_1 \land \dots \land !B_m) \to
+    (\Diamond!B_1 \land \dots \land \Diamond!B_m)$ вивідна в кожній
+    нормальній модальній логіці, то міркуємо так і дістаємо висновок,
+    що суперечить несуперечливості множини~$\Delta_2$:
+\begin{align*}
+      !A_1, \dots, !A_n, & \Diamond!B_1, \dots,
+      \Diamond!B_m \Proves[\Sigma] \lfalse \\
+      !A_1, \dots,!A_n & \Proves[\Sigma] (\Diamond!B_1 \land
+      \dots \land \Diamond!B_m) \lif \lfalse\\
+      & \qquad\text{за теоремою дедукції}\\
+      & \qquad\text{(пункт~\olref[prf][prp]{prop:derivabilityfacts-deduction} \refcase{g}\olref[prf][prp]{prop:derivabilityfacts}) і за \Taut} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \Diamond(!B_1 \land
+      \dots \land !B_m) \lif \lfalse\\
+      & \qquad \text{оскільки $\Sigma$ є нормальною} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \lnot\Diamond (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{за \PL} \\
+      !A_1, \dots,!A_n & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{$\Box\lnot$ замість $\lnot\Diamond$} \\
+      \Box!A_1, \dots,\Box!A_n
+      & \Proves[\Sigma] \Box\Box \lnot (!B_1 \land \dots \land !B_m)\\
+      & \qquad\text{за \refcase{i}\olref[mod]{lem:box1}} \\
+      \Box!A_1, \dots,\Box!A_n
+      & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      &\qquad\text{за схемою $\Box\Box!A \lif \Box!A$} \\
+      \Delta_1 & \Proves[\Sigma]
+      \Box\lnot (!B_1 \land \dots \land !B_m)\\
+      &\qquad\text{за монотонністю (пункт~\olref[prf][prp]{prop:derivabilityfacts-monotonicity} \refcase{g}\olref[prf][prp]{prop:derivabilityfacts})} \\
+      & \Box\lnot (!B_1 \land \dots \land !B_m) \in \Delta_1\\
+      &\qquad\text{за дедуктивною замкненістю}; \\
+      & \lnot (!B_1 \land \dots \land !B_m) \in \Delta_2\\
+      &\qquad \text{оскільки }
+      R^\Sigma \Delta_1\Delta_2. 
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+З цих прикладів можна було б виснувати, що кожна система~$\Sigma$
+модальної логіки є \emph{повною} (complete) у тому розумінні,
+що в ній можна вивести кожну формулу, загальнозначущу в кожному
+фреймі, у якому загальнозначуща кожна теорема системи $\Sigma$.
+На жаль, існує багато систем, які в цьому розумінні не є повними.
+
+\end{document}

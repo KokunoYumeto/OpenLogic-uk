@@ -1,0 +1,36 @@
+% Part: first-order-logic 
+% Chapter: axiomatic-deduction 
+% Section: proving-things-quant
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{axd}{prq}
+
+\olsection{Виведення з кванторами}
+
+\begin{ex}
+Наведімо виведення формули $(\lforall[x][!A(x)] \land
+\lforall[y][!B(y)]) \lif \lforall[x][(!A(x) \land !B(x))]$.
+
+Спершу зауважте, що формула
+\begin{align*}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][!A(x)]\\
+  \intertext{є окремим випадком \refcase{g}\olref[prp]{ax:land1}, а формула}
+  \lforall[x][!A(x)] & \lif !A(a) \\
+  \intertext{є окремим випадком \refcase{g}\olref[qua]{ax:q1}. Тож за \refcase{i}\olref[pro]{prop:chain} знаємо, що формула}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !A(a) \\
+  \intertext{вивідна. Так само, оскільки формули}
+  (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[y][!B(y)] \qquad\text{і}\\
+    \lforall[y][!B(y)] & \lif !B(a)\\
+    \intertext{є окремими випадками \refcase{g}\olref[prp]{ax:land2} та \refcase{g}\olref[qua]{ax:q1} відповідно, то формула}
+    (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif !B(a)\\
+    \intertext{вивідна за \refcase{i}\olref[pro]{prop:chain}. Якщо взяти відповідний окремий випадок \refcase{g}\olref[prp]{ax:land3} і двічі застосувати \MP, то побачимо, що формула}
+    (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif (!A(a) \land !B(a))\\
+    \intertext{вивідна. Тепер можемо застосувати \QR{} й дістати}
+(\lforall[x][!A(x)] \land \lforall[y][!B(y)]) & \lif \lforall[x][(!A(x) \land !B(x))].
+\end{align*}
+\end{ex}
+
+\end{document}

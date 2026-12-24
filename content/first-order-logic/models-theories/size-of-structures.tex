@@ -1,0 +1,74 @@
+% Part: first-order-logic
+% Chapter: models-theories
+% Section: size-of-structures
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{mat}{siz}
+
+\olsection{Вираження розміру структур}
+
+\begin{explain}
+Деякі властивості структур можна виразити навіть без нелогічних
+символів мови. Наприклад, є речення, істинні у структурі тоді й
+лише тоді, коли її носій містить щонайменше, щонайбільше або
+рівно $n$ елементів, де $n$~--- задане число.
+\end{explain}
+
+\begin{prop}
+Речення
+\begin{multline*}
+  !A_{\ge n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]]\\
+  \begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n])
+\end{aligned}
+\end{multline*}
+істинне у структурі~$\Struct M$ тоді й лише тоді, коли носій
+$\Domain M$ містить щонайменше $n$ елементів. Отже,
+$\Sat{M}{\lnot !A_{\ge n+1}}$ тоді й лише тоді, коли носій
+$\Domain M$ містить щонайбільше~$n$ елементів.
+
+\end{prop}
+
+\begin{prop}
+Речення
+\begin{multline*}
+!A_{= n} \ident \lexists[x_1][\lexists[x_2][\dots\lexists[x_n][{}]]] \\
+\begin{aligned}
+  (\eq/[x_1][x_2] \land {}
+  \eq/[x_1][x_3] \land \eq/[x_1][x_4] \land \dots \land \eq/[x_1][x_n] \land {}\\
+\eq/[x_2][x_3] \land \eq/[x_2][x_4] \land \dots \land {} \eq/[x_2][x_n] \land {} \\
+\vdots\\
+\eq/[x_{n-1}][x_n] \land {} \\
+\lforall[y][(\eq[y][x_1] \lor \dots \lor \eq[y][x_n]]))
+\end{aligned}
+\end{multline*}
+істинне у структурі~$\Struct M$ тоді й лише тоді, коли носій
+$\Domain M$ містить рівно $n$ елементів.
+\end{prop}
+
+\begin{prop}
+Структура нескінченна тоді й лише тоді, коли вона є моделлю
+множини речень
+\[
+\{!A_{\ge 1}, !A_{\ge 2}, !A_{\ge 3}, \dots \}.
+\]
+\end{prop}
+
+Не існує одного суто логічного речення, яке було б істинним
+у структурі~$\Struct
+M$ тоді й лише тоді, коли носій $\Domain M$ нескінченний. Проте
+можна навести речення з нелогічними предикатними символами, які
+мають лише нескінченні моделі (хоча не кожна нескінченна структура
+є їхньою моделлю). Ані властивість бути скінченною структурою,
+ані властивість бути незліченною структурою не можна виразити
+навіть нескінченною множиною речень. Ці факти випливають із
+теореми про компактність і теорем Льовенгейма--Сколема.
+
+\end{document}

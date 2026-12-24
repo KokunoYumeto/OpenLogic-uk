@@ -1,0 +1,148 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: more-soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{tab}{msn}
+
+\olsection{Коректність додаткових правил}
+
+Називаємо правило коректним (sound rule) для класу моделей, якщо щоразу, коли гілка таблиці виконувана в деякій моделі з цього класу, гілка, яку дістаємо після застосування правила, теж виконувана в деякій моделі з цього класу.
+
+\begin{prop}
+  \ollabel{prop:soundness-T} 
+  \iftag{prvBox}{\Ax{T}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ і }%
+  \iftag{prvDiamond}{\Ax{T}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{є коректним правилом}{є коректними правилами}
+  для рефлексивних моделей.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{Розширюємо гілку, застосувавши правило T$\Box$ до формули $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$:
+  \iftag{probBox}{Вправа.}{На гілці з’являється нова формула зі знаком~$\sFmla{\True}{!B}[\sigma]$. Припустімо, що $\mSat{M}{\Gamma}[f]$, зокрема $\mSat{M}{\Box
+      !B}[f(\sigma)]$. Оскільки відношення $R$ рефлексивне, то знаємо, що $Rf(\sigma)f(\sigma)$. Отже, $\mSat{M}{!B}[f(\sigma)]$, тобто пара $\mModel{M}, f$ задовольняє формулу $\sFmla{\True}{!B}[\sigma]$.}}{}
+\tagitem{prvDiamond}{Розширюємо гілку, застосувавши правило T$\Diamond$ до формули $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$:
+  \iftag{probDiamond}{Вправа.}{На гілці з’являється нова формула зі знаком~$\sFmla{\False}{!B}[\sigma]$. Припустімо, що $\mSat{M}{\Gamma}[f]$, зокрема $\mSat/{M}{\Diamond
+      !B}[f(\sigma)]$. Оскільки відношення $R$ рефлексивне, то знаємо, що $Rf(\sigma)f(\sigma)$. Отже, $\mSat/{M}{!B}[f(\sigma)]$, тобто пара $\mModel{M}, f$ задовольняє формулу $\sFmla{\False}{!B}[\sigma]$.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[nml][tab][msn]{prop:soundness-T}
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-D} 
+  \iftag{prvBox}{\Ax{D}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ і }%
+  \iftag{prvDiamond}{\Ax{D}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{є коректним правилом}{є коректними правилами}
+  для серійних моделей.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{Розширюємо гілку, застосувавши правило D$\Box$ до формули $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$:
+  \iftag{probBox}{Вправа.}{На гілці з’являється нова формула зі знаком~$\sFmla{\True}{\Diamond !B}[\sigma]$. Припустімо, що $\mSat{M}{\Gamma}[f]$, зокрема $\mSat{M}{\Box !B}[f(\sigma)]$. Оскільки відношення $R$ серійне, то існує світ $w
+    \in W$, для якого $Rf(\sigma)w$. Тоді $\mSat{M}{!B}[w]$, а отже, $\mSat{M}{\Diamond !B}[f(\sigma)]$. Тож пара $\mModel{M}, f$ задовольняє формулу $\sFmla{\True}{\Diamond!B}[\sigma]$.}}{}
+\tagitem{prvDiamond}{Розширюємо гілку, застосувавши правило D$\Diamond$ до формули $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$:
+  \iftag{probDiamond}{Вправа.}{На гілці з’являється нова формула зі знаком~$\sFmla{\False}{\Box !B}[\sigma]$. Припустімо, що $\mSat{M}{\Gamma}[f]$, зокрема $\mSat/{M}{\Diamond !B}[f(\sigma)]$. Оскільки відношення $R$ серійне, то існує світ $w
+    \in W$, для якого $Rf(\sigma)w$. Тоді $\mSat/{M}{!B}[w]$, а отже, $\mSat/{M}{\Box !B}[f(\sigma)]$. Тож пара $\mModel{M}, f$ задовольняє формулу $\sFmla{\False}{\Box!B}[\sigma]$.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[nml][tab][msn]{prop:soundness-D}
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-B} 
+  \iftag{prvBox}{\Ax{B}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ і }%
+  \iftag{prvDiamond}{\Ax{B}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{є коректним правилом}{є коректними правилами}
+  для симетричних моделей.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{Розширюємо гілку, застосувавши правило B$\Box$ до формули $\sFmla{\True}{\Box !B}[\sigma.n] \in \Gamma$:
+  \iftag{probBox}{Вправа.}{На гілці з’являється нова формула зі знаком~$\sFmla{\True}{!B}[\sigma]$. Припустімо, що $\mSat{M}{\Gamma}[f]$, зокрема $\mSat{M}{\Box
+      !B}[f(\sigma.n)]$. Оскільки $f$ є інтерпретацією префіксів гілки в моделі~$\mModel{M}$, то знаємо, що $Rf(\sigma)f(\sigma.n)$. Оскільки відношення $R$ симетричне, то $Rf(\sigma.n)f(\sigma)$. Оскільки $\mSat{M}{\Box !B}[f(\sigma.n)]$, то $\mSat{M}{!B}[f(\sigma)]$. Отже, пара $\mModel{M}, f$ задовольняє формулу $\sFmla{\True}{!B}[\sigma]$.}}{}
+\tagitem{prvDiamond}{Розширюємо гілку, застосувавши правило B$\Diamond$ до формули $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$:
+  \iftag{probDiamond}{Вправа.}{На гілці з’являється нова формула зі знаком~$\sFmla{\False}{!B}[\sigma]$. Припустімо, що $\mSat{M}{\Gamma}[f]$, зокрема $\mSat/{M}{\Diamond
+      !B}[f(\sigma.n)]$. Оскільки $f$ є інтерпретацією префіксів гілки в моделі~$\mModel{M}$, то знаємо, що $Rf(\sigma)f(\sigma.n)$. Оскільки відношення $R$ симетричне, то $Rf(\sigma.n)f(\sigma)$. Оскільки $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$, то $\mSat/{M}{!B}[f(\sigma)]$. Отже, пара $\mModel{M}, f$ задовольняє формулу $\sFmla{\False}{!B}[\sigma]$.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[nml][tab][msn]{prop:soundness-B}
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-4} 
+  \iftag{prvBox}{\Ax{4}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ і }%
+  \iftag{prvDiamond}{\Ax{4}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{є коректним правилом}{є коректними правилами}
+  для транзитивних моделей.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{Розширюємо гілку, застосувавши правило 4$\Box$ до формули $\sFmla{\True}{\Box !B}[\sigma] \in \Gamma$:
+  \iftag{probBox}{Вправа.}{На гілці з’являється нова формула зі знаком~$\sFmla{\True}{\Box!B}[\sigma.n]$. Припустімо, що $\mSat{M}{\Gamma}[f]$, зокрема $\mSat{M}{\Box !B}[f(\sigma)]$. Оскільки $f$ є інтерпретацією префіксів гілки в моделі~$\mModel{M}$, а префікс $\sigma.n$ має бути використаним, то знаємо, що $Rf(\sigma)f(\sigma.n)$. Тепер нехай $w$~--- довільний світ, для якого $Rf(\sigma.n)w$. Оскільки відношення $R$ транзитивне, то $Rf(\sigma)w$. Оскільки $\mSat{M}{\Box !B}[f(\sigma)]$, то $\mSat{M}{!B}[w]$. Отже, $\mSat{M}{\Box !B}[f(\sigma.n)]$, і пара $\mModel{M}, f$ задовольняє формулу $\sFmla{\True}{\Box !B}[\sigma.n]$.}}{}
+\tagitem{prvDiamond}{Розширюємо гілку, застосувавши правило 4$\Diamond$ до формули $\sFmla{\False}{\Diamond !B}[\sigma] \in \Gamma$:
+  \iftag{probDiamond}{Вправа.}{На гілці з’являється нова формула зі знаком~$\sFmla{\False}{\Diamond!B}[\sigma.n]$. Припустімо, що $\mSat{M}{\Gamma}[f]$, зокрема $\mSat/{M}{\Diamond !B}[f(\sigma)]$. Оскільки $f$ є інтерпретацією префіксів гілки в моделі~$\mModel{M}$, а префікс $\sigma.n$ має бути використаним, то знаємо, що $Rf(\sigma)f(\sigma.n)$. Тепер нехай $w$~--- довільний світ, для якого $Rf(\sigma.n)w$. Оскільки відношення $R$ транзитивне, то $Rf(\sigma)w$. Оскільки $\mSat/{M}{\Diamond !B}[f(\sigma)]$, то $\mSat/{M}{!B}[w]$. Отже, $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$, і пара $\mModel{M}, f$ задовольняє формулу $\sFmla{\False}{\Diamond !B}[\sigma.n]$.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[nml][tab][msn]{prop:soundness-4}
+\end{prob}
+\tagendprob
+
+\begin{prop}
+  \ollabel{prop:soundness-4r} 
+  \iftag{prvBox}{\Ax{4r}$\Box$}{}%
+  \iftag{notprvBox,notprvDiamond}{}{ і }%
+  \iftag{prvDiamond}{\Ax{4r}$\Diamond$}{}
+  \iftag{notprvBox,notprvDiamond}{є коректним правилом}{є коректними правилами}
+  для евклідових моделей.
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvBox,prvDiamond}
+\tagitem{prvBox}{Розширюємо гілку, застосувавши правило 4r$\Box$ до формули $\sFmla{\True}{\Box !B}[\sigma.n] \in \Gamma$:
+  \iftag{probBox}{Вправа.}{На гілці з’являється нова формула зі знаком~$\sFmla{\True}{\Box!B}[\sigma]$. Припустімо, що $\mSat{M}{\Gamma}[f]$, зокрема $\mSat{M}{\Box
+      !B}[f(\sigma.n)]$. Оскільки $f$ є інтерпретацією префіксів гілки в моделі~$\mModel{M}$, то знаємо, що $Rf(\sigma)f(\sigma.n)$. Тепер нехай $w$~--- довільний світ, для якого $Rf(\sigma)w$. Оскільки відношення $R$ евклідове, то $Rf(\sigma.n)w$. Оскільки $\mSat{M}{\Box !B}[f(\sigma).n]$, то $\mSat{M}{!B}[w]$. Отже, $\mSat{M}{\Box !B}[f(\sigma)]$, і пара $\mModel{M}, f$ задовольняє формулу $\sFmla{\True}{\Box !B}[\sigma]$.}}{}
+\tagitem{prvDiamond}{Розширюємо гілку, застосувавши правило 4r$\Diamond$ до формули $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$:
+  \iftag{probDiamond}{Вправа.}{На гілці з’являється нова формула зі знаком~$\sFmla{\True}{\Box!B}[\sigma]$. Припустімо, що $\mSat{M}{\Gamma}[f]$, зокрема $\mSat/{M}{\Diamond
+      !B}[f(\sigma.n)]$. Оскільки $f$ є інтерпретацією префіксів гілки в моделі~$\mModel{M}$, то знаємо, що $Rf(\sigma)f(\sigma.n)$. Тепер нехай $w$~--- довільний світ, для якого $Rf(\sigma)w$. Оскільки відношення $R$ евклідове, то $Rf(\sigma.n)w$. Оскільки $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$, то $\mSat/{M}{!B}[w]$. Отже, $\mSat/{M}{\Diamond !B}[f(\sigma)]$, і пара $\mModel{M}, f$ задовольняє формулу $\sFmla{\False}{\Diamond !B}[\sigma]$.}}{}
+\end{tagenumerate}
+\end{proof}
+
+\tagprob{probBox,probDiamond}
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[nml][tab][msn]{prop:soundness-4r}
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:soundness-logics}
+Системи аналітичних таблиць, наведені в \refcase{l}\olref[mru]{tab:logics-rules}, коректні для відповідних класів моделей.
+\end{cor}
+
+\end{document}

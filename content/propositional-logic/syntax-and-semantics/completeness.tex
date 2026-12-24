@@ -1,0 +1,126 @@
+% Part: propositional-logic
+% Chapter: propositional-logic 
+% Section: completeness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pl}{prp}{com}
+
+\olsection{Повнота логіки висловлень}
+
+\begin{defn}
+\ollabel{def:MaxCon}
+Множину формул $\Gamma$ називаємо \emph{максимально несуперечливою}
+(maximally consistent), якщо вона несуперечлива й задовольняє таку
+умову: якщо множина $\Delta$ несуперечлива й $\Gamma
+\subseteq \Delta$, то $\Gamma = \Delta$.
+\end{defn}
+
+\begin{lem}[Лема про істинність]
+  \ollabel{lem:truth}
+Нехай множина $\Gamma$ максимально несуперечлива. Маємо:
+\begin{enumerate}
+\item \ollabel{lem:truth-1} $!A \in \Gamma$ тоді й лише тоді, коли $\lnot !A
+  \notin \Gamma$;
+\item \ollabel{lem:truth-2} $\Gamma \Proves !A$ тоді й лише тоді, коли $!A \in \Gamma$;
+\item \ollabel{lem:truth-3} $!A \lif !B \in \Gamma$ тоді й лише тоді, коли
+  $!A \notin \Gamma$ або $!B \in \Gamma$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+\begin{enumerate}
+\item Припустімо, що $!A \in \Gamma$. Якщо ще й $\lnot !A \in \Gamma$, то
+  множина $\Gamma$ суперечлива. А якщо множина $\Gamma$ не містить ні
+  формули $!A$, ні формули $\lnot!A$, то за
+  \refcase{i}\olref[pl][axd][prv]{prop:provability-exhaustive} принаймні
+  одна з множин $\Gamma\cup\{!A\}$ і $\Gamma \cup \{\lnot !A\}$
+  несуперечлива, а це означає, що множина $\Gamma$ не максимальна.
+  Обернений напрям доводимо так само.
+\item Якщо $!A \in \Gamma$, то, звісно, $\Gamma \Proves !A$. З іншого
+  боку, припустімо, що $\Gamma \Proves !A$. Якщо $!A \notin \Gamma$, то
+  за \refcase{i}\olref{lem:truth-1} маємо $\lnot !A \in \Gamma$. Отже,
+  $\Gamma \Proves
+  !A$ і $\Gamma \Proves \lnot !A$; дістали суперечність.
+\item Вправа.
+\end{enumerate}
+\end{proof}
+
+Напрям зліва направо в \refcase{l}\olref{lem:truth} (\olref{lem:truth-2})
+показує, що множина $\Gamma$ \emph{дедуктивно замкнена} (deductively closed),
+тобто якщо $\Gamma \Proves !A$, то $!A
+\in \Gamma$ для всіх формул~$!A$.
+
+\begin{prob}
+  Доповніть доведення \refcase{g}\olref{lem:truth}.
+\end{prob}
+
+\begin{thm}[Повнота]
+\ollabel{thm:completeness}
+Якщо множина $\Gamma$ несуперечлива, то вона виконувана.
+\end{thm}
+
+\begin{proof}
+Нехай $!A_0$, $!A_1$,~\dots~--- вичерпний перелік усіх формул мови.
+Рекурсивно означмо зростаючу послідовність множин формул $\Gamma_0$,
+$\Gamma_1$,~\dots так:
+\begin{align*}
+\Gamma_0 & = \Gamma\\
+\Gamma_{n+1} &  =
+\begin{cases}
+  \Gamma_n \cup \{!A_n\} & \text{якщо множина $\Gamma_n \cup \{!A_n\}$ несуперечлива;}\\
+  \Gamma_n \cup \{\lnot !A_n\} & \text{в іншому разі}.
+\end{cases}
+\end{align*}
+Далі покладемо:
+\[
+\Gamma^* = \bigcup_{0\le n}\Gamma_n.
+\]
+Тепер по черзі встановимо такі факти:
+\begin{enumerate}
+\item для кожного $n$ множина $\Gamma_n$ несуперечлива (доводимо індукцією
+  за $n$, застосовуючи \refcase{a}\olref[pl][axd][prv]{prop:provability-exhaustive});
+\item множина $\Gamma^*$ несуперечлива;
+\item множина $\Gamma^*$ максимальна.
+\end{enumerate}
+Далі означмо оцінку $v$: покладемо $v(p_i) = \True$ тоді й лише тоді,
+коли $p_i \in \Gamma^*$. Після цього індукцією за побудовою формули $!A$
+показуємо, що й для складніших речень належність множині $\Gamma^*$
+збігається з істинністю за оцінки $v$: $\overline{v}(!A) = \True$
+тоді й лише тоді, коли $!A \in \Gamma^*$. Зокрема, оцінка $v$ задовольняє
+множину $\Gamma^*$, а оскільки $\Gamma \subseteq \Gamma^*$, то й множина
+$\Gamma$ виконувана, що й треба було довести.
+\end{proof}
+
+\begin{cor}
+Якщо $\Gamma \Entails !A$, то $\Gamma \Proves !A$.
+\end{cor}
+
+\begin{proof}
+Якщо $\Gamma\Proves/ !A$, то за \refcase{i}\olref[pl][axd][prv]{prop:prov-incons}
+множина $\Gamma \cup \{\lnot !A\}$ несуперечлива. Тож за теоремою про
+повноту множина $\Gamma \cup
+\{\lnot !A\}$ виконувана й $\Gamma \Entails/ !A$.
+\end{proof}
+
+\begin{prop}[Теорема про компактність]
+\ollabel{prop:compactness}
+Множина $\Gamma$ виконувана тоді й лише тоді, коли кожна її
+\emph{скінченна} підмножина $\Gamma_0$ виконувана.
+\end{prop}
+
+\begin{proof}
+Множина $\Gamma$ невиконувана тоді й лише тоді, коли вона суперечлива,
+тобто тоді й лише тоді, коли деяка скінченна підмножина $\Gamma_0$
+множини $\Gamma$ суперечлива, а це так тоді й лише тоді, коли деяка
+скінченна підмножина $\Gamma_0$ множини $\Gamma$ невиконувана.
+\end{proof}
+
+\begin{cor}
+Маємо $\Gamma \Entails !A$ тоді й лише тоді, коли для деякої скінченної
+підмножини $\Gamma_0$ множини $\Gamma$ справджується $\Gamma_0 \Entails !A$.
+\end{cor}
+
+\end{document}

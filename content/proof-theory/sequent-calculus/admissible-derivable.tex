@@ -1,0 +1,275 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: admissible-derivable
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{seq}{adm}
+
+\olsection{Допустимі й вивідні правила}
+
+Чимало результатів теорії доведення стосуються результатів про те,
+чи можна все, що виводиться за певним правилом, вивести й без
+нього,~--- або спираються на такі результати. Найвідоміший приклад~---
+теорема про усунення перерізів. Вона показує, що кожну секвенцію,
+яку можна вивести за правилами секвенційного числення разом із
+правилом~\Cut{}, можна вивести й без правила~\Cut. Ця властивість
+така важлива, що для неї є окрема назва.
+
+\begin{defn}
+Правило~$R$ називаємо \emph{допустимим} (admissible) у секвенційній
+системі, якщо кожну секвенцію, яку можна вивести в цій системі
+разом із правилом~$R$, можна вивести й без правила~$R$.
+\end{defn}
+
+\begin{ex}\ollabel{ex:land-deriv}
+Правило $\LeftR{\land}$ має різний вигляд у \Log{G1c} та \Log{G3c}.
+У \Log{G1c} є два варіанти правила: в одному до засновку входить
+лівий член кон’юнкції $!A$ головної формули~$!A \land !B$,
+а в іншому~--- правий член кон’юнкції~$!B$:
+\[
+\Axiom$ !A, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_1$}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\qquad
+\Axiom$!B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_2$}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Натомість у \Log{G3c} правило лише одне:
+\[
+\Axiom$ !A, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_3$}
+\UnaryInf$ !A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Тепер можна запитати: «Чи допустиме правило $\LeftR{\land}_3$
+числення \Log{G3c} у \Log{G1c}?» Так: кожен крок за правилом
+$\LeftR{\land}_3$ можна прямо імітувати лише за правилами \Log{G1c}.
+Крім правил $\LeftR{\land}_1$ і $\LeftR{\land}_2$, знадобиться
+також структурне правило~$\LeftR{\Contraction}$:
+\[
+\Axiom$!A, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_1$}
+\UnaryInf$!A \land !B, !B, \Gamma \fCenter \Delta$
+\RightLabel{$\LeftR{\land}_2$}
+\UnaryInf$!A \land !B, !A \land !B, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\Contraction}}
+\UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+\end{ex}
+
+Один зі способів показати, що правило допустиме,~--- імітувати
+кроки за цим правилом за допомогою інших правил. Але це не єдиний
+спосіб, і деякі допустимі правила імітувати так не вдається.
+Правила, які можна так імітувати, називаємо \emph{вивідними}
+(derivable).
+
+\begin{defn}
+Правило~$R$
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+називаємо \emph{вивідним} у системі, якщо існує схематичне
+виведення секвенції~$S$ за правилами й аксіомами системи, у якому
+можна також використовувати додаткові початкові секвенції
+вигляду~$S_1$, \dots,~$S_n$.
+\end{defn}
+
+Виведення, наведене в \refcase{l}\olref{ex:land-deriv}, показує, що
+$\LeftR{\land}_3$~--- вивідне правило в~\Log{G1c}. Адже це
+схематичне виведення висновку правила $\LeftR{\land}_3$ із
+засновків правила $\LeftR{\land}_3$ як початкових секвенцій, і
+використано в ньому лише правила \Log{G1c}. (Жодної аксіоми
+\Log{G1c} у цьому виведенні не використано.)
+
+\begin{prop}\ollabel{prop:lor-G3-adm}
+Правила $\LeftR{\land}$ і $\RightR{\lor}$ числення \Log{G3c}
+вивідні в~\Log{G1c}.
+\end{prop}
+
+\begin{proof}
+  Доведення для правила $\LeftR{\land}$ наведено в
+  \refcase{l}\olref{ex:land-deriv}. Доведення для правила
+  $\RightR{\lor}$ залишаємо як вправу.
+\end{proof}
+
+\begin{prob}
+Покажіть, що правило $\RightR{\lor}$ числення \Log{G3c}
+вивідне в~\Log{G1c}.
+\end{prob}
+
+\begin{prob}
+Припустімо, що $\liff$~--- означена логічна зв’язка: $!A \liff !B$~--- скорочений запис для $(!A \lif !B) \land (!B \lif !A)$.
+Покажіть, що правила
+\begin{enumerate}
+\item \Axiom$\Gamma, !A, !B \fCenter \Delta$
+\Axiom$\Gamma \fCenter \Delta, !A, !B$
+\RightLabel{\LeftR{\liff}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
+\DisplayProof
+\item
+\Axiom$!A, \Gamma \fCenter \Delta, !B$
+\Axiom$!B, \Gamma \fCenter \Delta, !A$
+\RightLabel{\RightR{\liff}}
+\BinaryInf$\Gamma \fCenter \Delta, !A \liff !B$
+\DisplayProof
+\end{enumerate}
+вивідні в (а)~\Log{G1c} і (б)~\Log{G3c}.
+\end{prob}
+
+
+\begin{ex}\ollabel{ex:weak-adm}
+Правило $\RightR{\Weakening}$ числення \Log{G1c}
+\[
+\Axiom$ \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\Weakening}}
+\UnaryInf$ \Gamma \fCenter \Delta, !A$
+\DisplayProof
+\]
+допустиме в~\Log{G3c}. Задум доведення простий: припустімо, що
+існує виведення~$\pi$ засновку $\Gamma \Sequent \Delta$ у~\Log{G3c}.
+Додаймо формулу~$!A$ до сукцедента кожної секвенції у~$\pi$.
+Аксіоми залишаться аксіомами, а правильні кроки виведення~---
+правильними кроками виведення. Кінцева формула нового виведення~---
+це $\Gamma \Sequent
+\Delta, !A$.
+
+Проте правило $\RightR{\Weakening}$ не вивідне в~\Log{G3c}.
+Припустімо, що воно вивідне, тобто що можна знайти виведення
+секвенції $\Gamma \Sequent
+\Delta, !A$ лише за аксіомами й правилами \Log{G3c}, можливо,
+з додатковою початковою секвенцією~$\Gamma \Sequent \Delta$.
+Якщо це виведення суто схематичне, як і має бути для вивідності
+правила $\RightR{\Weakening}$, то з нього можна дістати виведення
+секвенції~$\Sequent !A$, вилучивши $\Gamma$ та~$\Delta$.
+Додаткові початкові секвенції~$\Gamma \Sequent \Delta$ тоді
+перетворилися б на порожню секвенцію~$\quad \Sequent \quad$.
+Оскільки порожня секвенція взагалі не містить формул, а кожне
+правило \Log{G3c} потребує в засновках принаймні однієї активної
+формули, то порожня секвенція не може бути засновком жодного
+кроку в цьому схематичному виведенні. Отже, виведення може бути
+схематичним лише якщо воно насправді не використовує додаткову
+секвенцію $\Gamma \Sequent \Delta$ як початкову. Інакше кажучи,
+це було б схематичне виведення секвенції $\Gamma \Sequent
+\Delta, !A$ лише за аксіомами й правилами \Log{G3c}, і тоді ми
+показали б, що кожна секвенція такого вигляду має виведення
+в~\Log{G3c}. Але це неможливо, бо \Log{G3c} коректне й тому
+виводить лише секвенції, істинні в кожній структурі. Візьмімо
+$\Gamma = \Delta
+= \emptyset$ і $!A \ident \lfalse$. Тоді \Log{G3c} мало б
+виводити, наприклад, секвенцію $\quad \Sequent \lfalse$, а це
+числення її не виводить.
+\end{ex}
+
+Наведімо гарне індуктивне доведення того, що послаблення~---
+допустиме правило в~\Log{G3c}. Насправді справджується трохи
+сильніший результат, як видно з інтуїтивного міркування: коли
+додаємо формулу $!A$ до правої частини кожної секвенції
+виведення~$\pi$, то не змінюємо будови виведення, зокрема не
+збільшуємо його висоти. Це важливо й заслуговує на окреме означення.
+
+\begin{defn}
+Правило~$R$
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+називаємо \emph{допустимим зі збереженням висоти}
+(height-preserving admissible, або \emph{hp-admissible}) у системі,
+якщо з $\Proves[h_i] S_i$ для $i = 1$, \dots,~$n$ випливає
+$\Proves_m S$, де $m = \max(h_1, \dots,
+h_n)$.
+\end{defn}
+
+Зауважте: щоб правило було допустимим зі збереженням висоти,
+досить, щоб для засновків~$S_i$ з виведеннями~$\pi_i$
+висоти~$h_i = \pheight{\pi_i}$ існувало виведення~$\pi$
+висновку, висота~$\pheight{\pi}$ якого не перевищує найбільшого
+зі значень~$h_i$. Зокрема, якщо засновок~$S_1$ лише один, то
+досить, щоб $\pheight{\pi} \le \pheight{\pi_1}$. Для правил
+$\RightR{\Weakening}$ і $\LeftR{\Weakening}$ насправді маємо
+$\pheight{\pi} = \pheight{\pi_1}$, але це не обов’язково.
+
+\begin{prop}\ollabel{prop:weak-G3c-adm}
+Правила $\RightR{\Weakening}$ і $\LeftR{\Weakening}$ числення
+\Log{G1c} допустимі зі збереженням висоти в~\Log{G3c}.
+\end{prop}
+
+\begin{proof}
+  Треба показати, що якщо $\Log{G3c} \Proves \Gamma \Sequent \Delta$
+  за виведенням~$\pi$ висоти~$\pheight{\pi} = n$, то в \Log{G3c}
+  існує виведення $\pi'$ секвенції $\Gamma \Sequent \Delta, !A$,
+  для якого $\pheight{\pi'} = n$. Доведемо це індукцією за~$n$.
+  Якщо $n=0$, то $\pi$~--- просто аксіома $\Gamma \Sequent \Delta$
+  (тобто деяка атомарна формула $!C$ входить і в $\Gamma$, і
+  в~$\Delta$), а отже, $\Gamma
+  \Sequent \Delta, !A$~--- теж аксіома. Якщо $n = \pheight{\pi} >0$,
+  то виведення~$\pi$ має останній крок. Розрізняймо випадки за
+  тим, яке правило застосовано. Наведемо лише один приклад:
+  припустімо, що останній крок~--- $\RightR{\land}$. Тоді
+  $\Delta = \Delta', !B \land !C$, а безпосередні підвиведення
+  $\pi_1$ і~$\pi_2$ останнього кроку мають кінцеві секвенції
+  $\Gamma \Sequent \Delta', !B$ і $\Gamma \Sequent
+  \Delta', !C$ відповідно. Інакше кажучи, виведення $\pi$ має
+  такий вигляд:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\Gamma \fCenter \Delta', !B$
+  \AxiomC{}
+  \RightLabel{$\pi_2$}
+  \Deduce$\Gamma \fCenter \Delta', !C$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Gamma \fCenter \Delta', !B \land !C$
+  \DisplayProof
+  \]
+  Маємо також $n =
+  \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1$. Тож $\pheight{\pi_1} <
+  n$ і $\pheight{\pi_2} < n$, і можна скористатися індуктивним
+  припущенням: існують виведення $\pi_1'$ і~$\pi_2'$ секвенцій
+  $\Gamma \Sequent
+  \Delta', !B, !A$ та $\Gamma \Sequent \Delta', !C, !A$. За
+  правилом $\RightR{\land}$ дістаємо виведення~$\pi'$ секвенції
+  $\Gamma
+  \Sequent \Delta', !B \land !C, !A$:
+\[
+  \AxiomC{}
+  \RightLabel{$\pi_1'$}
+  \Deduce$\Gamma \fCenter \Delta', !B, !A$
+  \AxiomC{}
+  \RightLabel{$\pi_2'$}
+  \Deduce$\Gamma \fCenter \Delta', !C, !A$
+  \RightLabel{\RightR{\land}}
+  \BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A$
+  \DisplayProof
+  \]
+  Маємо $\pheight{\pi'} =
+  \max(\pheight{\pi_1'}, \pheight{\pi_2'}) + 1 = \max(\pheight{\pi_1},
+  \pheight{\pi_2}) + 1 = \pheight{\pi}$.
+\end{proof}
+
+\Olref{prop:weak-G3c-adm} надзвичайно корисне. Запровадимо
+позначення для його багаторазового застосування: якщо $\pi$~---
+виведення секвенції~$\Gamma \Sequent \Delta$, то
+$\pi[\Pi \Sequent \Lambda]$~--- результат застосування допустимого
+послаблення ліворуч усіма формулами з~$\Pi$ і допустимого
+послаблення праворуч усіма формулами з~$\Lambda$. Це виведення
+секвенції $\Gamma, \Pi
+\Sequent \Delta, \Lambda$.
+
+\end{document}

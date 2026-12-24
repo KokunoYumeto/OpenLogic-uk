@@ -1,0 +1,239 @@
+% Part: proof-theory
+% Chapter: natural-deduction
+% Section: translation-G2i
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{nat}{tgi}
+
+\olsection{Переклад із \Log{G2i} у \Log{N2i}}
+
+Антецеденти секвенцій у системі \Log{G2i}~--- мультимножини~$\Gamma$
+формул, а в системі \Log{N2i}~--- множини~$\Gamma'$ формул з мітками,
+у яких кожна мітка трапляється лише раз. Казатимемо, що множина~$\Gamma'$
+формул з мітками \emph{відповідає} (correspond to) мультимножині~$\Gamma$,
+якщо для кожної формули~$!A$ кількість елементів множини~$\Gamma'$ вигляду
+$x : !A$ не перевищує кратності формули~$!A$ (тобто кількості копій
+формули~$!A$) в мультимножині~$\Gamma$.
+
+\begin{prop}\ollabel{prop:G2i-to-N2i}
+Якщо $\Log{G2i} + \Cut \Proves \Gamma \Sequent \Delta$, то $\Log{N2i}
+\Proves \Gamma' \Sequent !C$, де $!C \ident \lfalse$, якщо
+мультимножина $\Delta$ порожня, а в іншому разі $\Delta = \{!A\}$;
+множина $\Gamma'$ відповідає мультимножині~$\Gamma$.
+\end{prop}
+
+\begin{proof}
+  Покажемо, що якщо $\pi$~--- виведення секвенції
+  $\Gamma \Sequent \Delta$ в системі \Log{G2ci}, то існують
+  множина~$\Gamma'$, яка відповідає мультимножині~$\Gamma$, і
+  виведення~$\delta$ секвенції~$\Gamma' \Sequent !C$ в
+  системі~\Log{N2i}. Доведемо це індукцією за $n = \pheight{\pi}$.
+
+  Якщо $n = 0$, то виведення $\pi$~--- аксіома. Якщо це аксіома
+  $\lfalse \Sequent
+  \quad$, то $\delta$~--- аксіома $x:\lfalse \Sequent \lfalse$,
+  тобто $\Gamma' = \{x:\lfalse\}$ і $!C \ident \lfalse$. Якщо
+  $\pi$~--- аксіома вигляду $!A \Sequent !A$, то $\delta$~--- це
+  $x: !A \Sequent !A$.
+
+  Якщо $n>0$, то виведення $\pi$ закінчується застосуванням
+  правила~$R$. За індуктивним припущенням у системі~\Log{N2c} є
+  виведення секвенцій, що відповідають засновкам цього правила.
+  Можна вважати, що всі мітки зняття в цих виведеннях різні, а
+  якщо припущення з міткою $x$ взагалі знімають, то ця мітка
+  трапляється лише над кроком, на якому ці припущення знімають
+  (за потреби перепозначимо). Далі покажемо, як поєднати ці
+  виведення, щоб дістати виведення відповідної секвенції
+  $\Gamma' \Sequent !C$. Розрізняємо випадки за правилом~$R$.
+
+  \begin{enumerate}
+    \item Якщо $R$~--- \RightR{\Weakening}, то виведення $\pi$
+    закінчується так:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$\Gamma \fCenter !A$
+    \DisplayProof
+    \]
+    Застосувавши індуктивне припущення до підвиведення $\pi_1$,
+    дістаємо виведення секвенції~$\Gamma' \Sequent \lfalse$.
+    Застосовуємо правило $\FalseInt$ і дістаємо виведення
+    секвенції $\Gamma' \Sequent !A$.
+    \item Якщо $R$~--- \LeftR{\Weakening}, то виведення $\pi$
+    закінчується так:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma \fCenter \Delta$
+    \RightLabel{\RightR{\Weakening}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    Застосувавши індуктивне припущення до підвиведення $\pi_1$,
+    дістаємо виведення секвенції~$\Gamma' \Sequent !C$. Його й
+    беремо за $\delta$. Зауважте, що коли множина $\Gamma'$
+    відповідає мультимножині $\Gamma$, то вона відповідає і
+    мультимножині $!A,
+    \Gamma$: кількість формул вигляду $x : !A$ у множині $\Gamma'$
+    не перевищує кількості копій формули~$!A$ в мультимножині
+    $\Gamma$, а отже, і кількості копій формули $!A$ в
+    мультимножині $\Gamma \cup \{!A\}$.
+    \item Якщо $R$~--- \LeftR{\Contraction}, то виведення $\pi$
+    закінчується так:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, !A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\Contraction}}
+    \UnaryInf$!A, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    Застосувавши індуктивне припущення до підвиведення $\pi_1$,
+    дістаємо виведення секвенції~$\Pi, \Gamma' \Sequent !C$, де
+    $\Pi \subseteq \{x : !A,
+    y:!A\}$. Якщо $\Pi = \{x : !A, y:!A\}$, то замінімо у
+    виведенні~$\pi_1$ кожне входження формули з міткою $y:!A$ на
+    $x:!A$. Оскільки мітка $x$ входить у контекст кінцевої
+    секвенції виведення~$\pi_1$, то можна вважати, що жоден крок у
+    виведенні~$\pi_1$ не знімає формули вигляду~$x:!B$, тобто
+    жодна формула вигляду $x:!B$ у лівій частині секвенції
+    виведення~$\pi_1$ не є активною. Отже, результат і далі є
+    виведенням у системі~\Log{N2i}.
+    \item Якщо $R$~--- $\RightR{\lif}$, то виведення $\pi$
+    закінчується так:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, \Gamma \fCenter !B$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$\Gamma \fCenter !A \lif !B$
+    \DisplayProof
+    \]
+    За індуктивним припущенням є виведення~$\delta_1$ секвенції $x:
+    !A, \Gamma' \Sequent !B$ або секвенції $\Gamma' \Sequent !B$,
+    де множина $\Gamma'$ відповідає мультимножині~$\Gamma$. За
+    виведення $\delta_1$ можна взяти виведення $\delta$ з доданим
+    застосуванням правила \Intro{\lif}.
+    \item Якщо $R$~--- $\LeftR{\lif}$, то виведення $\pi$
+    закінчується так:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$!B, \Gamma_2 \fCenter \Delta$
+    \RightLabel{\LeftR{\lif}}
+    \BinaryInf$!A \lif !B, \Gamma_1, \Gamma_2 \fCenter \Delta$
+    \DisplayProof
+    \]
+    За індуктивним припущенням дістаємо виведення $\delta_1$
+    секвенції $\Gamma_1'
+    \Sequent !A$ і виведення $\delta_2$ секвенції
+    $x: !B, \Gamma_2' \Sequent !C$ або секвенції
+    $\Gamma_2' \Sequent !C$. Якщо виведення $\delta_2$ має другий
+    вигляд, то $\delta_2$ може слугувати за~$\delta$. Інакше
+    можемо перепозначити всі формули й мітки зняття у
+    виведенні~$\pi_1$, щоб жодна мітка не траплялася водночас у
+    виведеннях $\delta_1$ і~$\delta_2$. Тоді множина $\Gamma_1' \cup
+    \Gamma_2'$ відповідає мультимножині $\Gamma_1 \cup \Gamma_2$.
+    Оскільки формула з міткою $x:!B$ входить до кінцевої секвенції
+    виведення~$\delta_2$, то формула $x:!B$ не може бути активною
+    в жодному кроці з міткою зняття~$x$ у виведенні~$\delta_2$.
+    Замінімо кожну аксіому $x:!B \Sequent !B$ у виведенні~$\delta_2$
+    виведенням~$\delta_3$
+\[
+    \Axiom$x: !A \lif !B \fCenter !A \lif !B$
+    \AxiomC{}
+    \RightLabel{$\delta_1$}
+    \Deduce$\Gamma_1' \fCenter !A$
+    \RightLabel{\Elim{\lif}}
+    \BinaryInf$x: !A \lif !B \fCenter !B$
+    \DisplayProof
+    \]
+    і кожне входження формули $x:!B$ у виведенні~$\delta_2$~---
+    формулою $x:!A \lif !B$. Результат
+    $\Subst{\delta_2}{\delta_3}{x:!B}$~--- виведення секвенції
+    $x:!A \lif !B, \Gamma_1', \Gamma_2' \Sequent !C$.
+    \item Якщо $R$~--- $\RightR{\land}$, то виведення $\pi$
+    закінчується так:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$\Gamma_2 \fCenter !B$
+    \RightLabel{\RightR{\land}}
+    \BinaryInf$\Gamma_1, \Gamma_2 \fCenter !A \land !B$
+    \DisplayProof
+    \]
+    За індуктивним припущенням дістаємо виведення $\delta_1$ секвенції
+    $\Gamma_1'
+    \Sequent !A$ і виведення $\delta_2$ секвенції
+    $\Gamma_2' \Sequent !A$. Перепозначивши всі формули та мітки
+    зняття у виведенні~$\pi_2$, можна зробити так, щоб жодна мітка
+    не траплялася в обох виведеннях, $\delta_1$ та $\delta_2$.
+    Тоді множина $\Gamma_1' \cup \Gamma_2'$ відповідає мультимножині
+    $\Gamma_1 \cup
+    \Gamma_2$. Виведення~$\delta$ дістаємо, застосувавши правило
+    $\Intro{\land}$ до кінцевих секвенцій виведень $\delta_1$ і~$\delta_2$.
+    \item Якщо $R$~--- $\LeftR{\land}$, то виведення $\pi$
+    закінчується, наприклад, так:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$!A, \Gamma \fCenter \Delta$
+    \RightLabel{\LeftR{\land}}
+    \UnaryInf$!A \land !B, \Gamma \fCenter \Delta$
+    \DisplayProof
+    \]
+    За індуктивним припущенням є виведення~$\delta_1$ секвенції $x:
+    !A, \Gamma' \Sequent !C$ або секвенції $\Gamma' \Sequent !C$,
+    де множина $\Gamma'$ відповідає мультимножині~$\Gamma$. У
+    другому випадку можна вважати, що виведення $\delta_1$ і є
+    виведенням $\delta$. У першому зауважте: оскільки формула $x:!A$
+    входить до кінцевої секвенції, то формула $x:!A$ не є активною в
+    жодному кроці з міткою зняття~$x$ у виведенні~$\delta_1$.
+    Замінімо кожну аксіому $x:!A
+    \Sequent !A$ виведенням~$\delta_2$
+\[
+    \Axiom$x: !A \land !B \fCenter !A \land !B$
+    \RightLabel{\Elim{\land}}
+    \UnaryInf$x: !A \land !B \fCenter !A$
+    \DisplayProof
+    \]
+    і кожне входження формули $x:!A$ формулою $x:!A \land !B$,
+    тобто розгляньмо $\Subst{\delta_1}{\delta_2}{x:!A}$. Це
+    виведення секвенції $x:!A
+    \land !B, \Gamma' \Sequent !C$.
+    \item Якщо $R$~--- \Cut, то виведення $\pi$ закінчується так:
+\[
+    \AxiomC{}
+    \RightLabel{$\pi_1$}
+    \Deduce$\Gamma_1 \fCenter !A$
+    \AxiomC{}
+    \RightLabel{$\pi_2$}
+    \Deduce$!A, \Gamma_2 \fCenter \Delta$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma_1, \Gamma_2 \fCenter \Delta$
+    \DisplayProof
+    \]
+    За індуктивним припущенням дістаємо виведення $\delta_1$
+    секвенції $\Gamma_1'
+    \Sequent !A$ і виведення $\delta_2$ секвенції
+    $x:!A, \Gamma_2' \Sequent !C$ або секвенції $\Gamma_2' \Sequent !C$.
+    У другому випадку за виведення $\delta$ візьмімо~$\delta_2$.
+    Інакше замінімо кожну аксіому $x:!A \Sequent !A$ у виведенні
+    $\delta_2$ виведенням $\delta_1$ й дістанемо як~$\delta$
+    виведення~$\Subst{\delta_2}{\delta_1}{x:!A}$ секвенції $\Gamma_1',
+    \Gamma_2' \Sequent !C$.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

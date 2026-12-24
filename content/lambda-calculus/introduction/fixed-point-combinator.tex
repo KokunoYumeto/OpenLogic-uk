@@ -1,0 +1,41 @@
+% Part: lambda-calculus
+% Chapter: introduction
+% Section: fixed-point-combinator
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{int}{fix}
+\olsection{Комбінатори нерухомої точки}
+
+Припустімо, що ви маєте лямбда-терм $g$ і хочете знайти інший
+терм $k$, який є $\beta$-еквівалентним терму $gk$. Означмо терми
+\[
+\fn{diag}(x) = xx
+\]
+і
+\[
+l(x) = g(\fn{diag}(x))
+\]
+за нашими домовленостями щодо позначень; інакше кажучи, $l$~--- це
+терм $\lambd[x][g(xx)]$. Нехай $k$~--- терм $ll$. Тож маємо
+\begin{align*}
+k & = (\lambd[x][g(xx)])(\lambd[x][g(xx)]) \\
+& \red  g((\lambd[x][g(xx)])(\lambd[x][g(xx)])) \\
+& = gk.
+\end{align*}
+Якщо взяти
+\[
+Y = \lambd[g][((\lambd[x][g(xx)])(\lambd[x][g(xx)]))]
+\]
+то терми $Yg$ і $g(Yg)$ редукуються до спільного терма, тож
+$Yg \equiv_\beta
+g(Yg)$. Такий терм відомий як «комбінатор Каррі». Якщо ж узяти
+\[
+Y = (\lambd[xg][g(xxg)])(\lambd[xg][g(xxg)])
+\]
+то насправді $Yg$ редукується до $g(Yg)$, а це сильніше
+твердження. Цю другу версію $Y$ називають «комбінатором Тюрінга».
+
+\end{document}

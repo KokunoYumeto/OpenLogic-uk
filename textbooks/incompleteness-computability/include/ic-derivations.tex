@@ -1,0 +1,342 @@
+
+\chapter{Виведення в арифметичних теоріях}\label{deriv:chap}
+
+
+Коли ми показували, що всі загальнорекурсивні функції можна зобразити в теорії~$\Th{Q}$, і коли доводили теореми про неповноту, то стверджували, що ті чи інші твердження довідні в теоріях $\Th{Q}$ і~$\Th{PA}$. Проте на обґрунтування цих тверджень ми наводили лише неформальні міркування, не виписуючи самих виведень за правилами природного виведення. У цьому розділі наведемо деякі з них.
+
+Наприклад, у \refcase{l}\olref[inc][req][bre]{lem:q-proves-add} ми довели, що для всіх $n$ і $m \in \Nat$ маємо $\Th{Q} \Proves (\num{n} +
+\num{m}) = \num{n+m}$. Довели ми це індукцією за $m$.
+
+\begin{proof}[Доведення {\refcase{g}\olref[inc][req][bre]{lem:q-proves-add}}]
+База індукції: $m = 0$. Треба довести, що для всіх $n$ маємо $\Th{Q} \Proves \num{n} + \num{0} = \num{n+0}$. Оскільки $\num{0}$~--- це просто $\Obj 0$, а $\num{n+0}$~--- це $\num{n}$, то досить показати, що $\Th{Q} \Proves (\num{n} + \Obj 0) = \num{n}$. Виведення
+\begin{prooftree}
+  \AxiomC{$\lforall[x][(x + \Obj 0) = x]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(\num{n} + \Obj 0) = \num{n}$}
+\end{prooftree}
+є виведенням формули $(\num{n} + \Obj 0) = \num{n}$ у системі природного виведення з одним незнятим припущенням, і це незняте припущення є аксіомою теорії~$\Th{Q}$.
+
+Крок індукції: припустімо, що для довільного $n$ маємо $\Th{Q} \Proves (\num{n} +
+\num{m}) = \num{n+m}$ (скажімо, з виведенням $\delta_{n,m}$). Треба показати, що також $\Th{Q} \Proves (\num{n} + \num{m+1}) =
+\num{n+m+1}$. Зауважте, що $\num{m+1} \ident \num{m}'$ і що $\num{n+m+1} \ident \num{n+m}'$. Тож шукаємо виведення формули $(\num{n} + \num{m}') = \num{n+m}'$ з аксіом теорії~$\Th{Q}$. У ньому можемо скористатися виведенням $\delta_{n,m}$, яке існує за індуктивним припущенням.
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\delta_{n,m}$}
+  \DeduceC{$(\num{n} + \num{m}) = \num{n+m}$}
+  \AxiomC{$\lforall[x][\lforall[y][(x+y') = (x+y)']]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lforall[y][(\num{n}+y') = (\num{n}+y)']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(\num{n}+\num{m}') = (\num{n}+\num{m})'$}
+    \RightLabel{\Elim=}
+    \BinaryInfC{$(\num{n}+\num{m}') = \num{n+m}'$}
+\end{prooftree}
+В останньому кроці виведення, де застосовано правило $\Elim=$, замінюємо підтерм $\num{n} +
+\num{m}$ у правій частині $(\num{n} + \num{m})'$ правого засновку термом $\num{n+m}$.
+\end{proof}
+
+У \refcase{l}\olref[inc][req][min]{lem:less-zero} ми показали, що $\Th{Q} \Proves
+\lforall[x][\lnot x < \Obj 0]$. Який вигляд має саме виведення?
+
+\begin{proof}[Доведення {\refcase{g}\olref[inc][req][min]{lem:less-zero}}]
+Щоб довести таке твердження з квантором загальності, застосовуємо правило $\Intro\lforall$, для якого потрібне виведення формули $\lnot a < \Obj 0$. З аксіоми $!Q_8$ видно, що для цього треба довести формулу $\lnot \exists z (z' + a) = \Obj 0$. А саме: якби ми мали виведення другої формули, то аксіома $!Q_8$ дала б змогу вивести першу (нагадаємо, що $A \liff B$~--- скорочений запис для $(A \lif B) \land (B \lif
+A)$).
+\begin{prooftree}\footnotesize
+  \AxiomC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \AxiomC{$\lforall[x][\lforall[y][(x < y \liff \lexists[z][(z' + x) = y])]]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lforall[y][(a < y \liff \lexists[z][(z' + a) = y])]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$a < \Obj 0 \liff \lexists[z][(z' + a) = \Obj 0]$}
+  \RightLabel{\Elim\land}
+  \UnaryInfC{$a < \Obj 0 \lif \lexists[z][(z' + a) = \Obj 0]$}
+  \AxiomC{$\Discharge{a < \Obj 0}{1}$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$\lexists[z][(z' + a) = \Obj 0]$}
+  \RightLabel{\Elim\lnot}
+  \insertBetweenHyps{\hskip -3em}
+  \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{1}
+  \UnaryInfC{$\lnot a<\Obj 0$}
+\end{prooftree}
+Це виведення формули $\lnot a<\Obj 0$ з формули $\lnot\lexists[z][(z' +
+a) = \Obj 0]$ (та з аксіоми~$!Q_8$); позначмо його через~$\delta_1$.
+
+А як тепер довести формулу $\lnot\lexists[z][(z' + a) = \Obj 0]$ з аксіом теорії~$\Th{Q}$? Щоб довести таке заперечення, нам потрібне виведення вигляду
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
+  \DeduceC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{2}
+  \UnaryInfC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \end{prooftree}
+Щоб дістати суперечність із твердження про існування, вводимо константу~$b$ замість змінної~$z$, зв’язаної квантором існування, і застосовуємо \Elim\lexists:
+\begin{prooftree}
+  \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
+  \AxiomC{$\Discharge{(b'+a) = \Obj 0}{3}$}
+  \RightLabel{$\delta_2$}
+    \DeduceC{$\lfalse$}
+    \DischargeRule{\Elim\exists}{3}
+    \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{2}
+  \UnaryInfC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \end{prooftree}
+Тепер треба заповнити виведення $\delta_2$, тобто вивести $\lfalse$ з формули $(b'+a) = \Obj 0$ та аксіом теорії~$\Th{Q}$. Аксіома $Q_2$ каже, що число $\Obj 0$ не може бути наступником жодного числа, тож один зі способів~--- показати, що вираз $(b' + a)$ дорівнює наступникові деякого числа. Оскільки цей вираз сам є сумою, то тут мають стати в пригоді аксіоми додавання. Якщо $\eq[a][\Obj 0]$, то за аксіомою $Q_5$ маємо $\eq[(b'
++ a)][b']$, тобто $b' + a$ є наступником деякого числа, а саме числа~$b$. З іншого боку, якщо $\eq[a][c']$ для деякого $c$, то $\eq[(b'+a)][(b'+c')]$ за правилом \Elim\eq, а $\eq[(b'+c')][(b'+c)']$ за аксіомою~$Q_6$. Отже, і тут $b'+a$ є наступником числа, у цьому випадку~--- числа $b'+c$. Тож наша стратегія~--- розбити задачу на ці два випадки. Треба ще перевірити, що теорія $\Th{Q}$ доводить, що справджується один із цих випадків, тобто що $\Th{Q} \Proves a = 0 \lor \lexists[y][(a = y')]$, але це випливає безпосередньо з аксіоми $Q_3$ за правилом \Elim\lforall. Ось ці два випадки:
+
+Випадок 1: виведімо $\lfalse$ з формул $\eq[a][\Obj 0]$ та $\eq[(b'+a)][\Obj
+  0]$ (і аксіом $Q_2$ та $Q_5$):
+\begin{prooftree}\footnotesize
+  \AxiomC{$\lforall[x][\lnot \Obj 0 = x']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lnot \Obj 0 = b'$}
+  \AxiomC{$\lforall[x][(x+\Obj 0) = x]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(b' + \Obj 0) = b'$}
+  \AxiomC{$a = \Obj 0$}
+  \AxiomC{$(b'+a) = \Obj 0$}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$(b' + \Obj 0) = \Obj 0$}
+  \doubleLine
+  \UnaryInfC{$\Obj 0 = (b' + \Obj 0)$}
+      \insertBetweenHyps{\hskip -.5em}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$\Obj 0 = b'$}
+  \RightLabel{\Elim\lnot}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+Позначмо це виведення через~$\delta_3$. (Виведення формули $\Obj 0 = (b' + \Obj 0)$ з формули $(b' + \Obj 0) = \Obj 0$ ми скорочено позначили подвійною лінією виведення.)
+
+Випадок 2: виведімо $\lfalse$ з формул $\lexists[y][a = y']$ та $\eq[(b'+a)][\Obj 0]$ (і аксіом $Q_2$ та $Q_6$). Спершу покажемо, як вивести $\lfalse$ з формул $\eq[a][c']$ і $\eq[(b'+a)][\Obj 0]$.
+\begin{prooftree}\footnotesize
+  \AxiomC{$\lforall[x][\lnot \Obj 0 = x']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lnot \Obj 0 = (b'+c)'$}
+  \AxiomC{$a = c'$}
+  \AxiomC{$(b'+a) = \Obj 0$}
+  \RightLabel{\Elim=}
+          \insertBetweenHyps{\hskip -.3em}
+  \BinaryInfC{$\Obj (b'+c') = \Obj 0$}
+  \AxiomC{$\lforall[x][\lforall[y][(x+y') = (x+y)']]$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\lforall[y][(b'+y') = (b'+y)']$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$(b' + c') = (b'+c)'$}
+  \RightLabel{\Elim=}
+        \insertBetweenHyps{\hskip .5em}
+  \BinaryInfC{$\Obj 0 = (b' + c)'$}
+  \RightLabel{\Elim\lnot}
+          \insertBetweenHyps{\hskip -.5em}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+Позначмо це виведення через $\delta_4$. Потрібне виведення $\delta_5$ дістаємо, застосувавши правило $\Elim\lexists$ і знявши припущення $\eq[a][c']$:
+\begin{prooftree}
+  \AxiomC{$\lexists[y][a=y']$}
+  \AxiomC{$\Discharge{a = c'}{6} \quad \eq[(b'+a)][\Obj 0]$}
+  \RightLabel{$\delta_4$}
+  \DeduceC{$\lfalse$}
+  \DischargeRule{\Elim\exists}{6}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+
+  
+Зведімо все докупи. Повне виведення має такий вигляд:
+\begin{prooftree}\footnotesize
+  \AxiomC{$\Discharge{\lexists[z][(z' + a) = \Obj 0]}{2}$}
+  \AxiomC{$\begin{gathered}
+  \lforall[x][(x = 0 \lor {}]\\
+  \lexists[y][(a = y')])
+  \end{gathered}$}
+  \RightLabel{\Elim\lforall}
+  \UnaryInfC{$\begin{gathered}a = 0 \lor {}\\
+  \lexists[y][(a = y')]
+  \end{gathered}$}
+  \AxiomC{$\begin{gathered}[b]
+      \Discharge{a = \Obj 0}{7} \\
+      \Discharge{(b'+a) = \Obj 0}{3}
+      \end{gathered}$}
+    \RightLabel{$\delta_3$}
+    \DeduceC{$\lfalse$}
+    \AxiomC{$\begin{gathered}[b]
+        \Discharge{\lexists[y][a=y']}{7} \\
+        \Discharge{(b'+a) = \Obj 0}{3}
+        \end{gathered}$\quad}
+    \RightLabel{$\delta_5$}
+    \DeduceC{$\lfalse$}
+    \DischargeRule{\Elim\lor}{7}
+    \insertBetweenHyps{\hskip -.5em}
+    \TrinaryInfC{$\lfalse$}
+    \RightSubproofLabel{$\delta_2$}
+    \DischargeRule{\Elim\exists}{3}
+    \BinaryInfC{$\lfalse$}
+  \DischargeRule{\Intro\lnot}{2}
+  \UnaryInfC{$\lnot\lexists[z][(z' + a) = \Obj 0]$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\lnot a<\Obj 0$}
+  \RightLabel{\Intro\lforall}
+  \UnaryInfC{$\lforall[x][\lnot x < \Obj 0]$}
+\end{prooftree}
+\end{proof}
+
+У доведенні \refcase{g}\olref[inc][inp][ros]{thm:rosser} ми означили формулу $\ORProv(y)$ так:
+\[\lexists[x][(\OPrf(x, y) \land \lforall[z][(z < x
+    \lif \lnot \ORefut(z, y))])].\]
+Формула $\OPrf(x,y)$ зображує відношення доведення теорії~$\Th{T}$ (несуперечливого аксіоматизовного розширення теорії~$\Th{Q}$) у теорії $\Th{Q}$, а формула $\ORefut(z, y)$ зображує відношення спростування. Це означає: якщо $n$~--- ґеделів номер виведення формули~$!A$, то $\Th{Q} \Proves
+\OPrf(\num{n}, \gn{!A})$, а інакше $\Th{Q} \Proves
+\lnot\OPrf(\num{n}, \gn{!A})$. Так само, якщо $n$~--- ґеделів номер виведення формули $\lnot !A$, то $\Th{Q} \Proves \ORefut(\num{n},
+\gn{!A})$, а інакше $\Th{Q} \Proves \lnot\ORefut(\num{n},
+\gn{!A})$. За допомогою діагональної леми знаходимо речення $!R$ таке, що $\Th{Q} \Proves !R \liff \lnot \ORProv(\gn{!R})$. Теорема Россера стверджує, що $\Th{T} \Proves/ !R$ і $\Th{T} \Proves/ \lnot !R$. Обидва твердження доведено від супротивного: ми показуємо, що якщо $\Th{T} \Proves !R$, то теорія $\Th{T}$ суперечлива, тобто $\Th{T} \Proves \lfalse$, і те саме~--- якщо $\Th{T} \Proves \lnot !R$.
+
+\begin{proof}[Доведення {\refcase{g}\olref[inc][inp][ros]{thm:rosser}}]
+Спершу доведемо дещо про~$<$. За \refcase{i}\olref[inc][req][min]{lem:less-nsucc} знаємо, що $\Th{Q} \Proves
+\lforall[x][(x < \num {n+1} \lif (\eq[x][\Obj 0] \lor \dots \lor
+  \eq[x][\num n]))]$ для кожного~$n$. Тож, звісно, маємо також (якщо $n>1$), що $\Th{Q} \Proves \lforall[x][(x < \num {n} \lif (\eq[x][\Obj 0] \lor
+  \dots \lor \eq[x][\num{n-1}]))]$. За допомогою цієї формули можна вивести $\eq[a][\Obj 0] \lor \dots \lor \eq[a][\num{n-1}]$ з формули $a < \num{n}$:
+\begin{prooftree}
+  \AxiomC{$a < \num{n}$}
+  \AxiomC{}
+  \DeduceC{$\lforall[x][(x < \num{n} \lif (x = \num{0} \lor 
+      \dots \lor x = \num{n-1}))]$}
+  \RightLabel{\Elim\forall}
+  \UnaryInfC{$a < \num{n} \lif (a = \num{0} \lor 
+      \dots \lor a = \num{n-1})$}
+  \RightLabel{\Elim\lif}
+  \BinaryInfC{$a = \num{0} \lor \dots \lor a = \num{n-1}$}
+\end{prooftree}
+Позначмо це виведення через $\lambda_1$.
+
+Тепер, щоб показати, що $\Th{T} \Proves/ !R$, припустімо, що $\Th{T}
+\Proves !R$ (з виведенням~$\delta$), і покажімо, що в такому разі теорія $\Th{T}$ була б суперечливою. Нехай $n$~--- ґеделів номер виведення~$\delta$. Оскільки формула $\OPrf$ зображує відношення доведення в теорії~$\Th{Q}$, то існує виведення~$\delta_1$ формули $\OPrf(\num{n},
+\gn{!R})$. Крім того, жодне число $k < n$ не є ґеделевим номером спростування речення~$!R$, бо теорія $\Th{T}$ за припущенням несуперечлива. Тож для кожного $k < n$ маємо $\Th{Q} \Proves \lnot \ORefut(\num{k}, \gn{!R})$; нехай $\rho_k$~--- відповідне виведення. Дістаємо виведення формули $\ORProv(\gn{!R})$:
+\begin{prooftree}\footnotesize
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\OPrf(\num{n}, \gn{!R})$}
+
+  \AxiomC{$\Discharge{a < \num{n}}{1}$}
+  \RightLabel{$\lambda_1$}
+  \DeduceC{$\begin{gathered}[b]
+      a= \num{0} \lor \dots {} \\
+      {} \lor a = \num{n-1}
+      \end{gathered}$}
+  \AxiomC{$\dots$}
+
+  \AxiomC{$\Discharge{a=\num{k}}{2}$}
+  \AxiomC{}
+  \RightLabel{$\rho_k$}
+  \DeduceC{$\lnot \ORefut(\num{k}, \gn{!R})$}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$\lnot \ORefut(a, \gn{!R})$}
+  \AxiomC{$\dots$}
+  \DischargeRule{$\Elim\lor^*$}{2}
+  \doubleLine
+  \insertBetweenHyps{\hskip -1pt}
+  \QuaternaryInfC{$\lnot \ORefut(a, \gn{!R})$}
+  \DischargeRule{\Intro\lif}{1}
+  \UnaryInfC{$a < \num{n} \lif \lnot \ORefut(a, \gn{!R})$}
+  \RightLabel{\Intro\lforall}
+  \UnaryInfC{$\lforall[z][(z < \num{n} \lif \lnot \ORefut(z, \gn{!R}))]$}
+
+    \insertBetweenHyps{\hskip -5pt}
+  \RightLabel{\Intro\land}
+  \BinaryInfC{$\OPrf(\num{n}, \gn{!R}) \land \lforall[z][(z < \num{n} \lif \lnot \ORefut(\num{z}, \gn{!R}))]$}
+  \RightLabel{\Intro\lexists}
+  \UnaryInfC{$\lexists[x][(\OPrf(x, \gn{!R}) \land \lforall[z][(z < x \lif \lnot \ORefut(z, \gn{!R}))])]$}
+\end{prooftree}
+(Вище ми скорочено записали кілька застосувань правила $\Elim\lor$ як $\Elim\lor^*$.) Ми показали, що якби $\Th{T} \Proves !R$, то існувало б виведення формули~$\ORProv(\gn{!R})$. Оскільки $\Th{T} \Proves R \liff
+\lnot \ORProv(\gn{!R})$, а отже, і $\Th{T} \Proves \ORProv(\gn{!R}) \lif
+\lnot R$, то ми мали б $\Th{T} \Proves \lnot !R$ і теорія $\Th{T}$ була б суперечливою.
+
+Тепер покажімо, що $\Th{T} \Proves/ \lnot !R$. Знову припустімо супротивне. За цим припущенням існує виведення $\rho$ формули $\lnot !R$ із ґеделевим номером $m$~--- спростування речення~$!R$. Тож $\Th{Q} \Proves
+\ORefut(\num{m}, \gn{!R})$ з виведенням~$\rho_1$. Оскільки теорія $\Th{T}$ за припущенням несуперечлива, то $\Th{T} \Proves/ !R$. Отже, для всіх $k$ число $k$ не є ґеделевим номером виведення речення~$!R$, звідки $\Th{Q} \Proves \lnot
+\OPrf(\num{k}, \gn{!R})$ з виведенням~$\pi_k$. Тож маємо:
+  
+\begin{prooftree}\footnotesize
+  \AxiomC{}
+  \RightLabel{$\lambda_2$}
+  \DeduceC{$\begin{gathered}[b] a = \num{0} \lor \dots \lor\\
+      a = \num{m} \lor \num{m} < a\end{gathered}$}
+  \AxiomC{$\dots$}
+  \AxiomC{$\begin{gathered}\Discharge{\OPrf(a, \gn{!R})}{1}\\
+    \Discharge{a = \num{k}}{2}\end{gathered}$}
+  \RightLabel{$\pi_k'$}
+  \DeduceC{$\lfalse$}
+  \RightLabel{$\lfalse_I$}
+  \UnaryInfC{$\num{m}<a$}
+  \AxiomC{$\dots$}
+  \AxiomC{$\Discharge{\num{m} < a}{2}$}
+  \DischargeRule{$\Elim\lor^*$}{2}
+  \insertBetweenHyps{\hspace{-.1em}}
+  \doubleLine
+  \QuinaryInfC{$\num{m} < a$}
+  \AxiomC{}
+  \RightLabel{$\rho_1$}
+  \DeduceC{$\ORefut(\num{m}, \gn{!R})$}
+  \RightLabel{\Intro\land}
+    \insertBetweenHyps{\hspace{-.1em}}
+  \BinaryInfC{$\num{m}
+    < a \land \ORefut(\num{m}, \gn{!R})$}
+  \RightLabel{\Intro\exists}
+  \UnaryInfC{$\exists z(z
+    < a \land \ORefut(z, \gn{!R}))$}
+  \DischargeRule{\Intro\lif}{1}
+  \UnaryInfC{$\OPrf(a, \gn{!R}) \lif \exists z(z
+    < a \land \ORefut(z, \gn{!R}))$}
+  \RightLabel{\Intro\forall}
+  \UnaryInfC{$\forall x(\OPrf(x, \gn{!R}) \lif \exists z(z
+    < x \land \ORefut(z, \gn{!R})))$}
+  \DeduceC{$\lnot\exists x(\OPrf(x, \gn{!R}) \land \forall z(z
+    < x \lif \lnot \ORefut(z, \gn{!R})))$}
+\end{prooftree}
+де $\pi_k'$~--- виведення
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$\pi_k$}
+  \DeduceC{$\lnot \OPrf(\num{k}, \gn{!R})$}
+  \AxiomC{$a = \num{k}$}
+  \AxiomC{$\OPrf(a, \gn{!R})$}
+  \RightLabel{\Elim=}
+  \BinaryInfC{$\OPrf(\num{k}, \gn{!R})$}
+  \RightLabel{\Elim\lnot}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+а $\lambda_2$~--- виведення
+\begin{prooftree}\footnotesize
+  \AxiomC{}
+  \RightLabel{$\lambda_3$}
+  \DeduceC{$\begin{gathered}[b](a < \num{m} \lor {}\\a = \num{m}) \lor {}\\ \num{m} < a\end{gathered}$}
+
+  \AxiomC{$\Discharge{a < \num{m}}{3}$}
+  \RightLabel{$\lambda_1$}
+  \DeduceC{$\begin{gathered}[b]a = \num{0} \lor \dots \lor {}\\
+  a = \num{m-1}\end{gathered}$}
+  \doubleLine
+  \UnaryInfC{$\begin{gathered}[b]
+      a = \num{0} \lor \dots \lor \\
+      a = \num{m} \lor \num{m} < a
+    \end{gathered}$}
+
+  \AxiomC{$\Discharge{a = \num{m}}{3}$}
+  \doubleLine
+  \UnaryInfC{$\begin{gathered}[b]
+      a = \num{0} \lor \dots \lor \\
+      a = \num{m} \lor \num{m} < a
+    \end{gathered}$}
+  
+  \AxiomC{$\Discharge{\num{m} < a}{3}$}
+  \doubleLine
+  \RightLabel{$\Intro\lor^*$}
+  \UnaryInfC{$\begin{gathered}[b]
+      a = \num{0} \lor \dots \lor \\
+      a = \num{m} \lor \num{m} < a
+    \end{gathered}$}
+
+  \doubleLine
+  \DischargeRule{$\Elim\lor^2$}{3}
+  \QuaternaryInfC{$a = \num{0} \lor \dots \lor a = \num{m} \lor \num{m} < a$}
+\end{prooftree}
+(Виведення $\lambda_3$ існує за \refcase{i}\olref[inc][req][min]{lem:trichotomy}. Повторні застосування правила $\Intro\lor$ скорочено позначаємо через $\Intro\lor^*$, а подвійне застосування правила $\Elim\lor$, за допомогою якого виводимо $a = \num{0} \lor \dots \lor a = \num{m} \lor \num{m} < a$ з формули $(a < \num{m} \lor a = \num{m}) \lor \num{m} < a$,~--- через $\Elim\lor^2$.)
+\end{proof}
+
+\OLEndChapterHook
+
+

@@ -1,0 +1,97 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pl}{syn}{sem}
+
+\olsection{Семантичні поняття}
+
+Означмо такі семантичні поняття:
+
+\begin{defn}
+\begin{enumerate}
+\item Формула~$!A$ \emph{виконувана} (satisfiable), якщо
+  $\pSat{v}{!A}$ для деякої оцінки~$\pAssign{v}$. Формула
+  \emph{невиконувана} (unsatisfiable), якщо $\pSat{v}{!A}$
+  не справджується для жодної оцінки $\pAssign{v}$;
+\item Формула~$!A$ є \emph{тавтологією} (tautology), якщо
+  $\pSat{v}{!A}$ для всіх оцінок~$\pAssign{v}$;
+\item Формула~$!A$ \emph{нейтральна} (contingent), якщо вона
+  виконувана, але не є тавтологією;
+\item Якщо $\Gamma$~--- множина формул, то $\Gamma \Entails !A$
+  («формула $!A$ є логічним наслідком (entailment) множини $\Gamma$»)
+  тоді й лише тоді, коли $\pSat{v}{!A}$ для кожної оцінки~$\pAssign{v}$,
+  для якої $\pSat{v}{\Gamma}$.
+\item Якщо $\Gamma$~--- множина формул, то вона \emph{виконувана},
+  якщо існує оцінка~$\pAssign{v}$, для якої $\pSat{v}{\Gamma}$.
+  В іншому разі множина $\Gamma$ \emph{невиконувана}.
+\end{enumerate}
+\end{defn}
+
+\begin{prob}
+Для кожної з наведених чотирьох формул з’ясуйте, чи вона
+(a)~виконувана, (b)~є тавтологією, (c)~нейтральна.
+\begin{enumerate}
+  \item \( ( \Obj p_0 \lif ( \lnot \Obj p_1 \lif \lnot \Obj p_0 ) ) \).
+  \item \( ( ( \Obj p_0 \land \lnot \Obj p_1 ) \lif ( \lnot \Obj p_0 \land \Obj p_2 )) \liff ( ( \Obj p_2 \lif \Obj p_0 ) \lif ( \Obj p_0 \lif \Obj p_1 )) \).
+  \item \( ( \Obj p_0 \liff \Obj p_1 ) \lif ( \Obj p_2 \liff \lnot \Obj p_1 ) \).
+  \item \( (( \Obj p_0 \liff ( \lnot \Obj p_1 \land \Obj p_2 )) \lor ( \Obj p_2 \lif ( \Obj p_0 \liff \Obj p_1 ))) \).
+\end{enumerate}
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:semanticalfacts}
+\begin{enumerate}
+\item Формула $!A$ є тавтологією тоді й лише тоді, коли
+  $\emptyset \Entails !A$;
+\item Якщо $\Gamma \Entails !A$ і $\Gamma \Entails !A \lif !B$, то
+  $\Gamma \Entails !B$;
+\item Якщо множина $\Gamma$ виконувана, то кожна скінченна
+  підмножина множини $\Gamma$ теж виконувана;
+\item \ollabel{def:monotonicity} Монотонність: якщо $\Gamma \subseteq \Delta$
+  і $\Gamma \Entails !A$, то й $\Delta \Entails !A$;
+\item \ollabel{def:Cut} Транзитивність: якщо $\Gamma \Entails !A$ і
+  $\Delta \cup \{ !A\} \Entails !B$, то $\Gamma \cup \Delta \Entails
+  !B$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref[pl][syn][sem]{prop:semanticalfacts}.
+\end{prob}
+
+\begin{prop}\ollabel{prop:entails-unsat}
+  $\Gamma \Entails !A$ тоді й лише тоді, коли множина $\Gamma \cup \{\lnot !A\}$
+  невиконувана.
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref[pl][syn][sem]{prop:entails-unsat}.
+\end{prob}
+
+\begin{thm}[Семантична теорема дедукції]
+  \ollabel{thm:sem-deduction} $\Gamma \Entails !A \lif !B$ тоді й лише
+  тоді, коли $\Gamma \cup \{!A\} \Entails !B$.
+\end{thm}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref[pl][syn][sem]{thm:sem-deduction}.
+\end{prob}
+
+\end{document}

@@ -1,0 +1,112 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: extensionality
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{syn}{ext}
+
+\olsection{Екстенсіональність}
+
+\begin{explain}
+Екстенсіональність (extensionality), яку іноді називають релевантністю, можна неформально описати так: виконання формули~$!A$ у структурі~$\Struct M$ за присвоєння~$s$ залежить лише від розміру носія й від того, що структура~$\Struct M$ та присвоєння~$s$ ставлять у відповідність тим елементам мови, які справді входять у формулу~$!A$.
+
+Один із безпосередніх наслідків екстенсіональності такий: якщо дві структури~$\Struct M$ і~$\Struct M'$ однаково інтерпретують усі елементи мови, що входять у речення~$!A$, і мають той самий носій, то структури~$\Struct M$ і~$\Struct M'$ неодмінно збігаються й у тому, чи істинне саме речення $!A$.
+\end{explain}
+
+\begin{prop}[Екстенсіональність]
+  \ollabel{prop:extensionality}
+  Нехай $!A$~--- формула, $\Struct M_1$ і $\Struct M_2$~--- структури з носіями $\Domain{M_1} = \Domain{M_2}$, а $s$~--- присвоєння на спільному носії $\Domain{M_1} = \Domain{M_2}$. Якщо
+  $\Assign{c}{M_1} = \Assign{c}{M_2}$, $\Assign{R}{M_1}=\Assign{R}{M_2}$
+  і $\Assign{f}{M_1} = \Assign{f}{M_2}$ для кожного символу константи~$c$,
+  предикатного символу~$R$ і функціонального символу $f$, що входять у формулу~$!A$, то
+  $\Sat{M_1}{!A}[s]$ тоді й лише тоді, коли $\Sat{M_2}{!A}[s]$.
+\end{prop}
+
+\begin{proof}
+  Спершу доведіть (індукцією за побудовою терма~$t$), що для кожного терма
+  $\Value{t}{M_1}[s] = \Value{t}{M_2}[s]$. Потім доведіть твердження
+  індукцією за побудовою формули~$!A$, використавши щойно доведене твердження в базі індукції (у якій $!A$~--- атомарна формула).
+\end{proof}
+
+\begin{prob}
+Докладно викладіть доведення \refcase{g}\olref[fol][syn][ext]{prop:extensionality}.
+\end{prob}
+
+\begin{cor}[Екстенсіональність для речень]
+  \ollabel{cor:extensionality-sent}
+  Нехай $!A$~--- речення, а структури $\Struct{M_1}$ і $\Struct{M_2}$ такі, як у
+  \refcase{l}\olref{prop:extensionality}. Маємо $\Sat{M_1}{!A}$ тоді й лише тоді, коли $\Sat{M_2}{!A}$.
+\end{cor}
+
+\begin{proof}
+Випливає з \refcase{g}\olref{prop:extensionality} за \refcase{i}\olref[ass]{cor:sat-sentence}.
+\end{proof}
+
+До того ж значення терма й те, чи виконується формула в структурі, залежать лише від значень їхніх підтермів.
+
+\begin{prop}\ollabel{prop:ext-terms}
+Нехай $\Struct M$~--- структура, $t$ і $t'$~--- терми, а $s$~--- присвоєння. Маємо $\Value{\Subst{t}{t'}{x}}{M}[s] =
+\Value{t}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$.
+\end{prop}
+
+\begin{proof}
+Індукцією за побудовою терма~$t$.
+\begin{enumerate}
+\item Якщо $t$~--- константа, скажімо, $t\ident c$, то $\Subst{t}{t'}{x} =
+  c$ і $\Value{c}{M}[s] = \Assign{c}{M} =
+  \Value{c}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$.
+
+\item Якщо $t$~--- змінна, відмінна від~$x$, скажімо, $t \ident y$, то
+  $\Subst{t}{t'}{x} = y$, а $\Value{y}{M}[s] =
+  \Value{y}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$, оскільки
+  $\varAssign{s}{\Subst{s}{\Value{t'}{M}[s]}{x}}{x}$.
+
+\item Якщо $t \ident x$, то $\Subst{t}{t'}{x} = t'$. Але
+  $\Value{x}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}] = \Value{t'}{M}[s]$ за означенням присвоєння~$\Subst{s}{\Value{t'}{M}[s]}{x}$.
+
+\item Якщо $t \ident \Atom{f}{t_1,\dots,t_n}$, то маємо:
+\begin{multline*}
+  \Value{\Subst{t}{t'}{x}}{M}[s]  = \\
+  \begin{aligned}[b]
+& = \Value{\Atom{f}{\Subst{t_1}{t'}{x}, \dots, \Subst{t_n}{t'}{x}}}{M}[s]\\
+& \qquad    \text{ за означенням $\Subst{t}{t'}{x}$}\\
+& = \Assign{f}{M}(\Value{\Subst{t_1}{t'}{x}}{M}[s], \dots,
+    \Value{\Subst{t_n}{t'}{x}}{M}[s])\\
+    & \qquad  \text{ за означенням $\Value{\Atom{f}{\dots}}{M}[s]$}\\
+& = \Assign{f}{M}(\Value{t_1}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}], \dots,
+   \Value{t_n}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}])\\
+& \qquad    \text{ за індуктивним припущенням}\\
+& = \Value{t}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]
+    \text{ за означенням $\Value{\Atom{f}{\dots}}{M}[\Subst{s}{\Value{t'}{M}[s]}{x}]$}
+  \end{aligned}
+\end{multline*}
+\end{enumerate}
+\end{proof}
+
+\begin{prop}\ollabel{prop:ext-formulas}
+Нехай $\Struct M$~--- структура, $!A$~--- формула, $t'$~--- терм, а $s$~--- присвоєння. Маємо $\Sat{M}{\Subst{!A}{t'}{x}}[s]$ тоді й лише тоді, коли
+$\Sat{M}{!A}[\Subst{s}{\Value{t'}{M}[s]}{x}]$.
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref[fol][syn][ext]{prop:ext-formulas}
+\end{prob}
+
+\begin{explain}
+  Суть \refcase{g}\zcref{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas} така. Припустімо, що маємо терм $t$ або формулу~$!A$ та ще деякий терм~$t'$ і хочемо дізнатися значення терма $\Subst{t}{t'}{x}$ або з’ясувати, чи формула $\Subst{!A}{t'}{x}$ виконується в структурі~$\Struct M$ за присвоєння~$s$.
+  Можемо спершу виконати підстановку, а потім розглянути значення або виконання у структурі $\Struct{M}$ за присвоєння~$s$. А можемо спершу знайти значення~$m = \Value{t'}{M}[s]$ терма $t'$ у структурі
+  $\Struct{M}$ за присвоєння~$s$, замінити присвоєння на~$\Subst{s}{m}{x}$ і вже потім розглянути значення терма~$t$ у структурі
+  $\Struct{M}$ за присвоєння~$\Subst{s}{m}{x}$ або з’ясувати, чи
+  $\Sat{M}{!A}[\Subst{s}{m}{x}]$.
+  \zcref[S]{fol:syn:ext:prop:ext-terms,fol:syn:ext:prop:ext-formulas}
+  гарантують, що відповідь буде та сама, хоч би як ми вчинили.
+\end{explain}
+
+\end{document}

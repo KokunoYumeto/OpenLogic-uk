@@ -1,0 +1,77 @@
+% Part: proof-theory
+% Chapter: normalization
+% Section: segments
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{nor}{seg}
+
+\olsection{Сегменти й перерізи}
+
+Правило введення, за яким іде правило усунення, утворює у виведенні обхід, а нормалізувати виведення означає усунути такі обходи. Проте правила \Elim{\lor} і \Elim{\lexists} дещо ускладнюють навіть означення «обходу, який ми хочемо усунути». Ось у чому річ. Через ці правила немає певності, що в обході правило усунення йде \emph{відразу} за правилом введення. Між ними може стояти крок \Elim{\lor} або \Elim{\lexists}, наприклад:
+\[
+\AxiomC{}
+\DeduceC{$\lexists[x][!C(x)]$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lexists}}{y}
+\BinaryInfC{$!A \lif !B$}
+\AxiomC{}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+Ба більше, крок \Intro{\lif} від кроку \Elim{\lif} може відділяти скільки завгодно кроків \Elim{\lor} або \Elim{\lexists}, наприклад:
+\[
+\AxiomC{}
+\DeduceC{$\lexists[x][!C(x)]$}
+\AxiomC{}
+\DeduceC{$!D \lor !E$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\AxiomC{$\Discharge{!A}{x}$}
+\DeduceC{$!B$}
+\DischargeRule{\Intro{\lif}}{x}
+\UnaryInfC{$!A \lif !B$}
+\RightLabel{\Elim{\lor}}
+\TrinaryInfC{$!A \lif !B$}
+\DischargeRule{\Elim{\lexists}}{y}
+\BinaryInfC{$!A \lif !B$}
+\AxiomC{}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$!B$}
+\DisplayProof
+\]
+Цей приклад показує, що той самий крок \Elim{\lif} може навіть належати до кількох обходів, бо йде після більш ніж одного кроку~\Intro{\lif}. Щоб урахувати всі ці можливості, означимо обходи через послідовності певного виду, які складаються з входжень формул у виведення в \Log{N1i}. Назвемо такі послідовності \emph{сегментами} (segment). У нашому прикладі це послідовність входжень формули~$!A \lif !B$, у якій менший засновок кроку $\Elim{\lor}$ або $\Elim{\lexists}$ стоїть після його висновку. У прикладі є два такі сегменти, і кожен містить три входження формули~$!A \lif !B$. Ось офіційне означення.
+
+\begin{defn}
+\emph{Сегментом} у виведенні~$\delta$ в системі \Log{N1i} називаємо послідовність входжень $!A_1$, \dots, $!A_n$ тієї самої формули~$!A$ у виведення $\delta$, для якої:
+\begin{enumerate}
+  \item $!A_1$ не є висновком кроку \Elim{\lor} або \Elim{\lexists};
+  \item $!A_n$ не є меншим засновком кроку \Elim{\lor} або \Elim{\lexists};
+  \item для $i = 1$, \dots,~$n-1$ входження $!A_i$ є меншим засновком кроку \Elim{\lor} або \Elim{\lexists}, а $!A_{i+1}$ є висновком цього кроку виведення.
+\end{enumerate}
+\emph{Довжина} (length) цього сегмента дорівнює~$n$.
+\end{defn}
+
+Не кожен сегмент треба усувати (не кожен є обходом). Сегменти, які треба усунути, називаємо \emph{перерізами} (cut).
+
+\begin{defn}
+\emph{Переріз}~--- це сегмент, у якому $!A_n$ є більшим засновком кроку усунення, причому або $n=1$ і $!A_1 = !A_n$ є висновком кроку введення чи кроку~\FalseInt, або~$n>1$.
+\end{defn}
+
+Зауважте, що сегмент перерізу не обов’язково починається з висновку правила введення. Досить, щоб він закінчувався більшим засновком правила усунення. Проте сегмент довжини~$1$ мусить бути висновком правила введення, щоб вважатися перерізом.
+
+\begin{defn}
+\emph{Ранг} (rank) перерізу дорівнює~$\depth{!A}$. Найбільший ранг перерізів у~$\delta$ називаємо \emph{рангом перерізу} (cut rank) виведення~$\delta$ і позначаємо через~$\cutrank{\delta}$. Переріз у~$\delta$ є \emph{максимальним} (maximal cut), якщо його ранг дорівнює~$\cutrank{\delta}$, тобто якщо цей ранг найбільший. \emph{Довжина перерізу} (cut length) виведення~$\delta$~--- це сума довжин усіх його максимальних перерізів.
+\end{defn}
+
+\end{document}

@@ -1,0 +1,100 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: main-operator
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{syn}{mai}
+
+\olsection{Головна зв’язка формули}
+
+\begin{explain}
+Часто корисно говорити про оператор, який застосували останнім,
+будуючи формулу~$!A$. Цей оператор називається
+\emph{головною зв’язкою} (main operator) формули~$!A$.
+Інтуїтивно це «зовнішній» оператор формули $!A$.
+Наприклад, головна зв’язка формули $\lnot !A$~--- $\lnot$,
+головна зв’язка формули $(!A \lor !B)$~--- $\lor$, і так далі.
+\end{explain}
+
+
+\begin{defn}[Головна зв’язка]
+\ollabel{def:main-op}
+\emph{Головну зв’язку} формули~$!A$ означаємо так:
+\begin{enumerate}
+\item \indcase*{!A}{!A}{формула $\indfrm$ не має головної зв’язки.}
+
+\tagitem{prvNot}{\indcase{!A}{\lnot !B}{головна зв’язка формули $\indfrm$~---
+  $\lnot$.}}{}
+
+\tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{головна зв’язка формули
+  $\indfrm$~--- $\land$.}}{}
+
+\tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{головна зв’язка формули
+  $\indfrm$~--- $\lor$.}}{}
+
+\tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{головна зв’язка формули
+  $\indfrm$~--- $\lif$.}}{}
+
+\tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{головна зв’язка формули
+  $\indfrm$~--- $\liff$.}}{}
+
+\tagitem{prvAll}{\indcase{!A}{\lforall[x][!B]}{головна зв’язка
+  формули $\indfrm$~--- $\lforall$.}}{}
+
+\tagitem{prvEx}{\indcase{!A}{\lexists[x][!B]}{головна зв’язка
+  формули $\indfrm$~--- $\lexists$.}}{}
+\end{enumerate}
+\end{defn}
+
+У кожному випадку маємо на увазі саме вказане \emph{входження}
+(occurrence) головної зв’язки у формулу. Наприклад, оскільки
+формула $((!D \lif !E) \lif (!E \lif !D))$ має вигляд $(!B \lif !C)$,
+де $!B$~--- це $(!D \lif !E)$, а $!C$~--- це $(!E \lif !D)$,
+то головною зв’язкою є друге входження символу $\lif$.
+
+\begin{explain}
+Це \emph{рекурсивне} означення (recursive definition) функції,
+яка кожній неатомарній формулі ставить у відповідність входження
+її головної зв’язки. Оскільки формули означено індуктивно, то
+кожна формула~$!A$ підпадає під один із випадків у
+\refcase{l}\olref{def:main-op}. Це гарантує існування головної
+зв’язки для кожної неатомарної формули~$!A$. Оскільки кожна
+формула задовольняє лише одну з цих умов, а менші формули,
+з яких побудовано формулу $!A$, у кожному випадку однозначно
+визначені, то входження головної зв’язки у формулу~$!A$ єдине.
+Отже, ми означили функцію.
+\end{explain}
+
+Формули називаємо так, як у \refcase{l}\olref{tab:main-op},
+залежно від того, який символ є їхньою головною зв’язкою.\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}
+{ Нагадаємо, однак, що означені оператори формально до формул
+не входять. Це лише скорочені записи, тож формально вони не
+можуть бути головною зв’язкою формули. Тому в доведеннях про всі
+формули їх не треба розглядати окремо.}
+
+\begin{table}[!h]
+\centering
+\begin{tabular}{c | c | c}
+Головна зв’язка & Вид формули & Приклад\\
+\hline
+немає & атомарна (формула) &
+\iftag{prvFalse}{$\lfalse$,}{}
+\iftag{prvTrue}{$\ltrue$,}{}
+$\Atom{R}{t_1, \dots, t_n}$,
+$\eq[t_1][t_2]$\\
+$\lnot$ & заперечення & $\lnot !A$ \\
+$\land$ & кон’юнкція & $(!A \land !B$) \\
+$\lor$ & диз’юнкція & $(!A \lor !B$) \\
+$\lif$ & імплікація & $(!A \lif !B$) \\
+$\liff$ & еквіваленція & $(!A \liff !B)$ \\
+$\lforall[][]$ & формула з квантором загальності& $\lforall[x][!A]$ \\
+$\lexists[][]$ & формула з квантором існування& $\lexists[x][!A]$
+\end{tabular}
+\caption{Головна зв’язка й назви формул}
+\ollabel{tab:main-op}
+\end{table}
+
+\end{document}

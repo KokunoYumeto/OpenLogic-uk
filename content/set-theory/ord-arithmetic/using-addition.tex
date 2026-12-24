@@ -1,0 +1,88 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{ord-arithmetic}{using-addition}
+\olsection{Застосування додавання ординалів}
+
+За допомогою додавання ординалів можна явно обчислити ранги різних множин у розумінні, заданому в \refcase{l}\olref[spine][rank]{defnsetrank}:
+
+\begin{lem}\ollabel{rankcomputation}
+Якщо $\setrank{A} = \alpha$ і $\setrank{B} = \beta$, то:
+\begin{enumerate}
+	\item\ollabel{exrankpow} $\setrank{\Pow{A}} = \alpha\ordplus 1$
+	\item\ollabel{exrankpair} $\setrank{\{A, B\}} = \max(\alpha,
+	\beta) \ordplus 1$
+	\item\ollabel{exrankcup} $\setrank{A \cup B} = \max(\alpha,
+	\beta)$
+	\item\ollabel{exranktuple} $\setrank{\tuple{A,B}} = \max(\alpha,
+	\beta) \ordplus  2$
+	\item\ollabel{exranktimes} $\setrank{A \times B} \leq \max(\alpha,
+	\beta) \ordplus  2$
+	\item\ollabel{exrankunion} $\setrank{\bigcup A} = \alpha$, якщо ординал $\alpha$ порожній або граничний; $\setrank{\bigcup A} = \gamma$, якщо $\alpha = \gamma\ordplus 1$
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Упродовж усього доведення раз у раз застосовуватимемо \refcase{a}\olref[spine][rank]{ranksupstrict}.
+
+\emph{\olref{exrankpow}.} Якщо $x \subseteq A$, то $\setrank{x} \leq
+\setrank{A}$. Тож $\setrank{\Pow{A}} \leq \alpha \ordplus  1$. Оскільки, зокрема, $A
+\in \Pow{A}$, то $\setrank{\Pow{A}} = \alpha \ordplus  1$.
+
+\emph{\olref{exrankpair}.} За \refcase{i}\olref[spine][rank]{ranksupstrict}.
+
+\emph{\olref{exrankcup}.} За \refcase{i}\olref[spine][rank]{ranksupstrict}.
+
+\emph{\olref{exranktuple}.} Двічі застосовуємо пункт~\olref{exrankpair}.
+
+\emph{\olref{exranktimes}.} Зауважмо, що $A \times B \subseteq
+\Pow{\Pow{A \cup B}}$, і застосуймо пункт~\olref{exranktuple}.
+
+\emph{\olref{exrankunion}.} Якщо $\alpha = \gamma\ordplus 1$, то існує деякий елемент $c \in A$, для якого $\setrank{c} = \gamma$, і жоден елемент множини $A$ не має вищого рангу; тож $\setrank{\bigcup A} = \gamma$. Якщо $\alpha$~--- граничний ординал, то множина $A$ має елементи з рангами, як завгодно близькими до $\alpha$ (але строго меншими за нього), тож і множина $\bigcup A$ має елементи з рангами, як завгодно близькими до $\alpha$ (але строго меншими за нього), звідки $\setrank{\bigcup A} = \alpha$.
+\end{proof}
+\noindent
+Залишаємо як вправу показати, чому в пункті~\olref{exranktimes} стоїть \emph{не}рівність.
+
+\begin{prob}
+Наведіть такі множини $A$ і $B$, що $\setrank{A \times B}=
+\max(\setrank{A}, \setrank{B})$. Наведіть такі множини $A$ і $B$, що $\setrank{A \times B} = \max(\setrank{A}, \setrank{B}) \ordplus  2$. Чи можливі якісь інші ранги?
+\end{prob}
+
+Тепер ми також можемо показати, що кілька природних способів зрозуміти, що означає назвати ординал «скінченним» або «нескінченним», збігаються:
+
+\begin{lem}\ollabel{ordinfinitycharacter}
+Для будь-якого ординала $\alpha$ такі твердження рівносильні:
+\begin{enumerate}
+	\item\ollabel{ord:notinomega} $\alpha\notin \omega$, тобто $\alpha$ не є натуральним числом
+	\item\ollabel{ord:omegaplus} $\omega \leq \alpha$
+	\item\ollabel{ord:oneplus} $1 \ordplus  \alpha = \alpha$
+	\item\ollabel{ord:plusone} $\alpha \approx \alpha\ordplus 1$, тобто ординали $\alpha$ і $\alpha\ordplus 1$ рівнопотужні
+	\item\ollabel{ord:infinite} ординал $\alpha$ нескінченний за Дедекіндом
+\end{enumerate}
+\end{lem}
+\noindent
+Отже, маємо п’ять способів зрозуміти, що означає для ординала бути (не)скінченним, і можемо довести їхню рівносильність.
+
+\begin{proof}
+\emph{\olref{ord:notinomega} $\Rightarrow$ \olref{ord:omegaplus}.} За трихотомією.
+
+\emph{\olref{ord:omegaplus} $\Rightarrow$ \olref{ord:oneplus}.} Візьмімо довільний ординал $\alpha \geq \omega$. За трансфінітною індукцією є найменший ординал $\gamma$ (можливо, $0$), для якого існує граничний ординал $\beta$ такий, що $\alpha = \beta \ordplus \gamma$. Тепер маємо:
+\[
+	1 \ordplus \alpha =  
+	1 \ordplus (\beta \ordplus \gamma) = 
+	(1 \ordplus \beta) \ordplus \gamma =  
+	\supstrict_{\delta < \beta} (1 \ordplus  \delta) \ordplus  \gamma = 
+	\beta \ordplus  \gamma = 
+	\alpha.
+\]
+\emph{\olref{ord:oneplus} $\Rightarrow$ \olref{ord:plusone}.} Ясно, що існує бієкція $f \colon (\alpha \disjointsum 1) \to (1
+\disjointsum \alpha)$. Якщо $1 \ordplus \alpha = \alpha$, то існує ізоморфізм $g \colon (1 \disjointsum \alpha) \to \alpha$. Тепер розгляньмо композицію $\comp{f}{g}$.
+
+\emph{\olref{ord:plusone} $\Rightarrow$ \olref{ord:infinite}.} Якщо $\alpha \approx \alpha \ordplus 1$, то існує бієкція $f \colon
+(\alpha \disjointsum 1) \to \alpha$. Покладемо $g(\gamma) = f(\gamma, 0)$ для кожного $\gamma < \alpha$; ця ін’єкція засвідчує, що ординал $\alpha$ нескінченний за Дедекіндом, оскільки $f(0,1) \in \alpha \setminus \ran{g}$.
+
+\emph{\olref{ord:infinite} $\Rightarrow$ \olref{ord:notinomega}.} Це \olref[z][infinity-again]{naturalnumbersarentinfinite}.
+\end{proof}
+
+\end{document}

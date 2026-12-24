@@ -1,0 +1,179 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pl}{syn}{fml}
+
+\olsection{Пропозиційні формули}
+
+Формули логіки висловлень будують із
+\emph{пропозиційних змінних} (propositional variable)\iftag{prvFalse}{\iftag{prvTrue}{,}{ і}
+  пропозиційної константи~$\lfalse$}{}\iftag{prvTrue}{\iftag{prvFalse}{
+    й}{ і} пропозиційної константи~$\ltrue$}{} за допомогою \emph{логічних
+  зв’язок}.
+
+\begin{enumerate}
+\item Зліченна нескінченна множина~$\PVar$ пропозиційних змінних $\Obj p_0$,
+  $\Obj p_1$, \dots
+\tagitem{prvFalse}{Пропозиційна константа для хиби~$\lfalse$.}{}
+\tagitem{prvTrue}{Пропозиційна константа для істини~$\ltrue$.}{}
+\item Логічні зв’язки (logical connective):
+  \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (заперечення)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (кон’юнкція)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (диз’юнкція)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (імплікація)}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (еквіваленція)}{}%
+\item Розділові знаки: (, ) і кома.
+\end{enumerate}
+
+Цю мову логіки висловлень позначаємо через $\Lang L_0$.
+
+\iftag{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse,defEx,defAll}{%
+Крім запроваджених вище первинних логічних зв’язок,
+уживатимемо такі \emph{означені} символи (defined symbol):
+\startycommalist
+  \iftag{defNot}{\ycomma $\lnot$ (заперечення)}{}%
+  \iftag{defAnd}{\ycomma $\land$ (кон’юнкція)}{}%
+  \iftag{defOr}{\ycomma $\lor$ (диз’юнкція)}{}%
+  \iftag{defIf}{\ycomma $\lif$ (імплікація)}{}%
+  \iftag{defIff}{\ycomma $\liff$ (еквіваленція)}{}%
+  \iftag{defFalse}{\ycomma $\lfalse$ (хиба)}{}%
+  \iftag{defTrue}{\ycomma $\ltrue$ (істина)}{}.}{}
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
+\begin{explain}
+Означений символ формально не належить до мови: ми запроваджуємо
+його як неформальний скорочений запис. Він дає змогу коротше
+записувати формули, які були б доволі довгими, якби ми вживали
+лише первинні символи. Це, очевидно, перевага. Проте важливіше
+те, що коротшими стають доведення. Кожен первинний символ треба
+розглядати в доведеннях окремо. Тож що більше первинних символів,
+то довші наші доведення.
+\end{explain}
+\end{tagblock}
+
+
+\begin{intro}
+Можливо, вам знайомі інші терміни й символи, ніж ті, що їх ми
+вжили вище. Автори підручників з логіки (та й викладачі) для «заперечення»
+часто вживають $\sim$, $\neg$ чи~!\ , а для «кон’юнкції»~--- $\wedge$,
+$\cdot$ чи $\&$. Для «імплікації» поширені позначення
+$\rightarrow$, $\Rightarrow$ і $\supset$.
+\iftag{prvIff,defIff}{Символи для «еквіваленції», «біімплікації»
+  або «(матеріальної) еквівалентності»~---
+  $\leftrightarrow$, $\Leftrightarrow$ і $\equiv$.}{}
+\iftag{prvFalse,defFalse}{Символ $\lfalse$ називають по-різному:
+  «хиба», «falsum», «абсурд» або «низ».}{}
+\iftag{prvTrue,defTrue}{Символ $\ltrue$ називають по-різному:
+  «істина», «verum» або «верх».}{}
+\end{intro}
+
+\begin{defn}[Формула]
+\ollabel{defn:formulas}
+Множину~$\Frm[L_0]$ \emph{формул} (formula) логіки висловлень
+означаємо індуктивно так:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$~--- атомарна формула.}{}
+
+\tagitem{prvTrue}{$\ltrue$~--- атомарна формула.}{}
+
+\item Кожна пропозиційна змінна~$\Obj p_i$ є атомарною
+  формулою (atomic formula).
+
+\tagitem{prvNot}{Якщо $!A$~--- формула, то $\lnot !A$~---
+  формула.}{}
+
+\tagitem{prvAnd}{Якщо $!A$ і $!B$~--- формули, то $(!A \land
+  !B)$~--- формула.}{}
+
+\tagitem{prvOr}{Якщо $!A$ і $!B$~--- формули, то $(!A \lor !B)$~---
+  формула.}{}
+
+\tagitem{prvIf}{Якщо $!A$ і $!B$~--- формули, то $(!A \lif !B)$~---
+  формула.}{}
+
+\tagitem{prvIff}{Якщо $!A$ і $!B$~--- формули, то $(!A \liff !B)$~---
+  формула.}{}
+
+\tagitem{limitClause}{Жоден інший вираз не є формулою.}{}
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+Означення формул~--- це \emph{індуктивне означення}
+(inductive definition). По суті, ми будуємо множину формул
+у нескінченно багато етапів. На початковому етапі оголошуємо
+всі атомарні формули формулами. Цьому відповідають перші кілька
+пунктів означення, тобто пункти для
+\iftag{prvTrue}{$\ltrue$, }{}%
+\iftag{prvFalse}{$\lfalse$, }{}%
+$\Obj p_i$. Отже, «атомарна формула»~--- це будь-яка формула
+такого вигляду.
+
+Решта пунктів означення задають правила, за якими з уже побудованих
+формул можна будувати нові. На другому етапі за цими правилами можна
+будувати формули з атомарних. На третьому етапі будуємо нові
+формули з атомарних і з тих, які дістали на другому етапі, і так
+далі. Формулою є кожен вираз, який ми зрештою будуємо на якомусь
+із цих етапів, і жоден інший.
+\end{explain}
+
+Записуючи формулу $(!B \ast !C)$, побудовану з формул $!B$ і $!C$
+за допомогою двомісної логічної зв’язки~$\ast$, ми часто опускатимемо
+зовнішню пару дужок і писатимемо просто~$!B \ast !C$.
+
+\begin{tagblock}{defNot,defOr,defAnd,defIf,defIff,defTrue,defFalse}
+\begin{defn}
+Формули, побудовані за допомогою означених операторів, слід
+розуміти так:
+
+\begin{tagenumerate}{defTrue,defFalse,defNot,defOr,defAnd,defIf,defIff}
+
+\tagitem{defTrue}{$\ltrue$~--- скорочений запис для
+  \iftag{prvFalse}{$\lnot\lfalse$}{$(!A \lor \lnot !A)$ з деякою
+    фіксованою атомарною формулою~$!A$}.}{}
+
+\tagitem{defFalse}{$\lfalse$~--- скорочений запис для
+  \iftag{prvTrue}{$\lnot\ltrue$}{$(!A \land \lnot !A)$ з деякою
+    фіксованою атомарною формулою~$!A$}.}{}
+
+\tagitem{defNot}{$\lnot !A$~--- скорочений запис для $!A \lif \lfalse$.}{}
+
+\tagitem{defOr}{$!A \lor !B$~--- скорочений запис для
+  \iftag{prvAnd}{$\lnot(\lnot !A \land \lnot !B)$}{$\lnot !A \lif
+    !B$}.}{}
+
+\tagitem{defAnd}{$!A \land !B$~--- скорочений запис для
+  \iftag{prvOr}{$\lnot(\lnot !A \lor \lnot !B)$}{$\lnot (!A \lif
+    \lnot !B)$}.}{}
+
+\tagitem{defIf}{$!A \lif !B$~--- скорочений запис для
+  \iftag{prvOr}{$(\lnot !A \lor !B)$}{$\lnot (!A \land \lnot !B)$}.}{}
+
+\tagitem{defIff}{$!A \liff !B$~--- скорочений запис для $(!A \lif !B) \land (!B
+  \lif !A)$.}{}
+\end{tagenumerate}
+\end{defn}
+\end{tagblock}
+
+\begin{defn}[Синтаксична тотожність]
+Символ $\ident$ позначає синтаксичну тотожність (syntactic identity)
+слів, тобто послідовностей символів: $!A \ident !B$ тоді й лише тоді, коли $!A$ і $!B$~---
+слова однакової довжини, у яких на кожному місці стоїть той самий символ.
+\end{defn}
+
+Обабіч символу $\ident$ можуть стояти слова, утворені конкатенацією,
+або зчепленням (concatenation). Наприклад, $!A \ident (!B \lor !C)$
+означає: слово~$!A$~--- те саме слово, яке дістаємо, записавши
+одне за одним відкривальну дужку, слово $!B$, символ $\lor$,
+слово~$!C$ і закривальну дужку, саме в такому порядку. Якщо це так,
+то знаємо, що перший символ слова $!A$~--- відкривальна дужка,
+слово $!A$ містить слово $!B$ як підслово (починаючи з другого
+символу), за цим підсловом стоїть $\lor$ тощо.
+
+\end{document}

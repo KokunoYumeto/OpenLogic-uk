@@ -1,0 +1,124 @@
+% Part: applied-modal-logic
+% Chapter: temporal-logic
+% Section: temporal-logic-semantics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{aml}{tl}{sem}
+
+\olsection{Семантика темпоральної логіки}
+
+\begin{defn}
+Базова мова темпоральної логіки містить
+\begin{enumerate}
+  \tagitem{prvFalse}{Пропозиційну константу хиби~$\lfalse$.}{}
+  \tagitem{prvTrue}{Пропозиційну константу істини~$\ltrue$.}{}
+  \item Зліченну нескінченну множину пропозиційних змінних: $\Obj
+    p_0$, $\Obj p_1$, $\Obj p_2$, \dots
+  \item Логічні зв’язки: \startycommalist
+  \iftag{prvNot}{\ycomma $\lnot$ (заперечення)}{}%
+  \iftag{prvAnd}{\ycomma $\land$ (кон’юнкція)}{}%
+  \iftag{prvOr}{\ycomma $\lor$ (диз’юнкція)}{}%
+  \iftag{prvIf}{\ycomma $\lif$ (імплікація)}{}%
+  \iftag{prvIff}{\ycomma $\liff$ (еквіваленція)}{}.
+  \item Оператори минулого $\Ptemp$ і $\Htemp$.
+  \item Оператори майбутнього $\Ftemp$ і $\Gtemp$.
+\end{enumerate}
+\end{defn}
+
+Далі поговоримо про те, які ще різновиди модальних операторів можна додати.
+
+\begin{defn}
+\emph{Формули} (formula) темпоральної мови означаємо індуктивно так:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$~--- атомарна формула.}{}
+
+\tagitem{prvTrue}{$\ltrue$~--- атомарна формула.}{}
+
+\item Кожна пропозиційна змінна $\Obj p_i$ є (атомарною) формулою.
+
+\tagitem{prvNot}{Якщо $!A$~--- формула, то $\lnot !A$~--- формула.}{}
+
+\tagitem{prvAnd}{Якщо $!A$ і $!B$~--- формули, то $(!A \land
+  !B)$~--- формула.}{}
+
+\tagitem{prvOr}{Якщо $!A$ і $!B$~--- формули, то $(!A \lor !B)$~--- формула.}{}
+
+\tagitem{prvIf}{Якщо $!A$ і $!B$~--- формули, то $(!A \lif !B)$~--- формула.}{}
+
+\tagitem{prvIff}{Якщо $!A$ і $!B$~--- формули, то $(!A \liff !B)$~--- формула.}{}
+
+\item Якщо $!A$~--- формула, то всі вирази $\Ptemp  !A$, $\Htemp  !A$, $\Ftemp !A$ і $\Gtemp  !A$ є формулами.
+
+\tagitem{limitClause}{Ніщо інше не є формулою.}{}
+\end{enumerate}
+\end{defn}
+
+Семантику темпоральних логік, як і семантику інших інтенсіональних логік,
+задаємо через реляційні моделі.
+
+\begin{defn}
+  \emph{Модель} (model) для темпоральної мови~--- це впорядкована трійка
+  $\mModel{M} = \tuple{T, \prec, V}$, де
+  \begin{enumerate}
+  \item $T$~--- непорожня множина, елементи якої розуміємо як моменти часу.
+  \item $\prec$~--- бінарне відношення на множині $T$.
+  \item $V$~--- функція, що ставить кожній пропозиційній змінній~$p$ у відповідність множину $V(p)$ моментів часу.
+  \end{enumerate}
+  Якщо справджується $t \prec t'$, то кажемо, що момент $t$ \emph{передує} (precede) моменту~$t'$.
+  Якщо $t \in V(p)$, то кажемо, що змінна $p$ \emph{істинна в момент}~$t$ (true at a point in time).
+\end{defn}
+
+Зауважте, що поки ми не накладаємо жодних умов на відношення
+передування~$\prec$. Отже, наразі будову наших темпоральних моделей
+ніщо не обмежує: ми можемо мати моделі, у яких час лінійний,
+розгалужений, циклічний або має яку завгодно іншу будову.
+
+Як і в нормальній модальній логіці, кожна темпоральна модель визначає,
+які формули в які моменти в ній істинні. Для основного поняття
+реляційної семантики вживаємо те саме позначення: «у моделі
+$\mModel{M}$ формула~$!A$ істинна в момент~$t$». Це відношення
+означаємо індуктивно; для всіх немодальних операторів воно таке саме,
+як у нормальній модальній логіці.
+
+\begin{defn}\ollabel{defn:tmodels}
+  \emph{Істинність формули~$!A$ в момент~$t$} у моделі~$\mModel M$,
+  у символах $\mSat{M}{!A}[t]$, означаємо індуктивно так:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{Ніколи не виконується $\mSat{M}{\lfalse}[t]$}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{Завжди виконується $\mSat{M}{\ltrue}[t]$}.}{}
+  \item $\mSat{M}{p}[t]$ тоді й лише тоді, коли $t \in V(p)$
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[t]$ тоді й лише тоді, коли
+    $\mSat/{M}{!B}[t]$}.}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[t]$ тоді й лише тоді, коли
+    $\mSat{M}{!B}[t]$ і $\mSat{M}{!C}[t]$}.}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[t]$ тоді й лише тоді, коли
+    $\mSat{M}{!B}[t]$ або $\mSat{M}{!C}[t]$} (можливо, обидві умови).}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[t]$ тоді й лише тоді, коли
+    $\mSat/{M}{!B}[t]$ або $\mSat{M}{!C}[t]$}.}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[t]$ тоді й лише тоді, коли
+    або справджуються і $\mSat{M}{!B}[t]$, і $\mSat{M}{!C}[t]$, або
+    не справджується ні $\mSat{M}{!B}[t]$, ні $\mSat{M}{!C}[t]$}.}{}
+  \item\ollabel{defn:sub:mmodels-p}
+    \indcase{!A}{\Ptemp  !B}{$\mSat{M}{\indfrm}[t]$ тоді й лише тоді, коли
+    $\mSat{M}{!B}[t']$ для деякого моменту $t' \in T$, для якого $t' \prec t$}
+  \item\ollabel{defn:sub:mmodels-h}
+    \indcase{!A}{\Htemp  !B}{$\mSat{M}{\indfrm}[t]$ тоді й лише тоді, коли
+    $\mSat{M}{!B}[t']$ для кожного моменту $t' \in T$, для якого $t' \prec t$}
+  \item\ollabel{defn:sub:mmodels-f}
+    \indcase{!A}{\Ftemp  !B}{$\mSat{M}{\indfrm}[t]$ тоді й лише тоді, коли
+    $\mSat{M}{!B}[t']$ для деякого моменту $t' \in T$, для якого $t \prec t'$}
+  \item\ollabel{defn:sub:mmodels-g}
+    \indcase{!A}{\Gtemp  !B}{$\mSat{M}{\indfrm}[t]$ тоді й лише тоді, коли
+    $\mSat{M}{!B}[t']$ для кожного моменту $t' \in T$, для якого $t \prec t'$}
+  \end{enumerate}
+\end{defn}
+
+Із цієї семантики ви, можливо, вже бачите, що оператори $\Ptemp$ і~$\Htemp$
+двоїсті, як і оператори $\Ftemp$ та $\Gtemp$. Тож можна було б означити
+$\Htemp  !A$ як $\lnot \Ptemp \lnot !A$ і так само вчинити з операторами
+$\Gtemp$ та~$\Ftemp$.
+
+\end{document}

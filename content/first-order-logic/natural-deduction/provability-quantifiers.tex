@@ -1,0 +1,68 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: provability-quantifiers
+
+% verification of properties of provability needed for maximally
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{ntd}{qpr}
+
+\olsection{Вивідність і квантори}
+
+\begin{explain}
+Для теореми про повноту також потрібно, щоб із правил природного
+виведення випливали факти про~$\Proves$, які встановимо в цьому
+параграфі.
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} Якщо константа $c$ не входить ні
+в множину $\Gamma$, ні у формулу $!A(x)$ і якщо $\Gamma \Proves !A(c)$,
+то $\Gamma
+\Proves \lforall[x][!A(x)]$.
+\end{thm}
+
+\begin{proof}
+Нехай $\delta$~--- виведення речення $!A(c)$ з припущень $\Gamma$.
+Додавши крок за правилом \Intro{\lforall}, дістаємо виведення
+речення $\lforall[x][!A(x)]$. Оскільки константа $c$ не входить ні в
+множину $\Gamma$, ні у формулу $!A(x)$, то умову на власну змінну
+задоволено.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
+
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{Ось виведення речення~$\lexists[x][!A(x)]$
+з речення~$!A(t)$:
+\begin{prooftree}
+\AxiomC{$!A(t)$}
+\RightLabel{\Intro{\lexists}}
+\UnaryInfC{$\lexists[x][!A(x)]$}
+\end{prooftree}
+}{}
+
+\tagitem{prvAll}{Ось виведення речення~$!A(t)$
+з речення~$\lforall[x][!A(x)]$:
+\begin{prooftree}
+\AxiomC{$\lforall[x][!A(x)]$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(t)$}
+\end{prooftree}
+}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

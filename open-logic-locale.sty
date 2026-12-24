@@ -1,0 +1,420 @@
+% the fixed texts of the Ukrainian edition
+
+\setlocalecaption{ukrainian}{photocredits}{Джерела фотографій}
+\setlocalecaption{ukrainian}{history}{Історичні зауваження}
+\setlocalecaption{ukrainian}{reading}{Що читати далі}
+\setlocalecaption{ukrainian}{chapter}{Розділ}
+\setlocalecaption{ukrainian}{figure}{Рисунок}
+\setlocalecaption{ukrainian}{appendix}{Додаток}
+\setlocalecaption{ukrainian}{appendices}{Додатки}
+
+\setlocalecaption{ukrainian}{theorem}{Теорема}
+\setlocalecaption{ukrainian}{example}{Приклад}
+\setlocalecaption{ukrainian}{definition}{Означення}
+\setlocalecaption{ukrainian}{lemma}{Лема}
+\setlocalecaption{ukrainian}{proposition}{Твердження}
+\setlocalecaption{ukrainian}{corollary}{Наслідок}
+\setlocalecaption{ukrainian}{problem}{Задача}
+\setlocalecaption{ukrainian}{problems}{Задачі}
+\setlocalecaption{ukrainian}{remark}{Зауваження}
+\setlocalecaption{ukrainian}{axiom}{Аксіома}
+\setlocalecaption{ukrainian}{note}{Примітка}
+\setlocalecaption{ukrainian}{case}{Випадок}
+\setlocalecaption{ukrainian}{convention}{Домовленість}
+
+\setlocalecaption{ukrainian}{OLP}{Проєкт Open Logic}
+\setlocalecaption{ukrainian}{OLT}{Open Logic Text}
+\setlocalecaption{ukrainian}{OLTlink}{https://github.com/OpenLogicProject/OpenLogic}
+\setlocalecaption{ukrainian}{license}{ліцензія Creative Commons «Із зазначенням авторства 4.0 Міжнародна»}
+\setlocalecaption{ukrainian}{instigator}{Ініціатор проєкту}
+\setlocalecaption{ukrainian}{editorialboard}{Редакційна колегія}
+\setlocalecaption{ukrainian}{contributors}{Учасники}
+\setlocalecaption{ukrainian}{proof}{Доведення}
+\setlocalecaption{ukrainian}{figure}{Рисунок}
+\setlocalecaption{ukrainian}{table}{Таблиця}
+
+% babel sets the fixed texts of a language that it loads from its locale files
+% inside a language switch. The address of the source has to stay without it.
+\babelensure[exclude=\OLTlinkname]{ukrainian}
+
+% Names for cross-references. The texts use \zcref and \zcpageref.
+\ifdefined\zcsetup
+% sty/open-logic.sty loads zref-clever.
+% Examples, lemmas, propositions, corollaries and definitions share the theorem
+% counter, and exercises restart in every chapter. Without this line, lists of
+% references to several chapters come out in the wrong order.
+\zcsetup{counterresetby={ex=chapter,lem=chapter,prop=chapter,cor=chapter,defn=chapter,probd=chapter}}
+% In an appendix, a section keeps the name of a section, and a paragraph that of a paragraph.
+\AddToHook{cmd/appendix/after}{\zcsetup{countertype={section=section,subsection=section,subsubsection=section,paragraph=paragraph,subparagraph=paragraph}}}
+\zcDeclareLanguage[gender={m,f,n},variants={n,g,d,a,i,l}]{ukrainian}
+\zcsetup{cap=false,lang=ukrainian}
+% A range in the text (\zcref[range]) stays a range when it has only two members (Pedro Lima's settings, 20 Dec 2026).
+\zcsetup{rangetopair=false}
+\zcLanguageSetup{ukrainian}{
+  namesep={\nobreakspace},
+  pairsep={ і },
+  listsep={, },
+  lastsep={ і },
+  tpairsep={ і },
+  tlistsep={, },
+  tlastsep={ і },
+  rangesep={--},
+  type=appendix,
+    gender=m,
+    variant=n, name-sg={додаток}, name-pl={додатки}, Name-sg={Додаток}, Name-pl={Додатки},
+    variant=g, name-sg={додатка}, name-pl={додатків}, Name-sg={Додатка}, Name-pl={Додатків},
+    variant=d, name-sg={додатку}, name-pl={додаткам}, Name-sg={Додатку}, Name-pl={Додаткам},
+    variant=a, name-sg={додаток}, name-pl={додатки}, Name-sg={Додаток}, Name-pl={Додатки},
+    variant=i, name-sg={додатком}, name-pl={додатками}, Name-sg={Додатком}, Name-pl={Додатками},
+    variant=l, name-sg={додатку}, name-pl={додатках}, Name-sg={Додатку}, Name-pl={Додатках},
+  type=axiom,
+    gender=f,
+    variant=n, name-sg={аксіома}, name-pl={аксіоми}, Name-sg={Аксіома}, Name-pl={Аксіоми},
+    variant=g, name-sg={аксіоми}, name-pl={аксіом}, Name-sg={Аксіоми}, Name-pl={Аксіом},
+    variant=d, name-sg={аксіомі}, name-pl={аксіомам}, Name-sg={Аксіомі}, Name-pl={Аксіомам},
+    variant=a, name-sg={аксіому}, name-pl={аксіоми}, Name-sg={Аксіому}, Name-pl={Аксіоми},
+    variant=i, name-sg={аксіомою}, name-pl={аксіомами}, Name-sg={Аксіомою}, Name-pl={Аксіомами},
+    variant=l, name-sg={аксіомі}, name-pl={аксіомах}, Name-sg={Аксіомі}, Name-pl={Аксіомах},
+  type=case,
+    gender=m,
+    variant=n, name-sg={випадок}, name-pl={випадки}, Name-sg={Випадок}, Name-pl={Випадки},
+    variant=g, name-sg={випадку}, name-pl={випадків}, Name-sg={Випадку}, Name-pl={Випадків},
+    variant=d, name-sg={випадку}, name-pl={випадкам}, Name-sg={Випадку}, Name-pl={Випадкам},
+    variant=a, name-sg={випадок}, name-pl={випадки}, Name-sg={Випадок}, Name-pl={Випадки},
+    variant=i, name-sg={випадком}, name-pl={випадками}, Name-sg={Випадком}, Name-pl={Випадками},
+    variant=l, name-sg={випадку}, name-pl={випадках}, Name-sg={Випадку}, Name-pl={Випадках},
+  type=chapter,
+    gender=m,
+    variant=n, name-sg={розділ}, name-pl={розділи}, Name-sg={Розділ}, Name-pl={Розділи},
+    variant=g, name-sg={розділу}, name-pl={розділів}, Name-sg={Розділу}, Name-pl={Розділів},
+    variant=d, name-sg={розділу}, name-pl={розділам}, Name-sg={Розділу}, Name-pl={Розділам},
+    variant=a, name-sg={розділ}, name-pl={розділи}, Name-sg={Розділ}, Name-pl={Розділи},
+    variant=i, name-sg={розділом}, name-pl={розділами}, Name-sg={Розділом}, Name-pl={Розділами},
+    variant=l, name-sg={розділі}, name-pl={розділах}, Name-sg={Розділі}, Name-pl={Розділах},
+  type=conv,
+    gender=f,
+    variant=n, name-sg={домовленість}, name-pl={домовленості}, Name-sg={Домовленість}, Name-pl={Домовленості},
+    variant=g, name-sg={домовленості}, name-pl={домовленостей}, Name-sg={Домовленості}, Name-pl={Домовленостей},
+    variant=d, name-sg={домовленості}, name-pl={домовленостям}, Name-sg={Домовленості}, Name-pl={Домовленостям},
+    variant=a, name-sg={домовленість}, name-pl={домовленості}, Name-sg={Домовленість}, Name-pl={Домовленості},
+    variant=i, name-sg={домовленістю}, name-pl={домовленостями}, Name-sg={Домовленістю}, Name-pl={Домовленостями},
+    variant=l, name-sg={домовленості}, name-pl={домовленостях}, Name-sg={Домовленості}, Name-pl={Домовленостях},
+  type=corollary,
+    gender=m,
+    variant=n, name-sg={наслідок}, name-pl={наслідки}, Name-sg={Наслідок}, Name-pl={Наслідки},
+    variant=g, name-sg={наслідку}, name-pl={наслідків}, Name-sg={Наслідку}, Name-pl={Наслідків},
+    variant=d, name-sg={наслідку}, name-pl={наслідкам}, Name-sg={Наслідку}, Name-pl={Наслідкам},
+    variant=a, name-sg={наслідок}, name-pl={наслідки}, Name-sg={Наслідок}, Name-pl={Наслідки},
+    variant=i, name-sg={наслідком}, name-pl={наслідками}, Name-sg={Наслідком}, Name-pl={Наслідками},
+    variant=l, name-sg={наслідку}, name-pl={наслідках}, Name-sg={Наслідку}, Name-pl={Наслідках},
+  type=definition,
+    gender=n,
+    variant=n, name-sg={означення}, name-pl={означення}, Name-sg={Означення}, Name-pl={Означення},
+    variant=g, name-sg={означення}, name-pl={означень}, Name-sg={Означення}, Name-pl={Означень},
+    variant=d, name-sg={означенню}, name-pl={означенням}, Name-sg={Означенню}, Name-pl={Означенням},
+    variant=a, name-sg={означення}, name-pl={означення}, Name-sg={Означення}, Name-pl={Означення},
+    variant=i, name-sg={означенням}, name-pl={означеннями}, Name-sg={Означенням}, Name-pl={Означеннями},
+    variant=l, name-sg={означенні}, name-pl={означеннях}, Name-sg={Означенні}, Name-pl={Означеннях},
+  type=equation,
+    gender=n,
+    variant=n, name-sg={рівняння}, name-pl={рівняння}, Name-sg={Рівняння}, Name-pl={Рівняння},
+    variant=g, name-sg={рівняння}, name-pl={рівнянь}, Name-sg={Рівняння}, Name-pl={Рівнянь},
+    variant=d, name-sg={рівнянню}, name-pl={рівнянням}, Name-sg={Рівнянню}, Name-pl={Рівнянням},
+    variant=a, name-sg={рівняння}, name-pl={рівняння}, Name-sg={Рівняння}, Name-pl={Рівняння},
+    variant=i, name-sg={рівнянням}, name-pl={рівняннями}, Name-sg={Рівнянням}, Name-pl={Рівняннями},
+    variant=l, name-sg={рівнянні}, name-pl={рівняннях}, Name-sg={Рівнянні}, Name-pl={Рівняннях},
+  type=example,
+    gender=m,
+    variant=n, name-sg={приклад}, name-pl={приклади}, Name-sg={Приклад}, Name-pl={Приклади},
+    variant=g, name-sg={прикладу}, name-pl={прикладів}, Name-sg={Прикладу}, Name-pl={Прикладів},
+    variant=d, name-sg={прикладу}, name-pl={прикладам}, Name-sg={Прикладу}, Name-pl={Прикладам},
+    variant=a, name-sg={приклад}, name-pl={приклади}, Name-sg={Приклад}, Name-pl={Приклади},
+    variant=i, name-sg={прикладом}, name-pl={прикладами}, Name-sg={Прикладом}, Name-pl={Прикладами},
+    variant=l, name-sg={прикладі}, name-pl={прикладах}, Name-sg={Прикладі}, Name-pl={Прикладах},
+  type=figure,
+    gender=m,
+    variant=n, name-sg={рисунок}, name-pl={рисунки}, Name-sg={Рисунок}, Name-pl={Рисунки},
+    variant=g, name-sg={рисунка}, name-pl={рисунків}, Name-sg={Рисунка}, Name-pl={Рисунків},
+    variant=d, name-sg={рисунку}, name-pl={рисункам}, Name-sg={Рисунку}, Name-pl={Рисункам},
+    variant=a, name-sg={рисунок}, name-pl={рисунки}, Name-sg={Рисунок}, Name-pl={Рисунки},
+    variant=i, name-sg={рисунком}, name-pl={рисунками}, Name-sg={Рисунком}, Name-pl={Рисунками},
+    variant=l, name-sg={рисунку}, name-pl={рисунках}, Name-sg={Рисунку}, Name-pl={Рисунках},
+  type=lemma,
+    gender=f,
+    variant=n, name-sg={лема}, name-pl={леми}, Name-sg={Лема}, Name-pl={Леми},
+    variant=g, name-sg={леми}, name-pl={лем}, Name-sg={Леми}, Name-pl={Лем},
+    variant=d, name-sg={лемі}, name-pl={лемам}, Name-sg={Лемі}, Name-pl={Лемам},
+    variant=a, name-sg={лему}, name-pl={леми}, Name-sg={Лему}, Name-pl={Леми},
+    variant=i, name-sg={лемою}, name-pl={лемами}, Name-sg={Лемою}, Name-pl={Лемами},
+    variant=l, name-sg={лемі}, name-pl={лемах}, Name-sg={Лемі}, Name-pl={Лемах},
+  type=note,
+    gender=f,
+    variant=n, name-sg={примітка}, name-pl={примітки}, Name-sg={Примітка}, Name-pl={Примітки},
+    variant=g, name-sg={примітки}, name-pl={приміток}, Name-sg={Примітки}, Name-pl={Приміток},
+    variant=d, name-sg={примітці}, name-pl={приміткам}, Name-sg={Примітці}, Name-pl={Приміткам},
+    variant=a, name-sg={примітку}, name-pl={примітки}, Name-sg={Примітку}, Name-pl={Примітки},
+    variant=i, name-sg={приміткою}, name-pl={примітками}, Name-sg={Приміткою}, Name-pl={Примітками},
+    variant=l, name-sg={примітці}, name-pl={примітках}, Name-sg={Примітці}, Name-pl={Примітках},
+  type=page,
+    gender=f,
+    variant=n, name-sg={сторінка}, name-pl={сторінки}, Name-sg={Сторінка}, Name-pl={Сторінки},
+    variant=g, name-sg={сторінки}, name-pl={сторінок}, Name-sg={Сторінки}, Name-pl={Сторінок},
+    variant=d, name-sg={сторінці}, name-pl={сторінкам}, Name-sg={Сторінці}, Name-pl={Сторінкам},
+    variant=a, name-sg={сторінку}, name-pl={сторінки}, Name-sg={Сторінку}, Name-pl={Сторінки},
+    variant=i, name-sg={сторінкою}, name-pl={сторінками}, Name-sg={Сторінкою}, Name-pl={Сторінками},
+    variant=l, name-sg={сторінці}, name-pl={сторінках}, Name-sg={Сторінці}, Name-pl={Сторінках},
+  type=part,
+    gender=f,
+    variant=n, name-sg={частина}, name-pl={частини}, Name-sg={Частина}, Name-pl={Частини},
+    variant=g, name-sg={частини}, name-pl={частин}, Name-sg={Частини}, Name-pl={Частин},
+    variant=d, name-sg={частині}, name-pl={частинам}, Name-sg={Частині}, Name-pl={Частинам},
+    variant=a, name-sg={частину}, name-pl={частини}, Name-sg={Частину}, Name-pl={Частини},
+    variant=i, name-sg={частиною}, name-pl={частинами}, Name-sg={Частиною}, Name-pl={Частинами},
+    variant=l, name-sg={частині}, name-pl={частинах}, Name-sg={Частині}, Name-pl={Частинах},
+  type=problem,
+    gender=f,
+    variant=n, name-sg={задача}, name-pl={задачі}, Name-sg={Задача}, Name-pl={Задачі},
+    variant=g, name-sg={задачі}, name-pl={задач}, Name-sg={Задачі}, Name-pl={Задач},
+    variant=d, name-sg={задачі}, name-pl={задачам}, Name-sg={Задачі}, Name-pl={Задачам},
+    variant=a, name-sg={задачу}, name-pl={задачі}, Name-sg={Задачу}, Name-pl={Задачі},
+    variant=i, name-sg={задачею}, name-pl={задачами}, Name-sg={Задачею}, Name-pl={Задачами},
+    variant=l, name-sg={задачі}, name-pl={задачах}, Name-sg={Задачі}, Name-pl={Задачах},
+  type=proposition,
+    gender=n,
+    variant=n, name-sg={твердження}, name-pl={твердження}, Name-sg={Твердження}, Name-pl={Твердження},
+    variant=g, name-sg={твердження}, name-pl={тверджень}, Name-sg={Твердження}, Name-pl={Тверджень},
+    variant=d, name-sg={твердженню}, name-pl={твердженням}, Name-sg={Твердженню}, Name-pl={Твердженням},
+    variant=a, name-sg={твердження}, name-pl={твердження}, Name-sg={Твердження}, Name-pl={Твердження},
+    variant=i, name-sg={твердженням}, name-pl={твердженнями}, Name-sg={Твердженням}, Name-pl={Твердженнями},
+    variant=l, name-sg={твердженні}, name-pl={твердженнях}, Name-sg={Твердженні}, Name-pl={Твердженнях},
+  type=remark,
+    gender=n,
+    variant=n, name-sg={зауваження}, name-pl={зауваження}, Name-sg={Зауваження}, Name-pl={Зауваження},
+    variant=g, name-sg={зауваження}, name-pl={зауважень}, Name-sg={Зауваження}, Name-pl={Зауважень},
+    variant=d, name-sg={зауваженню}, name-pl={зауваженням}, Name-sg={Зауваженню}, Name-pl={Зауваженням},
+    variant=a, name-sg={зауваження}, name-pl={зауваження}, Name-sg={Зауваження}, Name-pl={Зауваження},
+    variant=i, name-sg={зауваженням}, name-pl={зауваженнями}, Name-sg={Зауваженням}, Name-pl={Зауваженнями},
+    variant=l, name-sg={зауваженні}, name-pl={зауваженнях}, Name-sg={Зауваженні}, Name-pl={Зауваженнях},
+  type=section,
+    gender=m,
+    variant=n, name-sg={параграф}, name-pl={параграфи}, Name-sg={Параграф}, Name-pl={Параграфи},
+    variant=g, name-sg={параграфа}, name-pl={параграфів}, Name-sg={Параграфа}, Name-pl={Параграфів},
+    variant=d, name-sg={параграфу}, name-pl={параграфам}, Name-sg={Параграфу}, Name-pl={Параграфам},
+    variant=a, name-sg={параграф}, name-pl={параграфи}, Name-sg={Параграф}, Name-pl={Параграфи},
+    variant=i, name-sg={параграфом}, name-pl={параграфами}, Name-sg={Параграфом}, Name-pl={Параграфами},
+    variant=l, name-sg={параграфі}, name-pl={параграфах}, Name-sg={Параграфі}, Name-pl={Параграфах},
+  type=table,
+    gender=f,
+    variant=n, name-sg={таблиця}, name-pl={таблиці}, Name-sg={Таблиця}, Name-pl={Таблиці},
+    variant=g, name-sg={таблиці}, name-pl={таблиць}, Name-sg={Таблиці}, Name-pl={Таблиць},
+    variant=d, name-sg={таблиці}, name-pl={таблицям}, Name-sg={Таблиці}, Name-pl={Таблицям},
+    variant=a, name-sg={таблицю}, name-pl={таблиці}, Name-sg={Таблицю}, Name-pl={Таблиці},
+    variant=i, name-sg={таблицею}, name-pl={таблицями}, Name-sg={Таблицею}, Name-pl={Таблицями},
+    variant=l, name-sg={таблиці}, name-pl={таблицях}, Name-sg={Таблиці}, Name-pl={Таблицях},
+  type=theorem,
+    gender=f,
+    variant=n, name-sg={теорема}, name-pl={теореми}, Name-sg={Теорема}, Name-pl={Теореми},
+    variant=g, name-sg={теореми}, name-pl={теорем}, Name-sg={Теореми}, Name-pl={Теорем},
+    variant=d, name-sg={теоремі}, name-pl={теоремам}, Name-sg={Теоремі}, Name-pl={Теоремам},
+    variant=a, name-sg={теорему}, name-pl={теореми}, Name-sg={Теорему}, Name-pl={Теореми},
+    variant=i, name-sg={теоремою}, name-pl={теоремами}, Name-sg={Теоремою}, Name-pl={Теоремами},
+    variant=l, name-sg={теоремі}, name-pl={теоремах}, Name-sg={Теоремі}, Name-pl={Теоремах},
+}
+% The case of the next reference: "за \refcase{i}\olref{thm:compactness}" prints "за теоремою 4.7".
+% n nominative (without the command), g genitive, d dative, a accusative, i instrumental, l locative.
+\newcommand*\refcase[1]{\zcsetup{v=#1}}
+\AddToHook{cmd/zcref/after}{\zcsetup{v=n}}
+% keep the names declared here for the types that the style files set up without a name
+\AddToHook{begindocument/end}[olp-locale-reference-names]{%
+ \zcRefTypeSetup{equation}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{axiom}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{case}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{conv}{name-sg,name-pl,Name-sg,Name-pl}%
+ \zcRefTypeSetup{note}{name-sg,name-pl,Name-sg,Name-pl}%
+}
+\else
+% sty/open-logic.sty loads cleveref: pass \zcref on to it. It knows no cases.
+\newcommand*\refcase[1]{}
+\makeatletter
+\DeclareRobustCommand*\zcref[2][]{%
+  \def\olzcreftype{#1}\def\olzcrefS{S}\def\olzcrefrange{range}%
+  \ifx\olzcreftype\olzcrefS \Cref{#2}%
+  \else\ifx\olzcreftype\olzcrefrange \olzcrefranges#2\@nil
+  \else \cref{#2}\fi\fi}
+\def\olzcrefranges#1,#2\@nil{\crefrange{#1}{#2}}
+\DeclareRobustCommand*\zcpageref[1]{\cpageref{#1}}
+\makeatother
+\newcommand*\olreferencenames{%
+  \Crefname{axiom}{Аксіома}{Аксіоми}%
+  \Crefname{case}{Випадок}{Випадки}%
+  \Crefname{chapter}{Розділ}{Розділи}%
+  \Crefname{conv}{Домовленість}{Домовленості}%
+  \Crefname{cor}{Наслідок}{Наслідки}%
+  \Crefname{defn}{Означення}{Означення}%
+  \Crefname{equation}{Рівняння}{Рівняння}%
+  \Crefname{ex}{Приклад}{Приклади}%
+  \Crefname{figure}{Рисунок}{Рисунки}%
+  \Crefname{lem}{Лема}{Леми}%
+  \Crefname{note}{Примітка}{Примітки}%
+  \Crefname{page}{Сторінка}{Сторінки}%
+  \Crefname{part}{Частина}{Частини}%
+  \Crefname{prob}{Задача}{Задачі}%
+  \Crefname{probd}{Задача}{Задачі}%
+  \Crefname{prop}{Твердження}{Твердження}%
+  \Crefname{rem}{Зауваження}{Зауваження}%
+  \Crefname{section}{Параграф}{Параграфи}%
+  \Crefname{table}{Таблиця}{Таблиці}%
+  \Crefname{thm}{Теорема}{Теореми}%
+  \crefname{axiom}{аксіома}{аксіоми}%
+  \crefname{case}{випадок}{випадки}%
+  \crefname{chapter}{розділ}{розділи}%
+  \crefname{conv}{домовленість}{домовленості}%
+  \crefname{cor}{наслідок}{наслідки}%
+  \crefname{defn}{означення}{означення}%
+  \crefname{equation}{рівняння}{рівняння}%
+  \crefname{ex}{приклад}{приклади}%
+  \crefname{figure}{рисунок}{рисунки}%
+  \crefname{lem}{лема}{леми}%
+  \crefname{note}{примітка}{примітки}%
+  \crefname{page}{сторінка}{сторінки}%
+  \crefname{part}{частина}{частини}%
+  \crefname{prob}{задача}{задачі}%
+  \crefname{probd}{задача}{задачі}%
+  \crefname{prop}{твердження}{твердження}%
+  \crefname{rem}{зауваження}{зауваження}%
+  \crefname{section}{параграф}{параграфи}%
+  \crefname{table}{таблиця}{таблиці}%
+  \crefname{thm}{теорема}{теореми}%
+  \def\crefpairconjunction{ і }%
+  \def\crefmiddleconjunction{, }%
+  \def\creflastconjunction{ і }%
+  \def\crefpairgroupconjunction{ і }%
+  \def\crefmiddlegroupconjunction{, }%
+  \def\creflastgroupconjunction{ і }%
+  \def\crefrangeconjunction{--}%
+  \crefname{appendix}{додаток}{додатки}\Crefname{appendix}{Додаток}{Додатки}%
+  \crefname{subappendix}{додаток}{додатки}\Crefname{subappendix}{Додаток}{Додатки}%
+}
+% here, so that cleveref prepares its formats for lists, and again after babel
+% has switched the language
+\olreferencenames
+\AddToHook{begindocument/end}{\olreferencenames}
+\fi
+
+% the texts of the licence, the covers and the first pages
+\renewcommand*{\ollicensetext}[3]
+  {\textit{#1}, автор: #2. Умови використання: #3.}
+\renewcommand*{\olshortlicensetext}[1]
+  {\textit{\href{\OLTlinkname}{\jobname}}
+  \ifgitinfo\ 
+  автор: #1 /
+  \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}
+\renewcommand*{\oluselicensetext}
+  {Цю книжку створено на основі твору
+  \textit{\href{\OLTlinkname}{\OLTname}}
+  (\href{http://openlogicproject.org/}{\OLPname}). Це дозволяє
+  \href{http://creativecommons.org/licenses/by/4.0/}{\licensename}.}
+\renewcommand*{\olshortuselicensetext}[2]
+  {\textit{#1}, автор: #2,
+  на основі \href{http://openlogicproject.org/}{OLP} /
+  \href{http://creativecommons.org/licenses/by/4.0/}{CC--BY}.}
+
+\renewcommand*{\olremixedby}{Упорядкування: \OLPauthor}
+\renewcommand*{\olacknowledgements}
+  {Проєкт Open Logic щиро дякує за щедру підтримку Інститутові викладання
+  та навчання імені Тейлорів при Університеті Калгарі, ініціативі Alberta Open Educational
+  Resources (ABOER), яку профінансував уряд Альберти, і Раді з природничих наук та інженерних
+  досліджень Канади (NSERC).}
+\renewcommand*{\olillustrations}
+  {Ілюстрації на обкладинці: Меттью Лідбітер, ліцензія Creative Commons
+  «Із зазначенням авторства — Некомерційна 4.0 Міжнародна».}
+\renewcommand*{\olcolophon}
+  {Книжку складено в системі \LaTeX{} шрифтами Libertinus.}
+\renewcommand*{\olbookrevision}
+  {\emph{\OLPbooktitle}: цю версію створено з редакції \gitAbbrevHash{}
+  (\gitAuthorDate) українського перекладу. Безкоштовне завантаження:\\[.5ex]
+  \url{\OLPsourcelink}}
+
+% The words of the bibliography, for biblatex (it has no file for this
+% language: British English is the base)
+\DeclareLanguageMapping{ukrainian}{british}
+\DefineBibliographyStrings{ukrainian}{%
+  bibliography = {Література},
+  and = {і},
+  andothers = {та ін.},
+  andmore = {та ін.},
+  editor = {ред.},
+  editors = {ред.},
+  byeditor = {ред.},
+  edition = {вид.},
+  volume = {т.},
+  jourvol = {т.},
+  number = {№},
+  chapter = {\chaptername},
+  page = {с.},
+  pages = {с.},
+  phdthesis = {дисертація PhD},
+  mathesis = {магістерська робота},
+  techreport = {технічний звіт},
+  nodate = {б. р.},
+  correctedreprint = {виправлений передрук},
+  audiorecording = {аудіозапис},
+  audiobooks = {аудіокниги, що належать до суспільного надбання},
+  interview = {інтерв’ю},
+  motionpicture = {фільм},
+  podcast = {подкаст},
+  videointerview = {відеоінтерв’ю},
+  videolecture = {відеолекція},
+  englishtranslationin = {Англійський переклад:},
+  translationin = {Переклад:},
+  reprintedtranslatedin = {Передрук із перекладом:},
+  correctedreprintof = {Виправлений передрук:},}
+
+\DefineBibliographyExtras{ukrainian}{%
+  \let\finalandcomma=\empty
+  \protected\def\mkbibordinal#1{\ifcase#1\or 1-ше\or 2-ге\or 3-тє\or 4-те\or 5-те\or 6-те\or 7-ме\or 8-ме\else #1-те\fi}%
+}
+% accents as commands, so that they stand right in the fonts of this edition
+\ExecuteBibliographyOptions{texencoding=ascii}
+% no word for "In:"
+\renewbibmacro*{in:}{}
+
+% Works that have been translated into this language: the translation is printed
+% together with the original (bib/open-logic-uk.bib)
+\DeclareSourcemap{\maps[datatype=bibtex]{%
+  \map{
+    \step[fieldsource=entrykey, match=\regexp{\A(Frege1884|Hume1740|Russell1905)\Z}, final]
+    \step[fieldset=related, fieldvalue={$1-uk}]
+    \step[fieldset=relatedtype, fieldvalue={translationas}]}
+  \map{
+    \step[fieldsource=entrykey, match=\regexp{\AFrege1953\Z}, final]
+    \step[fieldset=related, fieldvalue={Frege1884-uk}]
+    \step[fieldset=relatedtype, fieldvalue={translationas}]}
+  \map{\step[fieldsource=publisher, match=\regexp{\AAllen\s+and\s+Unwin\Z}, replace=\regexp{{Allen\x20and\x20Unwin}}]}
+}}
+\DefineBibliographyStrings{ukrainian}{%
+  translationas = {Український переклад:},
+  bytranslator = {переклад:}}
+% With texencoding=ascii (above, for the accents) biber writes the letters of
+% this script as \x{0915}. In the list of works they become letters again.
+\ExplSyntaxOn
+\cs_new:Npn\olpbibletter#1{\char_generate:nn{\int_from_hex:n{#1}}{11}}
+\ExplSyntaxOff
+\AtBeginBibliography{\let\x\olpbibletter}
+
+% The imprint of the textbooks is longer here than in English, because it names
+% the models that made the translation. All of it is set in the size of the
+% licence at its foot, so that it stays on one page.
+
+\makeatletter
+\newcommand{\olp@imprint}[1]{{\fontsize{8.5pt}{11pt}\selectfont#1\par}}
+\AtBeginDocument{%
+  \@for\olp@part:=olacknowledgements,olillustrations,olcolophon,olbookrevision\do{%
+    \expandafter\let\csname olp@full@\olp@part\expandafter\endcsname
+      \csname\olp@part\endcsname
+    \expandafter\edef\csname\olp@part\endcsname{\noexpand\olp@imprint{%
+      \expandafter\noexpand\csname olp@full@\olp@part\endcsname}}}}
+\makeatother
+
+% the sign at the end of a glossary entry
+\AtBeginDocument{\ifdefined\glspostdescription\renewcommand*{\glspostdescription}{।}\fi}

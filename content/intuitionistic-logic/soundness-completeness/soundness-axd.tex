@@ -1,0 +1,66 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: soundness-axd
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{sc}{sax}
+
+\olsection{Коректність аксіоматичних виведень}
+
+\begin{editorial}
+  Доведення коректності спирається на те, що всі аксіоми
+  інтуїціоністськи загальнозначущі. Це ще треба довести, наприклад,
+  у розділі «Семантика».
+\end{editorial}
+
+\begin{thm}[Коректність]
+  \ollabel{thm:soundness}
+  Якщо $\Gamma \Proves !A$, то $ \Gamma \Entails !A$.
+\end{thm}
+
+\begin{proof}
+  Доведемо, що якщо $\Gamma \Proves !A$, то $\Gamma \Entails !A$.
+  Доведення проведемо індукцією за кількістю~$n$ формул у виведенні
+  формули~$!A$ з множини~$\Gamma$. Покажемо, що якщо $!A_1$,
+  \dots, $!A_n = !A$~--- виведення з множини~$\Gamma$, то $\Gamma
+  \Entails !A_n$. Зауважте, що якщо $!A_1$, \dots, $!A_n$~---
+  виведення, то $!A_1$, \dots, $!A_k$ теж є виведенням для
+  будь-якого $k<n$.
+
+  Виведень завдовжки~$0$ немає, тож для $n=0$ немає випадків,
+  у яких твердження могло б не справдитися. Тож твердження
+  справджується для всіх виведень завдовжки~$<n$.
+  Розгляньмо окремо випадки залежно від того, як обґрунтовано
+  формулу~$!A_n$.
+
+  \begin{enumerate}
+  \item $!A_n$~--- аксіома. Усі аксіоми загальнозначущі, тож
+    $\Gamma \Entails
+    !A_n$ для будь-якої множини~$\Gamma$.
+  \item $!A_n \in \Gamma$. Тоді для будь-якої моделі $\mModel{M}$
+    і будь-якого світу $w$, якщо $\mSat{M}{\Gamma}[w]$, то, очевидно,
+    $\mSat{M}{!A_n}[w]$, тобто $\Gamma \Entails !A$.
+  \item Формулу $!A_n$ виводимо за \MP{} з формул $!A_i$ і
+    $!A_j \ident !A_i \lif
+    !A_n$. Послідовності $!A_1$, \dots, $!A_i$ та $!A_1$, \dots,
+    $!A_j$ є виведеннями з множини~$\Gamma$, тож за індуктивним
+    припущенням маємо $\Gamma
+    \Entails !A_i$ і $\Gamma \Entails !A_i \lif !A_n$.
+
+    Припустімо, що $\mSat{M}{\Gamma}[w]$. Оскільки
+    $\mSat{M}{\Gamma}[w]$ і $\Gamma \Entails !A_i \lif !A_n$,
+    то $\mSat{M}{!A_i \lif
+      !A_n}[w]$. За означенням це значить, що для всіх світів $w'$,
+    для яких $Rww'$, якщо $\mSat{M}{!A_i}[w']$, то
+    $\mSat{M}{!A_n}[w']$. Оскільки відношення $R$ рефлексивне,
+    то світ $w$ належить до тих $w'$, для яких $Rww'$. Тобто маємо,
+    що якщо $\mSat{M}{!A_i}[w]$, то $\mSat{M}{!A_n}[w]$.
+    Оскільки $\Gamma \Entails !A_i$, то $\mSat{M}{!A_i}[w]$.
+    Отже, $\mSat{M}{!A_n}[w]$, що й треба було довести.
+  \end{enumerate}
+\end{proof}
+
+\end{document}

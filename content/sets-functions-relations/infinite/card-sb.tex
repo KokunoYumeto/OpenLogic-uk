@@ -1,0 +1,74 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sfr}{infinite}{card-sb}
+
+\olsection{Додаток: доведення теореми Шредера--Бернштейна}
+
+Перш ніж полишити наївну теорію множин, розгляньмо ще одне, останнє наївне (але витончене!) доведення. Це доведення теореми Шредера--Бернштейна (\olref[sfr][siz][sb]{thm:schroder-bernstein}): якщо $\cardle{A}{B}$ та $\cardle{B}{A}$, то $\cardeq{A}{B}$; тобто якщо є ін’єкції $f \colon A \to B$ та $g \colon B \to A$, то існує бієкція $h \colon A \to B$.
+
+У цьому розділі ми спиралися на Дедекіндове поняття \emph{замикання} (closure). Справді, Дедекінд скористався цим поняттям і дав гарне доведення теореми Шредера--Бернштейна, яке ми тут і наведемо. Це доведення дуже близьке до того, що подано в \citet[с.~157--8]{Potter2004}: туди можна зазирнути, якщо вам захочеться трохи іншого, але по суті схожого викладу. А якщо трохи погуглите, то переконаєтеся ще й у тому, що для цієї теореми~--- приблизно як для твердження про ірраціональність $\sqrt{2}$~--- існує \emph{багато} цікавих і різних доведень.
+
+Скористаймося позначенням, подібним до того, що вжито в \refcase{l}\olref[sfr][infinite][dedekind]{Closure}, і для кожної множини $B$ та функції~$f$ покладімо:
+\[
+\Closureofunder{f}{B} = \bigcap \Setabs{X}{B \subseteq X 
+\text{ і $X$ є замкненою відносно $f$}}
+\]
+За цим означенням $\Closureofunder{f}{B}$ є найменшою множиною, замкненою відносно $f$, що містить множину~$B$, у такому розумінні:
+
+\begin{lem}\ollabel{Closureprops}
+	Для будь-якої функції $f$ та будь-якої множини $B$:
+	\begin{enumerate}
+		\item\ollabel{Closurehaselem} $B \subseteq \Closureofunder{f}{B}$; і
+		\item\ollabel{Closureclosed} $\Closureofunder{f}{B}$ є замкненою відносно $f$; і
+		\item\ollabel{Closuresmallest} якщо множина $X$ є замкненою відносно $f$ і $B
+		\subseteq X$, то $\Closureofunder{f}{B} \subseteq X$.
+	\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Так само, як і в \refcase{l}\olref[sfr][infinite][dedekind]{closureproperties}.
+\end{proof}
+
+Щоб перейти до доведення теореми Шредера--Бернштейна, нам потрібен ще один, останній факт:
+
+\begin{prop}\ollabel{sbhelper}
+Якщо $A \subseteq B \subseteq C$ і $\cardeq{A}{C}$, то $\cardeq{A}{B}$ та~$\cardeq{}{C}$.
+\end{prop}
+
+\begin{proof}
+Маючи бієкцію $f \colon C \to A$, покладімо $F =
+\Closureofunder{f}{C \setminus B}$ й означмо функцію $g$ з областю визначення $C$ так:
+\[
+	g(x) = 
+	\begin{cases}
+			f(x) &\text{якщо $x \in F$}\\
+			x & \text{в іншому разі}
+		\end{cases}
+\]
+Покажемо, що функція $g$ є бієкцією $C \to B$ (тобто $\cardeq{B}{C}$). Звідси випливатиме, що $\comp{f^{-1}}{g}
+\colon A \to B$ є бієкцією, що й завершить доведення ($\cardeq{A}{B}$).
+
+Спершу стверджуємо: якщо $x \in F$, але $y\notin F$, то $g(x) \neq
+g(y)$. Припустімо супротивне. Тож маємо $y = g(y) = g(x) =
+f(x)$. Оскільки $x \in F$, а множина $F$ за \refcase{i}\olref{Closureprops} є замкненою відносно $f$, то маємо $y = f(x) \in F$~--- суперечність.
+
+Тепер припустімо, що $g(x) = g(y)$. Тож із доведеного вище випливає, що $x \in F$ тоді й лише тоді, коли $y \in F$. Якщо $x, y \in F$, то $f(x) = g (x) = g(y) = f(y)$, а отже, $x = y$, бо функція $f$ є бієкцією. Якщо $x, y \notin F$, то $x = g(x) =
+g(y) = y$. Тож функція $g$ є ін’єкцією.
+
+Лишилося показати, що $\ran{g} = B$. Тож візьмімо довільне $x \in B \subseteq C$. Якщо $x \notin F$, то $g(x) = x$. Якщо $x \in F$, то $x = f(y)$ для деякого $y \in F$, бо інакше множина $F \setminus \{x\}$ була б замкненою відносно $f$ і містила б множину $C\setminus B$, що неможливо за \refcase{i}\olref{Closureprops}; тепер $g(y) = f(y) = x$.
+\end{proof}
+
+Нарешті, ось доведення основного результату. Нагадаємо, що для функції $h$ та множини $D$ означаємо $\funimage{h}{D} = \Setabs{h(x)}{x
+\in D}$.
+
+\begin{proof}[Доведення теореми Шредера--Бернштейна] Нехай $f \colon A \to B$
+та $g \colon B \to A$ є ін’єкціями. Оскільки $\funimage{f}{A}
+\subseteq B$, то маємо $\funimage{g}{\funimage{f}{A}} \subseteq
+g[B] \subseteq A$. Крім того, $\comp{f}{g} \colon A \to
+\funimage{g}{\funimage{f}{A}}$ є ін’єкцією, адже і $g$, і $f$ є ін’єкціями. Ба більше, $\comp{f}{g}$ є бієкцією~--- просто з огляду на те, як ми означили її кодомен. Отже, $\cardeq{\funimage{g}{\funimage{f}{A}}}{A}$, а звідси за \refcase{i}\olref{sbhelper} існує бієкція $h \colon A \to
+\funimage{g}{B}$. До того ж $g^{-1}$ є бієкцією $\funimage{g}{B} \to B$. Тож $\comp{h}{g^{-1}} \colon A \to B$ є бієкцією.
+\end{proof}
+
+\end{document}

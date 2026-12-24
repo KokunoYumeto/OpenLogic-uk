@@ -1,0 +1,78 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: type-preservation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{pty}{tpr}
+
+\olsection{Збереження типу}
+
+Розглянуті конверсії обходу й перестановні конверсії можна означити й безпосередньо для систем \Log{tN2i} і \Log{tN3i}. У системі \Log{tN3i} тип $\lambd$-терма~$N$ відносно контексту~$\Gamma$ означаємо як таку формулу~$!A$, що секвенція $\Gamma \Sequent N
+: !A$ має виведення в \Log{tN3i}. Правила $\beta$-редукції $\lambd$-термів точно відтворюють конверсії обходу й перестановні конверсії виведень. Це має важливий наслідок: тип $\lambd$-терма відносно контексту~$\Gamma$ після $\beta$-конверсії лишається тим самим. Цю властивість називаємо \emph{збереженням типу} (type preservation).
+
+\begin{prop}
+Якщо терм $N$ має тип~$!A$ відносно контексту $\Gamma$ і $N \redone N'$, то терм $N'$ має тип~$!A$ відносно контексту~$\Gamma$.
+\end{prop}
+
+\begin{proof}
+  Індукцією за будовою терма~$N$ і висотою виведень~$\delta$ секвенції $\Gamma
+  \Sequent N : !A$ легко встановити таке. Якщо $M$~--- підтерм терма~$N$, то $\delta$ містить підвиведення~$\delta_1$, яке закінчується секвенцією $\Gamma' \Sequent M : !B$. Якщо $M$~--- редекс, то до підвиведення~$\delta_1$ можна застосувати конверсію. Застосувавши редукцію до~$\delta_1$, дістаємо виведення~$\delta_1'$ секвенції $\Gamma' \Sequent M'
+  : !B$. Як видно з конверсій \Log{tN3i}, терм $M'$ є редуктом терма~$M$. Замінивши підвиведення $\delta_1$ у~$\delta$ на $\delta_1'$, дістаємо виведення~$\delta'$ секвенції $\Gamma \Sequent N' : !A$, де терм $N'$ дістаємо з~$N$, замінюючи підтерм~$M$ на~$M'$.
+
+  Наприклад, розгляньмо конверсію обходу, у якому за кроком~\Intro{\land} іде крок \Elim{\land}:
+\[
+  \bottomAlignProof
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_1 : !B_1$
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_2 : !B_2$
+  \RightLabel{\Intro{\land}}
+  \BinaryInf$\Gamma \fCenter \pair{N_1}{N_2} : !B_1 \land !B_2$
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInf$\Gamma \fCenter \proj{i}{\pair{N_1}{N_2}} : !B_i$
+  \DisplayProof
+  \quad\redone\quad
+  \bottomAlignProof
+  \AxiomC{}
+  \Deduce$\Gamma \fCenter N_i : !B_i$
+  \DisplayProof
+  \]
+  Бачимо, що термом доведення виведення праворуч, тобто виведення $\delta_1'$, є $N_i$. Саме його дістаємо, застосувавши $\beta$-конверсію до терма доведення $\proj{i}{\pair{N_1}{N_2}}$ виведення ліворуч~($\delta_1$).
+
+  Або розгляньмо крок \Intro{\lif}, за яким іде крок \Elim{\lif}, і конверсію обходу, яку до них застосовуємо:
+\begin{multline*}
+  \bottomAlignProof
+  \AxiomC{$\delta_2$}
+  \Deduce$x: !B_1, \Gamma \fCenter N : !B_2$
+  \RightLabel{\Intro{\lif}}
+  \UnaryInf$\Gamma \fCenter \lambd[\typeof{x}{!B_1}][N] : !B_1 \lif !B_2$
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \Deduce$\Gamma \fCenter M : !B_1$
+  \RightLabel{\Elim{\lif}}
+  \BinaryInf$\Gamma \fCenter (\lambd[\typeof{x}{!B_1}][N] M) : !B_2$
+  \DisplayProof
+  \quad\redone\\
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_3$}
+  \Deduce$\Gamma \fCenter M : !B_1$
+  \RightLabel{$\Subst{\delta_2}{\delta_3}{x:!B_1}$}
+  \Deduce$\Gamma \fCenter \Subst{N}{M}{x} : !B_2$
+  \DisplayProof
+  \end{multline*}
+  Знову терм доведення виведення праворуч~--- це саме результат $\beta$-редукції терма доведення виведення ліворуч. Звісно, треба було б ретельно перевірити (індукцією за висотою~$\delta_2$), що якщо замінити всі аксіоми вигляду $\Gamma' \Sequent x:!B_1$ у~$\delta_2$ виведенням~$\delta_3$ секвенції $\Gamma \Sequent M:!B_1$, то справді дістанемо виведення $\Subst{\delta_2}{\delta_3}{x:!B_1}$ секвенції $\Gamma \Sequent
+  \Subst{N}{M}{x} : !B_2$.
+\end{proof}
+
+Тісна відповідність між виведеннями й $\lambd$-термами має ще один наслідок. Якщо $N$~--- $\lambd$-терм типу $!A$ відносно контексту~$\Gamma$ і він містить редекс~$M$ (тобто не є нормальною формою), то відповідне виведення~$\delta$ секвенції $\Gamma \Sequent N : !A$ у \Log{tN3i} містить підвиведення, до якого можна застосувати конверсію (це підвиведення закінчується секвенцією $\Gamma'
+\Sequent M: !B$). Якщо $N \redone
+N'$ внаслідок заміни редексу $M$ його редуктом, то відповідний результат застосування редукції до~$\delta$ є виведенням секвенції $\Gamma \Sequent
+N' : !A$. Отже, кожен $\lambd$-терм, який не є нормальною формою, $\beta$-редукується до іншого терма. Цю властивість називаємо \emph{поступом} (progress).
+
+Поступ разом зі збереженням типу гарантують, що $\beta$-редукція $\lambd$-термів ніколи не «заходить у глухий кут»: якщо терм правильно типізований і не є нормальною формою, то він редукується до іншого правильно типізованого терма (і цей терм має той самий тип).
+
+\end{document}

@@ -1,0 +1,127 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{ntd}{ide}
+
+\olsection{Виведення з рівністю}
+
+Для виведень із предикатом рівності потрібні додаткові правила виведення.
+
+\begin{defish}
+\AxiomC{}
+\RightLabel{\Intro{\eq}}
+\UnaryInfC{$\eq[t][t]$}
+\DisplayProof
+\hfill
+\begin{tabular}{r}
+\AxiomC{$\eq[t_1][t_2]$}
+\AxiomC{$!A(t_1)$}
+\RightLabel{\Elim{\eq}}
+\BinaryInfC{$!A(t_2)$}
+\DisplayProof
+\\[3ex]
+\AxiomC{$\eq[t_1][t_2]$}
+\AxiomC{$!A(t_2)$}
+\RightLabel{\Elim{\eq}}
+\BinaryInfC{$!A(t_1)$}
+\DisplayProof
+\end{tabular}
+\end{defish}
+
+У наведених вище правилах $t$, $t_1$ і $t_2$~--- замкнені терми.
+Правило \Intro{\eq} дає змогу відразу вивести будь-яке речення про
+рівність вигляду $\eq[t][t]$, без жодних припущень. Тож у виведеннях
+із~$\eq$ найвище речення може також мати вигляд~$\eq[t][t]$ і бути
+обґрунтованим правилом \Intro{\eq}. Таке речення не є припущенням,
+тому воно не мусить ні належати~$\Gamma$, ні бути знятим.
+
+\begin{ex}
+Якщо $s$ і $t$~--- замкнені терми, то $!A(s), \eq[s][t] \Proves !A(t)$:
+\begin{prooftree}
+\AxiomC{$\eq[s][t]$}
+\AxiomC{$!A(s)$}
+\RightLabel{$\Elim{\eq}$}
+\BinaryInfC{$!A(t)$}
+\end{prooftree}
+Можливо, ви знаєте це як «принцип взаємозамінності тотожних», або
+закон Лейбніца.
+\end{ex}
+
+\begin{prob}
+Доведіть, що рівність $=$ і симетрична, і транзитивна, тобто наведіть
+виведення формули $\lforall[x][\lforall[y][(\eq[x][y] \lif
+    \eq[y][x])]]$ та формули $\lforall[x][\lforall[y][\lforall[z]((\eq[x][y]
+    \land \eq[y][z]) \lif \eq[x][z])]]$
+\end{prob}
+
+\begin{ex}
+Виводимо речення
+\begin{align*}
+& \lforall[x][\lforall[y][((!A(x) \land !A(y)) \lif \eq[x][y])]]
+\intertext{з речення}
+& \lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]
+\end{align*}
+Будуємо виведення знизу вгору:
+\begin{prooftree}
+\AxiomC{$\lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]
+\quad \Discharge{!A(a) \land !A(b)}{1}$}
+\DeduceC{$\eq[a][b]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$((!A(a) \land !A(b)) \lif \eq[a][b])$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[y][((!A(a) \land !A(y)) \lif \eq[a][y])]$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][\lforall[y][((!A(x) \land !A(y)) \lif \eq[x][y])]]$}
+\end{prooftree}
+Тепер мусимо скористатися головним припущенням. Оскільки це формула
+з квантором існування, то застосуємо правило \Elim{\lexists}, щоб
+дістати проміжний висновок $\eq[a][b]$.
+\begin{prooftree}
+\AxiomC{$\lexists[x][\lforall[y][(!A(y) \lif \eq[y][x])]]$}
+\AxiomC{$\Discharge{\lforall[y][(!A(y) \lif \eq[y][c]])}{2}$}
+\noLine
+\UnaryInfC{$\Discharge{!A(a) \land !A(b)}{1}$}
+\DeduceC{$\eq[a][b]$}
+\DischargeRule{\Elim{\lexists}}{2}
+\BinaryInfC{$\eq[a][b]$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$((!A(a) \land !A(b)) \lif \eq[a][b])$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[y][((!A(a) \land !A(y)) \lif \eq[a][y])]$}
+\RightLabel{\Intro{\lforall}}
+\UnaryInfC{$\lforall[x][\lforall[y][((!A(x) \land !A(y)) \lif \eq[x][y])]]$}
+\end{prooftree}
+Щоб завершити підвиведення вгорі праворуч, скористаймося його
+припущеннями й покажімо, що справджуються рівності $\eq[a][c]$
+та $\eq[b][c]$. Для цього потрібні два окремі виведення. Ось
+виведення рівності $\eq[a][c]$:
+\begin{prooftree}
+\AxiomC{$\Discharge{\lforall[y][(!A(y) \lif \eq[y][c]])}{2}$}
+\RightLabel{\Elim{\lforall}}
+\UnaryInfC{$!A(a) \lif \eq[a][c]$}
+\AxiomC{$\Discharge{!A(a) \land !A(b)}{1}$}
+\RightLabel{\Elim{\land}}
+\UnaryInfC{$!A(a)$}
+\RightLabel{\Elim{\lif}}
+\BinaryInfC{$\eq[a][c]$}
+\end{prooftree}
+З рівностей $\eq[a][c]$ та $\eq[b][c]$ виводимо рівність $\eq[a][b]$
+за правилом \Elim{\eq}.
+\end{ex}
+
+\begin{prob}
+Наведіть виведення таких формул:
+\begin{enumerate}
+\item $\lforall[x][\lforall[y][((\eq[x][y] \land !A(x)) \lif !A(y))]]$
+\item $\lexists[x][!A(x)] \land \lforall[y][\lforall[z][((!A(y) \land
+    !A(z)) \lif \eq[y][z])]] \lif \lexists[x][(!A(x) \land
+  \lforall[y][(!A(y) \lif \eq[y][x])])]$
+\end{enumerate}
+\end{prob}
+
+\end{document}

@@ -1,0 +1,78 @@
+% part: intuitionistic-logic
+% chapter: semantics
+% section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{sem}{sem}
+
+\olsection{Семантичні поняття}
+
+\begin{defn}
+  Кажемо, що формула $!A$ \emph{істинна в моделі $\mModel{M} = \tuple{W,R,V}$}
+  (true in a model), і пишемо $
+  \mSat{M}{!A}$ тоді й лише тоді, коли $\mSat{M}{!A}[w]$ для всіх
+  $w \in W$.
+  Формула $!A$ \emph{загальнозначуща} (valid), $\Entails !A$,
+  тоді й лише тоді, коли вона істинна в усіх моделях.
+  Кажемо, що формула~$!A$ \emph{є логічним наслідком} (entailment)
+  множини формул~$\Gamma$, і пишемо $\Gamma
+  \Entails !A$ тоді й лише тоді, коли для кожної моделі~$\mModel{M}$
+  і кожного світу~$w$, для якого $\mSat{M}{\Gamma}[w]$, маємо
+  $\mSat{M}{!A}[w]$.
+\end{defn}
+
+\begin{prop}\ollabel{prop:sat-entails}
+  \begin{enumerate}
+  \item\ollabel{prop:sat-entails1} Якщо $\mSat{M}{\Gamma}[w]$ і
+    $\Gamma \Entails !A$, то $\mSat{M}{!A}[w]$.
+  \item\ollabel{prop:sat-entails2} Якщо $\mSat{M}{\Gamma}$ і
+    $\Gamma
+    \Entails !A$, то $\mSat{M}{!A}$.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+  \item Припустімо, що $\mSat{M}{\Gamma}$. Оскільки
+    $\Gamma \Entails !A$, то знаємо, що якщо $\mSat{M}{\Gamma}[w]$,
+    то $\mSat{M}{!A}[w]$. Оскільки $\mSat{M}{\Gamma}[u]$ для всіх
+    $u \in W$, то $\mSat{M}{\Gamma}[w]$. Отже, $\mSat{M}{!A}[w]$.
+  \item Безпосередньо випливає з пункту~\olref{prop:sat-entails1}.
+  \end{enumerate}
+\end{proof}
+
+\begin{defn}\ollabel{defn:restrict}
+  Припустімо, що $\mModel{M}$~--- реляційна модель і $w \in W$.
+  \emph{Звуження} (restriction) $\mModel{M}_w=\tuple{W_w, R_w, V_w}$
+  моделі~$\mModel{M}$ до світу~$w$ задано так:
+\begin{align*}
+    W_w & = \Setabs{u \in W}{Rwu},\\
+    R_w  & = R \cap (W_w)^2, \text{ а}\\
+    V_w(p) & = V(p) \cap W_w.
+  \end{align*}
+\end{defn}
+
+\begin{prop}\ollabel{prop:restrict}
+  $\mSat{M}{!A}[w]$ тоді й лише тоді, коли $\mSat{M_w}{!A}$.
+\end{prop}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[int][sem][sem]{prop:restrict}.
+\end{prob}
+
+\begin{prop}
+  Припустімо, що для кожної моделі~$\mModel{M}$, для якої
+  $\mSat{M}{\Gamma}$, маємо $\mSat{M}{!A}$. Тоді $\Gamma \Entails !A$.
+\end{prop}
+
+\begin{proof}
+  Припустімо, що $\mSat{M}{\Gamma}[w]$. Застосуймо
+  \refcase{a}\olref{prop:restrict} до кожної формули~$!B \in \Gamma$.
+  Маємо $\mSat{M_w}{\Gamma}$. За припущенням маємо $\mSat{M_w}{!A}$.
+  Знову за \refcase{i}\olref{prop:restrict} дістаємо $\mSat{M}{!A}[w]$.
+\end{proof}
+
+\end{document}

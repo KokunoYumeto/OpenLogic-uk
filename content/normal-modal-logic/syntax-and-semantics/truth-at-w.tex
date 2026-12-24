@@ -1,0 +1,138 @@
+% Part: normal-modal-logic
+% Chapter: syntax-and-semantics
+% Section: truth-at-w
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{syn}{trw}
+
+\olsection{Істинність у світі}
+
+Кожна модальна модель визначає, які модальні формули в яких її світах
+вважаємо істинними. Відношення «у моделі $\mModel{M}$ формула~$!A$
+істинна у світі~$w$»~--- основне поняття реляційної семантики.
+Означаємо його індуктивно; для немодальних операторів воно збігається
+зі звичною характеризацією за допомогою таблиць істинності.
+
+\begin{defn}\ollabel{defn:mmodels}
+  \emph{Істинність формули~$!A$ у світі~$w$} (truth at a world)
+  моделі~$\mModel M$ позначаємо через $\mSat{M}{!A}[w]$ й означаємо
+  індуктивно так:
+  \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{Ніколи не справджується $\mSat{M}{\lfalse}[w]$}.}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{Завжди справджується $\mSat{M}{\ltrue}[w]$}.}{}
+  \item $\mSat{M}{p}[w]$ тоді й лише тоді, коли $w \in V(p)$.
+  \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    $\mSat/{M}{!B}[w]$}.}{}
+  \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    $\mSat{M}{!B}[w]$ і $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvOr}{\indcase{!A}{(!B \lor !C)}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    $\mSat{M}{!B}[w]$ або $\mSat{M}{!C}[w]$} (можливо, обидва).}{}
+  \tagitem{prvIf}{\indcase{!A}{(!B \lif !C)}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    $\mSat/{M}{!B}[w]$ або $\mSat{M}{!C}[w]$}.}{}
+  \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    або справджуються обидва твердження $\mSat{M}{!B}[w]$ і $\mSat{M}{!C}[w]$,
+    або не справджується ні $\mSat{M}{!B}[w]$, ні $\mSat{M}{!C}[w]$}.}{}
+  \item\ollabel{defn:sub:mmodels-box}
+    \indcase{!A}{\Box !B}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    $\mSat{M}{!B}[w']$ для всіх $w' \in W$, для яких $Rww'$.}
+  \item\ollabel{defn:sub:mmodels-diamond}
+    \indcase{!A}{\Diamond !B}{$\mSat{M}{\indfrm}[w]$ тоді й лише тоді, коли
+    $\mSat{M}{!B}[w']$ принаймні для одного $w' \in W$, для якого $Rww'$.}
+  \end{enumerate}
+\end{defn}
+
+Зауважте, що за пунктом~\olref{defn:sub:mmodels-box} формула~$\Box
+!B$ істинна у світі~$w$, якщо немає жодного світу~$w'$, для якого $Rww'$.
+У такому випадку формула $\Box !B$ істинна у світі~$w$
+\emph{через порожність} (vacuously). Крім того, формула $\Box !B$
+може виконуватися у світі~$w$, навіть якщо формула $!B$ там не
+виконується. Істинність формули~$!B$ у світі~$w$ не гарантує істинності
+формули~$\Diamond !B$ у світі~$w$. Проте вона її гарантує, якщо
+$Rww$, наприклад якщо відношення $R$ рефлексивне. Якщо немає жодного
+світу $w'$, для якого $Rww'$, то $\mSat/{M}{\Diamond !A}[w]$
+для будь-якої формули~$!A$.
+
+\begin{prob}
+  Розгляньте модель на~\refcase{l}\olref[nml][syn][rel]{fig:simple}.
+  Які з наведених тверджень справджуються?
+    \begin{enumerate}
+    \item $\mSat{M}{q}[w_1]$;
+    \item $\mSat{M}{\lnot q}[w_3]$;
+    \item $\mSat{M}{p \lor q}[w_1]$;
+    \item $\mSat{M}{\Box (p \lor q)}[w_1]$;
+    \item $\mSat{M}{\Box q}[w_3]$;
+    \item $\mSat{M}{\Box \bot}[w_3]$;
+    \item $\mSat{M}{\Diamond q}[w_1]$;
+    \item $\mSat{M}{\Box q}[w_1]$;
+    \item $\mSat{M}{\lnot \Box\Box \lnot q}[w_1]$.
+    \end{enumerate}
+\end{prob}
+
+\begin{tagblock}{prvDiamond}
+\begin{prop}\ollabel{prop:dual}
+  \begin{enumerate}
+  \item $\mSat{M}{\Box !A}[w]$ тоді й лише тоді, коли $\mSat{M}{\lnot\Diamond\lnot !A}[w]$.
+  \item $\mSat{M}{\Diamond !A}[w]$ тоді й лише тоді, коли $\mSat{M}{\lnot\Box\lnot !A}[w]$.
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  \begin{enumerate}
+    \item За означенням $\mSat{M}{}[w]$ маємо, що
+      $\mSat{M}{\lnot\Diamond\lnot !A}[w]$ тоді й лише тоді, коли $\mSat/{M}{\Diamond\lnot
+      !A}[w]$. Твердження $\mSat{M}{\Diamond\lnot
+      !A}[w]$ справджується тоді й лише тоді, коли для деякого $w'$,
+      для якого $Rww'$, маємо $\mSat{M}{\lnot
+      !A}[w']$. Отже, $\mSat/{M}{\Diamond\lnot !A}[w]$ тоді й лише
+      тоді, коли для всіх $w'$, для яких $Rww'$, маємо
+      $\mSat/{M}{\lnot !A}[w']$. Також маємо, що
+      $\mSat/{M}{\lnot !A}[w']$ тоді й лише тоді, коли $\mSat{M}{!A}[w']$.
+      Разом дістаємо, що $\mSat{M}{\lnot\Diamond\lnot !A}[w]$ тоді й
+      лише тоді, коли для всіх $w'$, для яких $Rww'$, справджується
+      $\mSat{M}{!A}[w']$. Знову ж таки за означенням $\mSat{M}{}[w]$
+      це справджується тоді й лише тоді, коли $\mSat{M}{\Box !A}[w]$.
+    \item \iftag{probDiamond}{Вправа.}{$\mSat{M}{\lnot\Box\lnot !A}[w]$
+      тоді й лише тоді, коли $\mSat/{M}{\Box\lnot !A}$.
+      Твердження $\mSat{M}{\Box\lnot !A}[w]$ справджується тоді й лише
+      тоді, коли для всіх $w'$, для яких $Rww'$, маємо
+      $\mSat{M}{\lnot !A}[w']$. Отже, $\mSat/{M}{\Box\lnot !A}[w]$
+      тоді й лише тоді, коли для деякого $w'$, для якого $Rww'$,
+      маємо $\mSat/{M}{\lnot !A}[w']$. Також маємо, що $\mSat/{M}{\lnot
+        !A}[w']$ тоді й лише тоді, коли $\mSat{M}{!A}[w']$. Разом
+      дістаємо, що $\mSat{M}{\lnot\Box\lnot !A}[w]$ тоді й лише тоді,
+      коли для деякого~$w'$, для якого $Rww'$, справджується
+      $\mSat{M}{!A}[w']$. Знову ж таки за означенням
+      $\mSat{M}{}[w]$ це справджується тоді й лише тоді, коли
+      $\mSat{M}{\Diamond
+        !A}[w]$.}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probDiamond}
+  Доповніть доведення \refcase{g}\olref[nml][syn][trw]{prop:dual}.
+\end{probtag}
+\end{tagblock}
+
+\begin{prob}
+  Нехай $\mModel{M} = \tuple{W, R, V}$~--- модель. Припустімо, що
+  для світів $w_1, w_2 \in
+  W$ справджується таке:
+  \begin{enumerate}
+  \item $w_1 \in V(p)$ тоді й лише тоді, коли $w_2 \in V(p)$
+    (для кожної пропозиційної змінної $p$);
+  \item для всіх $w \in W$: $Rw_1w$ тоді й лише тоді, коли $Rw_2w$.
+  \end{enumerate}
+  Індукцією за побудовою формул покажіть, що для всіх формул $!A$
+  маємо $\mSat{M}{!A}[w_1]$ тоді й лише тоді, коли $\mSat{M}{!A}[w_2]$.
+\end{prob}
+
+\begin{probtag}{prvDiamond}
+  Нехай $\mModel{M} = \tuple{W, R, V}$. Покажіть, що
+  $\mSat{M}{\lnot\Diamond !A}[w]$ тоді й лише тоді, коли
+  $\mSat{M}{\Box\lnot!A}[w]$.
+\end{probtag}
+
+\end{document}

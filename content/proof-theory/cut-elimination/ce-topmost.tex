@@ -1,0 +1,698 @@
+% Part: proof-theory
+% Chapter: cut-elimination
+% Section: ce-topmost
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{cut}{top}
+
+\olsection{Усунення найвищих перерізів}
+
+\begin{defn}
+Розгляньмо виведення~$\pi$, яке закінчується кроком за
+правилом \CutCS{}:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Інших кроків за правилом \CutCS{} у цьому виведенні немає.
+\emph{Висота перерізу} (cut height) у виведенні~$\pi$ дорівнює
+$\cheight{\pi} = \pheight{\pi_1} + \pheight{\pi_2}$.
+\emph{Ранг перерізу} (cut rank) у виведенні~$\pi$ дорівнює
+$\cutrank{\pi} = \depth{!A}$.
+\end{defn}
+
+\begin{lem}\ollabel{lem:cut-adm-G3c}
+Правило \CutCS{} допустиме в~\Log{G3c}. Інакше кажучи, якщо
+виведення $\pi$ закінчується єдиним кроком~\CutCS{} і в решті
+кроків застосовує лише правила \Log{G3c}, то в~\Log{G3c} існує
+виведення~$\pi'$ тієї самої кінцевої секвенції.
+\end{lem}
+
+\begin{proof}
+Доведемо подвійною індукцією за висотою й рангом перерізу.
+Виведення~$\pi$ закінчується так:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+
+База індукції: $\cheight{\pi} = 0$ і $\cutrank{\pi} = 0$.
+Оскільки $\cheight{\pi} = \pheight{\pi_1} + \pheight{\pi_2} = 0$,
+то і $\Gamma
+\Sequent \Delta, !A$, і $!A, \Gamma \Sequent \Delta$~--- аксіоми.
+Маємо два випадки: (а)~формула $!A$ принаймні в одній з них
+не головна або (б)~формула $!A$ головна в обох. Нижче покажемо,
+що в обох випадках $\Gamma \Sequent \Delta$ мусить бути
+аксіомою (і для цього нам не потрібне індуктивне припущення).
+
+Тепер розрізнимо випадки залежно від того, чи є підвиведення
+$\pi_1$ та $\pi_2$ аксіомами, чи закінчуються кроком виведення,
+і чи є формула~$!A$ головною в цьому кроці. Випадки A і~B
+охоплюють базу індукції. У кроці індукції припускаємо, що
+$\cheight{\pi} > 0$ або $\cutrank{\pi} > 0$ (можливо, і те,
+і те). Можемо скористатися індуктивним припущенням, а саме
+що останній крок~\CutCS{} можна усунути з будь-якого
+виведення, яке закінчується єдиним кроком~\CutCS{} з рангом
+перерізу $= \cutrank{\pi}$ і висотою перерізу $< \cheight{\pi}$
+або з рангом перерізу~$<
+\cutrank{\pi}$. Ситуацію, де $\cheight{\pi} = 0$ (обидва засновки
+є аксіомами), охоплюють випадки~A і~B. Ситуації, де
+$\cheight{\pi} >
+0$, охоплюють випадки C--D.
+
+\paragraph{Випадок A:}
+Деяка формула $!B$ входить і в $\Gamma$, і в~$\Delta$.
+Тоді $\Gamma \Sequent \Delta$~--- аксіома (якщо формула~$!B$
+атомарна) або має виведення~$\pi'$ у \Log{G3c} без правила
+\CutCS{} за \refcase{i}\olref[seq][ex]{prop:G3c-axioms}. Це охоплює
+випадок~(а) бази індукції: якщо формула $!A$ не головна в
+секвенції $\Gamma
+\Sequent \Delta, !A$ або не головна в секвенції
+$!A, \Gamma \Sequent \Delta$ і ці секвенції~--- аксіоми, то
+деяка інша атомарна формула~$!B$ мусить входити і в $\Gamma$,
+і в~$\Delta$. Це охоплює також крок індукції, якщо один із
+засновків~--- аксіома, у якій формула $!A$ не головна (навіть
+якщо інший засновок є висновком правила).
+
+\paragraph{Випадок B:}
+Обидва засновки є аксіомами, а формула $!A$ головна й тому
+атомарна. Розгляньмо лівий засновок, $\Gamma \Sequent
+\Delta, !A$. Оскільки $!A$~--- головна формула, то вона мусить
+входити в $\Gamma$ (інакше $\Gamma \Sequent \Delta, !A$ не була б
+аксіомою). Так само формула $!A$ мусить входити в $\Delta$,
+бо інакше $!A, \Gamma \Sequent \Delta$ не була б аксіомою. Отже,
+формула $!A$ атомарна й входить і в $\Gamma$, і в $\Delta$,
+тобто $\Gamma \Sequent \Delta$~--- аксіома. Це охоплює випадок~(б)
+бази індукції.
+
+\begin{center}
+Інший розбір випадків A і B
+\end{center}
+
+\paragraph{Випадок A:}
+Один із засновків перерізу~--- аксіома вигляду
+$!C, \Gamma' \Sequent \Delta', !C$, де $!C$~--- атомарна формула.
+Якщо $!C$~--- не формула перерізу~$!A$, то $!C$ мусить входити
+і в $\Gamma$, і в~$\Delta$. У цьому випадку
+$\Gamma \Sequent \Delta$~--- аксіома, і її можна взяти
+за~$\pi'$. Якщо $!C \ident !A$ є формулою перерізу, то або
+(якщо лівий засновок~--- аксіома) $!A \in \Gamma$ і
+$\Gamma = \Gamma', !A$, або (якщо правий засновок~--- аксіома)
+$!A \in
+\Delta$ і $\Delta = \Delta', !A$. У першому випадку $\pi_2$~---
+виведення секвенції $!A, !A, \Gamma' \Sequent \Delta$, і за
+допустимістю правила \LeftR{\Contraction}
+(\olref[seq][inv]{prop:G3c-cont-adm}) існує виведення секвенції
+$\Gamma \Sequent \Delta$. У другому випадку $\pi_2$~--- виведення
+секвенції $\Gamma \Sequent \Delta', !A, !A$, і за допустимістю
+правила \RightR{\Contraction} дістаємо виведення секвенції
+$\Gamma \Sequent
+\Delta$.
+
+\paragraph{Випадок B:}
+Один із засновків~--- аксіома вигляду~$\lfalse, \Gamma' \Sequent \Delta'$.
+Якщо такою аксіомою є лівий засновок, то $\lfalse \in \Gamma$,
+а отже, $\Gamma \Sequent \Delta$~--- теж аксіома. Якщо такою
+аксіомою є правий засновок, то або $\lfalse \in \Gamma$ (і тоді
+$\Gamma \Sequent \Delta$ знову є аксіомою), або $!A \ident \lfalse$.
+В останньому випадку $\pi_1$~--- виведення секвенції
+$\Gamma \Sequent \Delta, \lfalse$. Його можна перетворити на
+виведення секвенції~$\Gamma \Sequent \Delta$, вилучивши одну
+копію знака~$\lfalse$ із сукцедента кожної секвенції у виведенні~$\pi_1$.
+(Вправа: перевірте це індукцією за~$\pheight{\pi_1}$.)
+
+Тепер припустімо, що не підходить ні випадок~A, ні випадок~B.
+У решті випадків $\cheight{\pi} > 0$, тобто принаймні один із
+засновків є висновком кроку виведення.
+
+\paragraph{Випадки C і D: перенесення перерізів.}
+Усі ситуації, які розглядаємо у випадках~C і~D, мають спільну
+схему. Починаємо з виведення, яке закінчується кроком~\CutCS{},
+причому один із засновків дістаємо за правилом~$R$, у якому
+формула перерізу~$!A$ не головна (головна деяка інша
+формула~$!D$). У цьому виведенні \CutCS{} іде після
+правила~$R$. Схематично це має такий вигляд:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !D, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, \Gamma, \Pi \fCenter \Delta', \Lambda$
+\RightLabel{$R$}
+\UnaryInf$!A, \Gamma \fCenter \Delta', !D$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !D$
+\DisplayProof
+\]
+Тут показано лише випадок, де $R$~--- праве правило з одним
+засновком, формула $A$ не головна в правилі~$R$, а формула~$!D$,
+яка \emph{є} головною, входить у сукцедент правого засновку
+правила~\CutCS. Якщо формула $!D$ входить в антецедент
+(тобто $R$~--- ліве правило) або в лівий засновок правила~\CutCS,
+то, звісно, схема матиме інший вигляд. Формули в $\Pi$ та~$\Lambda$
+позначають активні формули правила~$R$.
+
+Змінимо порядок на обернений і розгляньмо виведення, у якому
+правило $R$ іде після~\CutCS{}:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma, \Pi \fCenter \Delta', !D, \Lambda, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, \Gamma, \Pi \fCenter \Delta', !D, \Lambda$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma, \Pi \fCenter \Delta', !D, \Lambda$
+\RightLabel{$R$}
+\UnaryInf$\Gamma, \fCenter \Delta', !D, !D$
+\DisplayProof
+\]
+За допомогою послаблення зі збереженням висоти дістаємо
+виведення $\pi_1'$ і $\pi_3'$ з виведень $\pi_1$ та $\pi_3$
+відповідно.
+
+Оскільки ми міняємо місцями \CutCS{} і правило~$R$, то таке
+перетворення називають «перенесенням перерізу вгору через крок
+за правилом~$R$» (permuting a cut upwards). Від цього висота
+виведення, яке закінчується правим засновком правила~\CutCS,
+зменшується, а отже, зменшується висота перерізу. Тобто можна
+вважати, що підвиведення, які закінчуються засновками нового
+кроку \CutCS{}, не вищі за $\pi_1$ і $\pi_3$, тож висота
+перерізу зменшилася (ми прибрали один крок праворуч). Тепер можна
+застосувати індуктивне припущення: за ним крок \CutCS{} можна
+усунути. Нарешті, вилучаємо зайву копію формули~$!D$ за
+допомогою допустимого правила~$\RightR{\Contraction}$.
+
+\paragraph{Випадок C:}
+Принаймні одне з виведень $\pi_1$ і $\pi_2$ закінчується кроком
+за правилом~$R$ з одним засновком, у якому формула~$!A$ не
+головна. Усього маємо 18 випадків, залежно від того, у якому
+засновку правила~\CutCS, лівому чи правому, формула~$!A$ не
+головна і яким із дев’яти правил з одним засновком
+(\LeftR{\lnot}, \RightR{\lnot}, \RightR{\lor}, \LeftR{\land},
+\RightR{\lif} і чотирьох правил для кванторів) є правило~$R$.
+Розглянемо лише два приклади, де формула~$!A$ не головна
+в останньому кроці виведення~$\pi_2$, яке закінчується
+кроком~$\RightR{\lif}$ або кроком~\LeftR{\lexists}. Решта
+випадків аналогічні; залишаємо їх як вправу.
+
+Припустімо, що виведення $\pi$ закінчується так:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B \lif !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, !B, \Gamma \fCenter \Delta', !C$
+\RightLabel{$\RightR{\lif}$}
+\UnaryInf$!A, \Gamma \fCenter \Delta', !B \lif !C$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \lif !C$
+\DisplayProof
+\]
+де $\Delta = \Delta', !B \lif !C$. Застосуймо послаблення зі
+збереженням висоти (\olref[seq][adm]{prop:weak-G3c-adm}) до
+виведення $\pi_1$, щоб дістати виведення $\pi_1'$ секвенції
+$!B, \Gamma \fCenter \Delta', !B \lif !C, !C,
+!A$ (послаблюємо формулою $!B$ ліворуч і формулою $!C$ праворуч).
+Так само застосуймо \refcase{a}\olref[seq][adm]{prop:weak-G3c-adm}
+до виведення~$\pi_3$, щоб дістати виведення~$\pi_3'$ секвенції
+$!A, !B, \Gamma \fCenter
+\Delta', !B \lif !C, !C$ (послаблюємо формулою $!B \lif !C$
+праворуч). Індуктивне припущення можна застосувати до виведення
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta', !B \lif !C, !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, !B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\DisplayProof
+\]
+з формулою перерізу~$!A$: це виведення має той самий ранг
+перерізу й меншу висоту перерізу, ніж~$\pi$. Так дістаємо
+виведення~$\pi_4$ у \Log{G3c} без правила \CutCS{} для секвенції
+$!B, \Gamma \fCenter \Delta', !B \lif
+!C, !C$. Застосуймо правило $\RightR{\lif}$, щоб дістати
+виведення секвенції $\Gamma \fCenter
+\Delta', !B \lif !C, !B \lif !C$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_4$}
+\Deduce$!B, \Gamma \fCenter \Delta', !B \lif !C, !C$
+\RightLabel{$\RightR{\lif}$}
+\UnaryInf$\Gamma \fCenter \Delta', !B \lif !C, !B \lif !C$
+\DisplayProof
+\]
+Щоб дістати виведення~$\pi'$ секвенції $\Gamma \Sequent \Delta$,
+тобто $\Gamma
+\fCenter \Delta', !B \lif !C$, застосуймо
+\refcase{a}\olref[seq][inv]{prop:G3c-cont-adm}
+(допустимість скорочення).
+
+Тепер припустімо, що виведення $\pi$ закінчується так:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\lexists[x][!B(x)], \Gamma' \fCenter \Delta, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{$\LeftR{\lexists}$}
+\UnaryInf$!A, \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma' \fCenter \Delta$
+\DisplayProof
+\]
+Знову застосуймо індуктивне припущення до виведення
+\[
+\AxiomC{}
+\RightLabel{$\pi_1[!B(c) \Sequent {}]$}
+\Deduce$\lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta, !A$
+\AxiomC{}
+\LeftLabel{$\pi_3[\lexists[x][!B(x)] \Sequent {}]$}
+\Deduce$!A, \lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\lexists[x][!B(x)], !B(c), \Gamma' \fCenter \Delta$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$\lexists[x][!B(x)], \lexists[x][!B(x)], \Gamma' \fCenter \Delta$
+\DisplayProof
+\]
+Зауважте, що умова на власну змінну виконується, бо умова на
+власну змінну кроку~\LeftR{\lexists} у виведенні~$\pi_2$
+гарантує, що символ $c$ не входить ні у формулу
+$\lexists[x][!B(x)]$, ні в $\Gamma'$, ні в~$\Delta$.
+Нарешті, застосуймо \refcase{a}\olref[seq][inv]{prop:G3c-cont-adm}.
+
+
+\paragraph{Випадок D:}
+Принаймні одне з виведень $\pi_1$ і $\pi_2$ закінчується кроком
+за правилом~$R$ із двома засновками, у якому формула $!A$ не
+головна. Таких випадків 6. Розглянемо той, де формула $!A$ не
+головна в останньому кроці виведення~$\pi_2$, яке закінчується
+кроком~$\RightR{\land}$; решта випадків аналогічні.
+
+Припустімо, що виведення $\pi$ закінчується так:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_3$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B$
+\AxiomC{}
+\RightLabel{$\pi_4$}
+\Deduce$!A, \Gamma \fCenter \Delta', !C$
+\RightLabel{$\RightR{\land}$}
+\BinaryInf$!A, \Gamma \fCenter \Delta', !B \land !C$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Індуктивне припущення можна застосувати до виведень
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !B, !A$
+\AxiomC{}
+\RightLabel{$\pi_3'$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !B$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !B$
+\DisplayProof
+\]
+і
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !C, !A$
+\AxiomC{}
+\RightLabel{$\pi_4'$}
+\Deduce$!A, \Gamma \fCenter \Delta', !B \land !C, !C$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !C$
+\DisplayProof
+\]
+Тут виведення $\pi_1'$ та $\pi_1''$ у \Log{G3c} дістаємо з
+виведення~$\pi_1$ послабленням зі збереженням висоти
+(\olref[seq][adm]{prop:weak-G3c-adm}): раз послаблюємо праворуч
+формулою $!B$, а раз~--- формулою $!C$. Виведення $\pi_3'$
+і~$\pi_4'$ дістаємо з виведень $\pi_3$ і~$\pi_4$ теж
+послабленням зі збереженням висоти: перше з $\pi_3$, друге
+з~$\pi_4$ (послаблюємо праворуч формулою $!B \land !C$).
+
+За індуктивним припущенням дістаємо в \Log{G3c} виведення~$\pi_5$
+і~$\pi_6$ секвенцій $\Gamma \fCenter \Delta', !B \land !C, !B$
+і $\Gamma
+\fCenter \Delta', !B \land !C, !C$. Поєднаємо їх у виведення
+секвенції $\Gamma \Sequent \Delta', !B \land !C, !B \land !C$
+за правилом~$\RightR{\land}$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_5$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !B$
+\AxiomC{}
+\RightLabel{$\pi_6$}
+\Deduce$\Gamma \fCenter \Delta', !B \land !C, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
+\DisplayProof
+\]
+Щоб дістати виведення секвенції $\Gamma \Sequent \Delta$, тобто
+$\Gamma \fCenter
+\Delta', !B \land !C$, застосуймо
+\refcase{a}\olref[seq][inv]{prop:G3c-cont-adm}
+(допустимість скорочення).
+
+\paragraph{Випадок E: зведення перерізів.}
+Нарешті, розгляньмо ситуацію, де і $\pi_1$, і $\pi_2$ закінчуються
+кроками, у яких формула $!A$ головна. Тут шість випадків, по
+одному для кожної можливої головної зв’язки формули~$!A$.
+
+У кожному випадку перетворюємо крок \CutCS{} з формулою
+перерізу~$!A$ на один чи кілька перерізів із підформулами
+(subformula) формули~$!A$, а саме з активними формулами тих
+кроків, у яких~$!A$ є головною формулою. Тому такі випадки
+часто називають «зведенням» або «перетворенням» кроку перерізу
+(reduction, conversion).
+
+\begin{enumerate}
+\item Якщо $!A \ident \lnot !B$, то виведення $\pi$ закінчується так:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$\Gamma \fCenter \Delta, \lnot !B$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !B, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+За індуктивним припущенням правило \CutCS{} можна усунути
+з виведення
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+
+\item
+Якщо $!A \ident (!B \lor !C)$, то виведення $\pi$ закінчується так:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lor !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!B \lor !C, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Розгляньмо виведення, яке закінчується кроком \CutCS:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B, !C$
+\AxiomC{}
+\RightLabel{$\pi_2'''$}
+\Deduce$!C, \Gamma \fCenter \Delta, !B$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta, !B$
+\DisplayProof
+\]
+де виведення $\pi_2'''$ дістаємо з виведення $\pi_2''$
+послабленням зі збереженням висоти. Його ранг перерізу
+$< \cutr{\pi}$, оскільки $\depth{!C} < \depth{!B \lor !C}$,
+тож за індуктивним припущенням дістаємо в \Log{G3c}
+виведення $\pi_1''$ секвенції $\Gamma \fCenter \Delta, !B$.
+Виведення, яке закінчується кроком \CutCS,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+має ранг перерізу $= \depth{!B} < \depth{!B \lor !C}$,
+тож знову можна застосувати індуктивне припущення й дістати
+виведення $\pi'$ секвенції $\Gamma
+\fCenter \Delta$.
+
+\item $!A \ident (!B \land !C)$. Вправа.
+
+\item Якщо $!A \ident (!B \lif !C)$, то виведення $\pi$
+закінчується так:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\lif}}
+\UnaryInf$\Gamma \fCenter \Delta, !B \lif !C$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!B \lif !C, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Виведення, яке закінчується кроком \CutCS,
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+має менший ранг перерізу, ніж~$\pi$. За індуктивним
+припущенням дістаємо виведення~$\pi_1''$ секвенції
+$!B, \Gamma \fCenter \Delta$. Тепер розгляньмо виведення, яке
+закінчується кроком \CutCS:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$!B, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Його ранг перерізу теж менший за ранг перерізу виведення~$\pi$,
+тож за індуктивним припущенням дістаємо в \Log{G3c}
+виведення~$\pi'$ секвенції $\Gamma \fCenter
+\Delta$.
+\item Якщо $!A \ident \lforall[x][!B(x)]$, то виведення $\pi$
+закінчується так:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta, !B(c)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\LeftSubproofLabel{$\pi_1$}
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B(t), \lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_2$}
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+За індуктивним припущенням правило \CutCS{} можна усунути
+з виведення
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$!B(t), \Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!B(t), \lforall[x][!B(x)], \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B(t), \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+де виведення $\pi_1''$ дістаємо з виведення $\pi_1$
+(не з~$\pi_1'$!) послабленням зі збереженням висоти.
+(Це виведення має той самий ранг перерізу, але меншу висоту
+перерізу.) Так дістаємо виведення~$\pi_2''$ секвенції
+$!B(t), \Gamma \fCenter \Delta$.
+
+Виведення~$\pi_1'$ має кінцеву секвенцію $\Gamma \Sequent \Delta,
+!B(c)$, де $c$~--- власна змінна кроку~$\RightR{\lforall}$.
+Тож символ $c$ не входить ні у формулу~$!B(x)$, ні в $\Gamma$,
+ні в~$\Delta$. Припускаємо, що виведення~$\pi$ регулярне, тож
+символ $c$ є власною змінною лише наступного кроку~$\RightR{\lforall}$
+і входить лише в секвенції над ним, тобто лише у виведення~$\pi_1'$,
+але не є власною змінною жодного кроку у виведенні~$\pi_1'$.
+Оскільки символ $c$ не входить у виведення~$\pi_2$, то він не
+може входити й у терм~$t$. За
+\refcase{i}\olref[seq][qua]{lem:subst-regular}
+$\Subst{\pi_1'}{t}{c}$~--- виведення секвенції $\Gamma \Sequent \Delta,
+!B(t)$. Тепер застосуймо індуктивне припущення до виведення
+\[
+\AxiomC{}
+\RightLabel{$\Subst{\pi_1'}{t}{c}$}
+\Deduce$\Gamma \fCenter \Delta, !B(t)$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!B(t), \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$\Gamma \fCenter \Delta$
+\DisplayProof
+\]
+(Індуктивне припущення можна застосувати, бо формула перерізу~---
+це~$!B(t)$, тож це виведення має менший ранг перерізу, ніж~$\pi$.)
+\item Випадок $!A \ident \lexists[x][!B(x)]$ залишаємо як вправу.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Перевірте підвипадок випадку~D у доведенні
+\refcase{g}\olref{lem:cut-adm-G3c}, де формула $!A$ не головна
+в останньому кроці виведення~$\pi_1$, яке закінчується
+кроком~$\LeftR{\lif}$. (Зауважте: частина вправи~--- чітко
+сформулювати, що треба довести, тобто який вигляд у цьому
+випадку має виведення $\pi$.)
+\end{prob}
+
+\begin{prob}
+Перевірте підвипадок випадку~D у доведенні
+\refcase{g}\olref{lem:cut-adm-G3c}, де формула $!A$ не головна
+в останньому кроці виведення~$\pi_1$, яке закінчується
+кроком~$\LeftR{\lforall}$.
+\end{prob}
+
+\begin{prob}
+Перевірте підвипадок випадку~E у доведенні
+\refcase{g}\olref{lem:cut-adm-G3c}, де формула $!A$ головна
+в останніх кроках обох виведень, $\pi_1$ і $\pi_2$, і
+$!A \ident (!B \land !C)$.
+\end{prob}
+
+\begin{prob}
+Перевірте підвипадок випадку~E у доведенні
+\refcase{g}\olref{lem:cut-adm-G3c}, де формула $!A$ головна
+в останніх кроках обох виведень, $\pi_1$ і $\pi_2$, і
+$!A \ident \lexists[x][!B(x)]$.
+\end{prob}
+
+Зауважте, що у випадку~E висота перерізу виведення, яке
+закінчується кроком \CutCS{} і до якого застосовуємо індуктивне
+припущення, може бути більшою за висоту перерізу початкового
+виведення. Наприклад, якщо $!A
+\ident (!B \lif !C)$, то ми перетворили виведення $\pi$ на
+виведення з двома кроками \CutCS{}:
+\[
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!B, \Gamma \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$!C, \Gamma \fCenter \Delta$
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\RightSubproofLabel{$\pi_1''$}
+\RightLabel{\CutCS}
+\BinaryInf$!B, \Gamma \fCenter \Delta$
+\DisplayProof
+\]
+Верхній переріз \CutCS{} між виведеннями $\pi_1'$ і $\pi_2''$
+має і менший ранг, і меншу висоту перерізу, ніж~$\pi$. А от
+виведення~$\pi_1''$~--- результат застосування індуктивного
+припущення~--- вже не має меншої висоти перерізу, ніж~$\pi$.
+Проте формула нижнього перерізу \CutCS{}~--- це $!B$, тож
+його \emph{ранг} перерізу менший за ранг перерізу виведення~$\pi$.
+
+\Olref{lem:cut-adm-G3c} встановлює, що з виведення можна усунути
+один найвищий крок \CutCS{}. Щоб показати, що можна усунути
+будь-яку кількість кроків \CutCS{} з виведення, досить
+послідовно застосовувати лему до найвищих підвиведень, що
+закінчуються кроком~\CutCS.
+
+\begin{thm}\ollabel{thm:cut-elim-G3c-topmost}
+Будь-яке виведення $\pi$ у $\Log{G3c} + \CutCS$ можна
+перетворити на виведення в~\Log{G3c}.
+\end{thm}
+
+\begin{proof}
+  Індукцією за кількістю~$n$ кроків \CutCS{} у виведенні~$\pi$.
+  Якщо $n=0$, то нічого робити не треба: $\pi$ вже є виведенням
+  у~\Log{G3c}. Інакше розгляньмо підвиведення~$\pi'$, яке
+  закінчується найвищим кроком \CutCS{}. Правило \CutCS{}
+  застосовано в ньому лише раз, в останньому кроці.
+  Застосуймо \refcase{a}\olref{lem:cut-adm-G3c}, щоб
+  перетворити це підвиведення на виведення~$\pi''$ без
+  \CutCS{}, і замінімо підвиведення~$\pi'$ на~$\pi''$.
+  У результаті дістаємо виведення з $n-1$ кроками \CutCS{},
+  до якого можна застосувати індуктивне припущення.
+\end{proof}
+
+\end{document}

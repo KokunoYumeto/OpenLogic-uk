@@ -1,0 +1,54 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-quantifiers
+
+% verification of properties of provability needed for maximally
+% consistent sets in the completeness chapter.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{axd}{qpr}
+
+\olsection{Вивідність і квантори}
+
+\begin{explain}
+  Для теореми про повноту потрібно також, щоб в аксіоматичному
+  виведенні справджувалися факти про відношення~$\Proves$, які
+  ми встановимо в цьому параграфі.
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} Якщо символ константи $c$
+не входить ні до множини $\Gamma$, ні до формули $!A(x)$ і
+$\Gamma \Proves !A(c)$, то $\Gamma
+\Proves \lforall[x][!A(x)]$.
+\end{thm}
+
+\begin{proof}
+За теоремою дедукції маємо $\Gamma \Proves \ltrue \lif !A(c)$. Оскільки
+символ $c$ не входить ні до множини $\Gamma$, ні до~$\top$, то
+дістаємо $\Gamma \Proves
+\ltrue \lif \lforall[x][!A(x)]$. Ще раз за теоремою дедукції маємо
+$\Gamma \Proves
+\lforall[x][!A(x)]$.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
+
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{За \refcase{i}\olref[qua]{ax:q2} і теоремою дедукції.}{}
+\tagitem{prvAll}{За \refcase{i}\olref[qua]{ax:q1} і теоремою дедукції.}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

@@ -1,0 +1,106 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: derivations
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{ntd}{der}}
+      {\olfileid[uk]{pl}{ntd}{der}}
+
+\olsection{Виведення}
+
+\begin{explain}
+Ми вже сказали, що таке припущення, і навели правила виведення.
+З них індуктивно будуємо виведення в природному виведенні: кожне
+виведення~--- це або саме лише припущення, або одне, два чи три
+виведення, за якими йде правильний крок виведення.
+\end{explain}
+
+\begin{defn}[Виведення]
+\emph{Виведенням} (derivation) речення~$!A$
+з припущень~$\Gamma$ називаємо скінченне дерево речень, яке задовольняє
+такі умови:
+\begin{enumerate}
+\item Найвищі речення дерева належать множині $\Gamma$ або їх знято
+  на якомусь кроці виведення в дереві.
+\item Найнижче речення дерева~--- це~$!A$.
+\item Кожне речення в дереві, крім найвищих, є висновком правильного
+  застосування правила виведення. Засновки цього кроку~--- речення,
+  що стоять у дереві безпосередньо над висновком.
+\end{enumerate}
+За цих умов кажемо, що речення $!A$ є \emph{висновком} (conclusion)
+виведення, а незняті припущення цього виведення належать множині
+$\Gamma$.
+
+Якщо існує виведення речення $!A$ із~$\Gamma$, то кажемо, що речення
+$!A$ \emph{вивідне} (derivable) з~$\Gamma$, або записуємо це символами:
+$\Gamma \Proves
+!A$. Якщо існує виведення речення~$!A$, у якому знято кожне припущення,
+то пишемо~$\Proves !A$.
+\end{defn}
+
+\begin{ex}
+Кожне припущення саме по собі є виведенням. Тож, наприклад, і саме
+речення $!A$, і саме речення $!B$ є виведеннями. З цих двох виведень
+можемо дістати нове, застосувавши, скажімо, правило $\Intro{\land}$:
+\begin{prooftree}
+\AxiomC{$!A$}
+\AxiomC{$!B$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!A \land !B$}
+\end{prooftree}
+Ці правила мають бути загальними: у цьому правилі замість $!A$ та~$!B$
+можна взяти будь-які речення, наприклад $!C$ та~$!D$. У висновку
+матимемо $!C \land !D$, тож дістанемо правильне виведення:
+\begin{prooftree}
+\AxiomC{$!C$}
+\AxiomC{$!D$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\end{prooftree}
+Звісно, можна й поміняти припущення місцями, щоб $!D$ відігравало
+роль~$!A$, а $!C$~--- роль~$!B$. Отже, і таке виведення правильне:
+\begin{prooftree}
+\AxiomC{$!D$}
+\AxiomC{$!C$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!D \land !C$}
+\end{prooftree}
+
+Тепер можемо застосувати інше правило, скажімо, $\Intro{\lif}$: воно
+дає змогу вивести імплікацію, а також зняти будь-яке припущення, тотожне
+антецеденту цієї імплікації. Тож обидва наведені нижче виведення
+будуть правильними:
+\begin{prooftree}
+\AxiomC{$\Discharge{!C}{1}$}
+\AxiomC{$!D$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$!C \lif (!C \land !D)$}
+\DisplayProof\bottomAlignProof
+\AxiomC{$!C$}
+\AxiomC{$\Discharge{!D}{1}$}
+\RightLabel{\Intro{\land}}
+\BinaryInfC{$!C \land !D$}
+\DischargeRule{\Intro{\lif}}{1}
+\UnaryInfC{$!D \lif (!C \land !D)$}
+\end{prooftree}
+Перше показує, що $!D \Proves !C \lif (!C \land !D)$, а друге~--- що
+$!C \Proves !D \lif (!C \land !D)$.
+
+Пам’ятаймо, що зняття припущень~--- це дозвіл, а не вимога: знімати
+припущення не обов’язково. Зокрема, можна застосувати правило, навіть
+якщо відповідних припущень у виведенні немає. Наприклад, такий крок
+дозволений, хоча припущення~$!A$, яке можна було б зняти, тут немає:
+\begin{prooftree}
+  \AxiomC{$!B$}
+  \DischargeRule{\Intro{\lif}}{1}
+  \UnaryInfC{$!A \lif !B$}
+\end{prooftree}
+\end{ex}
+
+\end{document}

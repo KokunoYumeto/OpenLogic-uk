@@ -1,0 +1,35 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: canonical-models
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{com}{cmd}
+
+\olsection{Канонічні моделі}
+
+\emph{Канонічна модель} (canonical model) для модальної системи~$\Sigma$~---
+це конкретна модель~$\mModel{M^\Sigma}$, світами якої є всі повні
+$\Sigma$-несуперечливі множини. Відношення досяжності~$R^\Sigma$
+й оцінку $V^\Sigma$ у цій моделі означено так, щоб у світі~$\Delta$
+були істинні рівно ті формули, що утворюють множину~$\Delta$.
+
+\begin{defn}
+  Нехай $\Sigma$~--- нормальна модальна логіка.
+  \emph{Канонічна модель} для $\Sigma$~--- це
+  $\mModel{M}^\Sigma = \tuple{W^\Sigma, R^\Sigma,
+    V^\Sigma}$, де:
+  \begin{enumerate}
+  \item $W^\Sigma = \Setabs{ \Delta }{\Delta \text{
+      є повною $\Sigma$-несуперечливою множиною} }$.
+  \item Умова $R^\Sigma \Delta\Delta'$ справджується тоді й лише
+    тоді, коли \iftag{prvBox}{$\Box^{-1}\Delta \subseteq
+      \Delta'$}{$\Diamond\Delta' \subseteq \Delta$}.
+  \item $V^\Sigma(p) = \Setabs{\Delta}{p \in \Delta}$.
+  \end{enumerate}
+\end{defn}
+
+
+\end{document}

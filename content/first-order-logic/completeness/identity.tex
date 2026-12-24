@@ -1,0 +1,214 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{com}{ide}
+\olsection{Рівність}
+
+\begin{explain}
+Побудови моделі із термів, яку ми навели в попередньому параграфі,
+досить, щоб установити повноту логіки першого порядку для
+множин~$\Gamma$, у яких немає~$\eq$. Модель із термів задовольняє
+кожну формулу $!A \in \Gamma^*$, яка не містить~$\eq$ (а отже, і
+всі формули $!A \in \Gamma$). Але якщо предикат $\eq$ є, то ця
+побудова не годиться. Річ у тім, що множина $\Gamma^*$ за таких
+умов може містити речення~$\eq[t][t']$, але в моделі із термів
+значення будь-якого терма~--- сам цей терм. Отже, якщо $t$ і $t'$
+є різними термами, то їхні значення в моделі із термів, тобто
+відповідно $t$ і $t'$, різні, а тому формула $\eq[t][t']$ хибна.
+Проте це можна виправити за допомогою побудови, яку називають
+«факторизацією» (factoring).
+\end{explain}
+
+\begin{defn}
+  Нехай $\Gamma^*$~--- несуперечлива й повна множина речень
+  мови~$\Lang L$. Означмо відношення $\approx$ на множині
+  замкнених термів мови~$\Lang L$ так:
+\[
+  t \approx t' \text{\quad тоді й лише тоді, коли \quad} \eq[t][t'] \in \Gamma^*
+  \]
+\end{defn}
+
+\begin{prop}
+\ollabel{prop:approx-equiv}
+Відношення $\approx$ має такі властивості:
+\begin{enumerate}
+\item Відношення $\approx$ рефлексивне.
+\item Відношення $\approx$ симетричне.
+\item Відношення $\approx$ транзитивне.
+\item Якщо $t \approx t'$, символ $f$ є функціональним символом,
+  а $t_1$, \dots, $t_{i-1}$, $t_{i+1}$, \dots, $t_n$~--- замкнені
+  терми, то
+\[
+\Atom{f}{t_1,\dots, t_{i-1}, t, t_{i+1}, \dots, t_n} \approx
+\Atom{f}{t_1,\dots, t_{i-1}, t', t_{i+1}, \dots, t_n}.
+\]
+\item Якщо $t \approx t'$, символ $R$ є предикатним символом,
+  а $t_1$, \dots, $t_{i-1}$, $t_{i+1}$, \dots, $t_n$~--- замкнені
+  терми, то
+\begin{multline*}
+\Atom{R}{t_1,\dots, t_{i-1}, t, t_{i+1}, \dots, t_n} \in \Gamma^* \text{ тоді й лише тоді, коли } \\
+\Atom{R}{t_1,\dots, t_{i-1}, t', t_{i+1}, \dots, t_n} \in \Gamma^*.
+\end{multline*}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Оскільки множина $\Gamma^*$ несуперечлива й повна, то $\eq[t][t'] \in
+\Gamma^*$ тоді й лише тоді, коли $\Gamma^* \Proves \eq[t][t']$.
+Тож досить показати таке:
+\begin{enumerate}
+\item $\Gamma^* \Proves \eq[t][t]$ для всіх замкнених термів~$t$.
+\item Якщо $\Gamma^* \Proves \eq[t][t']$, то $\Gamma^* \Proves \eq[t'][t]$.
+\item Якщо $\Gamma^* \Proves \eq[t][t']$ і $\Gamma^* \Proves
+  \eq[t'][t'']$, то $\Gamma^* \Proves \eq[t][t'']$.
+\item Якщо $\Gamma^* \Proves \eq[t][t']$, то
+\[
+\Gamma^* \Proves
+\eq[\Atom{f}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}][\Atom{f}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}]
+\]
+для кожного $n$-місного функціонального символу~$f$ і замкнених
+термів $t_1$, \dots, $t_{i-1}$, $t_{i+1}$, \dots,~$t_n$.
+\item Якщо $\Gamma^* \Proves \eq[t][t']$ і
+$\Gamma^* \Proves
+\Atom{R}{t_1,\dots,t_{i-1},t,t_{i+1},\dots,t_n}$, то
+$\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}$
+для кожного $n$-місного предикатного символу~$R$ і замкнених
+термів $t_1$, \dots, $t_{i-1}$, $t_{i+1}$, \dots,~$t_n$.
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[fol][com][ide]{prop:approx-equiv}.
+\end{prob}
+
+\begin{defn}
+Припустімо, що $\Gamma^*$~--- несуперечлива й повна множина
+в мові~$\Lang L$, терм $t$ замкнений, а відношення $\approx$
+задано попереднім означенням. Маємо:
+\[
+\equivrep{t}{\approx} = \Setabs{t'}{t'\in \Trm[L], t \approx t'}
+\]
+і $\equivclass{\Trm[L]}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in \Trm[L]}$.
+\end{defn}
+
+\begin{defn}
+\ollabel{defn:term-model-factor}
+Нехай $\Struct M = \Struct M(\Gamma^*)$~--- модель із термів
+для множини~$\Gamma^*$ з \refcase{g}\olref[mod]{defn:termmodel}.
+Структуру $\Struct{\equivclass{M}{\approx}}$ означимо так:
+\begin{enumerate}
+\item $\Domain{\equivclass{M}{\approx}} = \equivclass{\Trm[L]}{\approx}$.
+\item $\Assign{c}{\equivclass{M}{\approx}} = \equivrep{c}{\approx}$
+\item $\Assign{f}{\equivclass{M}{\approx}}(\equivrep{t_1}{\approx}, \dots,
+  \equivrep{t_n}{\approx}) = \equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx}$
+\item $\tuple{\equivrep{t_1}{\approx}, \dots, \equivrep{t_n}{\approx}} \in
+  \Assign{R}{\equivclass{M}{\approx}}$ тоді й лише тоді, коли
+  $\Sat{M}{\Atom{R}{t_1,\dots, t_n}}$, тобто тоді й лише тоді, коли
+  $\Atom{R}{t_1,\dots,
+  t_n} \in \Gamma^*$.
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+Зауважте, що ми означили $\Assign{f}{\equivclass{M}{\approx}}$
+і $\Assign{R}{\equivclass{M}{\approx}}$ для елементів множини
+$\equivclass{\Trm[L]}{\approx}$, записуючи їх як
+$\equivrep{t}{\approx}$, тобто через \emph{представників}
+(representative)~$t \in
+\equivrep{t}{\approx}$. Треба перевірити, що ці означення не
+залежать від вибору представників, тобто що, вибравши інших
+представників~$t'$, які задають ті самі класи еквівалентності
+($\equivrep{t}{\approx} = \equivrep{t'}{\approx}$), ми за цими
+означеннями дістанемо той самий результат. Наприклад, якщо
+$R$~--- одномісний предикатний символ, то за останнім пунктом
+означення $\equivrep{t}{\approx} \in \Assign{R}{\equivclass{M}{\approx}}$
+тоді й лише тоді, коли $\Sat{M}{\Atom{R}{t}}$. Якщо для
+деякого іншого терма~$t'$ з умовою $t \approx
+t'$ маємо $\Sat/{M}{\Atom{R}{t'}}$, то за означенням мало б бути
+$\equivrep{t'}{\approx} \notin \Assign{R}{\equivclass{M}{\approx}}$.
+Якщо $t \approx t'$, то $\equivrep{t}{\approx} =
+\equivrep{t'}{\approx}$, але не може бути водночас
+$\equivrep{t}{\approx}
+\in \Assign{R}{\equivclass{M}{\approx}}$ і $\equivrep{t}{\approx}
+\notin \Assign{R}{\equivclass{M}{\approx}}$. Проте
+\olref{prop:approx-equiv} гарантує, що такого не станеться.
+\end{explain}
+
+\begin{prop}
+Структуру $\Struct{\equivclass{M}{\approx}}$ означено коректно,
+тобто якщо $t_1$, \dots, $t_n$, $t_1'$, \dots, $t_n'$~---
+замкнені терми й $t_i \approx t_i'$, то
+\begin{enumerate}
+\item $\equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx} =
+    \equivrep{\Atom{f}{t_1',\dots, t_n'}}{\approx}$, тобто
+\[
+  \Atom{f}{t_1,\dots, t_n} \approx \Atom{f}{t_1',\dots, t_n'}
+  \]
+  і
+\item $\Sat{M}{\Atom{R}{t_1,\dots, t_n}}$ тоді й лише тоді, коли
+  $\Sat{M}{\Atom{R}{t_1',\dots, t_n'}}$, тобто
+\[
+    \Atom{R}{t_1,\dots, t_n} \in \Gamma^* \text{ тоді й лише тоді, коли }
+    \Atom{R}{t_1',\dots, t_n'} \in \Gamma^*.
+  \]
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Випливає з \refcase{g}\olref{prop:approx-equiv} індукцією за~$n$.
+\end{proof}
+
+Як і у випадку моделі із термів, перш ніж довести лему про
+істинність, нам знадобиться така лема.
+
+\begin{lem}
+\ollabel{lem:val-in-termmodel-factored} Нехай $\Struct M = \Struct M
+ (\Gamma^*)$. Маємо $\Value{t}{\equivclass{M}{\approx}} = \equivrep{t}
+ {\approx}$.
+\end{lem}
+\begin{proof}
+Міркуємо так само, як у доведенні
+\refcase{g}\olref[mod]{lem:val-in-termmodel}.
+\end{proof}
+
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[fol][com][ide]{lem:val-in-termmodel-factored}.
+\end{prob}
+
+\begin{lem}
+\ollabel{lem:truth}
+$\Sat{\equivclass{M}{\approx}}{!A}$ тоді й лише тоді, коли
+$!A \in \Gamma^*$, для всіх речень~$!A$.
+\end{lem}
+
+\begin{proof}
+Доводимо індукцією за побудовою формули~$!A$, так само, як у
+доведенні \refcase{g}\olref[mod]{lem:truth}. Додаткової уваги
+потребує лише випадок, у якому $!A \ident
+\eq[t][t']$.
+\begin{align*}
+\Sat{\equivclass{M}{\approx}}{\eq[t][t']} & \text{ тоді й лише тоді, коли } \equivrep{t}{\approx} = \equivrep{t'}{\approx}
+\text{ (за означенням структури $\Struct{\equivclass{M}{\approx}}$)}\\
+& \text{ тоді й лише тоді, коли } t \approx t' \text{ (за означенням класу $\equivrep{t}{\approx}$)}\\
+& \text{ тоді й лише тоді, коли } \eq[t][t'] \in \Gamma^* \text{ (за означенням відношення $\approx$).}
+\end{align*}
+\end{proof}
+
+\begin{digress}
+Зауважте, що структура $\Struct{M(\Gamma^*)}$ завжди зліченна
+й нескінченна, а структура $\Struct{\equivclass{M}{\approx}}$
+може бути скінченною, бо класів $\equivrep{t}{\approx}$ може
+виявитися лише скінченна кількість. Цього й варто було чекати:
+множина $\Gamma$ може містити речення, які вимагають, щоб
+будь-яка структура, у якій вони істинні, була скінченною.
+Наприклад, $\lforall[x][\lforall[y][x =
+y]]$~--- несуперечливе речення, але воно виконується лише
+у структурах, носій яких містить рівно один елемент.
+\end{digress}
+
+\end{document}

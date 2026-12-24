@@ -1,0 +1,183 @@
+% Part: first-order-logic
+% Chapter: completeness
+% Section: maximally-consistent-sets
+
+% Definition of maximally consistent sets. Properties of mcs required
+% for completeness proved are in maximally-consistent-sets.tex in the
+% chapter on the proof system used.
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{com}{mcs}
+\olsection{Максимально несуперечливі множини речень}
+
+\begin{defn}[Максимально несуперечлива множина]
+\ollabel{mcs}
+Множину речень~$\Gamma$ називаємо \emph{максимально несуперечливою}
+(maximally consistent) тоді й лише тоді, коли виконано обидві умови:
+\begin{enumerate}
+\item множина $\Gamma$ несуперечлива;
+\item якщо $\Gamma \subsetneq \Gamma'$, то множина $\Gamma'$ суперечлива.
+\end{enumerate}
+\end{defn}
+
+\begin{explain}
+Можна дати й інше означення, еквівалентне попередньому: множину речень
+$\Gamma$ називаємо \emph{максимально несуперечливою} тоді й лише тоді,
+коли виконано обидві умови:
+\begin{enumerate}
+\item множина $\Gamma$ несуперечлива;
+\item якщо множина $\Gamma \cup \{ !A \}$ несуперечлива, то $!A \in \Gamma$.
+\end{enumerate}
+Інакше кажучи, до максимально несуперечливої множини~$\Gamma$ не можна
+додати речень, яких іще немає в~$\Gamma$, так, щоб більша множина
+лишилася несуперечливою.
+\end{explain}
+
+\begin{explain}
+Максимально несуперечливі множини важливі в доведенні повноти, бо ми
+можемо гарантувати, що кожна несуперечлива множина речень~$\Gamma$
+міститься в деякій максимально несуперечливій множині~$\Gamma^*$,
+а максимально несуперечлива множина для кожного речення~$!A$ містить
+або саме речення $!A$, або його заперечення $\lnot !A$. Зокрема, це
+справджується для атомарних речень, тож із максимально несуперечливої
+множини в мові, належно збагаченій символами констант, можна побудувати
+структуру, у якій інтерпретацію предикатних символів означаємо залежно
+від того, які атомарні речення входять до множини~$\Gamma^*$. Далі
+можна показати, що всі речення з множини~$\Gamma^*$ (а отже, і з множини
+$\Gamma$) істинні в цій структурі. Для доведення останнього твердження
+потрібно, щоб $\lnot !A \in
+\Gamma^*$ тоді й лише тоді, коли $!A \notin \Gamma^*$, щоб $(!A \lor !B) \in \Gamma^*$
+тоді й лише тоді, коли $!A
+\in \Gamma^*$ або $!B \in \Gamma^*$, тощо.
+\end{explain}
+
+\begin{prop}
+\ollabel{prop:mcs}
+Припустімо, що множина $\Gamma$ максимально несуперечлива. Справджуються
+такі твердження:
+\begin{enumerate}
+\item \ollabel{prop:mcs-prov-in} Якщо $\Gamma \Proves !A$, то $!A \in
+  \Gamma$.
+
+\item \ollabel{prop:mcs-either-or} Для будь-якого речення $!A$ маємо:
+  або $!A \in
+  \Gamma$, або $\lnot !A \in \Gamma$.
+
+\tagitem{prvAnd}{\ollabel{prop:mcs-and} $(!A \land !B) \in \Gamma$
+  тоді й лише тоді, коли справджуються обидві умови: $!A \in \Gamma$ і $!B \in \Gamma$.}{}
+
+\tagitem{prvOr}{\ollabel{prop:mcs-or} $(!A \lor !B) \in \Gamma$ тоді й
+  лише тоді, коли $!A \in \Gamma$ або $!B \in \Gamma$.}{}
+
+\tagitem{prvIf}{\ollabel{prop:mcs-if} $(!A \lif !B) \in \Gamma$ тоді й
+  лише тоді, коли $!A \notin \Gamma$ або $!B \in \Gamma$.}{}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+У всіх подальших міркуваннях припускатимемо, що множина $\Gamma$
+максимально несуперечлива.
+\begin{enumerate}
+\item Якщо $\Gamma \Proves !A$, то $!A \in \Gamma$.
+
+Припустімо, що $\Gamma \Proves !A$. Припустімо супротивне: $!A
+\notin \Gamma$. Оскільки множина $\Gamma$ максимально несуперечлива,
+то множина $\Gamma
+\cup \{!A\}$ суперечлива, а отже, $\Gamma \cup \{!A\} \Proves
+\lfalse$. За
+\refcase{i}\tagrefs{prfSC/{fol:seq:prv:prop:provability-contr},prfND/{fol:ntd:prv:prop:provability-contr}}
+множина $\Gamma$ суперечлива. Цей висновок суперечить припущенню, що
+множина $\Gamma$ несуперечлива. Отже, не може бути, щоб $!A \notin
+\Gamma$, тож $!A \in \Gamma$.
+
+\item Для будь-якого речення $!A$ маємо: або $!A \in \Gamma$, або
+$\lnot !A \in \Gamma$.
+
+Припустімо супротивне: для деякого речення~$!A$ маємо і $!A \notin \Gamma$,
+і $\lnot !A \notin \Gamma$. Оскільки множина $\Gamma$ максимально
+несуперечлива, то обидві множини, $\Gamma \cup \{!A\}$ і
+$\Gamma \cup \{\lnot !A\}$, суперечливі, тож $\Gamma \cup \{!A\} \Proves \lfalse$
+і $\Gamma \cup
+\{\lnot !A\} \Proves \lfalse$. За
+\refcase{i}\tagrefs{prfSC/{fol:seq:prv:prop:provability-exhaustive},prfND/{fol:ntd:prv:prop:provability-exhaustive}}
+множина $\Gamma$ суперечлива. Дістали суперечність. Отже, такого речення~$!A$
+не існує, і для кожного речення $!A$ маємо: або $!A \in \Gamma$, або
+$\lnot !A
+\in \Gamma$.
+
+\tagitem{defAnd}{}{%
+\iftag{probAnd}{Вправа.}{%
+$(!A \land !B) \in \Gamma$ тоді й лише тоді, коли справджуються обидві
+умови: $!A \in \Gamma$ і $!B \in \Gamma$.
+
+У прямому напрямі припустімо, що $(!A \land !B) \in \Gamma$. Звідси
+$\Gamma \Proves !A \land !B$. За
+\refcase{i}\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-left},prfND/{fol:ntd:ppr:prop:provability-land-left}}
+маємо $\Gamma \Proves !A$ і $\Gamma \Proves !B$. За
+пунктом~\olref{prop:mcs-prov-in} дістаємо $!A \in \Gamma$ і $!B \in \Gamma$,
+як і треба.
+
+В оберненому напрямі нехай $!A \in \Gamma$ і $!B \in
+\Gamma$. Звідси $\Gamma \Proves !A$ і $\Gamma \Proves !B$. За
+\refcase{i}\tagrefs{prfSC/{fol:seq:ppr:prop:provability-land-right},prfND/{fol:ntd:ppr:prop:provability-land-right}}
+маємо $\Gamma \Proves !A \land !B$. За пунктом~\olref{prop:mcs-prov-in}
+дістаємо $(!A \land
+!B) \in \Gamma$.}}
+
+\tagitem{defOr}{}{%
+\iftag{probOr}{Вправа.}{%
+$(!A \lor !B) \in \Gamma$ тоді й лише тоді, коли $!A \in \Gamma$ або $!B \in \Gamma$.
+
+Прямий напрям доведімо за контрапозицією: припустімо, що $!A
+\notin \Gamma$ і $!B \notin \Gamma$. Хочемо показати, що $(!A \lor
+!B) \notin \Gamma$. Оскільки множина $\Gamma$ максимально несуперечлива,
+то $\Gamma
+\cup \{!A\} \Proves \lfalse$ і $\Gamma \cup \{!B\} \Proves \lfalse$.
+За
+\refcase{i}\tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-left},prfND/{fol:ntd:prv:prop:provability-lor-left}}
+множина $\Gamma \cup \{(!A \lor !B)\}$ суперечлива. Отже, $(!A \lor !B)
+\notin \Gamma$, як і треба.
+
+В оберненому напрямі припустімо, що $!A \in \Gamma$ або $!B \in
+\Gamma$. Звідси $\Gamma \Proves !A$ або $\Gamma \Proves !B$. За
+\refcase{i}\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor}}
+маємо $\Gamma \Proves !A \lor !B$. За пунктом~\olref{prop:mcs-prov-in}
+дістаємо $(!A \lor
+!B) \in \Gamma$, як і треба.}}
+
+\tagitem{defIf}{}{%
+\iftag{probIf}{Вправа.}{%
+$(!A \lif !B) \in \Gamma$ тоді й лише тоді, коли $!A \notin \Gamma$ або $!B \in \Gamma$.
+
+У прямому напрямі нехай $(!A \lif !B) \in \Gamma$. Припустімо супротивне:
+$!A \in \Gamma$ і $!B \notin \Gamma$. Із цих припущень маємо
+$\Gamma \Proves !A \lif !B$ і $\Gamma \Proves !A$. За
+\refcase{i}\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-left},prfND/{fol:ntd:ppr:prop:provability-lif-left}}
+дістаємо $\Gamma \Proves !B$. Але звідси за пунктом~\olref{prop:mcs-prov-in}
+маємо $!B \in
+\Gamma$, що суперечить припущенню, що $!B \notin \Gamma$.
+
+В оберненому напрямі спершу розгляньмо випадок, коли $!A \notin
+\Gamma$. За пунктом~\olref{prop:mcs-either-or} маємо $\lnot !A \in \Gamma$,
+а отже, $\Gamma \Proves \lnot !A$. За
+\refcase{i}\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}}
+маємо $\Gamma \Proves !A \lif !B$. Знову за пунктом~\olref{prop:mcs-prov-in}
+дістаємо $(!A \lif !B) \in \Gamma$, як і треба.
+
+Тепер розгляньмо випадок, коли $!B \in \Gamma$. Звідси $\Gamma \Proves !B$,
+а за
+\refcase{i}\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lif-right},prfND/{fol:ntd:ppr:prop:provability-lif-right}}
+маємо $\Gamma \Proves !A \lif !B$. За пунктом~\olref{prop:mcs-prov-in}
+дістаємо $(!A \lif
+!B) \in \Gamma$.}}
+\end{enumerate}
+\end{proof}
+
+\begin{prob}
+Доповніть доведення \refcase{g}\olref[fol][com][mcs]{prop:mcs}.
+\end{prob}
+
+\end{document}

@@ -1,0 +1,86 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: proving-things-quant
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{seq}{prq}
+
+\olsection{Виведення з кванторами}
+
+\begin{ex}
+Побудуйте виведення в $\Log{LK}$ для секвенції $\lexists[x][\lnot !A(x)]
+\Sequent \lnot \lforall[x][!A(x)]$.
+
+Працюючи з кванторами, треба стежити, щоб не порушити умову на власну змінну. Іноді заради цього доводиться трохи погратися з порядком, у якому робимо ті чи ті кроки виведення. Загалом варто спершу спробувати застосувати ті правила, для яких є умова на власну змінну (у готовому виведенні ці кроки будуть нижче). Варто також зазирнути наперед і спробувати вгадати, який вигляд може мати початкова секвенція. У нашому випадку це має бути щось на зразок $!A(a) \Sequent !A(a)$. Це означає, що, «обертаючи» правила для кванторів, ми мусимо вибрати той самий терм~--- назвімо його $a$~--- і для правила з $\lforall$, і для правила з $\lexists$. Якби ми вибрали для цих правил різні терми, то зрештою дістали б щось на зразок $!A(a) \Sequent !A(b)$, а така секвенція, звісно, не є вивідною.
+
+Як завжди, починаємо із запису:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+Можемо застосувати правило \LeftR{\exists} або правило \RightR{\lnot}. Оскільки для правила \LeftR{\exists} є умова на власну змінну, то краще з ним не зволікати, тож застосуймо його першим.
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][\lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+Застосувавши правила \LeftR{\lnot} і \RightR{\lnot} у зворотному напрямі, дістаємо:
+\begin{prooftree}
+\AxiomC{}
+\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x] !A(x)$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x] \lnot !A(x) \fCenter \lnot \lforall[x] !A(x)$
+\end{prooftree}
+Тепер нам лишається тільки застосувати правило \LeftR{\forall}. Для цього правила немає умови на власну змінну, тож тут можна не хвилюватися. Пам’ятаймо, що ми хочемо дістатися до початкової секвенції (вигляду $!A(a) \Sequent !A(a)$), тож, застосовуючи правило, маємо вибрати терм $a$ як аргумент для $!A$.
+\begin{prooftree}
+\Axiom$!A(a) \fCenter !A(a)$
+\RightLabel{\LeftR{\lforall}}
+\UnaryInf$\lforall[x][!A(x)] \fCenter !A(a)$
+\RightLabel{\LeftR{\lnot}}
+\UnaryInf$\lnot !A(a), \lforall[x][!A(x)] \fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\lforall[x][!A(x)], \lnot !A(a) \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \lnot !A(a) \fCenter \lnot \lforall[x][!A(x)]$
+\RightLabel{\LeftR{\lexists}}
+\UnaryInf$ \lexists[x][ \lnot !A(x)] \fCenter \lnot \lforall[x][!A(x)]$
+\end{prooftree}
+Тепер важливо, особливо під час роботи з кванторами, ще раз перевірити, що ми не порушили умову на власну змінну. Оскільки з-поміж застосованих правил умова на власну змінну стосувалася лише правила \LeftR{\exists}, а власна змінна~$a$ не входить у його нижню секвенцію (кінцеву секвенцію виведення), то виведення правильне.
+\end{ex}
+
+\begin{prob}
+Побудуйте виведення для таких секвенцій:
+\begin{enumerate}
+\item $\Sequent (\lforall[x][!A(x)] \land \lforall[y][!B(y)]) \lif
+\lforall[z][(!A(z) \land !B(z))]$.
+\item $\Sequent (\lexists[x][!A(x)] \lor \lexists[y][!B(y)]) \lif
+\lexists[z][(!A(z) \lor !B(z))]$.
+\item $\lforall[x][(!A(x) \lif !B)] \Sequent \lexists[y][!A(y)] \lif !B$.
+\item $\lforall[x][\lnot !A(x)] \Sequent \lnot\lexists[x][!A(x)]$.
+\item $\Sequent \lnot\lexists[x][!A(x)] \lif \lforall[x][\lnot !A(x)]$.
+\item $\Sequent \lnot\lexists[x][\lforall[y][((!A(x,y) \lif \lnot
+!A(y,y)) \land (\lnot !A(y,y) \lif !A(x,y)))]]$.
+\end{enumerate}
+\end{prob}
+
+\begin{prob}
+Побудуйте виведення для таких секвенцій:
+\begin{enumerate}
+\item $\Sequent \lnot\lforall[x][!A(x)] \lif \lexists[x][\lnot!A(x)]$.
+\item $(\lforall[x][!A(x)] \lif !B) \Sequent \lexists[y][(!A(y) \lif !B)]$.
+\item $\Sequent \lexists[x][(!A(x) \lif \lforall[y][!A(y)])]$.
+\end{enumerate}
+(Для двох останніх потрібне правило скорочення.)
+\end{prob}
+
+\end{document}

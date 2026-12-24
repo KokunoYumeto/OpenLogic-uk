@@ -1,0 +1,85 @@
+% Part: second-order-logic
+% Chapter: sol-and-set-theory
+% Section: comparing-sets
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sol}{set}{cmp}
+
+\olsection{Порівняння множин}
+
+\begin{prop}
+Формула $\lforall[x][(X(x) \lif Y(x))]$ задає відношення включення
+(subset relation), тобто $\Sat{M}{\lforall[x][(X(x) \lif Y(x))]}[s]$
+тоді й лише тоді, коли $s(X)
+\subseteq s(Y)$.
+\end{prop}
+
+\begin{prop}
+Формула $\lforall[x][(X(x) \liff Y(x))]$ задає тотожне відношення
+на множинах (identity relation), тобто $\Sat{M}{\lforall[x][(X(x) \liff Y(x))]}[s]$
+тоді й лише тоді, коли $s(X) = s(Y)$.
+\end{prop}
+
+\begin{prop}
+Формула $\lexists[x][X(x)]$ задає властивість множини бути непорожньою
+(non-empty), тобто $\Sat{M}{\lexists[x][X(x)]}[s]$ тоді й лише тоді,
+коли $s(X) \neq
+\emptyset$.
+\end{prop}
+
+Множина~$X$ не більша за множину~$Y$ (no larger than), $\cardle{X}{Y}$,
+тоді й лише тоді, коли існує ін’єктивна функція $f\colon X \to Y$.
+Оскільки ми можемо виразити, що функція (для аргументів із множини~$X$)
+набуває значень у множині~$Y$ і є ін’єктивною, то можемо задати й
+відношення між підмножинами носія, за якого перша не більша за другу.
+
+\begin{prop}
+Формула
+\begin{multline*}
+\lexists[u][(\lforall[x][(X(x) \lif Y(u(x)))] \land {}\\
+\lforall[x][\lforall[y][((X(x) \land X(y) \land \eq[u(x)][u(y)]) \lif
+      \eq[x][y])]])]
+\end{multline*}
+задає відношення, за якого перша множина не більша за другу.
+\end{prop}
+
+Дві множини мають той самий розмір, або є «рівнопотужними» (equinumerous),
+$\cardeq{X}{Y}$, тоді й лише тоді, коли існує бієктивна
+функція~$f\colon X \to Y$.
+
+\begin{prop}
+Формула
+\begin{multline*}
+  \lexists[u][(\lforall[x][(X(x) \lif Y(u(x)))] \land {}\\
+    \lforall[x][\lforall[y][((X(x) \land X(y) \land \eq[u(x)][u(y)]) \lif \eq[x][y])]]
+  \land {} \\\lforall[y][(Y(y) \lif \lexists[x][(X(x)
+      \land \eq[y][u(x)])])])]
+\end{multline*}
+задає відношення рівнопотужності.
+\end{prop}
+
+Ці формули скорочено записуватимемо відповідно як $X \subseteq Y$,
+$X = Y$, $X \neq \emptyset$, $\cardle{X}{Y}$ і $\cardeq{X}{Y}$.
+(Ці записи можуть трохи спантеличити, оскільки ті самі позначення
+вживаємо, коли неформально говоримо про множини $X$ і $Y$~--- але тут
+цими позначеннями скорочено записуємо формули логіки другого порядку,
+у яких $X$ і~$Y$ є одномісними змінними для відношень.)
+
+\begin{prop}
+Речення $\lforall[X][\lforall[Y][((\cardle{X}{Y} \land
+    \cardle{Y}{X}) \lif \cardeq{X}{Y})]]$ загальнозначуще.
+\end{prop}
+
+\begin{proof}
+Речення виконується у структурі~$\Struct{M}$, якщо для будь-яких
+підмножин $X \subseteq \Domain{M}$ і $Y \subseteq \Domain{M}$
+справджується таке: якщо $\cardle{X}{Y}$ і $\cardle{Y}{X}$,
+то $\cardeq{X}{Y}$. Але це твердження справджується для
+\emph{будь-яких} множин $X$ і $Y$~--- це теорема Шредера--Бернштейна.
+\end{proof}
+
+
+\end{document}

@@ -1,0 +1,96 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: sublogics
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mvl}{syn}{sub}
+
+\olsection{Багатозначні логіки як підлогіки~$\LogCL$}
+
+Усі звичні багатозначні логіки означено за допомогою матриць, у яких
+для аргументів із множини $\{\True, \False\}$ значення функцій
+істинності збігаються зі значеннями класичних функцій істинності.
+А саме, у цих логіках, якщо $x \in \{\True, \False\}$, то
+$\tf{\lnot}[\Log L](x) =
+\tf{\lnot}[\LogCL](x)$; а для будь-якої зв’язки $\star$ з-поміж
+$\land$, $\lor$, $\lif$ маємо: якщо $x, y \in \{\True, \False\}$,
+то $\tf{\star}[\Log L](x,y) =
+\tf{\star}[\LogCL](x,y)$. Інакше кажучи, якщо обмежити функції
+істинності для $\lnot$, $\land$, $\lor$, $\lif$ множиною
+$\{\True,\False\}$, то дістанемо саме класичні функції істинності.
+
+\begin{prop}\ollabel{prop:mvl-cl}
+  Припустімо, що багатозначна логіка~$\Log L$ містить у своїй мові
+  зв’язки $\lnot$, $\land$, $\lor$, $\lif$, що $\True, \False \in
+  V$ і що для функцій істинності цієї логіки справджуються такі умови:
+  \begin{enumerate}
+    \item\ollabel{prop:not} $\tf{\lnot}[\Log L](x) = \tf{\lnot}[\LogCL](x)$, якщо $x =
+    \True$ або $x = \False$;
+    \item\ollabel{prop:land} $\tf{\land}[\Log L](x,y) = \tf{\land}[\LogCL](x,y)$,
+    \item\ollabel{prop:lor} $\tf{\lor}[\Log L](x,y) = \tf{\lor}[\LogCL](x,y)$,
+    \item\ollabel{prop:lif} $\tf{\lif}[\Log L](x,y) = \tf{\lif}[\LogCL](x,y)$,
+    якщо $x, y \in \{\True, \False\}$.
+  \end{enumerate}
+  За цих умов для будь-якої оцінки $\pAssign v$ зі значеннями в
+  множині~$V$, для якої $\pAssign
+  v(p) \in \{\True,\False\}$, маємо $\pValue v[\Log L](!A) = \pValue
+  v[\LogCL](!A)$.
+\end{prop}
+
+\begin{proof}
+  Індукцією за побудовою формули~$!A$.
+  \begin{enumerate}
+  \item Якщо $!A \ident p$~--- атомарна формула, то маємо
+  $\pValue v[\Log L](!A) =
+  \pAssign v(p) = \pValue
+  v[\LogCL](!A)$.
+  \item Якщо $!A \ident \lnot !B$, то маємо
+\begin{align*}
+    \pValue v[\Log L](!A) & = \tf{\lnot}[\Log L](\pValue v[\Log L](!B)) & &\text{за \refcase{i}\olref[val]{defn:pValue}}\\
+    & = \tf{\lnot}[\Log L](\pValue v[\LogCL](!B)) && \text{за індуктивним припущенням}\\
+    & = \tf{\lnot}[\LogCL](\pValue v[\LogCL](!B)) 
+&&\text{за припущенням із пункту~\olref{prop:not},}\\
+&&&\text{оскільки $\pValue v[\LogCL](!B) \in \{\True, \False\}$,}\\
+& = \pValue v[\LogCL](!A) &&\text{за \refcase{i}\olref[val]{defn:pValue}}.
+\end{align*}
+  \item Якщо $!A \ident (!B \land !C)$, то маємо
+\begin{align*}
+  \pValue v[\Log L](!A) & = \tf{\land}[\Log L](\pValue v[\Log L](!B), \pValue v[\Log L](!C)) & &\text{за \refcase{i}\olref[val]{defn:pValue}}\\
+  & = \tf{\land}[\Log L](\pValue v[\LogCL](!B),\pValue v[\LogCL](!C)) && \text{за індуктивним припущенням}\\
+  & = \tf{\land}[\LogCL](\pValue v[\LogCL](!B),\pValue v[\LogCL](!C)) 
+&&\text{за припущенням із пункту~\olref{prop:land},}\\
+&&&\text{оскільки $\pValue v[\LogCL](!B),\pValue v[\LogCL](!C) \in \{\True, \False\}$,}\\
+& = \pValue v[\LogCL](!A) &&\text{за \refcase{i}\olref[val]{defn:pValue}}.
+\end{align*}
+  \end{enumerate}
+  Випадки, коли $!A \ident (!B \lor !C)$ та $!A \ident (!B \lif !C)$,
+  аналогічні.
+\end{proof}
+
+\begin{cor}
+  Якщо багатозначна логіка задовольняє умови \refcase{g}\olref{prop:mvl-cl},
+  $\True \in V^+$ і $\False \notin V^+$, то
+  ${\Entails[\Log L]} \subseteq {\Entails[\LogCL]}$, тобто якщо $\Gamma
+  \Entails[\Log L] !B$, то $\Gamma \Entails[\LogCL] !B$. Зокрема,
+  кожна тавтологія логіки $\Log L$ є також класичною тавтологією.
+\end{cor}
+
+\begin{proof}
+  Доведемо контрапозицію. Припустімо, що $\Gamma \Entails/[\LogCL] !B$.
+  Отже, існує деяка оцінка~$\pAssign v\colon \PVar \to
+  \{\True, \False\}$ така, що $\pValue v[\LogCL](!A) = \True$ для
+  всіх формул $!A \in \Gamma$, а $\pValue v[\LogCL](!B) = \False$.
+  Оскільки $\True,
+  \False \in V$, то оцінка~$\pAssign v$ є також оцінкою для
+  логіки~$\Log L$. За \refcase{i}\olref{prop:mvl-cl} маємо
+  $\pValue v[\Log L](!A) =
+  \True$ для всіх формул $!A \in \Gamma$, а $\pValue v[\Log L](!B) = \False$.
+  Оскільки $\True \in V^+$ і $\False \notin V^+$, то це означає, що
+  $\pAssign v
+  \Entails[\Log L] \Gamma$ і $\pAssign v \Entails/[\Log L] !B$,
+  тобто $\Gamma \Entails/[\Log L] !B$.
+\end{proof}
+\end{document}

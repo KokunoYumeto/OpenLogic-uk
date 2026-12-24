@@ -1,0 +1,33 @@
+% Part: propositional-logic
+% Chapter: propositional-logic 
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pl}{prp}{snd}
+
+\olsection{Коректність логіки висловлень}
+
+\begin{thm}[Коректність]
+\ollabel{thm:soundness}
+Якщо $\Gamma\Proves!A$, то $\Gamma \Entails !A$.
+\end{thm}
+
+\begin{proof}
+Доведімо індукцією за теоремами. Якщо формула $!A$ є аксіомою, то $\Entails
+!A$, а тим паче $\Gamma \Entails!A$. Так само, якщо $!A \in \Gamma$,
+то $\Gamma \Entails!A$. На кроці індукції припустімо, що формулу $!A$
+виведено за \emph{modus ponens} із формул $!C$ і $!C\lif!A$. Припустімо
+також, що за індуктивним припущенням теорема справджується для формул
+$!C\lif !A$ та $!C$. Третій пункт \refcase{g}\olref[sem]{prop:semanticalfacts}
+дає потрібний висновок.
+\end{proof}
+
+\begin{cor}
+Якщо множина $\Gamma$ виконувана, то вона несуперечлива. Отже, логіка
+висловлень несуперечлива.
+\end{cor}
+
+\end{document}

@@ -1,0 +1,129 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: goedel
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mvl}{inf}{god}
+
+\olsection{Логіки Ґеделя}
+
+\begin{editorial}
+  Це коротка «заготовка» параграфа про нескінченнозначну логіку Ґеделя.
+\end{editorial}
+
+\begin{defn}\ollabel{def:goedel}
+Нескінченнозначну логіку Ґеделя (infinite-valued Gödel logic)~$\LogGod[\infty]$
+означаємо за допомогою такої матриці:
+\begin{enumerate}
+  \item Стандартна мова логіки висловлень $\Lang L_0$ з логічними
+  зв’язками $\lfalse$, $\lnot$, $\land$, $\lor$ і $\lif$.
+  \item Множина значень істинності $V_\infty$.
+  \item Число $1$~--- єдине виділене значення, тобто $V^+ = \{1\}$.
+  \item Функції істинності задаємо так:
+\begin{align*}
+    \tf{\lfalse} & = 0\\
+    \tf{\lnot}[\LogGod](x) & = \begin{cases}
+      1 & \text{якщо } x =0\\
+      0 & \text{в іншому разі}
+    \end{cases}\\
+    \tf{\land}[\LogGod](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogGod](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogGod](x,y) & = \begin{cases}
+      1 & \text{якщо } x \le y\\
+      y & \text{в іншому разі.}
+    \end{cases}
+    \end{align*}
+\end{enumerate}
+$m$-значну логіку Ґеделя (m-valued Gödel logic) означаємо так само,
+тільки тепер $V = V_m$.
+\end{defn}
+
+\begin{prop}
+  Логіка $\LogGod[3]$ за \refcase{i}\olref[thr][god]{defn:goedel}~---
+  та сама, що й логіка $\LogGod[3]$ за \refcase{i}\olref{def:goedel}.
+\end{prop}
+
+\begin{proof}
+  Щоб це побачити, зіставмо таблиці істинності для логічних зв’язок
+  із \refcase{g}\olref[thr][god]{defn:goedel} з таблицями істинності,
+  які дістаємо з рівнянь у \refcase{l}\olref{def:goedel}:
+  \begin{center}
+\begin{tabular}{c|c} 
+      $\tf{\lnot}[\LogGod[3]]$ & \\ 
+      \hline  
+      $1$ & $0$ \\ 
+      $1/2$ & $0$ \\
+      $0$ & $1$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1/2$ & $1/2$ & $0$\\ 
+      $0$ & $0$ & $0$ & $0$ 
+    \end{tabular}
+    \\[2ex]
+\begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1$ & $1$ \\ 
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogGod]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1$ & $1$ & $0$  \\ 
+      $0$ & $1$ & $1$ & $1$ 
+    \end{tabular}
+  \end{center}
+\end{proof}
+
+\begin{prop}\ollabel{prop:god-infty-m}
+  Якщо $\Gamma \Entails[\LogGod[\infty]] !B$, то $\Gamma
+  \Entails[\LogGod[m]] !B$ для всіх~$m \ge 2$.
+\end{prop}
+
+\begin{proof}
+  Вправа.
+\end{proof}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[mvl][inf][god]{prop:god-infty-m}.
+\end{prob}
+
+Насправді й обернене твердження правильне.
+
+Як і в $\LogGod[3]$, у $\LogGod[\infty]$ кожна формула, загальнозначуща
+в інтуїціоністській логіці, є тавтологією, а ті самі формули, які
+ми наводили як приклади нетавтологій, не є тавтологіями й у~$\LogGod[\infty]$:
+\begin{align*}
+  & p \lor \lnot p && (p \lif q) \lif (\lnot p \lor q) \\
+  & \lnot\lnot p \lif p && \lnot(\lnot p \land \lnot q) \lif (p \lor q) \\
+  & ((p \lif q) \lif p) \lif p && \lnot(p \lif q) \lif (p \land \lnot q)
+\end{align*}
+Наш приклад формули, незагальнозначущої в інтуїціоністській логіці,
+але все-таки тавтології в~$\LogGod[3]$, а саме $(p \lif q) \lor (q \lif
+p)$, є тавтологією і в~$\LogGod[\infty]$. Ба більше,
+$\LogGod[\infty]$ можна охарактеризувати як інтуїціоністську логіку,
+до якої додано схему $(!A \lif !B) \lor (!B \lif !A)$. Це показав
+Майкл Даммітт, тож $\LogGod[\infty]$ часто називають логікою
+Ґеделя--Даммітта (Gödel--Dummett logic)~$\Log{LC}$.
+
+\begin{prob}
+  Покажіть, що формула $(p \lif q) \lor (q \lif p)$ є
+  тавтологією~$\LogGod[\infty]$.
+\end{prob}
+
+\begin{prob}
+  Покажіть, що формула $(p \lif q) \lor (q \lif r) \lor (r \lif s)$,
+  яка є тавтологією $\LogGod[3]$, не є тавтологією~$\LogGod[\infty]$.
+\end{prob}
+
+\end{document}

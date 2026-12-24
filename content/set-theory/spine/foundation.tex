@@ -1,0 +1,82 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{spine}{foundation}
+
+\olsection{Фундованість}
+
+Ми лише \emph{майже} довели справу до кінця, але \emph{не зовсім}: у теорії $\ZFminus$ ніщо не гарантує, що \emph{кожна} множина належить до якоїсь множини $V_\alpha$, тобто що кожна множина утворюється на якомусь етапі.
+
+Що ж, у доволі простому (математичному) розумінні нам \emph{байдуже}, чи є множини поза ієрархією. (Якщо такі множини є, можна просто не зважати на них.) Але в основу нашого \emph{поняття} множини ми поклали думку, що кожна множина утворюється на якомусь етапі (див. принцип \stageshier{} у \refcase{l}\olref[z][story]{sec}). Тож ми захочемо виключити можливість існування множин поза ієрархією. Для цього мусимо додати нову аксіому, яка гарантує, що кожна множина десь в ієрархії трапляється.
+
+Оскільки множини $V_\alpha$~--- це наші етапи, можна було б просто взяти за аксіому таке твердження:
+
+\begin{defish}
+\emph{Регулярність.} $\forall A \exists \alpha\, A \subseteq V_\alpha$
+\end{defish}
+
+Це був би цілком розумний підхід. Проте з причин, які пояснимо в наступному параграфі, натомість приймемо іншу аксіому:
+
+\begin{axiom}[Фундованість]
+$(\forall A \neq \emptyset)(\exists B \in A)A \cap B = \emptyset$.
+\end{axiom}
+
+Доклавши певних зусиль, можемо показати (у теорії $\ZFminus$), що регулярність є логічним наслідком фундованості:
+\begin{defn}
+Для кожної множини $A$ покладемо:
+\begin{align*}
+	\text{cl}_0(A) &= A,\\
+	\text{cl}_{n+1}(A) &= \bigcup \text{cl}_n(A),\\
+	\text{trcl}(A) &= \bigcup_{n < \omega} \text{cl}_{n}(A).
+\end{align*}
+Назвемо $\text{trcl}(A)$ \emph{транзитивним замиканням} (transitive closure) множини $A$.
+\end{defn}
+\noindent
+Назва «транзитивне замикання» тут доречна:
+\begin{prop}\ollabel{subsetoftrcl}
+Маємо $A \subseteq \trcl{A}$, і $\trcl{A}$ є транзитивною множиною.
+\end{prop}
+
+\begin{proof}
+Очевидно, $A = \text{cl}_0(A) \subseteq \text{trcl}(A)$. А якщо $x
+\in b \in \trcl{A}$, то $b \in \text{cl}_n(A)$ для деякого $n$, тож $x
+\in \text{cl}_{n+1}(A) \subseteq \text{trcl}(A)$.
+\end{proof}
+
+\begin{lem}\ollabel{lem:TransitiveWellFounded}
+Якщо $A$~--- транзитивна множина, то існує ординал $\alpha$ такий, що $A
+\subseteq V_\alpha$.
+\end{lem}
+
+\begin{proof}
+Пригадаймо, що означає «$\supstrict(X)$» за \refcase{i}\olref[ordinals][opps]{defsupstrict}, і означмо дві множини:
+\begin{align*}
+	D  &= \Setabs{x \in A}{\forall \delta\ x \nsubseteq V_\delta}\\
+	\alpha &= \supstrict\Setabs{\delta}{(\exists x \in A)
+	(x \subseteq V_\delta \land (\forall \gamma \in \delta)x \nsubseteq V_\gamma)}
+\end{align*}
+Припустімо, що $D = \emptyset$. Тож якщо $x \in A$, то існує деякий ординал $\delta$ такий, що $x \subseteq V_\delta$ і, оскільки ординали цілком упорядковані, $(\forall \gamma \in \delta)x \nsubseteq V_\gamma$; отже, $\delta \in \alpha$, тож за \refcase{i}\olref[spine][Valphabasic]{Valphabasicprops} маємо $x \in V_\alpha$. Звідси $A \subseteq
+V_{\alpha}$, як і треба.
+
+Тож досить показати, що $D = \emptyset$. Припустімо супротивне. За аксіомою фундованості існує деяке $B \in D \subseteq A$ таке, що $D \cap B
+= \emptyset$. Якщо $x \in B$, то $x \in A$, оскільки множина $A$ транзитивна. А оскільки $x \notin D$, то звідси випливає, що $\exists \delta\ x \subseteq
+V_\delta$. Тепер покладемо:
+\[
+	\beta = \supstrict\Setabs{\delta}{(\exists x \in b)(x \subseteq V_\delta \land (\forall \gamma < \delta)x \nsubseteq V_\gamma)}.
+\]
+Як і раніше, $B \subseteq V_\beta$, а це суперечить твердженню, що $B \in
+D$.
+\end{proof}
+
+\begin{thm}\ollabel{zfentailsregularity}
+Регулярність справджується.
+\end{thm}
+
+\begin{proof}
+Візьмімо довільну множину $A$; за \refcase{i}\olref{subsetoftrcl} маємо $A \subseteq \trcl{A}$, причому транзитивне замикання є транзитивною множиною. Тож за \refcase{i}\olref{lem:TransitiveWellFounded} існує ординал $\alpha$ такий, що $A \subseteq \trcl{A} \subseteq V_\alpha$.
+\end{proof}
+
+Ці результати показують, що теорія $\ZFminus$ доводить імплікацію $\emph{Фундованість}\Rightarrow\emph{Регулярність}$. У \refcase{l}\olref[spine][rank]{zfminusregularityfoundation} покажемо, що теорія $\ZFminus$ доводить $\emph{Регулярність}\Rightarrow\emph{Фундованість}$. Отже, фундованість і регулярність \emph{рівносильні} (у теорії $\ZFminus$). А це означає, що в теорії $\ZFminus$ ми можемо обґрунтувати фундованість, вказавши на її рівносильність регулярності. Саму ж регулярність можна обґрунтувати безпосередньо на підставі принципу \stageshier{}. 
+
+\end{document}

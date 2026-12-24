@@ -1,0 +1,139 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: arithmetical-functions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{rep}{arf}
+\olsection{$\lambd$-означувані арифметичні функції}
+
+\begin{prop}
+  \ollabel{prop:succ-ld}
+  Функція наступника~$\Succ$ є $\lambd$-означуваною.
+\end{prop}
+
+\begin{proof}
+  Функцію наступника $\lambd$-означує такий терм:
+\begin{align*}
+  \fn{Succ} & \ident \lambd[a][\lambd[fx][f ({a} f x)]].
+  \intertext{За нашими домовленостями це скорочений запис для}
+  \fn{Succ} & \ident \lambd[a][\lambd[f][\lambd[x][(f (({a} f) x))]]].
+  \intertext{$\fn{Succ}$~--- функція, яка приймає число~$a$ як аргумент, а її результатом є інша функція, $\lambd[fx][f ({a} f x)]$. Сама ця функція не є нумералом Черча. Проте якщо аргумент $a$ є нумералом Черча, то вона редукується до нумерала Черча. Розгляньмо:}
+   (\lambd[a][\lambd[fx][f ({a} f x)]])\,\num{n} & \redone
+   \lambd[fx][f ({\num{n}} f x)].
+   \intertext{Вкладений терм $\num{n}fx$ є редексом, оскільки $\num{n}$~--- це $\lambd[fx][f^nx]$. Тож $\num{n}fx \redone f^nx$, а для всього терма маємо}
+   \fn{Succ}\, \num n & \red \lambd[fx][f(f^n(x))],
+\end{align*}
+  тобто $\num{n+1}$.
+\end{proof}
+
+\begin{ex}
+  Розгляньмо, що відбувається, якщо застосувати $\fn{Succ}$ до~$\num{0}$,
+  тобто до $\lambd[fx][x]$. Запишімо терми повністю:
+\begin{align*}
+    \fn{Succ}\, \num{0} & \ident (\lambd[a][\lambd[f][\lambd[x][(f (({a} f) x))]]])(\lambd[f][\lambd[x][x]])\\
+    & \redone \lambd[f][\lambd[x][(f (({(\lambd[f][\lambd[x][x]])} f) x))]] \\
+    & \redone \lambd[f][\lambd[x][(f ({(\lambd[x][x])} x))]] \\
+    & \redone \lambd[f][\lambd[x][(f x)]] \ident \num{1}\\
+  \end{align*}
+\end{ex}
+
+\begin{prob}
+  Терм
+\begin{align*}
+    \fn{Succ}' & \ident \lambd[{n}][\lambd[fx][{n} f (f x)]]
+  \end{align*}
+  $\lambd$-означує функцію наступника. Поясніть, чому.
+\end{prob}
+
+\begin{prop}
+  \ollabel{prop:add-ld}
+  Функція додавання~$\Add$ є $\lambd$-означуваною.
+\end{prop}
+
+\begin{proof}
+  Додавання $\lambd$-означують такі терми:
+\begin{align*}
+  \fn{Add} & \ident \lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]]
+\intertext{або ж}
+  \fn{Add}' & \ident \lambd[{a}{b}][{a}\, \fn{Succ} \, {b}].
+\intertext{Перший спосіб додавання працює так: $\fn{Add}$ спершу приймає два числа, ${a}$ і ${b}$. У результаті дістаємо функцію, яка приймає $f$ і $x$ та видає $af(bfx)$. Якщо $a$ й $b$~--- нумерали Черча $\num{n}$ і $\num{m}$, то результат редукується до $f^{n+m}(x)$, що тотожне $f^{n}(f^{m}(x))$. А тепер не поспішаючи:}
+  (\lambd[{a}{b}][\lambd[fx][{a} f ({b} f x)]])\num n\,\num m & \redone
+  \lambd[fx][\num{n}\, f (\num {m}\, f x)] \\
+  & \redone \lambd[fx][\num{n}\, f (f^m x)] \\
+  & \redone \lambd[fx][f^n (f^m x)] \ident \num {n+m}.
+\intertext{Друге зображення додавання, $\fn{Add'}$, працює інакше. Якщо застосувати цей терм до двох нумералів Черча, $\num{n}$ і $\num{m}$, то маємо}
+\fn{Add}' \num n \,\num m
+& \redone \num{n}\, \fn{Succ}\, \num{m}.
+\intertext{Але $\num{n} f x$ завжди редукується до $f^n(x)$. Тож}
+  \num{n}\,  \fn{Succ}\, \num{m} & \red \fn{Succ}^n(\num{m}).
+\end{align*}
+  А оскільки терм $\fn{Succ}$ є $\lambd$-означенням функції наступника
+  і застосування цієї функції $n$ разів до~$m$ дає $n+m$, то результат,
+  своєю чергою, редукується до~$\num{n+m}$.
+\end{proof}
+
+\begin{prop}
+  \ollabel{prop:mult-ld}
+  Множення $\lambd$-означуване за допомогою терма
+\[
+  \fn{Mult} \ident \lambd[ab][\lambd[fx][a (b f) x]]
+  \]
+\end{prop}
+
+\begin{proof}
+  Щоб побачити, як це працює, припустімо, що ми застосовуємо $\fn{Mult}$
+  до нумералів Черча $\num{n}$ і $\num{m}$: терм
+  $\fn{Mult} \, \num{n} \, \num{m}$ редукується до
+  $\lambd[fx][\num{n}(\num{m}\, f)x]$. Терм $\num{m} f$ означує
+  функцію, яка $m$ разів застосовує $f$ до свого аргументу. Отже,
+  терм $\num{n} (\num{m} f) x$ застосовує саму функцію «застосувати
+  $m$ разів функцію $f$» до~$x$ рівно $n$ разів. Інакше кажучи,
+  ми $n\cdot
+  m$ разів застосовуємо функцію $f$ до $x$. А в результаті маємо терм
+  у нормальній формі, і це якраз нумерал Черча $\num{nm}$.
+\end{proof}
+
+\begin{editorial}
+  Насправді цей терм можна ще спростити за допомогою $\eta$-редукції:
+\[
+  \fn{Mult} \ident \lambd[ab][\lambd[f][a (b f)]].
+\]
+
+  Але спершу треба пояснити $\eta$-редукцію.
+\end{editorial}
+
+\begin{prop}\ollabel{prop:mult-exp-ld}
+  Множення й піднесення до степеня можна $\lambd$-означити термами
+\begin{align*}
+  \fn{Mult}' & \ident \lambd[ab][a (\fn{Add}\, b) \num{0}] \text{ і}\\
+  \fn{Exp}'  & \ident \lambd[be][e (\fn{Mult}\, b) \num{1}].
+\end{align*}
+\end{prop}
+
+\begin{proof}
+  Вправа.
+\end{proof}
+
+\begin{prob}
+  Поясніть, чому працюють означення множення й піднесення до степеня,
+  наведені в \refcase{l}\olref{prop:mult-exp-ld}.
+\end{prob}
+
+\begin{editorial}
+  Ось напрочуд просте означення піднесення до степеня у вигляді $\lambd$-терма:
+\[
+  \fn{Exp} \ident \lambd[be][e b].
+\]
+  Перший аргумент $b$~--- основа степеня, а другий~$e$~--- показник
+  степеня. Інтуїтивно, за нашим кодуванням чисел терм $e b$ зображує
+  $b^e$. Проте без $\eta$-редукції це означення не працює, якщо показник
+  степеня дорівнює~$0$.
+\end{editorial}
+
+Функцію попередника й віднімання для нумералів Черча не так легко
+означити, як могло б здатися: для цього треба кодувати пари.
+
+\end{document}

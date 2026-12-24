@@ -1,0 +1,112 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{card-arithmetic}{simp}
+
+\olsection{Спрощення додавання й множення}
+
+Виявляється, додавати й множити трансфінітні кардинали \emph{надзвичайно} легко. Це випливає з того, що кардинали~--- (певні) ординали, а отже, цілком упорядковані, тож із ними можна працювати в певний спосіб. Утім, показати це \emph{не} так легко. Для початку нам знадобиться хитромудре означення:
+
+\begin{defn}
+Означмо \emph{канонічний порядок} (canonical ordering) $\canonord$ на парах ординалів. Співвідношення $\tuple{\alpha_1, \alpha_2} \canonord
+\tuple{\beta_1, \beta_2}$ справджується тоді й лише тоді, коли виконується одна з таких умов:
+\begin{enumerate}
+	\item $\max(\alpha_1, \alpha_2) < \max(\beta_1, \beta_2)$; або
+	\item $\max(\alpha_1, \alpha_2) = \max(\beta_1, \beta_2)$ і $\alpha_1 < \beta_1$; або
+	\item $\max(\alpha_1, \alpha_2) = \max(\beta_1, \beta_2)$, $\alpha_1 = \beta_1$ і $\alpha_2 < \beta_2$.
+\end{enumerate}
+\end{defn}
+
+\begin{lem}
+Для будь-якого ординала $\alpha$ пара $\tuple{\alpha \times \alpha, \canonord}$ є цілковим порядком.
+\end{lem}
+
+\begin{proof}
+Очевидно, відношення $\canonord$ зв’язне на множині $\alpha \times \alpha$. Справді, припустімо, що ні пара $\tuple{\alpha_1, \alpha_2}$, ні пара $\tuple{\beta_1,
+\beta_2}$ не менша за іншу за порядком $\canonord$. Тоді $\max(\alpha_1,
+\alpha_2) = \max(\beta_1, \beta_2)$, $\alpha_1 = \beta_1$ і $\alpha_2 = \beta_2$, тож $\tuple{\alpha_1, \alpha_2} =
+\tuple{\beta_1,  \beta_2}$.
+
+Щоб довести, що порядок цілковий, візьмімо непорожню підмножину $X \subseteq \alpha\times\alpha$. Оскільки $\alpha$~--- ординал, то в множині $\Setabs{\max(\gamma_1, \gamma_2)}{\tuple{\gamma_1,
+\gamma_2} \in X}$ є найменший елемент; позначмо його через $\delta$. Тепер відкиньмо з множини $\Setabs{\tuple{\gamma_1,\gamma_2} \in X}{\max(\gamma_1, \gamma_2) =
+\delta}$ усі пари, крім тих, у яких найменша перша координата. Серед решти пар та, у якої найменша друга координата, і є найменшим елементом множини $X$ за порядком $\canonord$.
+\end{proof}
+\noindent
+А тепер крихітне й просте спостереження:
+
+\begin{prop}\ollabel{simplecardproduct}
+Якщо $\cardeq{\alpha}{\beta}$, то $\cardeq{\alpha \times \alpha}{\beta
+\times \beta}$.
+\end{prop}
+
+\begin{proof}
+Просто візьмімо відображення $\tuple{\gamma_1,
+\gamma_2} \mapsto \tuple{f(\gamma_1), f(\gamma_2)}$, породжене функцією $f \colon \alpha \to \beta$.
+\end{proof}
+\noindent
+А тепер пустімо все це в хід і доведімо ключову лему:
+\begin{lem}\ollabel{alphatimesalpha}
+Для будь-якого нескінченного ординала $\alpha$ маємо $\cardeq{\alpha}{\alpha \times \alpha}$.
+\end{lem}
+
+\begin{proof}
+Доведімо від супротивного. Нехай $\alpha$~--- найменший нескінченний ординал, для якого це твердження хибне. \Olref[sfr][siz][zigzag]{natsquaredenumerable} показує, що $\cardeq{\omega}{\omega\times\omega}$, тож $\omega \in \alpha$. До того ж $\alpha$ є кардиналом: припустімо супротивне. Тоді $\card{\alpha} \in \alpha$, тож $\cardeq{\card{\alpha}}{\card{\alpha} \times \card{\alpha}}$ за припущенням, а $\cardeq{\card{\alpha}}{\alpha}$ за означенням. Отже, $\cardeq{\alpha}{\alpha\times\alpha}$ за \refcase{i}\olref{simplecardproduct}.
+
+Тепер для кожної пари $\tuple{\gamma_1, \gamma_2} \in \alpha \times \alpha$ розгляньмо початковий відрізок:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) &= \Setabs{\tuple{\delta_1, \delta_2} \in \alpha \times \alpha}{\tuple{\delta_1, \delta_2} \canonord \tuple{\gamma_1, \gamma_2}}
+\end{align*}
+Покладімо $\gamma = \max(\gamma_1, \gamma_2)$ і зауважмо, що $\tuple{\gamma_1, \gamma_2} \canonord \tuple{\gamma+1, \gamma + 1}$. Тож якщо $\gamma$ нескінченний, то маємо:
+\begin{align*}
+	\text{Seg}(\gamma_1, \gamma_2) & 
+	\precsim ((\gamma \ordplus 1)\ordtimes (\gamma \ordplus 1))\\
+	&\approx (\gamma \ordtimes \gamma)
+	\text{, за \refcase{i}\olref[ord-arithmetic][using-addition]{ordinfinitycharacter} і \refcase{i}\olref{simplecardproduct}}\\
+	&\approx \gamma \text{, за індуктивним припущенням}\\
+	& \prec \alpha\text{, оскільки $\alpha$~--- кардинал}
+\end{align*}
+Отже, $\ordtype{\alpha\times \alpha, \canonord} \leq \alpha$, а звідси $\cardle{\alpha \times \alpha}{\alpha}$. Оскільки, звісно, $\cardle{\alpha}{\alpha \times \alpha}$, то результат випливає з теореми Шредера--Бернштейна.
+\end{proof}
+
+Нарешті дістаємо результат, що дає спрощення:
+
+\begin{thm}\ollabel{cardplustimesmax}
+Якщо $\cardfont{a}, \cardfont{b}$~--- кардинали, відмінні від~$0$, і принаймні один із них нескінченний, то:
+\[
+	\cardfont{a}
+\cardtimes \cardfont{b} = \cardfont{a} \cardplus \cardfont{b} =
+\text{max}(\cardfont{a}, \cardfont{b}).
+\]
+\end{thm}
+
+\begin{proof}
+Без обмеження загальності припустімо, що $\cardfont{a} = \max(\cardfont{a},
+\cardfont{b})$. Тоді $\cardfont{a}$~--- нескінченний кардинал і $1 \leq \cardfont{b}
+\leq \cardfont{a}$. Тож за \refcase{i}\olref[opps]{cardopsmonotone} і \refcase{i}\olref{alphatimesalpha} маємо:
+\begin{align*}
+	\cardfont{a} &\leq \cardfont{a} \cardplus \cardfont{b} \leq
+	\cardfont{a} \cardplus \cardfont{a} \leq \cardfont{a} \cardtimes
+	\cardfont{a} = \cardfont{a}\\
+	\cardfont{a} &= \cardfont{a} \cardtimes 1 \leq \cardfont{a} \cardtimes \cardfont{b} \leq
+	\cardfont{a} \cardtimes \cardfont{a} = \cardfont{a}
+\end{align*}
+\end{proof}\noindent Так само, якщо кардинал $\cardfont{a}$ нескінченний, то об’єднання $\cardfont{a}$ множин, кожна з яких має потужність $\leq\cardfont{a}$, має потужність $\leq\cardfont{a}$:
+
+\begin{prop}\ollabel{kappaunionkappasize}
+Нехай $\cardfont{a}$~--- нескінченний кардинал. Для кожного ординала $\beta
+\in \cardfont{a}$ нехай $X_\beta$~--- множина, для якої $\card{X_\beta} \leq
+\cardfont{a}$. Тоді $\card{\bigcup_{\beta \in \cardfont{a}} X_\beta}
+\leq \cardfont{a}$.
+\end{prop}
+
+\begin{proof}
+Для кожного $\beta \in \cardfont{a}$ зафіксуймо ін’єкцію $f_\beta \colon
+X_\beta \to \cardfont{a}$.\footnote{Як саме ми їх «фіксуємо»? Див. \refcase{a}\olref[sth][choice][countablechoice]{sec}.} Означмо ін’єкцію $g \colon
+\bigcup_{\beta \in \cardfont{a}} X_\beta \to \cardfont{a} \times
+\cardfont{a}$ рівністю $g(v) = \tuple{\beta, f_\beta(v)}$, де $v \in
+X_\beta$, а для будь-якого $\gamma \in \beta$ маємо $v \notin X_\gamma$. Тепер за \refcase{i}\olref{cardplustimesmax} маємо $\bigcup_{\beta \in \cardfont{a}} X_\beta \preceq \cardfont{a} \times
+\cardfont{a} \approx \cardfont{a}$.
+\end{proof}
+
+\end{document}

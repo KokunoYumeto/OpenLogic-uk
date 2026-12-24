@@ -1,0 +1,63 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: beta-eta-reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{cr}{be}
+
+\olsection{$\beta\eta$-редукція}
+
+Властивість Черча--Россера справджується для
+$\beta\eta$-редукції ($\bered$).
+
+\begin{lem}\ollabel{lem:one-par}
+  Якщо $M \beredone M'$, то $M \beredpar M'$.
+\end{lem}
+
+\begin{proof}
+  Індукцією за виведенням $M \beredone M'$. Якщо $M \bredone
+  M'$ за $\eta$-конверсією (тобто за
+  \refcase{i}\olref[syn][eta]{defn:beredone}), то застосовуємо
+  \refcase{a}\olref[pbe]{thm:refl}. Решту випадків розглядаємо так само,
+  як у \refcase{l}\olref[b]{lem:one-par}.
+\end{proof}
+
+
+\begin{lem}\ollabel{lem:par-red}
+  Якщо $M \beredpar M'$, то $M \bered M'$.
+\end{lem}
+
+\begin{proof}
+  Індукція за виведенням $M \beredpar M'$.
+
+  Якщо останнє правило~--- пункт~\olref[pbe]{defn:beredpar5}, то терм $M$
+  має вигляд $\lambd[x][Nx]$, а терм $M'$~--- це $N'$ для деяких $x$,
+  $N$, $N'$, де $x
+  \notin FV(N)$ і $N \beredpar N'$. Отже, спершу можемо редукувати
+  $\lambd[x][Nx]$ до $N$ за допомогою $\eta$-конверсії, а потім
+  виконати послідовність кроків $\beredone$, яка показує, що
+  $N \bered N'$, а ця редукція справджується за індуктивним припущенням.
+\end{proof}
+
+
+\begin{lem}\ollabel{lem:str}
+  Відношення $\bered$~--- найменше транзитивне відношення, що
+  містить $\beredpar$.
+\end{lem}
+
+\begin{proof}
+  Як у \refcase{l}\olref[b]{lem:str}.
+\end{proof}
+
+\begin{thm}\ollabel{thm:cr}
+  Для відношення $\bered$ справджується властивість Черча--Россера.
+\end{thm}
+
+\begin{proof}
+  За \refcase{i}\olref[dap]{thm:str}, \refcase{i}\olref[pbe]{thm:cr}
+  та \refcase{i}\olref{lem:str}.
+\end{proof}
+\end{document}

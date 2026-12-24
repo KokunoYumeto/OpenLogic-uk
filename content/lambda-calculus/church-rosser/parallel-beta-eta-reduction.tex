@@ -1,0 +1,102 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: parallel-beta-eta-reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{cr}{pbe}
+
+\olsection{Паралельна $\beta\eta$-редукція}
+
+У цьому параграфі доведемо властивість Черча--Россера для паралельної
+$\beta\eta$-редукції, тобто паралельної редукції, що відповідає
+$\beta\eta$-редукції.
+
+\begin{defn}[Паралельна $\beta\eta$-редукція, $\beredpar$] \ollabel{defn:beredpar}
+  \emph{Паралельну $\beta\eta$-редукцію} (parallel beta-eta reduction)
+  термів ($\beredpar$) означаємо індуктивно так:
+  \begin{enumerate}
+    \item \ollabel{defn:beredpar1} $x \beredpar x$.
+    \item \ollabel{defn:beredpar2} Якщо $N \xrightarrow{\beta} N'$, то $\lambd[x][N] \beredpar
+      \lambd[x][N']$.
+    \item \ollabel{defn:beredpar3} Якщо $P \beredpar P'$ і $Q \beredpar Q'$, то $PQ \beredpar
+      P'Q'$.
+    \item \ollabel{defn:beredpar4} Якщо $N \beredpar N'$ і $Q \beredpar Q'$, то
+      $(\lambd[x][N])Q \beredpar \Subst{N'}{Q'}{x}$.
+    \item \ollabel{defn:beredpar5} Якщо $N \beredpar N'$, то $\lambd[x][Nx]
+      \beredpar N'$ за умови, що $x \notin FV(N)$.
+  \end{enumerate}
+\end{defn}
+
+\begin{thm}\ollabel{thm:refl}
+  $M \beredpar M$.
+\end{thm}
+
+\begin{proof}
+  Вправа.
+\end{proof}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[lam][cr][pbe]{thm:refl}.
+\end{prob}
+
+\begin{defn}[Повний $\beta\eta$-розвиток]\ollabel{defn:becd}
+  \emph{Повний $\beta\eta$-розвиток} (beta-eta complete development)
+  $\becd{M}$ терма~$M$ означаємо так:
+\begin{align}
+    \becd{x} &= x \ollabel{defn:becd1} \\
+    \becd{(\lambd[x][N])} &= \lambd[x][\becd{N}] \ollabel{defn:becd2}\\
+    \becd{(PQ)} &= \becd{P}\becd{Q} && \text{якщо $P$ не є $\lambd$-абстракцією} 
+    \ollabel{defn:becd3} \\
+    \becd{((\lambd[x][N])Q)} &= \Subst{\becd{N}}{\becd{Q}}{x}
+                             \ollabel{defn:becd4} \\
+    \becd{(\lambd[x][Nx])} &= \becd{N} \ollabel{defn:becd5} & \text{якщо $x \notin FV(N)$}
+  \end{align}
+\end{defn}
+
+\begin{lem}\ollabel{lem:comp}
+  Якщо $M \beredpar M'$ і $R \beredpar R'$, то $\Subst{M}{R}{y}
+  \beredpar \Subst{M'}{R'}{y}$.
+\end{lem}
+
+\begin{proof}
+  Індукцією за виведенням $M \beredpar M'$.
+
+  Перші чотири випадки розглядаємо точнісінько так само, як у
+  \refcase{l}\olref[pb]{lem:comp}. Якщо останнє правило~---
+  пункт~\olref{defn:beredpar5}, то терм $M$ має вигляд $\lambd[x][Nx]$,
+  а терм $M'$~--- це $N'$ для деяких $x$ і~$N'$, де $x \notin
+  FV(N)$ і $N \beredpar N'$. Треба показати, що
+  $\Subst{(\lambd[x][Nx])}{R}{y} \beredpar \Subst{N'}{R'}{y}$, тобто
+  $\lambd[x][\Subst{N}{R}{y} x] \beredpar \Subst{N'}{R'}{y}$. Це
+  випливає з пункту~\olref{defn:beredpar5} \refcase{g}\olref{defn:beredpar}
+  та індуктивного припущення.
+\end{proof}
+
+\begin{lem}\ollabel{lem:cont}
+  Якщо $M \beredpar M'$, то $M' \beredpar \becd{M}$.
+\end{lem}
+
+\begin{proof}
+  Індукцією за виведенням $M \beredpar M'$.
+
+  Перші чотири випадки розглядаємо так само, як у \refcase{l}\olref[pb]{lem:cont}.
+  Якщо останнє правило~--- пункт~\olref{defn:beredpar5}, то терм $M$ має
+  вигляд $\lambd[x][Nx]$, а терм $M'$~--- це $N'$ для деяких $x$, $N$,
+  $N'$, де $x \notin FV(N)$ і $N
+  \beredpar N'$. Треба показати, що $N' \beredpar
+  \becd{(\lambd[x][Nx])}$, тобто $N' \beredpar \becd{N}$, а це
+  безпосередньо випливає з індуктивного припущення.
+\end{proof}
+
+\begin{thm}\ollabel{thm:cr}
+  Для відношення $\beredpar$ справджується властивість Черча--Россера.
+\end{thm}
+
+\begin{proof}
+  Безпосередньо випливає з \refcase{g}\olref{lem:cont}.
+\end{proof}
+
+\end{document}

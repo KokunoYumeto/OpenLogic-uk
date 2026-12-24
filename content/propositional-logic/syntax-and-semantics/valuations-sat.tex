@@ -1,0 +1,202 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: valuations-sat
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pl}{syn}{val}
+
+\olsection{Оцінки й виконання}
+
+\begin{defn}[Оцінки]
+Нехай $\{\True, \False\}$~--- множина двох значень істинності
+(truth value): «істинне» й «хибне». \emph{Оцінка} (valuation)
+для мови $\Lang{L_0}$~--- це функція~$\pAssign{v}$, яка ставить
+кожній пропозиційній змінній мови у відповідність одне зі значень
+$\True$ і $\False$, тобто $\pAssign{v} \colon
+\PVar \to \{\True, \False \}$.
+\end{defn}
+
+\begin{defn}
+  Для заданої оцінки~$\pAssign{v}$ означмо індуктивно функцію
+  обчислення значень (evaluation function)
+  $\pValue{v} \colon \Frm[L_0] \to \{\True, \False \}$:
+\begin{align*}
+    \iftag{prvFalse}{\pValue{v}(\lfalse) & = \False; \\}{}
+    \iftag{prvTrue}{\pValue{v}(\ltrue) & = \True; \\}{}
+    \pValue{v}(\Obj p_n) & = \pAssign{v}(\Obj p_n); \\
+    \iftag{prvNot}{\pValue{v}(\lnot !A) & = \begin{cases}
+        \True & \text{якщо } \pValue{v}(!A) = \False;\\
+        \False & \text{в іншому разі.}
+      \end{cases} \\ }{}
+    \iftag{prvAnd}{\pValue{v}(!A \land !B) & = \begin{cases}
+        \True &
+        \text{якщо $\pValue{v}(!A) = \True$ і $\pValue{v}(!B) = \True$;}\\
+        \False &
+        \text{якщо $\pValue{v}(!A) = \False$ або $\pValue{v}(!B) = \False$}.
+      \end{cases}\\}{}
+    \iftag{prvOr}{\pValue{v}(!A \lor !B) & = \begin{cases}
+        \True &
+        \text{якщо $\pValue{v}(!A) = \True$ або $\pValue{v}(!B) = \True$;}\\
+        \False &
+        \text{якщо $\pValue{v}(!A) = \False$ і $\pValue{v}(!B) = \False$}.
+      \end{cases}\\}{}
+    \iftag{prvIf}{\pValue{v}(!A \lif !B) & = \begin{cases}
+        \True &
+        \text{якщо $\pValue{v}(!A) = \False$ або $\pValue{v}(!B) = \True$;}\\
+        \False &
+        \text{якщо $\pValue{v}(!A) = \True$ і $\pValue{v}(!B) = \False$}.
+      \end{cases}\\}{}
+    \iftag{prvIff}{\pValue{v}(!A \liff !B) & = \begin{cases}
+        \True &
+        \text{якщо $\pValue{v}(!A) = \pValue{v}(!B)$;}\\
+        \False &
+        \text{якщо $\pValue{v}(!A) \neq \pValue{v}(!B)$}.
+      \end{cases}}{}
+\end{align*}
+\end{defn}
+
+\begin{explain}
+Цим пунктам відповідають такі таблиці істинності:
+\begin{center}
+\iftag{prvNot}{
+\begin{tabular}{|c||c|} \hline
+    $!A$ & $ \lnot !A$ \\
+    \hline \hline
+    $\True$ & $\False$ \\
+    $\False$ & $\True$ \\
+    \hline
+  \end{tabular}
+}{}
+\iftag{prvAnd}{
+\begin{tabular}{|cc||c|} \hline
+    $!A$ & $!B$ & $!A \land !B$ \\
+    \hline \hline
+    $\True$ & $\True$ & $\True$ \\
+    $\True$ & $\False$ & $\False$ \\
+    $\False$ & $\True$ & $\False$ \\
+    $\False$ & $\False$ & $\False$ \\
+    \hline
+  \end{tabular}
+}{}
+\iftag{prvOr}{
+\begin{tabular}{|cc||c|} \hline
+    $!A$ & $!B$ & $!A \lor !B$ \\
+    \hline \hline
+    $\True$ & $\True$ & $\True$ \\
+    $\True$ & $\False$ & $\True$ \\
+    $\False$ & $\True$ & $\True$ \\
+    $\False$ & $\False$ & $\False$ \\
+    \hline
+  \end{tabular}
+}{}%
+\iftag{notprvNot,notprvAnd,notprvOr,notprvIf}{}{\\[1em]}
+\iftag{prvIf}{
+\begin{tabular}{|cc||c|} \hline
+    $!A$ & $!B$ & $!A \lif !B$ \\
+    \hline \hline
+    $\True$ & $\True$ & $\True$ \\
+    $\True$ & $\False$ & $\False$ \\
+    $\False$ & $\True$ & $\True$ \\
+    $\False$ & $\False$ & $\True$ \\
+    \hline
+  \end{tabular}
+}{}
+\iftag{prvIff}{
+\begin{tabular}{|cc||c|} \hline
+    $!A$ & $!B$ & $!A \liff !B$ \\
+    \hline \hline
+    $\True$ & $\True$ & $\True$ \\
+    $\True$ & $\False$ & $\False$ \\
+    $\False$ & $\True$ & $\False$ \\
+    $\False$ & $\False$ & $\True$ \\
+    \hline
+  \end{tabular}
+}{}
+\end{center}
+\end{explain}
+
+\begin{prob}
+Розгляньмо, що буде, якщо додати до мови $\Lang{L_0}$
+тримісну логічну зв’язку $\diamondsuit$, значення якої задано так:
+\begin{gather*}
+  \pValue{v}(\diamondsuit( !A , !B , !C ) ) = \begin{cases}
+    \pValue{v}( !B ) &
+    \text{якщо $\pValue{v}(!A) = \True$;}\\
+    \pValue{v}( !C ) &
+    \text{якщо $\pValue{v}(!A) = \False $}.
+  \end{cases}
+\end{gather*}
+Запишіть таблицю істинності для цієї зв’язки.
+\end{prob}
+
+\begin{thm}[Локальна визначеність]
+\ollabel{thm:LocalDetermination}
+Припустімо, що оцінки $\pAssign{v_1}$ і $\pAssign{v_2}$ збігаються
+на пропозиційних змінних, які входять у формулу $!A$, тобто
+$\pAssign{v_1}(\Obj p_n) =
+\pAssign{v_2}(\Obj p_n)$, якщо змінна $\Obj p_n$ входить у формулу~$!A$.
+Тоді функції $\pValue{v_1}$ і $\pValue{v_2}$ збігаються й на
+формулі~$!A$, тобто $\pValue{v_1}(!A) = \pValue{v_2}(!A)$.
+\end{thm}
+
+\begin{proof}
+Індукцією за побудовою формули $!A$.
+\end{proof}
+
+\begin{defn}[Виконання]
+\ollabel{defn:satisfaction} Поняття \emph{виконання формули~$!A$
+  за оцінки~$\pAssign{v}$} (satisfaction) можна означити індуктивно.
+  Виконання позначаємо через $\pSat{v}{!A}$.
+  (Пишемо $\pSat/{v}{!A}$, маючи на увазі «не $\pSat{v}{!A}$».)
+\begin{enumerate}
+\tagitem{prvFalse}{%
+  \indcase{!A}{\lfalse}{$\pSat/{v}{\indfrm}$.}}{}
+
+\tagitem{prvTrue}{%
+  \indcase{!A}{\ltrue}{$\pSat{v}{\indfrm}$.}}{}
+
+\item \indcase{!A}{\Obj p_i}{$\pSat{v}{\indfrm}$
+  тоді й лише тоді, коли $\pAssign{v}(\Obj p_i) = \True$.}
+
+\tagitem{prvNot}{%
+  \indcase{!A}{\lnot !B}{$\pSat{v}{\indfrm}$ тоді й лише тоді, коли
+    $\pSat/{v}{!B}$.}}{}
+
+\tagitem{prvAnd}{%
+  \indcase{!A}{(!B \land !C)}{$\pSat{v}{\indfrm}$ тоді й лише тоді, коли
+    $\pSat{v}{!B}$ і $\pSat{v}{!C}$.}}{}
+
+\tagitem{prvOr}{%
+  \indcase{!A}{(!B \lor !C)}{$\pSat{v}{\indfrm}$ тоді й лише тоді, коли
+    $\pSat{v}{!B}$ або $\pSat{v}{!C}$ (можливо, обидва).}}{}
+
+\tagitem{prvIf}{%
+  \indcase{!A}{(!B \lif !C)}{$\pSat{v}{\indfrm}$ тоді й лише тоді, коли
+    $\pSat/{v}{!B}$ або $\pSat{v}{!C}$ (можливо, обидва).}}{}
+
+\tagitem{prvIff}{%
+  \indcase{!A}{(!B \liff !C)}{$\pSat{v}{\indfrm}$ тоді й лише тоді, коли
+    справджуються обидва твердження $\pSat{v}{!B}$ і $\pSat{v}{!C}$
+    або не справджується жодне з них: ні $\pSat{v}{!B}$,
+    ні $\pSat{v}{!C}$.}}{}
+\end{enumerate}
+Якщо $\Gamma$~--- множина формул, то $\pSat{v}{\Gamma}$ тоді й лише
+тоді, коли $\pSat{v}{!A}$ для кожної формули~$!A \in \Gamma$.
+\end{defn}
+
+\begin{prop}\ollabel{prop:sat-value}
+  $\pSat{v}{!A}$ тоді й лише тоді, коли $\pValue{v}(!A) = \True$.
+\end{prop}
+
+\begin{proof}
+  Індукцією за побудовою формули~$!A$.
+\end{proof}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[pl][syn][val]{prop:sat-value}.
+\end{prob}
+
+\end{document}

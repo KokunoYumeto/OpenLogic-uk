@@ -1,0 +1,106 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{axd}{prv}}
+      {\olfileid[uk]{pl}{axd}{prv}}
+
+\olsection{Вивідність і несуперечливість}
+
+Тепер установимо низку властивостей відношення вивідності.
+Вони цікаві самі по собі, але кожна з них знадобиться
+в доведенні теореми про повноту.
+
+\begin{prop}\ollabel{prop:provability-contr}
+  Якщо $\Gamma \Proves !A$ і множина $\Gamma \cup \{!A\}$
+  суперечлива, то множина $\Gamma$ суперечлива.
+\end{prop}
+
+\begin{proof}
+  Якщо множина $\Gamma \cup \{!A\}$ суперечлива, то $\Gamma \cup \{!A\}
+  \Proves \lfalse$. За \refcase{i}\olref[ptn]{prop:reflexivity} маємо
+$\Gamma \Proves
+  !B$ для кожної формули $!B \in \Gamma$. Оскільки за умовою також
+  $\Gamma \Proves !A$, то $\Gamma \Proves !B$ для кожної формули
+  $!B \in \Gamma \cup
+  \{!A\}$. За \refcase{i}\olref[ptn]{prop:transitivity} маємо $\Gamma \Proves
+  \lfalse$, тобто множина $\Gamma$ суперечлива.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ тоді й лише тоді, коли множина
+$\Gamma \cup \{\lnot !A\}$ суперечлива.
+\end{prop}
+
+\begin{proof}
+Спершу припустімо, що $\Gamma \Proves !A$. За
+\refcase{i}\olref[ptn]{prop:monotonicity} маємо $\Gamma \cup \{\lnot !A\}
+\Proves !A$. За \refcase{i}\olref[ptn]{prop:reflexivity} маємо
+$\Gamma \cup \{\lnot
+!A\} \Proves \lnot !A$. За \refcase{i}\olref[prp]{ax:lnot2} маємо
+також $\Proves \lnot !A \lif (!A \lif \lfalse)$. Тож, двічі
+застосувавши \refcase{a}\olref[ded]{prop:mp}, дістаємо
+$\Gamma \cup \{\lnot
+!A\} \Proves \lfalse$.
+
+Тепер припустімо, що множина $\Gamma \cup \{\lnot !A\}$ суперечлива,
+тобто $\Gamma
+\cup \{\lnot !A\} \Proves \lfalse$. За теоремою дедукції маємо
+$\Gamma
+\Proves \lnot !A \lif \lfalse$. За \refcase{i}\olref[prp]{ax:lfalse2}
+маємо $\Gamma \Proves (\lnot !A \lif
+\lfalse) \lif \lnot\lnot !A$, тож за \refcase{i}\olref[ded]{prop:mp}
+маємо $\Gamma
+\Proves \lnot\lnot !A$. Оскільки $\Gamma \Proves
+\lnot\lnot !A \lif !A$ (\olref[prp]{ax:dne}), то, ще раз
+застосувавши \refcase{a}\olref[ded]{prop:mp}, дістаємо $\Gamma
+\Proves !A$.
+\end{proof}
+
+\begin{prob}
+Доведіть, що $\Gamma \Proves \lnot !A$ тоді й лише тоді, коли
+множина $\Gamma \cup \{!A\}$ суперечлива.
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  Якщо $\Gamma \Proves !A$ і $\lnot !A \in \Gamma$, то множина
+  $\Gamma$ суперечлива.
+\end{prop}
+
+\begin{proof}
+  За \refcase{i}\olref[prp]{ax:lnot2} маємо
+  $\Gamma \Proves \lnot !A \lif (!A \lif \lfalse)$.
+  Двічі застосувавши \refcase{a}\olref[ded]{prop:mp}, дістаємо
+  $\Gamma \Proves \lfalse$.
+\end{proof}
+
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  Якщо обидві множини, $\Gamma \cup \{!A\}$ і $\Gamma \cup \{\lnot !A\}$,
+  суперечливі, то множина $\Gamma$ суперечлива.
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+  Доведіть \refcase{a}\olref[fol][axd][prv]{prop:provability-exhaustive}.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+  Доведіть \refcase{a}\olref[pl][axd][prv]{prop:provability-exhaustive}.
+\end{prob}
+\tagendprob
+
+
+\end{document}

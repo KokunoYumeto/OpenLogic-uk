@@ -1,0 +1,89 @@
+% Part: lambda-calculus
+% Chapter: church-rosser
+% Section: beta-reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{cr}{b}
+
+\olsection{$\beta$-редукція}
+
+\begin{lem}\ollabel{lem:one-par}
+  Якщо $M \bredone M'$, то $M \bredpar M'$.
+\end{lem}
+\begin{proof}
+  Якщо $M \bredone M'$, то терм $M$ має вигляд $(\lambd[x][N])Q$,
+  а терм $M'$~--- вигляд $\Subst{N}{Q}{x}$ для деяких $x$, $N$ і~$Q$.
+  Оскільки за \refcase{i}\olref[pb]{thm:refl} маємо $N \bredpar N$
+  і $Q \bredpar Q$, то за пунктом~\olref[pb]{defn:bredpar4}
+  \refcase{g}\olref[pb]{defn:bredpar} відразу дістаємо $(\lambd[x][N])Q
+    \bredpar \Subst{N}{Q}{x}$.
+\end{proof}
+
+\begin{lem}\ollabel{lem:par-red}
+  Якщо $M \bredpar M'$, то $M \bred M'$.
+\end{lem}
+
+\begin{proof}
+  Індукцією за виведенням $M \bredpar M'$.
+  \begin{enumerate}
+  \item Останнє правило~--- пункт~\olref[pb]{defn:bredpar1}: обидва
+    терми $M$ і $M'$~--- це просто $x$, а $x \bred x$.
+  \item Останнє правило~--- пункт~\olref[pb]{defn:bredpar2}: терм $M$
+    має вигляд $\lambd[x][N]$, а терм $M'$~--- вигляд $\lambd[x][N']$
+    для деяких $x$, $N$, $N'$, де $N \bredpar N'$. За індуктивним
+    припущенням маємо $N \bred N'$. Отже, $\lambd[x][N] \bred \lambd[x][N']$
+    (за тією самою послідовністю стягувань $\bredone$, що й у редукції
+    $N \bred N'$).
+  \item Останнє правило~--- пункт~\olref[pb]{defn:bredpar3}: терм $M$
+    має вигляд $PQ$, а терм $M'$~--- вигляд $P'Q'$ для деяких $P$, $Q$,
+    $P'$, $Q'$, де $P \bredpar P'$ і $Q \bredpar Q'$. За індуктивним
+    припущенням маємо $P \bred P'$ і $Q \bred
+    Q'$. Тож маємо $PQ \bred P'Q'$: спершу виконуємо послідовність
+    кроків редукції $P \bred P'$, а за нею~--- редукцію $Q \bred Q'$.
+  \item Останнє правило~--- пункт~\olref[pb]{defn:bredpar4}: терм $M$
+    має вигляд $(\lambd[x][N])Q$, а терм $M'$~--- вигляд
+    $\Subst{N'}{Q'}{x}$ для деяких $x$, $N$, $M'$, $Q$, $Q'$, де
+    $N \bredpar N'$ і $Q \bredpar Q'$. За індуктивним припущенням
+    дістаємо $Q \bred Q'$ і $N \bred N'$. Тож маємо
+    $(\lambd[x][N])Q \bred \Subst{N'}{Q'}{x}$: спершу виконуємо
+    редукцію $N \bred N'$, за нею~--- редукцію $Q \bred Q'$, а
+    насамкінець стягуємо $(\lambd[x][N'])Q'$ до $\Subst{N'}{Q'}{x}$.
+  \end{enumerate}
+\end{proof}
+
+\begin{lem}\ollabel{lem:str}
+  Відношення $\bred$~--- найменше транзитивне відношення, що
+  містить $\bredpar$.
+\end{lem}
+
+\begin{proof}
+  Нехай $\xred$~--- найменше транзитивне відношення, що містить
+  $\bredpar$.
+
+  $\bred \subseteq \xred$: припустімо, що $M \bred M'$, тобто $M \ident M_1
+  \bredone \dots \bredone M_k \ident M'$. За \refcase{i}\olref{lem:one-par}
+  маємо $M
+  \ident M_1 \bredpar \dots \bredpar M_k \ident M'$. Оскільки відношення
+  $\xred$ містить $\bredpar$ і є транзитивним, то $M \xred M'$.
+
+  $\xred \subseteq \bred$: припустімо, що $M \xred M'$, тобто $M
+  \ident M_1 \bredpar \dots \bredpar M_k \ident M'$. За
+  \refcase{i}\olref{lem:par-red} маємо $M \ident M_1
+  \bred \dots \bred M_k \ident M'$. Оскільки відношення $\bred$
+  транзитивне, то $M
+  \bred M'$.
+\end{proof}
+
+\begin{thm}\ollabel{thm:cr}
+  Для відношення $\bred$ справджується властивість Черча--Россера.
+\end{thm}
+
+\begin{proof}
+  Безпосередньо випливає з \refcase{g}\olref[dap]{thm:str},
+  \refcase{g}\olref[pb]{thm:cr} та \refcase{g}\olref{lem:str}.
+\end{proof}
+
+\end{document}

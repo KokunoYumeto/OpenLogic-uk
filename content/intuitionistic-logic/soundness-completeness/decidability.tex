@@ -1,0 +1,51 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: decidability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{sc}{dec}
+
+\olsection{Розв’язність}
+Зверніть увагу: з доведення теореми про повноту для кожного випадку
+$\Gamma \Proves/ !A$ дістаємо модель із нескінченною кількістю світів,
+яка засвідчує, що $\Gamma \Entails/ !A$. Ось твердження, яке показує:
+щоб довести $\Entails !A$, досить довести, що $\mSat{M}{!A}$ для
+всіх скінченних моделей (finite model), тобто моделей зі скінченною
+множиною світів.
+
+\begin{thm}\ollabel{thm:decidability}
+  Якщо $\Entails/ !A$, то існує скінченна модель, для якої $\mSat/{M'}{!A}$.
+\end{thm}
+
+\begin{proof}
+  Припустімо, що $\mModel{M}=\tuple{W, R, V}$~--- модель, для якої
+  $\mSat/{M}{!A}$, а $P$~--- множина пропозиційних змінних, що
+  входять у формулу~$!A$. Означмо модель $\mModel{M'}=\tuple{W', R', V'}$
+  так: покладімо $W' = \Setabs{[w]}{w \in W}$, де
+  $[w] = \Setabs{p \in P}{w \in V(p)}$; за $R'$ візьмімо
+  відношення включення, а для оцінки покладімо $V'(p)=\Setabs{[w]}{p \in [w]}$.
+  Має бути ясно, що $W'$~--- скінченна множина, а $\mModel{M'}$~---
+  реляційна модель.
+
+  Індукцією за побудовою формули~$!A$ можна показати, що
+\[
+    \mSat{M}{!A}[w] \text{ тоді й лише тоді, коли } \mSat{M'}{!A}[{[w]}]
+  \]
+  для всіх формул $!A$ із пропозиційними змінними лише з~$P$.
+  Це залишаємо читачеві як вправу.
+\end{proof}
+
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[int][sc][dec]{thm:decidability}:
+покажіть, що для всіх формул~$!A$ із пропозиційними змінними лише
+з~$P$ маємо $\mSat{M,w}{!A}$ тоді й лише тоді, коли $\mSat{M',[w]}{!A}$.
+\end{prob}
+
+З \refcase{g}\olref{thm:decidability} випливає, що існує алгоритм,
+який розв’язує задачу про те, чи~$\Entails !A$.
+
+
+\end{document}

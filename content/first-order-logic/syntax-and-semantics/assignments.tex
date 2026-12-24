@@ -1,0 +1,286 @@
+% Part: first-order-logic
+% Chapter: syntax-and-semantics
+% Section: assignments
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{syn}{ass}
+
+\olsection{Присвоєння}
+
+\begin{explain}
+Присвоєння~$s$ задає значення \emph{кожної} змінної~--- а змінних нескінченно багато. У цьому, звісно, немає потреби. Ми вимагаємо, щоб присвоєння задавали значення всіх змінних, просто тому, що так набагато легше. Значення терма~$t$ і те, чи виконується формула~$!A$ в структурі за присвоєння~$s$, залежать лише від того, які значення присвоєння~$s$ ставить у відповідність змінним терма~$t$ і вільним змінним формули~$!A$. Про це йдеться в наступних двох твердженнях. Щоб уточнити, що означає «залежить від», покажемо, що будь-які два присвоєння, які збігаються на всіх змінних терма~$t$, дають те саме значення. А якщо два присвоєння збігаються на всіх вільних змінних формули~$!A$, то формула $!A$ виконується за одним із них тоді й лише тоді, коли виконується за другим.
+\end{explain}
+
+\begin{prop}\ollabel{prop:valindep}
+Якщо змінні терма~$t$ є серед $x_1$, \dots,~$x_n$
+і $s_1(x_i) = s_2(x_i)$ для $i = 1$, \dots,~$n$, то $\Value{t}{M}[s_1]
+= \Value{t}{M}[s_2]$.
+\end{prop}
+
+\begin{proof}
+Доведемо індукцією за складністю терма~$t$. У базі індукції терм $t$ може бути символом константи або однією зі змінних~$x_1$, \dots,~$x_n$. Якщо $t
+= c$, то $\Value{t}{M}[s_1] = \Assign{c}{M} = \Value{t}{M}[s_2]$. Якщо
+$t = x_i$, то $s_1(x_i) = s_2(x_i)$ за умовою твердження, тож $\Value{t}{M}[s_1] = s_1(x_i) = s_2(x_i) = \Value{t}{M}[s_2]$.
+
+Для кроку індукції припустімо, що $t = \Atom{f}{t_1, \dots, t_k}$ і що твердження справджується для термів $t_1$, \dots, $t_k$. Маємо
+\begin{align*}
+  \Value{t}{M}[s_1] & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_1] \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_1], \dots, \Value{t_k}{M}[s_1]).
+\intertext{Для $j = 1$, \dots,~$k$ змінні терма~$t_j$ є серед $x_1$, \dots,~$x_n$. За індуктивним припущенням $\Value{t_j}{M}[s_1] = \Value{t_j}{M}[s_2]$. Отже, маємо}
+\Value{t}{M}[s_1] & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_1] \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_1], \dots, \Value{t_k}{M}[s_1]) \\
+  & = \Assign{f}{M}(\Value{t_1}{M}[s_2], \dots, \Value{t_k}{M}[s_2]) \\
+  & = \Value{\Atom{f}{t_1, \dots, t_k}}{M}[s_2] = \Value{t}{M}[s_2].
+\end{align*}
+\end{proof}
+
+\begin{prop}\ollabel{prop:satindep}
+Якщо вільні змінні формули $!A$ є серед $x_1$, \dots,~$x_n$
+і $s_1(x_i) = s_2(x_i)$ для $i = 1$, \dots,~$n$, то $\Sat{M}{!A}[s_1]$
+тоді й лише тоді, коли $\Sat{M}{!A}[s_2]$.
+\end{prop}
+
+\begin{proof}
+Скористаємося індукцією за складністю формули $!A$. У базі індукції $!A$~--- атомарна формула, тож $!A$ може мати один із таких виглядів:
+\iftag{prvTrue}{$\ltrue$,}{}
+\iftag{prvFalse}{$\lfalse$,}{}
+$\Atom{R}{t_1, \dots, t_k}$ для $k$-місного предиката $R$ і термів
+$t_1$, \dots,~$t_k$ або $\eq[t_1][t_2]$ для термів $t_1$ і~$t_2$.
+В останніх двох випадках доведемо лише прямий напрям еквіваленції, бо доведення оберненого напряму симетричне.
+
+\begin{enumerate}
+\tagitem{prvTrue}{%
+  \indcase{!A}{\ltrue}{маємо і $\Sat{M}{\indfrm}[s_1]$, і
+    $\Sat{M}{\indfrm}[s_2]$.}}{}
+
+\tagitem{prvFalse}{%
+  \indcase{!A}{\lfalse}{маємо і $\Sat/{M}{!A}[s_1]$, і
+    $\Sat/{M}{!A}[s_2]$.}}{}
+
+\item
+  \indcase{!A}{\Atom{R}{t_1, \ldots, t_k}}{нехай
+    $\Sat{M}{\indfrm}[s_1]$. Маємо
+\[
+    \langle \Value{t_1}{M}[s_1], \ldots, \Value{t_k}{M}[s_1] \rangle
+    \in \Assign{R}{M}.
+    \]
+    Для $i = 1$, \dots,~$k$ маємо $\Value{t_i}{M}[s_1] =
+    \Value{t_i}{M}[s_2]$ за \refcase{i}\olref{prop:valindep}. Тож маємо також
+    $\langle \Value{t_i}{M}[s_2], \ldots, \Value{t_k}{M}[s_2] \rangle
+    \in \Assign{R}{M}$, а отже, $\Sat{M}{\indfrm}[s_2]$.}
+\item
+  \indcase{!A}{\eq[t_1][t_2]}{припустімо, що $\Sat{M}{\indfrm}[s_1]$.
+    Звідси $\Value{t_1}{M}[s_1] = \Value{t_2}{M}[s_1]$. Отже,
+\begin{align*}
+      \Value{t_1}{M}[s_2] & = \Value{t_1}{M}[s_1]
+      & \text{(за \refcase{i}\olref{prop:valindep})} \\
+      & = \Value{t_2}{M}[s_1] 
+      & \text{(оскільки $\Sat{M}{\eq[t_1][t_2]}[s_1]$)}\\
+      &= \Value{t_2}{M}[s_2]
+      & \text{(за \refcase{i}\olref{prop:valindep}),}
+    \end{align*}
+    тож $\Sat{M}{\eq[t_1][t_2]}[s_2]$.}
+\end{enumerate}
+
+Тепер припустімо, що $\Sat{M}{!B}[s_1]$ тоді й лише тоді, коли $\Sat{M}{!B}[s_2]$, для всіх формул $!B$, простіших за~$!A$. На кроці індукції розглянемо випадки за головною зв’язкою формули~$!A$. У кожному випадку доведемо лише прямий напрям еквіваленції; доведення оберненого напряму симетричне. У всіх випадках, крім випадків із кванторами, застосовуємо індуктивне припущення до підформул~$!B$ формули~$!A$. Вільні змінні формули~$!B$ є серед вільних змінних формули~$!A$. Отже, якщо присвоєння $s_1$ і $s_2$ збігаються на вільних змінних формули~$!A$, то вони збігаються й на вільних змінних формули~$!B$, і до формули~$!B$ можна застосувати індуктивне припущення.
+
+\begin{enumerate}
+\tagitem{defNot}{}{%
+  \iftag{probNot}{%
+    \indcase!{!A}{\lnot !B}{}}{%
+    \indcase{!A}{\lnot !B}{якщо $\Sat{M}{\indfrm}[s_1]$, то
+      $\Sat/{M}{!B}[s_1]$, тож за індуктивним припущенням
+      $\Sat/{M}{!B}[s_2]$, а отже, $\Sat{M}{\indfrm}[s_2]$.}}}
+
+\tagitem{defAnd}{}{%
+  \iftag{probAnd}{%
+    \indcase!{!A}{!B \land !C}{}}{%
+    \indcase{!A}{!B \land !C}{якщо $\Sat{M}{\indfrm}[s_1]$, то
+      $\Sat{M}{!B}[s_1]$ і $\Sat{M}{!C}[s_1]$, тож за індуктивним припущенням $\Sat{M}{!B}[s_2]$ і $\Sat{M}{!C}[s_2]$. Отже,
+      $\Sat{M}{\indfrm}[s_2]$.}}}
+
+\tagitem{defOr}{}{%
+  \iftag{probOr}{%
+    \indcase!{!A}{!B \lor !C}{}}{%
+    \indcase{!A}{!B \lor !C}{якщо $\Sat{M}{\indfrm}[s_1]$, то
+      $\Sat{M}{!B}[s_1]$ або $\Sat{M}{!C}[s_1]$. За індуктивним припущенням
+      $\Sat{M}{!B}[s_2]$ або $\Sat{M}{!C}[s_2]$, тож $\Sat{M}{\indfrm}[s_2]$.}}}
+
+\tagitem{defIf}{}{%
+  \iftag{probIf}{%
+    \indcase!{!A}{!B \lif !C}{}}{%
+    \indcase{!A}{!B \lif !C}{якщо $\Sat{M}{\indfrm}[s_1]$, то
+    $\Sat/{M}{!B}[s_1]$ або $\Sat{M}{!C}[s_1]$. За індуктивним припущенням
+    $\Sat/{M}{!B}[s_2]$ або $\Sat{M}{!C}[s_2]$, тож $\Sat{M}{\indfrm}[s_2]$.}}}
+
+\tagitem{defIff}{}{%
+  \iftag{probIff}{%
+    \indcase!{!A}{!B \liff !C}{}}{%
+    \indcase{!A}{!B \liff !C}{якщо $\Sat{M}{\indfrm}[s_1]$, то або маємо
+      $\Sat{M}{!B}[s_1]$ і $\Sat{M}{!C}[s_1]$, або маємо $\Sat/{M}{!B}[s_1]$ і
+      $\Sat/{M}{!C}[s_1]$. За індуктивним припущенням або маємо
+      $\Sat{M}{!B}[s_2]$ і $\Sat{M}{!C}[s_2]$, або маємо $\Sat/{M}{!B}[s_2]$
+      і $\Sat/{M}{!C}[s_2]$. В обох випадках $\Sat{M}{\indfrm}[s_2]$.}}}
+
+\tagitem{defEx}{}{%
+  \iftag{probEx}{%
+    \indcase!{!A}{\lexists[x][!B]}{}}{%
+    \indcase{!A}{\lexists[x][!B]}{якщо $\Sat{M}{\indfrm}[s_1]$, то існує
+      $m \in \Domain{M}$ такий, що $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$.
+      Нехай $s_1' = \Subst{s_1}{m}{x}$ і $s_2' =
+      \Subst{s_2}{m}{x}$. Вільні змінні формули~$!B$ є серед $x_1$,
+      \dots, $x_n$ і $x$. Маємо $s_1'(x_i) = s_2'(x_i)$, оскільки присвоєння $s_1'$ і
+      $s_2'$ є $x$-варіантами присвоєнь $s_1$ і~$s_2$ відповідно, а за умовою $s_1(x_i) = s_2(x_i)$. За означенням присвоєнь $s_1'$ і~$s_2'$ маємо $s_1'(x) = s_2'(x) = m$. Тож до формули $!B$ та присвоєнь $s_1'$ і $s_2'$ можна застосувати індуктивне припущення, звідки
+      $\Sat{M}{!B}[s_2']$. Отже, оскільки $s_2' = \Subst{s_2}{m}{x}$, то існує $m \in \Domain{M}$ такий, що
+      $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$, тож
+      $\Sat{M}{\indfrm}[s_2]$.}}}
+
+\tagitem{defAll}{}{%
+  \iftag{probAll}{%
+    \indcase!{!A}{\lforall[x][!B]}{}}{%
+    \indcase{!A}{\lforall[x][!B]}{якщо $\Sat{M}{\indfrm}[s_1]$, то для кожного $m \in \Domain{M}$ маємо $\Sat{M}{!B}[\Subst{s_1}{m}{x}]$. Хочемо показати, що для кожного $m \in \Domain{M}$ маємо також
+      $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$. Тож візьмімо довільний елемент $m \in \Domain{M}$ і розгляньмо присвоєння $s_1' = \Subst{s}{m}{x}$ і $s_2' =
+      \Subst{s}{m}{x}$. Маємо $\Sat{M}{!B}[s_1']$. Вільні змінні формули~$!B$ є серед $x_1$, \dots, $x_n$ і $x$.
+      Маємо $s_1'(x_i) = s_2'(x_i)$, оскільки присвоєння $s_1'$ і $s_2'$ є
+      $x$-варіантами присвоєнь $s_1$ і~$s_2$ відповідно, а за умовою
+      $s_1(x_i) = s_2(x_i)$. За означенням присвоєнь $s_1'$ і~$s_2'$ маємо $s_1'(x) = s_2'(x) = m$. Тож до формули~$!B$ та присвоєнь~$s_1'$ і $s_2'$ можна застосувати індуктивне припущення, звідки
+      $\Sat{M}{!B}[s_2']$. Це справджується для кожного $m \in \Domain{M}$,
+      тобто $\Sat{M}{!B}[\Subst{s_2}{m}{x}]$ для всіх~$m \in
+      \Domain{M}$, тож $\Sat{M}{\indfrm}[s_2]$.}}}
+\end{enumerate}
+Індукцією дістаємо: якщо вільні змінні формули $!A$ є серед $x_1$, \dots, $x_n$
+і $s_1(x_i)=s_2(x_i)$ для $i = 1$, \dots,~$n$, то $\Sat{M}{!A}[s_1]$ тоді й лише тоді, коли $\Sat{M}{!A}[s_2]$.
+\end{proof}
+
+\begin{probtag}{probNot,probOr,probAnd,probIf,probIff,probEx,probAll}
+Завершіть доведення \refcase{g}\olref[fol][syn][ass]{prop:satindep}.
+\end{probtag}
+
+\begin{explain}
+Речення не мають вільних змінних, тож будь-які два присвоєння ставлять у відповідність усім вільним змінним кожного речення (а їх нуль) ті самі значення. Отже, щойно доведене твердження означає, що те, чи виконується речення в структурі за присвоєння, зовсім не залежить від присвоєння. Запишімо цей факт. Він обґрунтовує означення виконання речення в структурі (без згадки про присвоєння), яке подамо далі.
+\end{explain}
+
+\begin{cor}
+\ollabel{cor:sat-sentence}
+Якщо $!A$~--- речення, а $s$~--- присвоєння, то $\Sat{M}{!A}[s]$ тоді й лише тоді, коли $\Sat{M}{!A}[s']$ для кожного присвоєння~$s'$.
+\end{cor}
+
+\begin{proof}
+  Нехай $s'$~--- довільне присвоєння. Оскільки $!A$~--- речення, то воно не має вільних змінних, тож кожне присвоєння~$s'$ тривіально ставить у відповідність усім вільним змінним речення~$!A$ ті самі значення, що й присвоєння~$s$. Отже, умову \refcase{g}\olref{prop:satindep} задоволено, і маємо $\Sat{M}{!A}[s]$ тоді й лише тоді, коли $\Sat{M}{!A}[s']$.
+\end{proof}
+
+\begin{defn}
+\ollabel{defn:satisfaction}
+Якщо $!A$~--- речення, то кажемо, що воно \emph{виконується} (satisfy) у структурі~$\Struct M$, $\Sat{M}{!A}$, тоді й лише тоді, коли $\Sat{M}{!A}[s]$ для всіх присвоєнь~$s$.
+\end{defn}
+
+Якщо $\Sat{M}{!A}$, то також кажемо просто, що \emph{речення $!A$ істинне в структурі~$\Struct{M}$} (true in a structure). Поняття виконання природно поширюється з окремих речень на множини речень.
+
+\begin{defn}
+\ollabel{defn:sat}
+Якщо $\Gamma$~--- множина речень, то кажемо, що множина~$\Gamma$ \emph{виконується} у структурі~$\Struct M$,
+$\Sat{M}{\Gamma}$, тоді й лише тоді, коли $\Sat{M}{!A}$ для всіх $!A \in \Gamma$.
+\end{defn}
+
+\begin{prop}\ollabel{prop:sentence-sat-true}
+  Нехай $\Struct{M}$~--- структура, $!A$~--- речення, а $s$~--- присвоєння.
+  $\Sat{M}{!A}$ тоді й лише тоді, коли $\Sat{M}{!A}[s]$.
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref[fol][syn][ass]{prop:sentence-sat-true}
+\end{prob}
+
+\begin{prop}\ollabel{prop:sat-quant}
+  Припустімо, що у формулі $!A(x)$ вільно входить лише змінна $x$, а $\Struct M$~--- структура. Маємо:
+  \begin{tagenumerate}{prvEx,prvAll}
+    \tagitem{prvEx}{$\Sat{M}{\lexists[x][!A(x)]}$ тоді й лише тоді, коли $\Sat{M}{!A(x)}[s]$
+      принаймні для одного присвоєння~$s$.}{}
+    \tagitem{prvAll}{$\Sat{M}{\lforall[x][!A(x)]}$ тоді й лише тоді, коли $\Sat{M}{!A(x)}[s]$
+  для всіх присвоєнь~$s$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref[fol][syn][ass]{prop:sat-quant}.
+\end{prob}
+
+\begin{prob}
+\DeclareRobustCommand{\VDash}{\mathrel{||}\joinrel\Relbar}  
+Припустімо, що $\Lang L$~--- мова без функціональних символів. Нехай задано структуру~$\Struct M$, символ константи $c$ та елемент $a \in \Domain M$. Означмо $\Struct M[a/c]$ як структуру, що нічим не відрізняється від структури~$\Struct M$, крім того, що $\Assign{c}{M[a/c]} = a$. Означмо
+$\Struct M \VDash !A$ для речень~$!A$ так:
+\begin{enumerate}
+\tagitem{prvFalse}{%
+  \indcase{!A}{\lfalse}{не $\Struct{M} \VDash \indfrm$.}}{}
+
+\tagitem{prvTrue}{%
+  \indcase{!A}{\ltrue}{$\Struct{M} \VDash \indfrm$.}}{}
+
+\item \indcase{!A}{\Atom{R}{d_1, \dots, d_n}}{$\Struct M \VDash \indfrm$
+  тоді й лише тоді, коли $\langle \Assign{d_1}{M}, \dots, \Assign{d_n}{M} \rangle \in
+  \Assign{R}{M}$.}
+
+\item \indcase{!A}{\eq[d_1][d_2]}{$\Struct M \VDash \indfrm$ тоді й лише тоді, коли
+  $\Assign{d_1}{M} = \Assign{d_2}{M}$.}
+
+\tagitem{prvNot}{%
+  \indcase{!A}{\lnot !B}{$\Struct{M} \VDash \indfrm$ тоді й лише тоді, коли не справджується
+    $\Struct{M} \VDash {!B}$.}}{}
+
+\tagitem{prvAnd}{%
+  \indcase{!A}{(!B \land !C)}{$\Struct{M} \VDash
+    \indfrm$ тоді й лише тоді, коли $\Struct{M} \VDash!B$ і $\Struct{M} \VDash !C$.}}{}
+
+\tagitem{prvOr}{%
+  \indcase{!A}{(!B \lor !C)}{$\Struct{M} \VDash \indfrm$ тоді й лише тоді, коли
+    $\Struct{M} \VDash !B$ або $\Struct{M} \VDash !C$ (або обидва).}}{}
+
+\tagitem{prvIf}{%
+  \indcase{!A}{(!B \lif !C)}{$\Struct{M} \VDash \indfrm$ тоді й лише тоді, коли
+    не справджується $\Struct {M} \VDash !B$ або справджується $\Struct M \VDash !C$ (або обидва).}}{}
+
+\tagitem{prvIff}{%
+  \indcase{!A}{(!B \liff !C)}{$\Struct{M} \VDash {\indfrm}$ тоді й лише тоді, коли або справджуються обидва твердження, $\Struct{M} \VDash {!B}$ і $\Struct{M} \VDash {!C}$, або
+    не справджується ні $\Struct{M} \VDash {!B}$, ні $\Struct{M} \VDash {!C}$.}}{}
+
+\tagitem{prvAll}{%
+  \indcase{!A}{\lforall[x][!B]}{$\Struct{M} \VDash {\indfrm}$ тоді й лише тоді, коли для всіх $a \in \Domain{M}$ маємо $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$,
+    за умови, що символ $c$ не входить у формулу~$!B$.}}{}
+
+\tagitem{prvEx}{%
+  \indcase{!A}{\lexists[x][!B]}{$\Struct{M} \VDash
+  {\indfrm}$ тоді й лише тоді, коли існує $a \in \Domain M$ такий, що
+  $\Struct{M[a/c]} \VDash \Subst{!B}{c}{x}$, за умови, що символ $c$ не входить у формулу~$!B$.}}{}
+\end{enumerate}
+Нехай $x_1$, \dots, $x_n$~--- усі вільні змінні формули~$!A$,
+$c_1$, \dots, $c_n$~--- символи констант, які не входять у формулу~$!A$,
+а $a_1$, \dots, $a_n \in \Domain M$ і $s(x_i) = a_i$.
+
+Покажіть, що $\Sat{M}{!A}[s]$ тоді й лише тоді, коли $\Struct M[a_1/c_1,\dots,a_n/c_n]
+\VDash \Subst{\Subst{!A}{c_1}{x_1}\dots}{c_n}{x_n}$.
+
+(Ця задача показує, що можна задати семантику логіки першого порядку без присвоєнь.)
+\end{prob}
+
+\begin{prob}
+Припустімо, що функціональний символ $f$ не входить у формулу~$!A(x,y)$. Покажіть, що існує структура~$\Struct{M}$ така, що
+$\Sat{M}{\lforall[x][\lexists[y][!A(x,y)]]}$, тоді й лише тоді, коли існує структура~$\Struct
+M'$ така, що $\Sat{M'}{\lforall[x][!A(x,f(x))]}$.
+
+(Ця задача~--- окремий випадок теореми, відомої як теорема Сколема; формулу
+$\lforall[x][!A(x,f(x))]$ називаємо \emph{нормальною формою Сколема} (Skolem normal form) формули
+$\lforall[x][\lexists[y][!A(x,y)]]$.)
+\end{prob}
+
+\end{document}

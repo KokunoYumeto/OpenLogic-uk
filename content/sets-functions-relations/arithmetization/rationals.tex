@@ -1,0 +1,61 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: rationals
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sfr}{arith}{rat}
+\olsection{Від $\Int$ до $\Rat$}
+
+Ми щойно побачили, як побудувати цілі числа з натуральних, трохи скориставшись наївною теорією множин. Тепер подивимося, як дуже схожим способом побудувати раціональні числа з цілих. Вихідні спостереження такі:
+\begin{enumerate}
+	\item Кожне раціональне число можна записати у вигляді $\nicefrac{i}{j}$,
+	де $i$ і $j$~--- цілі числа, але число $j$ ненульове.
+	\item Інформацію, закодовану у виразі $\nicefrac{i}{j}$, так само можна закодувати впорядкованою парою $\tuple{ i, j}$.
+\end{enumerate}
+Природно було б розглядати раціональні числа \emph{як} впорядковані пари з множини $\Int \times (\Int \setminus \{0_\Int\})$. Як і раніше, утім, це було б трохи наївно, бо ми хочемо, щоб
+$\nicefrac{3}{2} = \nicefrac{6}{4}$, але $\tuple{ 3, 2}\neq \tuple{ 6,
+4}$. У загальному випадку хочемо мати таке:
+\[
+	\nicefrac{a}{b} = \nicefrac{c}{d} \text{ тоді й лише тоді, коли } a \times d = b \times c
+\]
+Щоб цього досягти, означмо {відношення еквівалентності} на множині $\Int \times
+(\Int \setminus \{0_\Int\})$ так:
+\[
+	\tuple{ a, b }\Ratequiv \tuple{ c, d} \text{ тоді й лише тоді, коли }a \times d = b \times c
+\]
+Треба перевірити, що це відношення еквівалентності. Тут усе дуже схоже на випадок відношення $\Intequiv$, тож перевірку залишаємо як вправу.
+\begin{prob}
+Покажіть, що $\Ratequiv$ є відношенням еквівалентності.
+\end{prob}
+Та завдяки цьому можемо сказати:
+\begin{defn}
+Раціональні числа (rational number)~--- це класи еквівалентності пар цілих чисел (із ненульовим другим елементом) за відношенням $\Ratequiv$. Тобто $\Rat =
+\equivclass{(\Int \times (\Int\setminus \{0_\Int\}))}{\Ratequiv}$.
+\end{defn}
+
+Як і для цілих чисел, хочемо також означити кілька основних операцій.
+Нехай $\equivrep{i,j}{\Ratequiv}$~--- клас еквівалентності за відношенням
+$\Ratequiv$, до якого належить пара $\tuple{i, j}$. Пишемо:
+\begin{align*}
+	\equivrep{a, b}{\Ratequiv} + \equivrep{c, d}{\Ratequiv} &= \equivrep{ad + bc,  bd}{\Ratequiv}\\
+	\equivrep{a, b}{\Ratequiv} \times \equivrep{c, d}{\Ratequiv} &= \equivrep{a  c, b d}{\Ratequiv}.
+\intertext{Щоб означити відношення $r \leq s$ на цих раціональних числах, скористаймося тим, що $r \le s$ тоді й лише тоді, коли різниця $s - r$ невід’ємна, тобто $s - r$ можна записати у вигляді $\nicefrac{i}{j}$, де число $i$ невід’ємне, а число $j$~додатне:}
+	\equivrep{a, b}{\Ratequiv} \leq \equivrep{c, d}{\Ratequiv} &\text{ тоді й лише тоді, коли }
+	\equivrep{c, d}{\Ratequiv} - \equivrep{a, b}{\Ratequiv} = 
+	\equivrep{i_\Int, j_\Int}{\Ratequiv}
+\end{align*}
+для деяких $i \in \Nat$ і $0 \neq j \in \Nat$.
+
+Потім треба перевірити, що ці означення працюють так, як \emph{мають} працювати; цю перевірку відкладемо до \refcase{g}\olref[check]{sec}. Але вони й справді працюють!{} Нарешті, нам потрібен спосіб трактувати цілі числа \emph{як} раціональні. Тож для кожного $i \in \Int$ домовимося, що $i_\Rat =
+\equivrep{i, 1_\Int}{\Ratequiv}$. Знову ж таки, перевіримо, чи все це працює як слід, у \refcase{l}\olref[check]{sec}.
+
+\begin{prob}
+Покажіть, що $(i + j)_\Rat = i_\Rat+ j_\Rat$ і $(i \times j)_\Rat =
+i_\Rat \times j_\Rat$, а також що $i \leq j \liff i_\Rat \leq j_\Rat$ для будь-яких
+$i, j \in \Int$.
+\end{prob}
+
+\end{document}

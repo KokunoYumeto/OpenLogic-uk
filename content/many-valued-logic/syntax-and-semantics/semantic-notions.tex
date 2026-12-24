@@ -1,0 +1,70 @@
+% Part: many-valued-logic
+% Chapter: syntax-and-semantics
+% Section: semantic-notions
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mvl}{syn}{sem}
+
+\olsection{Семантичні поняття}
+
+Припустімо, що багатозначну логіку $\Log L$ задано матрицею. Для
+логіки~$\Log L$ можемо означити звичні семантичні поняття.
+
+\begin{defn}
+\begin{enumerate}
+\item Формула~$!A$ є \emph{виконуваною} (satisfiable), якщо для
+  деякої оцінки~$\pAssign{v}$ маємо $\pSat{v}{!A}$. Вона
+  \emph{невиконувана} (unsatisfiable), якщо $\pSat{v}{!A}$ не
+  справджується для жодної оцінки $\pAssign{v}$;
+\item Формула~$!A$ є \emph{тавтологією} (tautology), якщо
+  $\pSat{v}{!A}$ для всіх оцінок~$v$;
+\item Якщо $\Gamma$~--- множина формул, то $\Gamma \Entails !A$
+  («формула $!A$ є логічним наслідком $\Gamma$») тоді й лише тоді,
+  коли $\pSat{v}{!A}$ для кожної оцінки~$\pAssign{v}$, для якої
+  $\pSat{v}{\Gamma}$.
+\item Якщо $\Gamma$~--- множина формул, то $\Gamma$ є
+  \emph{виконуваною}, якщо існує оцінка~$\pAssign{v}$, для якої
+  $\pSat{v}{\Gamma}$, і \emph{невиконуваною} в іншому разі.
+\end{enumerate}
+\end{defn}
+
+Деякі факти про ці поняття ті самі, що й у класичній логіці:
+
+\begin{prop}
+\ollabel{prop:semanticalfacts}
+\begin{enumerate}
+\item Формула $!A$ є тавтологією тоді й лише тоді, коли
+  $\emptyset \Entails !A$;
+\item Якщо множина $\Gamma$ виконувана, то кожна скінченна підмножина
+  множини $\Gamma$ теж виконувана;
+\item\ollabel{def:monotonicity}%
+Монотонність (monotonicity): якщо $\Gamma \subseteq \Delta$
+  і $\Gamma \Entails !A$, то також $\Delta \Entails !A$;
+\item\ollabel{def:Cut}%
+Транзитивність (transitivity): якщо $\Gamma \Entails !A$ і
+  $\Delta \cup \{ !A\} \Entails !B$, то $\Gamma \cup \Delta \Entails
+  !B$;
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref[mvl][syn][sem]{prop:semanticalfacts}.
+\end{prob}
+
+У класичній логіці можна пов’язати логічний наслідок з імплікацією.
+Наприклад, тут справджується правило \emph{modus ponens}: якщо $\Gamma
+\Entails !A$ і $\Gamma \Entails !A \lif !B$, то $\Gamma \Entails
+!B$. Ще один важливий зв’язок між $\Entails$ та $\lif$ у класичній
+логіці дає семантична теорема дедукції: $\Gamma \Entails !A
+\lif !B$ тоді й лише тоді, коли $\Gamma \cup \{!A\} \Entails !B$.
+У багатозначних логіках ці результати справджуються \emph{не} завжди.
+Чи справджуються вони, залежить від функції істинності~$\tf{\lif}$.
+
+\end{document}

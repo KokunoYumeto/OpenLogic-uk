@@ -1,0 +1,12 @@
+% The fonts of the Ukrainian text (XeLaTeX): the Libertinus family, which has the Latin letters too, under the
+% SIL Open Font License (fonts/OFL.txt). Formulas stay in the font of the book (Palatino).
+\PassOptionsToPackage{provide=*}{babel}
+\usepackage[no-math]{fontspec}
+\setmainfont{LibertinusSerif}[Path=\olpath/locale/\ollangid/fonts/,Extension=.otf,Scale=1.03,
+  UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{LibertinusSans}[Path=\olpath/locale/\ollangid/fonts/,Extension=.otf,
+  UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-Bold,BoldItalicFeatures={FakeSlant=.15}]
+\setmonofont{LibertinusMono}[Path=\olpath/locale/\ollangid/fonts/,Extension=.otf,
+  UprightFont=*-Regular,BoldFont=*-Regular,BoldFeatures={FakeBold=1.5},ItalicFont=*-Regular,ItalicFeatures={FakeSlant=.15}]
+% so that text copied from the PDF, or searched in it, is the text as written
+\XeTeXgenerateactualtext=1

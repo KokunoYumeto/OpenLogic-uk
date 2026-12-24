@@ -1,0 +1,94 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{spine}{rank}
+\olsection{Ранг}
+
+Тепер, коли ми означили етапи як множини $V_\alpha$ і знаємо, що кожна множина є підмножиною якогось етапу, можна означити \emph{ранг} (rank) множини. Інтуїтивно ранг множини $A$~--- це перший момент, коли вона утворюється. Точніше:
+
+\begin{defn}\ollabel{defnsetrank}
+Для кожної множини $A$ її ранг $\setrank{A}$~--- це найменший ординал $\alpha$ такий, що $A
+\subseteq V_\alpha$.
+\end{defn}
+\begin{prop}\ollabel{ranksexist}
+	Ранг $\setrank{A}$ існує для будь-якої множини $A$.
+\end{prop}
+\begin{proof}
+	Залишаємо як вправу.
+\end{proof}
+\begin{prob}
+	Доведіть \refcase{a}\olref[sth][spine][rank]{ranksexist}.
+\end{prob}
+\noindent
+Те, що ранги цілком упорядковані, дає змогу довести кілька важливих результатів:
+\begin{prop}\ollabel{valphalowerrank}
+Для будь-якого ординала $\alpha$ маємо $V_\alpha = \Setabs{x}{\setrank{x} \in \alpha}$.
+\end{prop}
+
+\begin{proof}
+Якщо $\setrank{x} \in \alpha$, то $x \subseteq V_{\setrank{x}} \in
+V_\alpha$, тож $x \in V_\alpha$, оскільки множина $V_\alpha$ потентна (тут ми кілька разів застосовуємо \refcase{a}\olref[Valphabasic]{Valphabasicprops}). Навпаки, якщо $x \in V_\alpha$, то $x \subseteq V_\alpha$, тож $\setrank{x} \leq \alpha$; тепер проста трансфінітна індукція показує, що $x \notin V_\alpha$.
+\end{proof}
+\begin{prob}
+	Доведіть до кінця просту трансфінітну індукцію, згадану в доведенні \refcase{g}\olref[sth][spine][rank]{valphalowerrank}.
+\end{prob}
+
+\begin{prop}\ollabel{rankmemberslower}
+Якщо $B \in A$, то $\setrank{B} \in \setrank{A}$.
+\end{prop}
+
+\begin{proof}
+За \refcase{i}\olref{valphalowerrank} маємо $A \subseteq V_{\setrank{A}} = \Setabs{x}{\setrank{x} \in
+\setrank{A}}$.
+\end{proof}
+\noindent
+Спираючись на цей факт, можна дістати результат, який дає змогу доводити твердження про \emph{всі множини} за допомогою одного з видів індукції:
+
+\begin{thm}[Схема $\in$-індукції]
+Для будь-якої формули $\phi$:
+\[
+	\forall A((\forall x \in A)\phi(x) \lif \phi(A)) \lif \forall A \phi(A).
+\]
+\end{thm}
+
+\begin{proof}
+Доведемо контрапозицію. Отже, припустімо, що $\lnot \forall A
+\phi(A)$. За трансфінітною індукцією
+(\olref[ordinals][basic]{ordinductionschema}) існує множина найменшого можливого рангу, для якої формула $\phi$ не виконується; тобто така множина $A$, що $\lnot \phi(A)$ і $\forall x(\setrank{x} \in \setrank{A}
+\lif \phi(x))$. Тепер, якщо $x \in A$, то за \refcase{i}\olref{rankmemberslower} маємо $\setrank{x} \in
+\setrank{A}$, тож $\phi(x)$; тобто $(\forall x \in
+A)\phi(x) \land \lnot \phi(A)$.
+\end{proof}\noindent
+Ось як можна неформально пояснити цей сильний результат. Назвімо властивість $\phi$ \emph{спадковою} (hereditary) тоді й лише тоді, коли щоразу, як її має кожен елемент множини, її має й сама множина. Тоді $\in$-індукція каже ось що: якщо властивість $\phi$ спадкова, то її має кожна множина.
+
+На завершення розмови про ранги (поки що) доведемо кілька тверджень, на які вже не раз натякали.
+
+\begin{prop}\ollabel{ranksupstrict}
+$\setrank{A} = \supstrict_{x \in A}\setrank{x}$.
+\end{prop}
+
+\begin{proof}
+Нехай $\alpha = \supstrict_{x \in A}\setrank{x}$. За \refcase{i}\olref{rankmemberslower} маємо $\alpha \leq \setrank{A}$. Але якщо $x \in A$, то $\setrank{x} \in \alpha$, тож за \refcase{i}\olref{valphalowerrank} маємо $x \in V_\alpha$, а отже, $A
+\subseteq V_\alpha$, тобто $\setrank{A} \leq \alpha$. Звідси $\setrank{A} = \alpha$.
+\end{proof}
+
+\begin{cor}\ollabel{ordsetrankalpha}
+Для будь-якого ординала $\alpha$ маємо $\setrank{\alpha} = \alpha$.
+\end{cor}
+
+\begin{proof}
+Для трансфінітної індукції припустімо, що $\setrank{\beta} = \beta$ для всіх $\beta \in \alpha$. Тепер за \refcase{i}\olref{ranksupstrict} маємо $\setrank{\alpha} = \supstrict_{\beta \in
+\alpha}\setrank{\beta} = \supstrict_{\beta \in \alpha}\beta = \alpha$.
+\end{proof}
+
+Нарешті, ось коротке доведення результату, який ми обіцяли наприкінці \refcase{g}\olref[foundation]{sec}: теорія $\ZFminus$ доводить імплікацію $\emph{Регулярність} \Rightarrow \emph{Фундованість}$. (Зауважте, що в цьому доведенні можна скористатися поняттям «ранг» і \refcase{i}\olref{rankmemberslower}, бо~--- як ми згадували на початку цього параграфа~--- і поняття, і твердження можна сформулювати в теорії $\ZFminus + \text{Регулярність}$.)
+
+\begin{prop}[працюємо в $\ZFminus + \text{Регулярність}$]\ollabel{zfminusregularityfoundation} Фундованість справджується.
+\end{prop}
+
+\begin{proof}
+Візьмімо довільну множину $A \neq \emptyset$ і деякий її елемент $B \in A$ найменшого можливого рангу. Якщо $c \in B$, то за \refcase{i}\olref{rankmemberslower} маємо $\setrank{c} \in \setrank{B}$, тож $c \notin A$, бо саме так ми вибрали $B$.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,140 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: proving-things
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{axd}{pro}}
+      {\olfileid[uk]{pl}{axd}{pro}}
+
+\olsection{Приклади виведень}
+
+
+\begin{ex}
+Припустімо, що хочемо довести формулу $(\lnot !D \lor !E) \lif (!D \lif
+!E)$. Ясно, що вона не є окремим випадком жодної з наших аксіом,
+тож для її виведення треба застосувати правило \MP. Наше єдине
+правило~--- MP: якщо маємо формули $!A$ і $!A \lif !B$, то можемо
+обґрунтувати крок~$!B$. Одна зі стратегій~--- узяти
+\refcase{a}\olref[prp]{ax:lor3}, де замість $!A$ стоїть формула $\lnot
+!D$, замість $!B$~--- формула $!E$, а замість $!C$~--- формула
+$!D \lif !E$, тобто такий окремий випадок:
+\[
+(\lnot !D \lif (!D \lif !E)) \lif ((!E \lif (!D \lif !E)) \lif ((\lnot
+!D \lor !E) \lif (!D \lif !E))).
+\]
+Чому? Якщо двічі застосувати MP, то дістанемо останню частину,
+а це саме те, що нам потрібно. До того ж легко бачити, що формула
+$\lnot !D \lif (!D \lif !E)$ є окремим випадком
+\refcase{g}\olref[prp]{ax:lnot2}, а формула $!E \lif (!D \lif !E)$~---
+окремим випадком \refcase{g}\olref[prp]{ax:lif1}. Отже, маємо таке
+виведення:
+\begin{derivation}
+  1. &  $\lnot !D \lif (!D \lif !E)$ & \olref[prp]{ax:lnot2} \\
+  2. & $(\lnot !D \lif (!D \lif !E)) \lif {}$\\
+  &\qquad $((!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E)))$ & \olref[prp]{ax:lor3}\\
+  3. & $(!E \lif (!D \lif !E)) \lif ((\lnot !D \lor !E) \lif (!D \lif !E))$ & 1, 2, \MP\\
+  4. & $!E \lif (!D \lif !E)$ & \olref[prp]{ax:lif1}\\
+  5. & $(\lnot !D \lor !E) \lif (!D \lif !E)$ & 3, 4, \MP
+\end{derivation}
+\end{ex}
+
+\begin{ex}\ollabel{ex:identity}
+Спробуймо знайти виведення формули $!D \lif !D$. Вона не є окремим
+випадком аксіоми, тож для її виведення треба застосувати \MP.
+\Olref[prp]{ax:lif1} задає аксіому вигляду~$!A \lif !B$, до якої можна
+було б застосувати~\MP. Звісно, щоб цей крок став у пригоді, формула
+$!B$, яку правило \MP{} у цьому випадку обґрунтувало б як правильний
+крок, мала б бути саме формулою~$!D \lif !D$, бо її ми й хочемо
+вивести. Отже, на місці $!A$ теж мала б стояти формула $!D$. Тобто
+можна було б розглянути такий окремий випадок
+\refcase{g}\olref[prp]{ax:lif1}:
+\[
+!D \lif (!D \lif !D)
+\]
+Щоб застосувати \MP, треба було б обґрунтувати й відповідний другий
+засновок, а саме~$!A$. Але в нашому випадку це була б формула~$!D$,
+а самої формули~$!D$ ми не зможемо вивести. Тож нам потрібна інша
+стратегія.
+
+Інша аксіома, у якій є лише зв’язка~$\lif$,~--- це
+\olref[prp]{ax:lif2}, тобто
+\[
+(!A \lif (!B \lif !C)) \lif ((!A \lif !B) \lif (!A \lif !C))
+\]
+До останньої вкладеної імплікації можна було б дійти, двічі
+застосувавши \MP. Знову ж, нам знадобився б такий окремий випадок
+\refcase{g}\olref[prp]{ax:lif2}, у якому $!A \lif !C$~--- це
+$!D \lif !D$, формула, яку хочемо вивести. За такого вибору,
+звісно, і $!A$, і $!C$~--- це $!D$. Як вибрати формулу~$!B$,
+щоб і $!A \lif (!B \lif !C)$, і $!A \lif
+!B$, тобто в нашому випадку і $!D \lif (!B \lif !D)$, і $!D \lif !B$,
+теж були вивідними? Що ж, перша з цих формул уже є окремим випадком
+\refcase{g}\olref[prp]{ax:lif1}, хоч би як ми вибрали $!B$. А формула
+$!D \lif !B$ була б іще одним окремим випадком
+\refcase{g}\olref[prp]{ax:lif1}, якщо замість $!B$ узяти $(!D \lif !D)$.
+Отже, маємо таке виведення:
+\begin{derivation}
+  1. & $!D \lif ((!D \lif !D) \lif !D)$ & \olref[prp]{ax:lif1}\\
+  2. & $(!D \lif ((!D \lif !D) \lif !D)) \lif {}$\\
+  & \qquad $((!D \lif (!D \lif !D)) \lif (!D \lif !D))$ & \olref[prp]{ax:lif2}\\
+  3. & $(!D \lif (!D \lif !D)) \lif (!D \lif !D)$ & 1, 2, \MP\\
+  4. & $!D \lif (!D \lif !D)$ & \olref[prp]{ax:lif1}\\
+  5. & $!D \lif !D$ & 3, 4, \MP
+\end{derivation}
+\end{ex}
+
+\begin{ex}\ollabel{ex:chain}
+Іноді ми хочемо показати, що певну формулу можна вивести з деяких
+інших формул~$\Gamma$. Наприклад, покажімо, що формулу
+$!A \lif !C$ можна вивести з множини $\Gamma = \{!A \lif !B,
+!B \lif !C\}$.
+\begin{derivation}
+  1. & $!A \lif !B$ & \Hyp\\
+  2. & $!B \lif !C$ & \Hyp\\
+  3. & $(!B \lif !C) \lif (!A \lif (!B \lif !C))$ & \olref[prp]{ax:lif1} \\
+  4. & $!A \lif (!B \lif !C)$ & 2, 3, \MP\\
+  5. & $(!A \lif (!B \lif !C)) \lif {}$\\
+  & \qquad $((!A \lif !B) \lif (!A \lif !C))$ & \olref[prp]{ax:lif2}\\
+  6. & $((!A \lif !B) \lif (!A \lif !C))$ & 4, 5, \MP\\
+  7. & $!A \lif !C$ & 1, 6, \MP
+\end{derivation}
+Позначка «\Hyp» (від англійського «hypothesis», тобто припущення)
+вказує, що формула в цьому рядку є елементом множини~$\Gamma$.
+\end{ex}
+
+\begin{prop}
+  \ollabel{prop:chain} Якщо $\Gamma \Proves !A \lif !B$ і $\Gamma
+  \Proves !B \lif !C$, то $\Gamma \Proves !A \lif !C$.
+\end{prop}
+
+\begin{proof}
+  Припустімо, що $\Gamma \Proves !A \lif !B$ і $\Gamma \Proves !B \lif
+  !C$. Отже, існує виведення формули $!A \lif !B$ з~$\Gamma$,
+  а також виведення формули~$!B \lif !C$ з~$\Gamma$. Запишімо
+  ці два виведення одне за одним, щоб дістати одне виведення.
+  Тепер додаймо рядки 3--7 виведення з попереднього прикладу.
+  Маємо виведення формули $!A \lif !C$~--- останнього рядка нового
+  виведення~--- з~$\Gamma$. Зауважте, що обґрунтування рядків
+  4 і~7 лишаються правильними, якщо замість посилання на рядок~1
+  дати посилання на останній рядок виведення формули~$!A
+  \lif !B$, а замість посилання на рядок~2~--- на останній рядок
+  виведення формули~$!B \lif !C$.
+\end{proof}
+
+\begin{prob}
+Покажіть, що наведені формули вивідні, записавши їхні виведення
+з аксіом:
+\begin{enumerate}
+\item $(!A \land !B) \lif (!B \land !A)$
+\item $((!A \land !B) \lif !C) \lif (!A \lif (!B \lif !C))$
+\item $\lnot(!A \lor !B) \lif \lnot !A$
+\end{enumerate}
+\end{prob}
+
+
+
+\end{document}

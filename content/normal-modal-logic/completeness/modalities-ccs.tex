@@ -1,0 +1,274 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: modalities-ccs
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{com}{mod}
+
+\olsection{Модальності й повні несуперечливі множини}
+
+\begin{explain}
+Коли будуватимемо модель~$\mModel{M^\Sigma}$, у якій множину світів
+утворюють повні $\Sigma$-несуперечливі множини~$\Delta$ деякої
+нормальної модальної логіки~$\Sigma$, треба буде також означити
+відношення досяжності~$R^\Sigma$ між такими «світами». Відношення
+досяжності (й оцінку $V^\Sigma$) хочемо означити так, щоб
+$\mSat{M^\Sigma}{!A}[\Delta]$ справджувалося тоді й лише тоді, коли
+$!A \in
+\Delta$. Як це зробити?
+
+Щойно означимо відношення досяжності, з означення істинності у світі
+матимемо, що \iftag{prvBox}{$\mSat{M^\Sigma}{\Box!A}[\Delta]$
+  тоді й лише тоді, коли $\mSat{M^\Sigma}{!A}[\Delta']$ для всіх
+  множин $\Delta'$, для яких $R^\Sigma\Delta\Delta'$}{$\mSat{M^\Sigma}{\Diamond!A}[\Delta]$
+  тоді й лише тоді, коли $\mSat{M^\Sigma}{!A}[\Delta']$ принаймні
+  для однієї множини $\Delta'$, для якої $R^\Sigma\Delta\Delta'$}.
+Щоб довести, що $\mSat{M^\Sigma}{!A}[\Delta]$ тоді й лише тоді, коли
+$!A \in \Delta$, треба, щоб ця рівносильність справджувалася,
+зокрема, для формул, що починаються з модального оператора, тобто
+щоб \iftag{prvBox}{$\mSat{M^\Sigma}{\Box!A}[\Delta]$ тоді й лише
+  тоді, коли $\Box !A
+  \in \Delta$}{$\mSat{M^\Sigma}{\Diamond!A}[\Delta]$ тоді й лише
+  тоді, коли $\Diamond !A
+  \in \Delta$}. Поєднавши цю вимогу з означенням істинності у світі
+для формули \iftag{prvBox}{$\Box !A$}{$\Diamond !A$}, дістаємо:
+\[
+\iftag{prvBox}{%
+  \Box!A \in \Delta \text{ тоді й лише тоді, коли } !A \in \Delta' \text{
+    для всіх множин $\Delta'$, для яких } R^\Sigma\Delta\Delta'}{%
+  \Diamond!A \in \Delta \text{ тоді й лише тоді, коли } !A \in \Delta' \text{ принаймні для однієї множини } \Delta' \text{ з умовою } R^\Sigma\Delta\Delta'}
+\]
+\iftag{prvBox}{Розгляньмо напрям зліва направо: він говорить, що
+  якщо $\Box !A \in \Delta$, то $!A \in \Delta'$ для довільної
+  формули $!A$ й довільної множини $\Delta'$, для якої
+  $R^\Sigma\Delta\Delta'$. Якщо встановимо, що
+  $R^\Sigma\Delta\Delta'$ тоді й лише тоді, коли $!A \in \Delta'$
+  для всіх формул з умовою $\Box!A \in
+  \Delta$, то цей напрям справджуватиметься. Умову праворуч від
+  «тоді й лише тоді, коли» можна записати стисліше:
+  $\Setabs{!A}{\Box!A \in \Delta}
+  \subseteq \Delta'$.}{Розгляньмо напрям справа наліво: він
+  говорить, що якщо $!A \in \Delta'$, то $\Diamond!A \in \Delta$
+  для довільної формули $!A$ й довільної множини $\Delta'$, для якої
+  $R^\Sigma\Delta\Delta'$. Якщо встановимо, що $R^\Sigma\Delta\Delta'$
+  справджується щоразу, коли $\Diamond!A \in \Delta$ для всіх
+  формул з умовою $!A \in \Delta'$, то цей напрям справджуватиметься.
+  Умову праворуч від «тоді й лише тоді, коли» можна записати стисліше:
+  $\Setabs{\Diamond!A}{!A \in \Delta'} \subseteq \Delta$.}
+
+Тож питання таке: чи справді таке означення відношення $R^\Sigma$
+гарантує, що \iftag{prvBox}{$\Box !A \in \Delta$ тоді й лише тоді,
+  коли $\mSat{M^\Sigma}{\Box !A}[\Delta]$? \iftag{prvDiamond}{Чи
+    гарантує воно також, що }{}}{}\iftag{prvDiamond}{$\Diamond !A \in \Delta$
+  тоді й лише тоді, коли $\mSat{M^\Sigma}{\Diamond !A}[\Delta]$?}{}
+Це й покажуть кілька наступних результатів.
+\end{explain}
+
+\begin{defn}
+  Якщо $\Gamma$~--- множина формул, то покладемо:
+\begin{align*}
+    \Box\Gamma & = \Setabs{\Box !B}{!B \in \Gamma}\\
+    \Diamond\Gamma & = \Setabs{\Diamond !B}{!B \in \Gamma}\\
+    \intertext{а також}
+    \Box^{-1}\Gamma & = \Setabs{!B}{\Box !B \in \Gamma}\\
+    \Diamond^{-1}\Gamma & = \Setabs{!B}{\Diamond !B \in \Gamma}\\
+  \end{align*}
+\end{defn}
+
+Інакше кажучи, $\Box\Gamma$~--- це множина $\Gamma$, у якій перед
+кожною формулою з~$\Gamma$ дописано символ $\Box$; щоб дістати
+множину $\Box^{-1}\Gamma$, беремо з множини~$\Gamma$ всі формули,
+що починаються із символу $\Box$, і вилучаємо з них початкові
+символи $\Box$. Саме по собі це означення не надто важливе, але
+значно спростить позначення.
+
+Зауважте, що $\Box\Box^{-1}\Gamma \subseteq \Gamma$:
+\[
+\Box\Box^{-1}\Gamma = \Setabs{\Box!B}{\Box!B \in \Gamma}
+\]
+тобто це просто множина всіх формул із множини~$\Gamma$, що
+починаються із символу~$\Box$.
+
+\begin{lem}\ollabel{lem:box1}
+  Якщо $\Gamma \Proves[\Sigma] !A$, то $\Box\Gamma \Proves[\Sigma] \Box
+  !A$.
+\end{lem}
+
+\begin{proof}
+  Якщо $\Gamma \Proves[\Sigma] !A$, то існують формули $!B_1$, \dots, $!B_k
+  \in \Gamma$, для яких $\Sigma \Proves !B_1 \lif (!B_2 \lif \cdots
+  (!B_n \lif !A)\cdots)$. Оскільки $\Sigma$~--- нормальна модальна
+  логіка, то за правилом \RK{} маємо
+  $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_n \lif
+  \Box!A)\cdots)$, де, очевидно, $\Box!B_1$, \dots, $\Box!B_k \in
+  \Box\Gamma$. Отже, за означенням $\Box\Gamma \Proves[\Sigma] \Box
+  !A$.
+\end{proof}
+
+\begin{lem}\ollabel{lem:box2}
+  Якщо $\Box^{-1} \Gamma \Proves[\Sigma] !A$, то $\Gamma
+  \Proves[\Sigma] \Box!A$.
+\end{lem}
+
+\begin{proof}
+  Припустімо, що $\Box^{-1}\Gamma \Proves[\Sigma] !A$; за
+  \refcase{i}\olref{lem:box1} маємо $\Box\Box^{-1}\Gamma \Proves \Box!A$.
+  Але оскільки $\Box\Box^{-1}\Gamma \subseteq \Gamma$, то за
+  монотонністю також $\Gamma \Proves[\Sigma]
+  \Box!A$.
+\end{proof}
+
+\iftag{prvBox}{%
+
+\begin{prop}\ollabel{prop:box}
+  Якщо $\Gamma$~--- повна $\Sigma$-несуперечлива множина,
+  то $\Box !A \in
+  \Gamma$ тоді й лише тоді, коли для кожної повної
+  $\Sigma$-несуперечливої множини $\Delta$, для якої
+  $\Box^{-1} \Gamma \subseteq \Delta$, справджується $!A \in \Delta$.
+\end{prop}
+
+\begin{proof}
+  Припустімо, що $\Gamma$~--- повна $\Sigma$-несуперечлива множина.
+  Напрям «лише якщо» простий: припустімо, що $\Box !A \in \Gamma$
+  і що $\Box^{-1}\Gamma \subseteq \Delta$. Оскільки $\Box!A \in \Gamma$,
+  то $!A
+  \in \Box^{-1}\Gamma \subseteq \Delta$, тож $!A \in \Delta$.
+
+  Для напряму «якщо» доведемо контрапозицію: припустімо, що
+  $\Box!A \notin \Gamma$. Оскільки $\Gamma$~--- повна
+  $\Sigma$-несуперечлива множина, то вона дедуктивно замкнена,
+  а отже, $\Gamma
+  \Proves/[\Sigma] \Box !A$. За \refcase{i}\olref{lem:box2} маємо
+  $\Box^{-1}\Gamma \Proves/[\Sigma] !A$. За
+  пунктом~\olref[prf][con]{prop:consistencyfacts-b}
+  \refcase{g}\olref[prf][con]{prop:consistencyfacts} множина
+  $\Box^{-1}\Gamma \cup \{ \lnot!A \}$ є $\Sigma$-несуперечливою.
+  За лемою Лінденбаума існує повна $\Sigma$-несуперечлива
+  множина~$\Delta$, для якої $\Box^{-1}\Gamma \cup \{ \lnot!A \} \subseteq
+  \Delta$. З несуперечливості випливає, що $!A \notin \Delta$.
+\end{proof}
+}{%
+
+\begin{prop}\ollabel{prop:diamond}
+  Якщо $\Gamma$~--- повна $\Sigma$-несуперечлива множина,
+  то $\Diamond !A \in
+  \Gamma$ тоді й лише тоді, коли для деякої повної
+  $\Sigma$-несуперечливої множини $\Delta$, для якої
+  $\Diamond\Delta \subseteq
+  \Gamma$, справджується $!A \in \Delta$.
+\end{prop}
+
+\begin{proof}
+  Припустімо, що $\Gamma$~--- повна $\Sigma$-несуперечлива множина.
+  Напрям справа наліво простий: нехай $\Delta$~--- повна
+  $\Sigma$-несуперечлива множина, для якої $\Diamond\Delta \subseteq \Gamma$
+  і $!A \in \Delta$. Звідси $\Diamond!A \in \Diamond\Delta \subseteq \Gamma$,
+  тобто $\Diamond!A
+  \in \Gamma$.
+
+  Для напряму зліва направо припустімо, що $\Diamond !A \in \Gamma$.
+  Треба показати, що існує повна $\Sigma$-несуперечлива множина
+  $\Delta$, для якої $!A \in \Delta$ і $\Diamond\Delta \subseteq \Gamma$.
+  Оскільки $\Diamond !A \in \Gamma$ і множина $\Gamma$ є
+  $\Sigma$-несуперечливою, то $\Box\lnot !A \notin \Gamma$.
+  Оскільки $\Gamma$~--- повна $\Sigma$-несуперечлива множина,
+  то вона дедуктивно замкнена, тож $\Gamma
+  \Proves/[\Sigma] \Box\lnot !A$. За \refcase{i}\olref{lem:box2}
+  маємо $\Box^{-1}\Gamma \Proves/[\Sigma] \lnot !A$. За
+  пунктом~\olref[prf][con]{prop:consistencyfacts-b}
+  \refcase{g}\olref[prf][con]{prop:consistencyfacts}
+  множина $\Box^{-1}\Gamma \cup \{ !A \}$ є $\Sigma$-несуперечливою.
+  За лемою Лінденбаума існує повна $\Sigma$-несуперечлива
+  множина~$\Delta$, для якої $\Box^{-1}\Gamma \cup \{ !A \} \subseteq
+  \Delta$. Ясно, що $!A \in \Delta$. Щоб пересвідчитися, що $\Diamond\Delta
+  \subseteq \Gamma$, припустімо супротивне: для деякої формули
+  $!B \in \Delta$ маємо $\Diamond !B \notin \Gamma$. Оскільки
+  $\Gamma$~--- повна $\Sigma$-несуперечлива множина,
+  то $\Box\lnot !B \in \Gamma$. Але звідси також $\lnot
+  !B \in \Box^{-1}\Gamma \subseteq \Delta$, а це означало б, що
+  множина $\Delta$ суперечлива.
+\end{proof}
+}
+
+\begin{lem}\ollabel{lem:box-iff-diamond}
+  Припустімо, що $\Gamma$ і $\Delta$~--- повні
+  $\Sigma$-несуперечливі множини. Включення
+  $\Box^{-1}\Gamma \subseteq \Delta$ справджується тоді й лише тоді, коли $\Diamond\Delta \subseteq \Gamma$.
+\end{lem}
+
+\begin{proof}
+  Напрям «лише якщо»: припустімо, що $\Box^{-1}\Gamma \subseteq \Delta$
+  і що $\Diamond!A \in \Diamond\Delta$ (тобто $!A \in \Delta$).
+  Щоб показати, що $\Diamond!A \in \Gamma$, досить показати, що
+  $\Box\lnot!A \notin \Gamma$, бо звідси за максимальністю
+  $\lnot\Box\lnot
+  !A \in \Gamma$. А якщо $\Box\lnot!A \in \Gamma$, то за припущенням
+  $\lnot!A \in \Delta$, а це неможливо для несуперечливої множини
+  $\Delta$ (оскільки $!A
+  \in \Delta$). Отже, $\Box\lnot!A \notin \Gamma$, як і треба.
+
+  Напрям «якщо»: припустімо, що $\Diamond\Delta
+  \subseteq \Gamma$. Доведемо контрапозицію: припустімо, що $!A
+  \notin \Delta$, і покажімо, що $\Box!A \notin \Gamma$. Якщо
+  $!A \notin \Delta$, то за максимальністю $\lnot!A \in \Delta$,
+  тож за припущенням $\Diamond\lnot!A \in \Gamma$. Проте в нормальній
+  модальній логіці формула $\Diamond\lnot!A$ рівносильна формулі
+  $\lnot\Box !A$, і якщо остання належить множині $\Gamma$, то
+  з несуперечливості випливає, що $\Box!A \notin\Gamma$, як і треба.
+\end{proof}
+
+\iftag{prvBox}{%
+  \iftag{prvDiamond}{%
+
+\begin{prop}\ollabel{prop:diamond}
+  Якщо $\Gamma$~--- повна $\Sigma$-несуперечлива множина,
+  то $\Diamond !A \in
+  \Gamma$ тоді й лише тоді, коли для деякої повної
+  $\Sigma$-несуперечливої множини $\Delta$, для якої
+  $\Diamond\Delta \subseteq
+  \Gamma$, справджується $!A \in \Delta$.
+\end{prop}
+
+\begin{proof}
+Припустімо, що $\Gamma$~--- повна $\Sigma$-несуперечлива множина.
+Маємо $\Diamond!A \in
+\Gamma$ тоді й лише тоді, коли $\lnot\Box\lnot !A \in \Gamma$, за
+\Dual{} й замкненістю. За пунктом~\olref[ccs]{prop:ccs-lnot}
+\refcase{g}\olref[ccs]{prop:ccs-properties} маємо
+$\lnot\Box\lnot !A \in \Gamma$ тоді й лише тоді, коли
+$\Box\lnot !A \notin \Gamma$, оскільки $\Gamma$~--- повна
+$\Sigma$-несуперечлива множина. За \refcase{i}\olref{prop:box}
+маємо $\Box\lnot !A \notin \Gamma$ тоді й лише тоді, коли для
+деякої повної $\Sigma$-несуперечливої множини $\Delta$, для якої
+$\Box^{-1}\Gamma \subseteq \Delta$, маємо $\lnot!A \notin \Delta$.
+Тепер розгляньмо довільну таку множину~$\Delta$. За
+\refcase{i}\olref{lem:box-iff-diamond} включення
+$\Box^{-1}\Gamma \subseteq \Delta$ справджується тоді й лише тоді,
+коли $\Diamond\Delta \subseteq \Gamma$. До того ж $\lnot !A \notin \Delta$
+тоді й лише тоді, коли $!A \in \Delta$, за
+пунктом~\olref[ccs]{prop:ccs-lnot} \refcase{g}\olref[ccs]{prop:ccs-properties}.
+Тож $\Diamond!A \in \Gamma$ тоді й лише тоді, коли для деякої повної
+$\Sigma$-несуперечливої множини $\Delta$, для якої
+$\Diamond\Delta \subseteq \Gamma$, маємо $!A \in \Delta$.
+\end{proof}
+
+}{}}{}
+
+\begin{prob}
+  Покажіть, що якщо $\Gamma$~--- повна $\Sigma$-несуперечлива
+  множина, то \iftag{prvBox}{$\Diamond !A \in \Gamma$ тоді й лише
+    тоді, коли існує повна $\Sigma$-несуперечлива множина $\Delta$,
+    для якої $\Box^{-1}\Gamma
+    \subseteq \Delta$ і $!A \in \Delta$.}{$\Box !A \in
+    \Gamma$ тоді й лише тоді, коли для кожної повної
+    $\Sigma$-несуперечливої множини $\Delta$, для якої
+    $\Box^{-1} \Gamma \subseteq \Delta$, справджується $!A \in \Delta$.}
+  \emph{Зробіть це, не застосовуючи
+    \refcase{a}\olref[nml][com][mod]{lem:box-iff-diamond}}.
+\end{prob}
+
+\end{document}

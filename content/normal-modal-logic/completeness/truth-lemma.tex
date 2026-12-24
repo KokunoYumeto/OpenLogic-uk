@@ -1,0 +1,176 @@
+% Part: normal-modal-logic
+% Chapter: completeness
+% Section: truth-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{com}{tru}
+
+\olsection{Лема про істинність}
+
+Канонічну модель~$\mModel{M^\Sigma}$ означено так, що
+$\mSat{M^\Sigma}{!A}[\Delta]$ тоді й лише тоді, коли $!A \in \Delta$.
+Для пропозиційних змінних це безпосередньо випливає з означення
+оцінки $V^\Sigma$. Проте треба перевірити, що рівносильність
+справджується для всіх формул. Зробимо це індукцією. На кроці
+індукції доведемо рівносильність для формул із логічними
+зв’язками (тут скористаємося \refcase{i}\olref[ccs]{prop:ccs-properties})
+та з модальними операторами (тут спиратимемося на результати з
+\refcase{g}\olref[mod]{sec}).
+
+\begin{prop}[Лема про істинність]
+  \ollabel{prop:truthlemma}
+  Для кожної формули~$!A$ маємо $\mSat{M^\Sigma}{!A}[\Delta]$
+  тоді й лише тоді, коли $!A \in \Delta$.
+\end{prop}
+
+\begin{proof}
+  Індукцією за побудовою формули~$!A$.
+  \begin{enumerate}
+    \tagitem{prvFalse}{\indcase{!A}{\lfalse}{За
+        \refcase{i}\olref[syn][trw]{defn:mmodels} маємо
+        $\mSat/{M^\Sigma}{\lfalse}[\Delta]$, а за
+        пунктом~\olref[ccs]{prop:ccs-lfalse}
+        \refcase{g}\olref[ccs]{prop:ccs-properties} маємо
+        $\lfalse \notin \Delta$.}}{}
+
+    \tagitem{prvTrue}{\indcase{!A}{\ltrue}{За
+        \refcase{i}\olref[syn][trw]{defn:mmodels} маємо
+        $\mSat{M^\Sigma}{\ltrue}[\Delta]$, а за
+        пунктом~\olref[ccs]{prop:ccs-ltrue}
+        \refcase{g}\olref[ccs]{prop:ccs-properties} маємо
+        $\ltrue \in \Delta$.}}{}
+
+    \item \indcase{!A}{p}{За \refcase{i}\olref[syn][trw]{defn:mmodels}
+      маємо $\mSat{M^\Sigma}{p}[\Delta]$ тоді й лише тоді, коли $\Delta \in
+      V^\Sigma(p)$. За означенням оцінки~$V^\Sigma$ також маємо
+      $\Delta
+      \in V^\Sigma(p)$ тоді й лише тоді, коли $p \in \Delta$.}
+
+    \tagitem{prvNot}{\indcase{!A}{\lnot !B}{%
+        \iftag{probNot}{Вправа.}{$\mSat{M^\Sigma}{\lnot !B}[\Delta]$
+          тоді й лише тоді, коли $\mSat/{M^\Sigma}{!B}[\Delta]$
+          (\olref[syn][trw]{defn:mmodels}), а це~--- тоді й лише
+          тоді, коли $!B \notin \Delta$ (за індуктивним припущенням),
+          а це~--- тоді й лише тоді, коли $\lnot !B \in \Delta$
+          (за пунктом~\olref[ccs]{prop:ccs-lnot}
+          \refcase{g}\olref[ccs]{prop:ccs-properties}).}}}{}
+
+    \tagitem{prvAnd}{\indcase{!A}{!B \land !C}{%
+        \iftag{probAnd}{Вправа.}{$\mSat{M^\Sigma}{!B \land
+            !C}[\Delta]$ тоді й лише тоді, коли
+          $\mSat{M^\Sigma}{!B}[\Delta]$ і $\mSat{M^\Sigma}{!C}[\Delta]$
+          (за \refcase{i}\olref[syn][trw]{defn:mmodels}), а це~---
+          тоді й лише тоді, коли $!B \in \Delta$ і $!C
+          \in \Delta$ (за індуктивним припущенням), а це~--- тоді й
+          лише тоді, коли $!B \land !C \in
+          \Delta$ (за пунктом~\olref[ccs]{prop:ccs-land}
+          \refcase{g}\olref[ccs]{prop:ccs-properties}).}}}{}
+
+    \tagitem{prvOr}{\indcase{!A}{!B \lor !C}{%
+        \iftag{probOr}{Вправа.}{$\mSat{M^\Sigma}{!B \lor
+            !C}[\Delta]$ тоді й лише тоді, коли
+          $\mSat{M^\Sigma}{!B}[\Delta]$ або $\mSat{M^\Sigma}{!C}[\Delta]$
+          (за \refcase{i}\olref[syn][trw]{defn:mmodels}), а це~---
+          тоді й лише тоді, коли $!B \in \Delta$ або $!C
+          \in \Delta$ (за індуктивним припущенням), а це~--- тоді й
+          лише тоді, коли $!B \lor !C \in
+          \Delta$ (за пунктом~\olref[ccs]{prop:ccs-lor}
+          \refcase{g}\olref[ccs]{prop:ccs-properties}).}}}{}
+
+    \tagitem{prvIf}{\indcase{!A}{!B \lif !C}{%
+        \iftag{probIf}{Вправа.}{$\mSat{M^\Sigma}{!B \lif
+            !C}[\Delta]$ тоді й лише тоді, коли
+          $\mSat/{M^\Sigma}{!B}[\Delta]$ або $\mSat{M^\Sigma}{!C}[\Delta]$
+          (за \refcase{i}\olref[syn][trw]{defn:mmodels}), а це~---
+          тоді й лише тоді, коли $!B \notin \Delta$ або
+          $!C \in \Delta$ (за індуктивним припущенням), а це~---
+          тоді й лише тоді, коли $!B \lif !C
+          \in \Delta$ (за пунктом~\olref[ccs]{prop:ccs-lif}
+          \refcase{g}\olref[ccs]{prop:ccs-properties}).}}}{}
+
+    \tagitem{prvIff}{\indcase{!A}{!B \liff !C}{%
+        \iftag{probIff}{Вправа.}{$\mSat{M^\Sigma}{!B \liff
+            !C}[\Delta]$ тоді й лише тоді, коли або
+          $\mSat{M^\Sigma}{!B}[\Delta]$ і $\mSat{M^\Sigma}{!C}[\Delta]$,
+          або $\mSat/{M^\Sigma}{!B}[\Delta]$ і
+          $\mSat/{M^\Sigma}{!C}[\Delta]$ (за
+          \refcase{i}\olref[syn][trw]{defn:mmodels}), а це~--- тоді й
+          лише тоді, коли або $!B \in \Delta$ і $!C \in \Delta$,
+          або $!B \notin \Delta$ і $!C \notin
+          \Delta$ (за індуктивним припущенням), а це~--- тоді й
+          лише тоді, коли $!B \liff !C \in
+          \Delta$ (за пунктом~\olref[ccs]{prop:ccs-liff}
+          \refcase{g}\olref[ccs]{prop:ccs-properties}).}}}{}
+
+    \tagitem{prvBox}{\indcase{!A}{\Box !B}{%
+        \iftag{probBox}{Вправа.}{Спершу припустімо, що
+          $\mSat{M^\Sigma}{\Box !B}[\Delta]$. За
+          \refcase{i}\olref[syn][trw]{defn:mmodels} для кожної
+          множини $\Delta'$, для якої $R^\Sigma \Delta\Delta'$,
+          маємо $\mSat{M^\Sigma}{!B}[\Delta']$. За індуктивним
+          припущенням для кожної множини $\Delta'$, для якої
+          $R^\Sigma \Delta\Delta'$, маємо $!B \in
+          \Delta'$. За означенням відношення $R^\Sigma$ для
+          кожної множини $\Delta'$, для якої
+          $\Box^{-1} \Delta \subseteq \Delta'$, маємо $!B \in
+          \Delta'$. За \refcase{i}\olref[mod]{prop:box} маємо $\Box !B \in
+          \Delta$.
+
+          Тепер припустімо, що $\Box !B \in \Delta$. Нехай
+          $\Delta' \in W^\Sigma$ є такою множиною, що
+          $R^\Sigma \Delta\Delta'$, тобто $\Box^{-1}\Delta
+          \subseteq \Delta'$. Оскільки $\Box !B \in \Delta$, то
+          $!B \in
+          \Box^{-1} \Delta$. Тому $!B \in \Delta'$. За індуктивним
+          припущенням $\mSat{M^\Sigma}{!B}[\Delta']$. Оскільки
+          множина $\Delta'$ з умовою $R^\Sigma \Delta\Delta'$
+          була довільною, то для всіх множин $\Delta' \in W^\Sigma$,
+          для яких $R^\Sigma
+          \Delta\Delta'$, маємо $\mSat{M^\Sigma}{!B}[\Delta']$.
+          За \refcase{i}\olref[syn][trw]{defn:mmodels} маємо
+          $\mSat{M^\Sigma}{\Box
+            !B}[\Delta]$.}}}{}
+
+    \tagitem{prvDiamond}{\indcase{!A}{\Diamond !B}{%
+        \iftag{probDiamond}{Вправа.}{Спершу припустімо, що
+          $\mSat{M^\Sigma}{\Diamond !B}[\Delta]$. За
+          \refcase{i}\olref[syn][trw]{defn:mmodels} для деякої
+          множини $\Delta'$, для якої $R^\Sigma \Delta\Delta'$,
+          маємо $\mSat{M^\Sigma}{!B}[\Delta']$. За індуктивним
+          припущенням для деякої множини $\Delta'$, для якої
+          $R^\Sigma \Delta\Delta'$, маємо $!B \in \Delta'$.
+          За означенням відношення
+          $R^\Sigma$\iftag{prvBox}{ для деякої множини $\Delta'$,
+            для якої $\Box^{-1} \Delta \subseteq \Delta'$, маємо
+            $!B \in \Delta'$. За
+            \refcase{i}\olref[mod]{lem:box-iff-diamond}}{} для
+          деякої множини $\Delta'$, для якої $\Diamond \Delta' \subseteq \Delta$,
+          маємо $!B \in
+          \Delta'$. Оскільки $!B \in \Delta'$, то
+          $\Diamond !B \in \Diamond
+          \Delta'$, тож $\Diamond !B \in \Delta$.
+
+          Тепер припустімо, що $\Diamond !B \in \Delta$. За
+          \refcase{i}\olref[mod]{prop:diamond} існує повна
+          $\Sigma$-несуперечлива множина $\Delta' \in W^\Sigma$,
+          для якої $\Diamond \Delta' \subseteq \Delta$ і $!B \in
+          \Delta'$.\iftag{prvBox}{ За \refcase{i}\olref[mod]{lem:box-iff-diamond}
+            існує множина $\Delta' \in W^\Sigma$, для якої $\Box^{-1}
+            \Delta \subseteq \Delta'$ і $!B \in \Delta'$.}{} За
+          означенням відношення $R^\Sigma$ маємо $R^\Sigma \Delta\Delta'$,
+          тож існує множина $\Delta' \in W^\Sigma$, для якої $R^\Sigma
+          \Delta\Delta'$ і $!B \in \Delta'$. За
+          \refcase{i}\olref[syn][trw]{defn:mmodels} маємо
+          $\mSat{M^\Sigma}{\Diamond
+            !B}[\Delta]$.}}}{}
+  \end{enumerate}
+\end{proof}
+
+\begin{probtag}{probFalse,probTrue,probNot,probAnd,probOr,probIf,probIff,probBox,probDiamond}
+  Завершіть доведення \refcase{g}\olref[nml][com][tru]{prop:truthlemma}.
+\end{probtag}
+
+\end{document}

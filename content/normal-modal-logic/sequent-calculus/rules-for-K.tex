@@ -1,0 +1,129 @@
+% Part: normal-modal-logic
+% Chapter: sequent-calculus
+% Section: rules-for-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{seq}{rul}
+
+\olsection{Правила для \Log{K}}
+
+Правила для звичайних логічних зв’язок ті самі, що й у звичайному
+секвенційному численні~$\Log{LK}$. Аксіоми теж ті самі: будь-яка
+секвенція вигляду $!A \Sequent !A$ є аксіомою.
+
+Для модальн\iftag{prvBox}{\iftag{prvDiamond}{их операторів~$\Box$
+і}{ого оператора~$\Box$}}{}\iftag{prvDiamond}{\iftag{prvBox}{~}{ого оператора~}$\Diamond$}{}
+маємо \iftag{notprvBox,notprvDiamond}{таке додаткове правило}{такі додаткові правила}:
+\[
+  \iftag{prvBox}{\iftag{prvDiamond}{%
+    \Axiom$\Gamma \fCenter \Delta, !A$
+    \RightLabel{$\Box$}
+    \UnaryInf$\Box\Gamma \fCenter \Diamond\Delta, \Box!A$
+    \DisplayProof  
+    \qquad
+    \Axiom$!A, \Gamma \fCenter \Delta$
+    \RightLabel{$\Diamond$}
+    \UnaryInf$\Diamond!A, \Box\Gamma \fCenter \Diamond\Delta$
+    \DisplayProof
+}{%
+\Axiom$\Gamma \fCenter !A$
+\RightLabel{$\Box$}
+\UnaryInf$\Box\Gamma \fCenter \Box!A$
+\DisplayProof
+}}{%
+  \Axiom$!A \fCenter \Delta$
+  \RightLabel{$\Diamond$}
+  \UnaryInf$\Diamond!A \fCenter \Diamond\Delta$
+  \DisplayProof
+}
+\]
+Тут \iftag{prvBox}{$\Box\Gamma$ позначає послідовність формул,
+яку дістаємо з~$\Gamma$, поставивши символ $\Box$ перед кожною
+формулою в~$\Gamma$\iftag{prvDiamond}{, а
+}{}}{}\iftag{prvDiamond}{$\Diamond\Delta$~--- послідовність формул,
+яку дістаємо з~$\Delta$, поставивши символ $\Diamond$ перед кожною
+формулою в~$\Delta$}{}. \iftag{notprvDiamond}{У правій частині
+засновку правила $\Box$ має бути щонайбільше одна формула~$!A$. }{}%
+\iftag{notprvBox}{У лівій частині засновку правила $\Diamond$
+має бути щонайбільше одна формула~$!A$. }{}%
+\iftag{prvBox}{Послідовність $\Gamma$\iftag{prvDiamond}{ і послідовність~}{}}{}\iftag{prvDiamond}{\iftag{prvBox}{}{Послідовність }$\Delta$}{}
+\iftag{notprvBox,notprvDiamond}{може бути порожньою}{можуть бути порожніми};
+у такому разі відповідна частина
+\iftag{prvBox}{$\Box\Gamma$\iftag{prvDiamond}{ чи~}{}}{}\iftag{prvDiamond}{$\Diamond\Delta$}{}
+секвенції у висновку теж порожня.
+
+Додавати \iftag{prvBox}{символ $\Box$ справа\iftag{prvDiamond}{ і
+}{}}{}\iftag{prvDiamond}{символ $\Diamond$ зліва}{}
+можна лише до однієї формули~$!A$: це обмеження потрібне.
+Якщо дозволити
+\iftag{prvBox}{додавати символ $\Box$ до будь-якої кількості формул
+справа\iftag{prvDiamond}{ або }{}}{}\iftag{prvDiamond}{додавати символ
+$\Diamond$ до будь-якої кількості формул зліва}{}, то зможемо вивести таке:
+\[
+    \iftag{prvBox}{
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\RightR{\lnot}}
+      \UnaryInf$\fCenter !A, \lnot !A$
+      \RightLabel{$\Box*$}
+      \UnaryInf$\fCenter \Box!A, \Box\lnot !A$
+      \doubleLine
+      \RightLabel{\RightR{\lor}}
+      \UnaryInf$\fCenter \Box!A \lor \Box \lnot !A$
+      \DisplayProof}{}
+    \iftag{notprvBox,notprvDiamond}{}{\qquad}
+    \iftag{prvDiamond}{
+      \Axiom$!A \fCenter !A$
+      \RightLabel{\LeftR{\lnot}}
+      \UnaryInf$\lnot !A, !A \fCenter$
+      \RightLabel{$\Diamond*$}
+      \UnaryInf$\Diamond\lnot !A,\Diamond!A \fCenter $
+      \RightLabel{\RightR{\lnot}}
+      \UnaryInf$\Diamond!A \fCenter \lnot\Diamond\lnot !A$
+      \RightLabel{\RightR{\lif}}
+      \UnaryInf$ \fCenter \Diamond!A \lif \lnot\Diamond\lnot !A$
+      \DisplayProof}{}
+  \]
+Але в логіці~$\Log{K}$ \iftag{prvBox}{формула $\Box!A \lor \Box \lnot !A$\iftag{prvDiamond}{ і
+формула $\Diamond!A \lif \lnot\Diamond\lnot !A$ не загальнозначущі}{ не загальнозначуща}}{формула $\Diamond!A \lif
+\lnot\Diamond\lnot !A$ не загальнозначуща}.
+
+Якщо дозволити в засновку, крім формули~$!A$, ще й бічні формули
+й дозволити \iftag{prvBox}{за правилом $\Box$ додавати символ $\Box$
+лише до формули~$!A$ справа\iftag{prvDiamond}{ або }{}}{}\iftag{prvDiamond}{за
+правилом $\Diamond$ додавати символ $\Diamond$ лише до формули~$!A$
+зліва}{} (нічого не роблячи з бічними формулами), то зможемо вивести таке:
+\[
+  \iftag{prvBox}{
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$\fCenter !A, \lnot !A$
+    \RightLabel{\RightR{\Exchange}}
+    \UnaryInf$\fCenter \lnot !A, !A$
+    \RightLabel{$\Box*$}
+    \UnaryInf$\fCenter \lnot!A, \Box !A$
+    \doubleLine
+    \RightLabel{\RightR{\lor}}
+    \UnaryInf$\fCenter \lnot!A \lor \Box !A$
+    \DisplayProof}{}
+  \iftag{notprvBox,notprvDiamond}{}{\qquad}
+  \iftag{prvDiamond}{
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, !A \fCenter$
+    \RightLabel{$\Diamond*$}
+    \UnaryInf$\Diamond\lnot !A, !A \fCenter $
+    \RightLabel{\RightR{\lnot}}
+    \UnaryInf$!A \fCenter \lnot\Diamond\lnot !A$
+    \RightLabel{\RightR{\lif}}
+    \UnaryInf$ \fCenter !A \lif \lnot\Diamond\lnot !A$
+    \DisplayProof}{}
+\]
+Але в логіці~$\Log{K}$ \iftag{prvBox}{формула $\lnot!A \lor \Box !A$ (вона рівносильна формулі $!A
+\lif \Box!A$)\iftag{prvDiamond}{ і формула $!A \lif \lnot\Diamond\lnot !A$
+не загальнозначущі}{ не загальнозначуща}}{формула $!A \lif \lnot\Diamond\lnot !A$
+не загальнозначуща}.
+
+\end{document}

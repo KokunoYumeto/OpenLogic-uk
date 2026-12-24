@@ -1,0 +1,98 @@
+% Part: incompleteness
+% Chapter: arithmetization-syntax
+% Section: coding-formulas
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{inc}{art}{frm}
+\olsection{Кодування формул}
+
+Тепер, коли ми дали примітивно рекурсивне означення
+відношення $\fn{Term}(x)$, можемо скористатися ним, щоб
+примітивно рекурсивно означити відповідне відношення для
+формул~--- $\fn{Frm}(x)$.
+
+\begin{prop}
+Відношення $\fn{Atom}(x)$, яке справджується тоді й лише
+тоді, коли $x$ є ґеделевим номером атомарної формули,
+примітивно рекурсивне.
+\end{prop}
+
+\begin{proof}
+Число $x$ є ґеделевим номером атомарної формули тоді й
+лише тоді, коли справджується одна з таких умов:
+\begin{enumerate}
+\item Існують числа $n$, $j < x$ та $z < x$ такі, що для
+  кожного $i < n$ справджується $\fn{Term}((z)_i)$ і $x = $
+\[
+\Gn{\Obj P^n_j(} \concat \fn{flatten}(z) \concat \Gn{)}.
+\]
+\item Існують числа $z_1, z_2 < x$ такі, що справджуються
+  $\fn{Term}(z_1)$ і $\fn{Term}(z_2)$ та $x = $
+\[
+\Gn{{\eq}(} \concat z_1 \concat \Gn{,} \concat z_2 \concat{\Gn{)}}.
+\]
+  \tagitem{prvFalse}{$x = \Gn{\lfalse}$.}{}
+  \tagitem{prvTrue}{$x = \Gn{\ltrue}$.}{}
+\end{enumerate}
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:frm-primrec}
+Відношення $\fn{Frm}(x)$, яке справджується тоді й лише
+тоді, коли $x$ є ґеделевим номером формули, примітивно
+рекурсивне.
+\end{prop}
+
+\begin{proof}
+Послідовність символів~$s$ є формулою тоді й лише тоді,
+коли існує послідовність побудови~$s_0$, \dots, $s_{k-1} = s$
+з формул, яка показує, як формулу~$s$ побудовано з атомарних
+формул за правилами побудови. Код кожної формули $s_i$
+(ба навіть код послідовності $\tuple{s_0, \dots, s_{k-1}}$)
+менший за код~$x$ формули~$s$.
+\end{proof}
+
+\begin{prob}
+Наведіть докладне доведення \refcase{g}\olref[inc][art][frm]{prop:frm-primrec}
+за зразком першого доведення
+\refcase{g}\olref[inc][art][trm]{prop:term-primrec}.
+\end{prob}
+
+\begin{prop}
+\ollabel{prop:freeocc-primrec}
+Відношення $\fn{FreeOcc}(x, z, i)$, яке справджується
+тоді й лише тоді, коли $i$-й символ формули з ґеделевим
+номером~$x$ є вільним входженням змінної з ґеделевим
+номером~$z$, примітивно рекурсивне.
+\end{prop}
+
+\begin{proof}
+Вправа.
+\end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref[inc][art][frm]{prop:freeocc-primrec}.
+Можете скористатися тим, що кожне підслово формули, яке
+саме є формулою, є підформулою початкової формули.
+\end{prob}
+
+\begin{prop}
+Властивість $\fn{Sent}(x)$, яка справджується тоді й
+лише тоді, коли $x$~--- ґеделів номер речення, примітивно
+рекурсивна.
+\end{prop}
+
+\begin{proof}
+Речення~--- це формула без вільних входжень змінних. Тож
+$\fn{Sent}(x)$ справджується тоді й лише тоді, коли
+\begin{multline*}
+\bforall{i<\len{x}}{\bforall{z<x}{}}\\
+(\bexists{j<z}{z=\Gn{\Obj v_j}} \lif \lnot\fn{FreeOcc}(x,z,i)).
+\end{multline*}
+\end{proof}
+
+
+\end{document}

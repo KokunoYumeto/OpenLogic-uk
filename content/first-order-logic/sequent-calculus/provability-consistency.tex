@@ -1,0 +1,110 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{seq}{prv}}
+      {\olfileid[uk]{pl}{seq}{prv}}
+
+\olsection{Вивідність і несуперечливість}
+
+Тепер установимо кілька властивостей відношення вивідності. Вони цікаві й самі по собі, але кожна з них знадобиться в доведенні теореми про повноту.
+
+\begin{prop}\ollabel{prop:provability-contr}
+  Якщо $\Gamma \Proves !A$ і множина $\Gamma \cup \{!A\}$ суперечлива, то множина $\Gamma$ суперечлива.
+\end{prop}
+
+\begin{proof}
+Існують скінченні підмножини $\Gamma_0$ і $\Gamma_1 \subseteq \Gamma$, для яких у численні $\Log{LK}$ вивідні секвенції $\Gamma_0 \Sequent !A$ та $!A, \Gamma_1
+\Sequent \quad$. Позначмо виведення в $\Log{LK}$ секвенції $\Gamma_0 \Sequent
+!A$ через~$\pi_0$, а виведення в $\Log{LK}$ секвенції $\Gamma_1, !A
+\Sequent \quad$~--- через~$\pi_1$. Тоді можемо вивести:
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{$\pi_0$}
+\Deduce$ \Gamma_0 \fCenter !A $
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!A, \Gamma_1 \fCenter $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma_0,\Gamma_1 \fCenter $
+\end{prooftree}
+
+Оскільки $\Gamma_0 \subseteq \Gamma$ і $\Gamma_1 \subseteq \Gamma$, то $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$, а отже, множина $\Gamma$ суперечлива.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ тоді й лише тоді, коли множина $\Gamma \cup \{\lnot !A\}$ суперечлива.
+\end{prop}
+
+\begin{proof}
+Спершу припустімо, що $\Gamma \Proves !A$, тобто для деякої скінченної підмножини $\Gamma_0 \subseteq \Gamma$ є виведення~$\pi_0$ секвенції $\Gamma_0 \Sequent !A$. Додавши крок за правилом $\LeftR{\lnot}$, дістаємо виведення секвенції~$\lnot !A, \Gamma_0 \Sequent \quad$, тобто множина $\Gamma
+\cup \{\lnot !A\}$ суперечлива.
+
+Якщо множина $\Gamma \cup \{\lnot !A\}$ суперечлива, то для деякої скінченної підмножини $\Gamma_0 \subseteq \Gamma$ є виведення~$\pi_1$ секвенції $\lnot !A, \Gamma_0 \Sequent \quad$. Ось виведення секвенції $\Gamma_0 \Sequent !A$:
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \RightLabel{\RightR{\lnot}}
+  \UnaryInf$\fCenter !A, \lnot !A$
+  \AxiomC{}
+  \RightLabel{$\pi_1$}
+  \Deduce$\lnot !A, \Gamma_0 \fCenter$
+  \RightLabel{\Cut}
+  \BinaryInf$\Gamma_0 \fCenter !A$
+\end{prooftree}
+\end{proof}
+
+\begin{prob}
+Доведіть, що $\Gamma \Proves \lnot !A$ тоді й лише тоді, коли множина $\Gamma \cup \{!A\}$ суперечлива.
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  Якщо $\Gamma \Proves !A$ і $\lnot !A \in \Gamma$, то множина $\Gamma$ суперечлива.
+\end{prop}
+
+\begin{proof}
+  Припустімо, що $\Gamma \Proves !A$ і $\lnot !A \in \Gamma$. Тоді існує виведення~$\pi$ секвенції $\Gamma_0 \Sequent !A$. Секвенція $\lnot !A, \Gamma_0 \Sequent \quad$ також вивідна:
+\begin{prooftree}
+    \AxiomC{}
+    \RightLabel{$\pi$}
+    \Deduce$\Gamma_0 \fCenter !A$
+    \Axiom$!A \fCenter !A$
+    \RightLabel{\LeftR{\lnot}}
+    \UnaryInf$\lnot !A, !A \fCenter$
+    \RightLabel{\LeftR{\Exchange}}
+    \UnaryInf$!A, \lnot !A \fCenter$
+    \RightLabel{\Cut}
+    \BinaryInf$\Gamma_0, \lnot !A \fCenter$
+  \end{prooftree}
+  Оскільки $\lnot !A \in \Gamma$ і $\Gamma_0 \subseteq \Gamma$, то це виведення показує, що множина $\Gamma$ суперечлива.
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  Якщо обидві множини, $\Gamma \cup \{!A\}$ і $\Gamma \cup \{\lnot !A\}$, суперечливі, то множина $\Gamma$ суперечлива.
+\end{prop}
+
+\begin{proof}
+Існують скінченні множини $\Gamma_0 \subseteq \Gamma$ та $\Gamma_1
+\subseteq \Gamma$, для яких у численні $\Log{LK}$ є виведення $\pi_0$ секвенції $!A, \Gamma_0 \Sequent \quad$ і виведення $\pi_1$ секвенції $\lnot !A, \Gamma_1 \Sequent
+\quad$. Тоді можемо вивести:
+\begin{prooftree}
+\AxiomC{}
+\RightLabel{$\pi_0$}
+\Deduce$ !A, \Gamma_0 \fCenter $
+\RightLabel{\RightR{\lnot}}
+\UnaryInf$ \Gamma_0 \fCenter \lnot !A$
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\lnot !A, \Gamma_1 \fCenter  $
+\RightLabel{\Cut}
+\BinaryInf$ \Gamma_0, \Gamma_1 \fCenter $
+\end{prooftree}
+Оскільки $\Gamma_0 \subseteq \Gamma$ і $\Gamma_1 \subseteq \Gamma$, то $\Gamma_0 \cup \Gamma_1 \subseteq \Gamma$. Отже, множина $\Gamma$ суперечлива.
+\end{proof}
+
+\end{document}

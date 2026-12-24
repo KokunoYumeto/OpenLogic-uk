@@ -1,0 +1,150 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: lindenbaum
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{sc}{lin}
+
+\olsection{Лема Лінденбаума}
+
+Щоб довести теорему про повноту інтуїціоністської логіки, припускаємо, що
+$\Gamma \Proves/ !A$, і будуємо модель, для якої $\mSat{M}{\Gamma}$ та~$\mSat/{M}{!A}$.
+
+У класичній логіці відношення вивідності можна звести до поняття
+несуперечливості: формула~$!A$ вивідна з множини формул тоді й лише
+тоді, коли ця множина разом із запереченням формули~$!A$ суперечлива.
+В інтуїціоністській логіці так зробити не можна.
+Якщо в інтуїціоністській логіці формула $\lnot!A$ суперечлива, то
+дістаємо лише те, що $\Proves \lnot\lnot !A$. Оскільки імплікація
+$\lnot\lnot!A \lif !A$ в інтуїціоністській логіці загалом не
+справджується, то не можемо дійти висновку, що~$\Proves
+!A$.
+
+Отже, будуючи модель~$\mModel{M}$, мусимо стежити, щоб формула~$!A$
+лишалася невивідною, а отже, не зможемо скористатися повною множиною
+$\Gamma^* \supseteq \Gamma$, щоб побудувати модель $\mModel{M}$:
+для кожної повної множини $\Gamma^*$ маємо
+$\Gamma^* \Proves !A \lor \lnot !A$.
+
+Замість повної множини~$\Gamma^*$ скористаємося поняттям простої
+множини формул:
+
+\begin{defn}\ollabel{defn:prime}
+  Множина формул~$\Gamma$ є \emph{простою} (prime) тоді й лише тоді,
+  коли справджуються всі такі умови:
+  \begin{enumerate}
+  \item\ollabel{defn:prime1} Множина $\Gamma$ несуперечлива, тобто $\Gamma \Proves/ \lfalse$.
+  \item\ollabel{defn:prime2} Якщо $\Gamma \Proves !A$, то $!A \in \Gamma$.
+  \item\ollabel{defn:prime3} Якщо $!A \lor !B \in \Gamma$, то $!A \in
+    \Gamma$ або $!B \in \Gamma$.
+  \end{enumerate}
+\end{defn}
+
+\begin{lem}[Лема Лінденбаума]
+  \ollabel{lem:lindenbaum} Якщо $\Gamma \Proves/ !A$, то існує така
+  множина $\Gamma^* \supseteq \Gamma$, що $\Gamma^*$ проста й
+  $\Gamma^* \Proves/ !A$.
+\end{lem}
+
+\begin{proof}
+  Нехай $!B_1 \lor !C_1$, $!B_2 \lor !C_2$, \dots~--- перелік усіх
+  формул вигляду~$!B \lor !C$. Означимо послідовність множин
+  формул~$\Gamma_n$, що зростає: кожну множину $\Gamma_{n+1}$
+  дістанемо, додавши до множини $\Gamma_n$ одну нову формулу.
+  Множина $\Gamma^*$ буде об’єднанням усіх множин~$\Gamma_n$.
+  Нові формули добиратимемо так, щоб множина $\Gamma^*$ була простою
+  і щоб далі справджувалося $\Gamma^* \Proves/ !A$.
+  Це означає, що на кожному кроці маємо знайти першу
+  диз’юнкцію~$!B_i \lor !C_i$, для якої:
+  \begin{enumerate}
+  \item\ollabel{gamma-1} $\Gamma_n \Proves !B_i \lor !C_i$;
+  \item\ollabel{gamma-2} $!B_i \notin \Gamma_n$ і $!C_i \notin \Gamma_n$.
+  \end{enumerate}
+  До множини $\Gamma_n$ додаємо $!B_i$, якщо $\Gamma_n \cup \{!B_i\}
+  \Proves/ !A$, а в іншому разі~--- $!C_i$. Треба ще показати, що
+  цей спосіб працює. А поки що означмо $i(n)$ як найменше $i$,
+  для якого справджуються умови з пунктів~\olref{gamma-1} і~\olref{gamma-2}.
+
+  Означмо $\Gamma_0 = \Gamma$ й покладімо
+\[
+  \Gamma_{n+1} = \begin{cases}
+    \Gamma_n \cup \{!B_{i(n)}\} &
+    \text{якщо $\Gamma_n \cup \{!B_{i(n)}\} \Proves/ !A$} \\
+    \Gamma_n \cup \{!C_{i(n)}\} & \text{в іншому разі}
+    \end{cases}
+  \]
+  Якщо $i(n)$ не визначено, тобто якщо з $\Gamma_n \Proves !B \lor !C$
+  завжди випливає, що $!B \in \Gamma_n$ або $!C \in \Gamma_n$,
+  то покладаємо $\Gamma_{n+1}
+  = \Gamma_n$. Тепер нехай $\Gamma^* = \bigcup_{n=0}^\infty \Gamma_n$.
+
+  Спершу покажемо, що для всіх $n$ маємо $\Gamma_n \Proves/ !A$.
+  Доведемо це індукцією за~$n$. Для $n = 0$ твердження справджується
+  за умовою теореми, тобто $\Gamma \Proves/ !A$. Якщо $n>0$, то
+  треба показати, що коли $\Gamma_n \Proves/ !A$, то $\Gamma_{n+1} \Proves/ !A$.
+  Якщо $i(n)$ не визначено, то $\Gamma_{n+1} = \Gamma_n$, і доводити
+  нічого. Тож припустімо, що $i(n)$ визначено. Для простоти
+  покладімо $i =
+  i(n)$.
+
+  Доведемо контрапозицію цього твердження. Припустімо, що $\Gamma_{n+1}
+  \Proves !A$. За побудовою $\Gamma_{n+1} = \Gamma_n \cup
+  \{!B_i\}$, якщо $\Gamma_n \cup \{!B_i\} \Proves/ !A$, а інакше
+  $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$. Ясно, що перший випадок
+  неможливий, бо в ньому $\Gamma_{n+1} \Proves/ !A$. Отже, $\Gamma_n \cup
+  \{!B_i\} \Proves !A$ і $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\}$.
+  За означенням $i(n)$ маємо $\Gamma _n \Proves !B_i \lor
+  !C_i$. Маємо $\Gamma_n \cup \{!B_i\} \Proves !A$. Маємо також
+  $\Gamma_{n+1} = \Gamma_n \cup \{!C_i\} \Proves !A$. Отже, $\Gamma_n
+  \Proves !A$, що й треба було довести.
+
+  Якби $\Gamma^* \Proves !A$, то знайшлася б скінченна підмножина $\Gamma'
+  \subseteq \Gamma^*$ така, що $\Gamma' \Proves !A$. Кожен елемент $!D \in
+  \Gamma'$ має належати множині $\Gamma_i$ для деякого~$i$. Нехай $n$~---
+  найбільший із цих індексів. Оскільки $\Gamma_i \subseteq \Gamma_n$,
+  якщо $i \le n$, то $\Gamma'
+  \subseteq \Gamma_n$. Але звідси $\Gamma_n \Proves !A$, що суперечить
+  доведеному вище твердженню $\Gamma_n \Proves/ !A$.
+
+  Нарешті покажемо, що множина $\Gamma^*$ проста, тобто задовольняє
+  умови з пунктів~\olref{defn:prime1}, \olref{defn:prime2}
+  і~\olref{defn:prime3} \refcase{g}\olref{defn:prime}.
+
+  По-перше, $\Gamma^* \Proves/ !A$, тож множина $\Gamma^*$
+  несуперечлива, а отже, умова з пункту~\olref{defn:prime1} справджується.
+
+  Тепер покажемо, що коли $\Gamma^* \Proves !B \lor !C$, то $!B
+  \in \Gamma^*$ або $!C \in \Gamma^*$. Цим доведемо, що умова з
+  пункту~\olref{defn:prime3} справджується, бо якщо $!B \lor !C \in \Gamma^*$,
+  то також $\Gamma^* \Proves !B 
+  \lor !C$. Тож припустімо, що $\Gamma^* \Proves !B \lor !C$, але $!B
+  \notin \Gamma^*$ і $!C \notin \Gamma^*$. Оскільки $\Gamma^* \Proves
+  !B \lor !C$, то $\Gamma_n \Proves !B \lor !C$ для деякого~$n$.
+  Диз’юнкція $!B \lor
+  !C$ входить до переліку всіх диз’юнкцій, скажімо, як $!B_j
+  \lor !C_j$. Диз’юнкція $!B_j \lor !C_j$ задовольняє умови з
+  означення $i(n)$, а саме: маємо $\Gamma_n \Proves !B_j
+  \lor !C_j$, тоді як $!B_j \notin \Gamma_n$ і $!C_j \notin \Gamma_n$.
+  На кожному етапі диз’юнкцій $!B_i \lor !C_i$, що задовольняють ці
+  умови, стає щонайменше на одну менше (бо на кожному етапі додаємо
+  $!B_i$ або $!C_i$), тож на деякому етапі~$m$ матимемо $j = i(m)$.
+  Але звідси $!B \in \Gamma_{m+1}$ або $!C \in \Gamma_{m+1}$, що
+  суперечить припущенню, що $!B \notin \Gamma^*$ і $!C \notin
+  \Gamma^*$.
+
+  Тепер припустімо, що $\Gamma^* \Proves !B$. Звідси й $\Gamma^* \Proves !B \lor
+  !B$. Але ми щойно довели, що коли $\Gamma^* \Proves !B \lor !B$,
+  то $!B \in \Gamma^*$. Отже, множина $\Gamma^*$ задовольняє умову
+  з пункту~\olref{defn:prime2} \refcase{g}\olref{defn:prime}.
+\end{proof}
+
+\begin{prob}
+Покажіть, що коли $\Gamma \Proves/ \bot$, то множина $\Gamma$
+несуперечлива в класичній логіці, тобто існує оцінка, за якої
+істинні всі формули множини~$\Gamma$.
+\end{prob}
+
+\end{document}

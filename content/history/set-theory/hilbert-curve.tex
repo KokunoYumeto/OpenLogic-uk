@@ -1,0 +1,101 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{his}{set}{hilbertcurve}
+
+\olsection{Додаток: криві Гільберта, що заповнюють простір}
+
+У \refcase{l}\olref[pathology]{sec} ми згадували, що доведення Кантора, за яким на відрізку рівно стільки само точок, скільки у квадраті (\olref[his][set][cantorplane]{thm:cantorplane}), спонукало Пеано запитати, чи може існувати \emph{крива}, що заповнює простір. У 1890 році він дістав ствердну відповідь. У цьому параграфі ми пояснимо (не надто строго), як побудувати криву Гільберта, що заповнює простір (із крихітною зміною).\footnote{Строгіше пояснення див. у \cite{Rose2010}. Зміна полягає в тому, що до кривих, наведених нижче, додано червоні частини. Так трохи легше перевірити, що крива неперервна.}
+
+Треба означити функцію $h$ як границю послідовності функцій $h_1$, $h_2$, $h_3$, \dots\@ Спершу опишемо побудову. Потім покажемо, що вона заповнює простір. Тоді покажемо, що вона є кривою.
+
+За область значень функції $h$ візьмімо одиничний квадрат $\unitsquare$. Ось перше наближення до $h$, тобто функція $h_1$:
+\begin{center}
+\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 40pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (20pt, 0)--(20pt, 20pt);
+	\draw[oldiagcolorC, thick] (60pt, 0)--(60pt, 20pt);		
+	\begin{scope}[xshift=20pt, yshift=20pt]
+	\draw [black, thick, l-system={Hilbert curve, step=40pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+Щоб легше було стежити за побудовою, ми наклали на квадрат сітку $2 \times 2$. Можна уявити, як крива починається в нижній лівій чверті, переходить до верхньої лівої, потім до верхньої правої і, нарешті, до нижньої правої. Ось другий етап побудови, тобто функція $h_2$:
+\begin{center}
+\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 20pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[oldiagcolorC, thick] (0pt, 10pt)--(10pt, 10pt);
+	\draw[oldiagcolorC, thick] (70pt, 10pt)--(80pt, 10pt);
+	\draw[thick, oldiagcolorE] (10pt, 30pt)--(10pt, 50pt); 
+	\draw[thick, oldiagcolorE] (30pt, 50pt)--(50pt, 50pt); 
+	\draw[thick, oldiagcolorE] (70pt, 50pt)--(70pt, 30pt); \begin{scope}[xshift=10pt, yshift=30pt]
+	\draw [thick, rotate=270,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=10pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=50pt, yshift=50pt]
+	\draw [thick, black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=70pt, yshift=10pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=20pt, angle=90, axiom=L, order=1}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+Різні кольори допоможуть пояснити, як побудовано $h_2$. Спершу розміщуємо зменшені копії нечервоної частини кривої $h_1$ у нижній лівій, верхній лівій, верхній правій і нижній правій чвертях квадрата (ці копії накреслено чорним). Потім з’єднуємо ці чотири фігури (зеленими відрізками). Нарешті, з’єднуємо утворену фігуру з межею квадрата (червоними відрізками).
+
+Тепер перейдімо до $h_3$. Як криву $h_2$ побудовано з чотирьох з’єднаних зменшених копій нечервоної частини кривої $h_1$, так і криву $h_3$ складаємо з чотирьох зменшених копій нечервоної частини кривої $h_2$ (їх накреслено чорним), потім з’єднуємо ці копії між собою (зеленими відрізками) й нарешті з межею квадрата (червоними відрізками).
+\begin{center}
+\begin{tikzpicture}
+	\draw[gray] (0pt, 0pt) rectangle (80pt, 80pt);
+	\draw[step = 10pt, gray, very thin] (0pt, 0pt) grid (80pt, 80pt);
+	\draw[thick, oldiagcolorC](5pt, 0pt)--(5pt, 5pt); 
+	\draw[thick, oldiagcolorC] (75pt, 0pt)--(75pt, 5pt); 
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt);
+	\draw[thick, oldiagcolorE] (5pt, 35pt)--(5pt, 45pt); 
+	\draw[thick, oldiagcolorE] (35pt, 45pt)--(45pt, 45pt); 
+	\draw[thick, oldiagcolorE] (75pt, 45pt)--(75pt, 35pt); \begin{scope}[xshift=5pt, yshift=35pt]
+	\draw [rotate=270, thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=5pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=45pt, yshift=45pt]
+	\draw [thick, black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\begin{scope}[xshift=75pt, yshift=5pt]
+	\draw [thick, rotate=90,black, l-system={Hilbert curve, step=10pt, angle=90, axiom=L, order=2}]  lindenmayer system;
+	\end{scope}
+	\end{tikzpicture}
+\end{center}
+Тепер бачимо загальний зразок побудови $h_{n+1}$ за $h_n$.
+Нарешті, означмо \emph{саму} криву $h$ як поточкову границю (pointwise limit) послідовних функцій $h_1$, $h_2$, \dots\@ Тобто для кожного $x \in \unitsquare$:
+\begin{align*}
+	h(x) &= \lim_{n \rightarrow \infty} h_n(x)
+\end{align*}
+Тепер покажемо, що ця крива заповнює простір. Креслячи криву $h_n$, накладаємо на квадрат $\unitsquare$ сітку $2^n \times 2^n$. За теоремою Піфагора діагональ кожної клітинки сітки має довжину:
+\[
+\sqrt{\left(\nicefrac{1}{2^{n}}\right)^2+\left(\nicefrac{1}{2^{n}}\right)^2} = 2^{(\frac{1}{2}-n)}
+\]
+а крива $h_n$, очевидно, проходить через кожну клітинку сітки. Тож від кожної точки квадрата $\unitsquare$ до деякої точки на кривій $h_n$ відстань становить \emph{щонайбільше} $2^{(\frac{1}{2}-n)}$. Функцію $h$ ми означили як границю функцій $h_1$, $h_2$, $h_3$, \dots\@ Тож найбільша відстань, на якій будь-яка точка може бути від кривої $h$, дорівнює:
+\[
+\lim_{n \rightarrow \infty} 2^{(\frac{1}{2}-n)} = 0.
+\]
+Тобто відстань від кожної точки квадрата $\unitsquare$ до кривої~$h$ дорівнює $0$. Інакше кажучи, кожна точка квадрата $\unitsquare$ лежить \emph{на} кривій. Отже, крива $h$ заповнює простір!{}
+
+Залишилося показати, що $h$ справді є \emph{кривою} (curve). Для цього треба означити це поняття. Сучасне означення спирається на те, яке Жордан дав 1887 року (тобто лише за кілька років до появи першої кривої, що заповнює простір):
+
+\begin{defn}
+Крива~--- це неперервне відображення з одиничного відрізка $\unitline$ у площину $\Real^2$.
+\end{defn}
+
+Це доволі легко уявити: інтуїтивно крива~--- «плавне» відображення, що переводить канонічний відрізок на площину $\Real^2$. Наша функція $h$ і справді є відображенням із відрізка $\unitline$ у площину $\Real^2$. Тож треба лише показати, що $h$ неперервна. Ми означили неперервність у \refcase{l}\olref[limits]{sec} за допомогою позначень $\epsilon$ і $\delta$. Простими словами, ми хочемо встановити таке: \emph{Якщо ви задасте точку $p$ у квадраті $\unitsquare$ і будь-яку бажану точність $\epsilon$, то ми зможемо знайти відкритий проміжок на відрізку $\unitline$ такий, що для будь-якого $x$ із цього проміжку точка $h(x)$ буде на відстані меншій за $\epsilon$ від точки $p$.}
+
+Отже, припустімо, що ви задали $p$ і $\epsilon$. Це, по суті, означає накреслити на квадраті $\unitsquare$ коло з центром у точці $p$ і радіусом $\epsilon$. (Коло може вийти за межі квадрата $\unitsquare$, але це не має значення.) Тепер нагадаємо, що, описуючи функцію $h_n$, ми накреслили на квадраті $\unitsquare$ сітку $2^n \times 2^n$. Очевидно, хоч би яким малим було $\epsilon$, знайдеться таке $n$, що деяка клітинка сітки $2^n \times 2^n$ на квадраті $\unitsquare$ цілком лежатиме всередині кола з центром у точці $p$ і радіусом $\epsilon$.
+
+Тож візьмімо це $n$, і нехай $I$~--- найбільша відкрита частина відрізка $\unitline$, яку $h_n$ цілком відображає у відповідну клітинку сітки. (Ясно, що проміжок $(a,b)$ існує, бо ми вже бачили, що крива $h_n$ проходить через кожну клітинку сітки $2^n\times 2^n$.) Тепер досить показати, що якщо $x \in I$, то точка $h(x)$ лежить у тій самій клітинці сітки. А для \emph{цього} досить показати, що точка $h_m(x)$ лежить у тій самій клітинці сітки для будь-якого $m > n$. Але це очевидно. Якщо розглянути, що відбувається з $h_m$ для $m > n$, то побачимо, що в ту саму клітинку сітки відображається достоту «та сама частина» одиничного проміжку; просто ми відображаємо її в цю область дедалі довшою й звивистішою лінією. 
+
+\end{document}

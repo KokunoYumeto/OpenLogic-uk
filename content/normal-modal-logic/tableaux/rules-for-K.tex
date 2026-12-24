@@ -1,0 +1,243 @@
+% Part: normal-modal-logic
+% Chapter: tableaux
+% Section: rules-for-K
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{nml}{tab}{rul}
+
+\olsection{Правила для \Ax{K}}
+
+Правила для звичайних логічних зв’язок ті самі, що й у звичайних пропозиційних таблицях із формулами зі знаком, тільки додаємо префікси. У кожному випадку, застосувавши правило до формули зі знаком $\sFmla{S}{!A}[\sigma]$, дістаємо нові формули, які теж мають префікс~$\sigma$. Це має бути інтуїтивно зрозуміло: наприклад, якщо формула $!A
+\land !B$ істинна у (світі, позначеному префіксом)~$\sigma$, то формули $!A$ і $!B$ істинні у світі~$\sigma$ (а не в якомусь іншому світі). Правила для логічних зв’язок зібрано в \refcase{l}\olref{tab:prop-rules}.
+
+\begin{table}
+\[\def\arraystretch{3}\begin{array}{|c|c|}
+    \hline
+    \AxiomC{\sFmla{\True}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\True}{\lnot}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{\lnot !A}[\sigma]}
+    \RightLabel{\TRule{\False}{\lnot}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \DisplayProof
+    \\[1ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\land}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\True}{!B}[\sigma]}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \land !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\land}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\False}{!B}[\sigma]$}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lor}}
+    \UnaryInfC{$\sFmla{\True}{!A}[\sigma] \quad \mid \quad
+      \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lor !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lor}}
+    \UnaryInfC{\sFmla{\False}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+    \AxiomC{\sFmla{\True}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\True}{\lif}}
+    \UnaryInfC{$\sFmla{\False}{!A}[\sigma] \quad \mid
+      \quad \sFmla{\True}{!B}[\sigma]$}
+    \DisplayProof
+    &
+    \AxiomC{\sFmla{\False}{!A \lif !B}[\sigma]}
+    \RightLabel{\TRule{\False}{\lif}}
+    \UnaryInfC{\sFmla{\True}{!A}[\sigma]}
+    \noLine
+    \UnaryInfC{\sFmla{\False}{!B}[\sigma]}
+    \DisplayProof
+    \\[2ex]
+    \hline
+  \end{array}\]
+  \caption{Правила для логічних зв’язок в аналітичних таблицях із префіксами}
+  \ollabel{tab:prop-rules}
+\end{table}
+
+Умова замкненості така сама, як для звичайних таблиць, але ми вимагаємо, щоб збігалися не лише формули, а й префікси. Тож гілка замкнена, якщо вона містить обидві формули
+\[
+\sFmla{\True}{!A}[\sigma] \quad\text{і}\quad \sFmla{\False}{!A}[\sigma]
+\]
+для деякого префікса $\sigma$ й деякої формули~$!A$.
+
+Припущення записуємо за тими самими правилами, що й у звичайних таблицях, але для припущень завжди беремо префікс~$1$. (Байдуже, який префікс узяти, аби для всіх припущень він був той самий.) Тож, наприклад, кажемо, що
+\[
+!B_1, \dots, !B_n \Proves !A
+\]
+тоді й лише тоді, коли є замкнена таблиця з припущеннями
+\[
+\sFmla{\True}{!B_1}[1], \dots, \sFmla{\True}{!B_n}[1],
+\sFmla{\False}{!A}[1].
+\]
+
+У модальних правилах для\iftag{prvBox}{\iftag{prvDiamond}{ операторів~$\Box$
+    і}{ оператора~$\Box$}}{}\iftag{prvDiamond}{~$\Diamond$}{} префікс висновку правила, застосованого до формули з префіксом~$\sigma$, має вигляд $\sigma.n$. Проте те, яке $n$ можна взяти, залежить від того, який маємо знак~--- $\True$ чи~$\False$.
+
+\iftag{prvBox}{Правило $\TRule{\True}{\Box}$ розширює гілку, яка містить формулу $\sFmla{\True}{\Box !A}[\sigma]$, формулою $\sFmla{\True}{!A}[\sigma.n]$.\iftag{prvDiamond}{ Так само п}{}}{П}\iftag{prvDiamond}{равило $\TRule{\False}{\Diamond}$ розширює гілку, яка містить формулу $\sFmla{\False}{\Diamond !A}[\sigma]$, формулою $\sFmla{\False}{!A}[\sigma.n]$.}{}
+\iftag{notprvBox,notprvDiamond}{Його можна}{Їх можна} застосовувати лише з префіксом~$\sigma.n$, який \emph{уже} входить до гілки, на якій застосовуємо правило. Такий префікс (на цій гілці) назвімо «використаним» (used prefix).
+
+\iftag{prvBox}{Правило $\TRule{\False}{\Box}$ розширює гілку, яка містить формулу $\sFmla{\False}{\Box !A}[\sigma]$, формулою $\sFmla{\False}{!A}[\sigma.n]$.\iftag{prvDiamond}{ Так само п}{}}{П}\iftag{prvDiamond}{равило $\TRule{\True}{\Diamond}$ розширює гілку, яка містить формулу $\sFmla{\True}{\Diamond !A}[\sigma]$, формулою $\sFmla{\True}{!A}[\sigma.n]$.}{}
+\iftag{notprvBox,notprvDiamond}{Це правило}{Ці правила}, проте, можна застосовувати лише з префіксом~$\sigma.n$, який \emph{ще не} входить до гілки, на якій застосовуємо правило. Такі префікси (для цієї гілки) називаємо «новими» (new prefix).
+
+Правила наведено в \refcase{l}\olref{tab:rules-K}.
+
+\begin{table}
+  \begin{center}
+    \def\arraystretch{3}\def\fCenter{}
+\begin{tabular}{|c|c|}
+    \hline
+    \iftag{prvBox}{
+      \AxiomC{\sFmla{\True}{\Box !A}[\sigma]}
+      \RightLabel{\TRule{\True}{\Box}}
+      \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Box !A}[\sigma]}
+      \RightLabel{\TRule{\False}{\Box}}
+      \UnaryInfC{\sFmla{\False}{!A}[\sigma.n]}
+      \DisplayProof\\
+      $\sigma.n$ використаний & $\sigma.n$ новий
+      \\[1ex]
+      \hline}{}
+    \iftag{prvDiamond}{
+      \AxiomC{\sFmla{\True}{\Diamond !A}[\sigma]}
+      \RightLabel{\TRule{\True}{\Diamond}}
+      \UnaryInfC{\sFmla{\True}{!A}[\sigma.n]}
+      \DisplayProof
+      &
+      \AxiomC{\sFmla{\False}{\Diamond !A}[\sigma]}
+      \RightLabel{\TRule{\False}{\Diamond}}
+      \UnaryInfC{\sFmla{\False}{!A}[\sigma.n]}
+      \DisplayProof\\
+      $\sigma.n$ новий & $\sigma.n$ використаний
+      \\[1ex]
+      \hline}{}
+    \end{tabular}
+  \end{center}
+  \caption{Модальні правила для \Ax{K}.}
+  \ollabel{tab:rules-K}
+\end{table}
+
+Вимога, щоб префікс для правила
+\iftag{prvBox}{\TRule{\True}{\Box}}{\TRule{\False}{\Diamond}}
+був використаним, потрібна, бо інакше ми вважали б замкненою таку таблицю:
+\iftag{notprvBox,notprvDiamond}{%
+  \iftag{prvBox}{%
+\begin{oltableau}
+    [\pFmla{\True}{\Box \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\lnot\Box\lnot \formula{A}}{1}, just = \TAss
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[1]}
+          [\pFmla{\True}{\Box\lnot\formula{A}}{1},
+            just ={\TRule{\False}{\lnot}[2]}
+            [\pFmla{\True}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\True}{\Box}[4]}
+              [\pFmla{\False}{\formula{A}}{1.1},
+                  just ={\TRule{\True}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  }{
+\begin{oltableau}
+    [\pFmla{\True}{\lnot\Diamond\lnot \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\Diamond\formula{A}}{1}, just = \TAss
+        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\False}{\Diamond}[2]}
+          [\pFmla{\False}{\Diamond\lnot\formula{A}}{1},
+            just ={\TRule{\True}{\lnot}[1]}
+            [\pFmla{\False}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\False}{\Diamond}[4]}
+              [\pFmla{\True}{\formula{A}}{1.1},
+                  just ={\TRule{\True}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+}}{
+\begin{oltableau}
+    [\pFmla{\True}{\Box \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\Diamond \formula{A}}{1}, just = \TAss
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[1]}
+          [\pFmla{\False}{\formula{A}}{1.1},
+            just = {\TRule{\False}{\Diamond}[2]}, close]
+        ]
+      ]
+    ]
+\end{oltableau}
+}
+
+Але $\Box \formula{A} \Entails/ \Diamond \formula{A}$, тож наша система виведення була б некоректною. Так само $\Diamond \formula{A} \Entails/
+\Box \formula{A}$, але якби ми не вимагали, щоб префікс для правила
+\iftag{prvBox}{\TRule{\False}{\Box}}{\TRule{\True}{\Diamond}}
+був новим, то й ця таблиця була б замкненою: \iftag{notprvBox,notprvDiamond}{%
+  \iftag{prvBox}{%
+\begin{oltableau}
+    [\pFmla{\True}{\lnot\Box\lnot \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\Box \formula{A}}{1}, just = \TAss
+        [\pFmla{\False}{\formula{A}}{1.1}, just = {\TRule{\True}{\Box}[2]}
+          [\pFmla{\False}{\Box\lnot\formula{A}}{1},
+            just ={\TRule{\True}{\lnot}[1]}
+            [\pFmla{\False}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\False}{\Box}[4]}
+              [\pFmla{\True}{\formula{A}}{1.1},
+                  just ={\TRule{\False}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+  }{
+\begin{oltableau}
+    [\pFmla{\True}{\Diamond \formula{A}}{1}, just = \TAss
+      [\pFmla{\False}{\lnot\Diamond\lnot\formula{A}}{1}, just = \TAss
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Diamond}[1]}
+          [\pFmla{\True}{\Diamond\lnot\formula{A}}{1},
+            just ={\TRule{\False}{\lnot}[2]}
+            [\pFmla{\True}{\lnot\formula{A}}{1.1},
+              just = {\TRule{\True}{\Diamond}[4]}
+              [\pFmla{\False}{\formula{A}}{1.1},
+                  just ={\TRule{\True}{\lnot}[5]}, close]
+            ]
+          ]
+        ]
+      ]
+    ]
+  \end{oltableau}
+}}{
+\begin{oltableau}
+    [\pFmla{\True}{\Diamond \formula{A}}{1}, just = \TAss,name=one
+      [\pFmla{\False}{\Box \formula{A}}{1}, just = \TAss, name=two
+        [\pFmla{\True}{\formula{A}}{1.1}, just = {\TRule{\True}{\Diamond}[1]}
+          [\pFmla{\False}{\formula{A}}{1.1},
+            just = {\TRule{\False}{\Box}[2]}, close]
+        ]
+      ]
+    ]
+  \end{oltableau}
+}
+
+\end{document}

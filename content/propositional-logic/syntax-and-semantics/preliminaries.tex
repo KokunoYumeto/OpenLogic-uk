@@ -1,0 +1,124 @@
+% Part: propositional-logic
+% Chapter: syntax-and-semantics
+% Section: preliminaries
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pl}{syn}{pre}
+
+\olsection{Попередні відомості}
+
+\begin{thm}[\emph{Принцип індукції за побудовою формули}]
+  \ollabel{thm:induction}
+  Якщо деяка властивість~$P$ справджується для всіх атомарних
+  формул і, крім того,
+  \begin{enumerate}
+    \tagitem{prvNot}{справджується для формули $\lnot !A$, якщо
+      справджується для формули~$!A$;}{}
+    \tagitem{prvAnd}{справджується для формули $(!A \land !B)$,
+      якщо справджується для формул $!A$ і~$!B$;}{}
+    \tagitem{prvOr}{справджується для формули $(!A \lor !B)$,
+      якщо справджується для формул $!A$ і~$!B$;}{}
+    \tagitem{prvIf}{справджується для формули $(!A \lif !B)$,
+      якщо справджується для формул $!A$ і~$!B$;}{}
+    \tagitem{prvIff}{справджується для формули $(!A \liff !B)$,
+      якщо справджується для формул $!A$ і~$!B$;}{}
+  \end{enumerate}
+  то властивість $P$ справджується для всіх формул.
+\end{thm}
+
+\begin{proof}
+  Нехай $S$~--- сукупність усіх формул із властивістю~$P$.
+  Ясно, що $S \subseteq \Frm[L_0]$. Множина $S$ задовольняє всі
+  умови \refcase{g}\olref[fml]{defn:formulas}: містить усі атомарні
+  формули й замкнена відносно логічних операторів. Множина
+  $\Frm[L_0]$~--- найменший такий клас, тож $\Frm[L_0] \subseteq S$.
+  Отже, $\Frm[L_0] = S$, і кожна формула має властивість~$P$.
+\end{proof}
+
+\begin{prop}\ollabel{prop:balanced}
+  Будь-яка формула з множини~$\Frm[L_0]$ є \emph{збалансованою}
+  (balanced), тобто містить стільки ж лівих дужок, скільки й правих.
+\end{prop}
+
+\begin{prob}
+Доведіть \refcase{a}\olref[pl][syn][pre]{prop:balanced}.
+\end{prob}
+
+\begin{prop} \ollabel{prop:noinit}
+Жоден власний початковий відрізок формули не є формулою.
+\end{prop}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[pl][syn][pre]{prop:noinit}.
+\end{prob}
+
+\begin{prop}[Однозначність прочитання]
+Для будь-якої формули~$!A$ з множини $ \Frm[L_0]$ є рівно один
+розбір, за яким вона має один із таких виглядів:
+\begin{enumerate}
+\tagitem{prvFalse}{$\lfalse$.}{}
+
+\tagitem{prvTrue}{$\ltrue$.}{}
+
+\item $\Obj p_n$ для деякої змінної $\Obj p_n \in  \PVar$.
+
+\tagitem{prvNot}{$\lnot !B$ для деякої формули~$!B$.}{}
+
+\tagitem{prvAnd}{$(!B \land !C)$ для деяких формул $!B$ і~$!C$.}{}
+
+\tagitem{prvOr}{$(!B \lor !C)$ для деяких формул $!B$ і~$!C$.}{}
+
+\tagitem{prvIf}{$(!B \lif !C)$ для деяких формул $!B$ і~$!C$.}{}
+
+\tagitem{prvIff}{$(!B \liff !C)$ для деяких формул $!B$ і~$!C$.}{}
+\end{enumerate}
+До того ж цей розбір \emph{єдиний}.
+\end{prop}
+
+\begin{proof}
+Індукцією за побудовою формули $!A$. Припустімо, наприклад,
+що формула $!A$ має два різні прочитання: $(!B \lif !C)$
+і $(!B' \lif !C')$. Тоді формули $!B$ і $!B'$ мають збігатися
+(інакше одна була б власним початковим відрізком іншої).
+Тож якщо два прочитання формули $!A$ різні, то формули
+$!C$ і $!C'$ мали б бути різними прочитаннями тієї самої
+послідовності символів, що за індуктивним припущенням неможливо.
+\end{proof}
+
+
+\begin{defn}[Рівномірна підстановка]
+Якщо $!A$ і $!B$~--- формули, а $\Obj p_i$~--- пропозиційна змінна,
+то $\Subst{!A}{!B}{\Obj p_i}$ позначає результат рівномірної
+підстановки (uniform substitution): у формулі $!A$ кожне
+входження змінної $\Obj p_i$ замінюємо входженням формули $!B$.
+Так само одночасну підстановку (simultaneous substitution) формул
+$!B_1$, \dots,~$!B_n$ замість змінних $\Obj p_1$, \dots,~$\Obj p_n$
+позначаємо через
+$\SSubst{!A}{\subst{!B_1}{\Obj p_1},\dots,\subst{!B_n}{\Obj p_n}}$.
+\end{defn}
+
+\begin{prob}
+Для кожної з п’яти наведених нижче формул з’ясуйте, чи можна
+записати її як результат підстановки \( \Subst{!A}{!B}{\Obj p_i} \)
+для кожного з варіантів формули \( !A \): (i) \( \Obj p_0 \);
+(ii) \( ( \lnot \Obj p_0 \land \Obj
+ p_1) \); (iii) \( ( ( \lnot \Obj p_0 \lif \Obj p_1 ) \land \Obj
+ p_2 ) \). У кожному випадку вкажіть відповідну підстановку.
+  \begin{enumerate}
+    \item \( \Obj p_1 \)
+    \item \( ( \lnot \Obj p_0 \land \Obj p_0 ) \)
+    \item \( ( ( \Obj p_0 \lor \Obj p_1 ) \land \Obj p_2 )  \)
+    \item \( \lnot ( ( \Obj p_0 \lif \Obj p_1 ) \land \Obj p_2 ) \)
+    \item \( (( \lnot ( \Obj p_0 \lif \Obj p_1 ) \lif ( \Obj p_0 \lor \Obj p_1 )) \land \lnot ( \Obj p_0 \land \Obj p_1 )) \)
+  \end{enumerate}
+\end{prob}
+
+\begin{prob}
+Дайте строге математичне означення $\Subst{!A}{!B}{p}$ за індукцією.
+\end{prob}
+
+\end{document}
+

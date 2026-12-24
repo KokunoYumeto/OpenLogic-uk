@@ -1,0 +1,72 @@
+% Part: lambda-calculus
+% Chapter: lambda-definability
+% Section: minimization
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{ldf}{min}
+\olsection{Мінімізація}
+
+Загальнорекурсивні функції~--- це функції, які можна дістати з базових
+функцій $\Zero$, $\Succ$, $\Proj{n}{i}$ за допомогою композиції,
+примітивної рекурсії та регулярної мінімізації. Щоб показати, що всі
+загальнорекурсивні функції є $\lambd$-означуваними, треба показати,
+що будь-яка функція, яку означено з $\lambd$-означуваної функції за
+допомогою регулярної мінімізації, сама є $\lambd$-означуваною.
+
+\begin{lem}
+  \ollabel{lem:min}
+  Якщо функція $f(x_1, \dots, x_k, y)$ регулярна й $\lambd$-означувана,
+  то функція~$h$, яку означено так:
+\[
+  h(x_1, \dots, x_k) = \umin{y}{f(x_1,\dots,x_k, y) = 0}
+  \]
+  теж є $\lambd$-означуваною.
+\end{lem}
+
+\begin{proof}
+  Припустімо, що лямбда-терм~$F$ є $\lambda$-означенням регулярної
+  функції $f(\vec x, y)$. Щоб $\lambd$-означити функцію~$h$, скористаємося
+  функцією пошуку й комбінатором нерухомої точки:
+\begin{align*}
+    \fn{Search} & \ident \lambd[g][\lambd[f\,\vec{x}\,y][
+        \fn{IsZero} (f\, \vec{x}\, y)\, y\, (g\, f\, \vec{x} (\fn{Succ}\, y))]]\\
+    H & \ident \lambd[\vec x][(Y \, \fn{Search}) F\, \vec{x}\, \num{0}],
+  \end{align*}
+  де $Y$~--- будь-який комбінатор нерухомої точки. Неформально кажучи,
+  $\fn{Search}$~--- функція із самопосиланням. Починаємо з~$y$ і
+  перевіряємо, чи $f\, \vec x\, y$ дорівнює нулю: якщо так, то видаємо~$y$,
+  інакше функція викликає саму себе з аргументом $\fn{Succ}\, y$.
+  Отже, терм $(Y \, \fn{Search}) F
+  \num{n_1}\dots\num{n_k}\,\num{0}$ видає найменше число~$m$, для
+  якого $f(n_1,
+  \dots, n_k, m) = 0$.
+
+  Точніше, зауважте, що
+\begin{align*}
+    (Y \, \fn{Search}) F \num{n_1}
+    \dots\num{n_k}\, \num{m} & \red \num{m}
+    \intertext{якщо $f(n_1, \dots, n_k, m) = 0$, а}
+    & \red (Y \, \fn{Search}) F\, \num{n_1} \dots\num{n_k}\, \num{m+1}
+    \intertext{в іншому разі. Оскільки функція $f$ регулярна, то $f(n_1, \dots, n_k, y) = 0$ для деякого $y$, а отже,}
+    (Y \, \fn{Search}) F \num{n_1} \dots\num{n_k}\,\num{0}
+    & \red \num{h(n_1, \dots, n_k)}.
+    \end{align*}
+\end{proof}
+
+
+\begin{prop}
+  Кожна загальнорекурсивна функція є $\lambd$-означуваною.
+\end{prop}
+
+\begin{proof}
+  За \refcase{i}\olref[prf]{lem:basic} усі базові функції є
+  $\lambd$-означуваними, а за \refcase{i}\olref[prf]{lem:comp},
+  \refcase{i}\olref[prf]{lem:prim} та \refcase{i}\olref{lem:min} множина
+  $\lambd$-означуваних функцій замкнена відносно композиції, примітивної
+  рекурсії та регулярної мінімізації.
+\end{proof}
+
+\end{document}

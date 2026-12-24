@@ -1,0 +1,199 @@
+% Part: turing-machines
+% Chapter: machines-computations
+% Section: representing-tms
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{tur}{mac}{rep}
+\olsection{Зображення машин Тюрінга}
+
+\begin{explain}
+Машини Тюрінга можна наочно зобразити за допомогою \emph{діаграм станів} (state diagram). Діаграми складаються з кружків станів, сполучених стрілками. Як і можна сподіватися, кожен кружок стану зображує стан машини. Кожна стрілка зображує команду, яку можна виконати з цього стану, а подробиці команди записано над або під відповідною стрілкою. Розгляньмо машину, у якої лише два внутрішні стани, $q_0$ і $q_1$, та одна команда:
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]   (A)              {$q_0$};
+  \node[state]   (B) [right of=A] {$q_1$};
+
+  \path (A) edge  node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (B);
+\end{tikzpicture}
+\]
+Нагадаємо, що машина Тюрінга має головку читання-запису й стрічку, на якій записано вхід. Команду можна прочитати так: \emph{якщо в стані $q_0$ читаєш символ~$\TMblank$, то запиши символ~$\TMstroke$, зсунься праворуч і перейди в стан $q_1$}. Інакше кажучи, функція переходів відображає пару $\tuple{q_0, \TMblank}$ у впорядковану трійку $\tuple{q_1, \TMstroke,
+\TMright}$.
+\end{explain}
+
+\begin{ex}
+\emph{Машина парності} (even machine). Ця машина Тюрінга зупиняється тоді й лише тоді, коли на стрічці парна кількість символів $\TMstroke$ (припускаємо, що всі символи $\TMstroke$ на стрічці стоять перед першим символом $\TMblank$).
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state]         (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+
+  \path (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+        (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (B)
+            edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A);
+\end{tikzpicture}
+\]
+
+Діаграмі станів відповідає така функція переходів:
+\begin{align*}
+\delta(q_0, \TMstroke) & = \tuple{q_1, \TMstroke, \TMright},\\
+\delta(q_1, \TMstroke) & = \tuple{q_0, \TMstroke, \TMright},\\
+\delta(q_1, \TMblank)  & = \tuple{q_1, \TMblank, \TMright}
+\end{align*}
+\end{ex}
+
+\begin{explain}
+Ця машина зупиняється лише тоді, коли на вході парна кількість рисок. Інакше машина (теоретично) працює нескінченно. Для кожної машини й кожного входу можна простежити \emph{конфігурації} (configuration) машини, щоб з’ясувати, який буде вихід. Формальне означення конфігурацій дамо пізніше. Поки що можна інтуїтивно уявляти конфігурації як низку діаграм, що показують стан машини в кожен момент її роботи. Конфігурації показують вміст стрічки, стан машини й положення головки читання-запису.
+
+Простежмо конфігурації машини парності, якщо запустити її з чотирма символами $\TMstroke$ на вході. У цьому випадку очікуємо, що машина зупиниться. Потім запустимо машину з трьома символами $\TMstroke$ на вході, і вона працюватиме нескінченно.
+
+Машина починає роботу в стані~$q_0$; її головка оглядає крайній лівий символ~$\TMstroke$. Початковий стан машини можна зобразити так:
+\[
+\TMendtape \TMstroke_0 \TMstroke \TMstroke \TMstroke \TMblank \ldots
+\]
+З наведеною конфігурацією все просто. Як бачимо, машина починає роботу в стані один, оглядаючи крайній лівий символ~$\TMstroke$. Про це говорить індекс від назви стану, записаний унизу біля першого символу~$\TMstroke$. На цьому кроці можна застосувати команду $\delta(q_0, \TMstroke) = \tuple{q_1, \TMstroke, \TMright}$, тож машина зсувається праворуч уздовж стрічки й переходить у стан~$q_1$.
+\[
+\TMendtape \TMstroke \TMstroke_1 \TMstroke \TMstroke \TMblank \ldots
+\]
+Оскільки тепер машина в стані~$q_1$ оглядає символ~$\TMstroke$, то треба «виконати» команду $\delta(q_1, \TMstroke) = \tuple{q_0,
+  \TMstroke, \TMright}$. Дістаємо конфігурацію
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke_0 \TMstroke \TMblank \ldots
+\]
+Далі машина знову застосовує правила в тому самому порядку, і дістаємо ще дві конфігурації:
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMstroke_1 \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMstroke \TMblank_0 \ldots
+\]
+Тепер машина в стані~$q_0$ оглядає символ~$\TMblank$. З діаграми станів легко побачити, що машина не має команди, яку могла б виконати, тож вона зупинилася. Це означає, що машина прийняла вхід.
+
+Припустімо тепер, що запускаємо машину з трьома символами $\TMstroke$ на вході. Перші кілька конфігурацій подібні: машина виконує ті самі команди, лише вхід на стрічці трохи відрізняється.
+\[
+\TMendtape \TMstroke_0 \TMstroke \TMstroke \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke_1 \TMstroke \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke_0 \TMblank \ldots
+\]
+\[
+\TMendtape \TMstroke \TMstroke \TMstroke \TMblank_1 \ldots
+\]
+Тепер машина пройшла всі символи $\TMstroke$ і в стані~$q_1$ читає символ~$\TMblank$. Як видно з діаграми, є команда вигляду $\delta(q_1, \TMblank) =\tuple{q_1,
+\TMblank, \TMright}$. Оскільки праворуч стрічка нескінченно заповнена символами $\TMblank$, то машина виконуватиме цю команду \emph{вічно}, лишаючись у стані~$q_1$ і зсуваючись усе далі праворуч. Машина ніколи не зупиниться й не прийме вхід.
+\end{explain}
+
+\begin{explain}
+Важливо пам’ятати, що не кожна машина зупиниться. Якщо зупинка означає, що машина вже не має команди, яку могла б виконати, то можна побудувати машину, яка ніколи не зупиняється: досить подбати, щоб із кожного стану для кожного символу виходила стрілка. Машину парності можна змусити працювати нескінченно, додавши команду для огляду символу $\TMblank$ у стані~$q_0$.
+\end{explain}
+
+\begin{ex}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (A)              {$q_0$};
+  \node[state]         (B) [right of=A] {$q_1$};
+
+  \path
+  (A) edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (B)
+      edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (A)
+  (B) edge [loop above] node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (B)
+      edge [bend left] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (A);
+\end{tikzpicture}
+\]
+\end{ex}
+
+\begin{explain}
+Таблиці машин~--- ще один спосіб зображати машини Тюрінга. На осі $x$ таблиці машини подано алфавіт стрічки, а на осі $y$~--- множину станів машини. На кожному перетині рядка стану зі стовпцем символу записано решту команди~--- новий стан, новий символ і напрям руху. З таблиці машини легко визначити, у якому стані й на якому символі машина зупиняється. Кожна порожня клітинка таблиці відповідає можливому місцю зупинки машини. На діаграмах станів і в наборах команд не завжди відразу видно, де машина зупиняється. У таблиці машини, навпаки, досить знайти порожні клітинки, щоб швидко визначити всі можливі місця зупинки.
+\end{explain}
+
+\begin{ex}
+Таблиця машини парності має такий вигляд:
+\[
+\centering
+\begin{tabular}{lllll}
+\cline{2-4}
+\multicolumn{1}{l|}{}      & \multicolumn{1}{c|}{$\TMblank$}                
+& \multicolumn{1}{c|}{$\TMstroke$}     & \multicolumn{1}{c|}{$\TMendtape$}   &  \\ \cline{1-4}
+\multicolumn{1}{|l|}{$q_0$} & \multicolumn{1}{l|}{}                          
+& \multicolumn{1}{l|}{\TMtrans{\TMstroke}{q_1}{\TMright}} & 
+\multicolumn{1}{l|}{\phantom{\TMtrans{\TMstroke}{q_1}{\TMright}}} &  \\ \cline{1-4}
+\multicolumn{1}{|l|}{$q_1$} & \multicolumn{1}{l|}{\TMtrans{\TMblank}{q_1}{\TMright}} 
+& \multicolumn{1}{l|}{\TMtrans{\TMstroke}{q_0}{\TMright}} & 
+\multicolumn{1}{l|}{\phantom{\TMtrans{\TMstroke}{q_1}{\TMright}}} &  \\ \cline{1-4}
+\end{tabular}
+\]
+Як бачимо, машина зупиняється, якщо в стані~$q_0$ оглядає символ~$\TMblank$.
+\end{ex}
+
+\begin{explain}
+Досі ми розглядали лише машини, які читають і приймають вхід. Однак машини Тюрінга вміють і читати, і писати. Один із прикладів такої машини (а прикладів дуже й дуже багато)~--- \emph{машина-подвоювач}. Якщо запустити машину-подвоювач, на стрічці якої записано блок із~$n$ символів $\TMstroke$, то вона видасть блок із~$2n$ символів $\TMstroke$.
+\end{explain}
+
+\begin{ex}
+\ollabel{ex:doubler} Перш ніж будувати машину-подвоювач, важливо придумати \emph{стратегію} (strategy) розв’язання задачі. Оскільки машина (у тому вигляді, в якому ми її описали) не може запам’ятати, скільки символів $\TMstroke$ вона прочитала, то треба придумати, як простежити за всіма символами $\TMstroke$ на стрічці. Один зі способів~--- відділити вихід від входу символом~$\TMblank$. Машина може стерти перший символ $\TMstroke$ зі входу, пройти решту входу, залишити символ $\TMblank$ і записати два нові символи $\TMstroke$. Потім машина повернеться, знайде другий символ $\TMstroke$ у вхідному слові й подвоїть і його. На кожен символ $\TMstroke$ на вході вона запише два символи $\TMstroke$ на виході. Якщо машина стиратиме вхід у ході роботи, то ми можемо гарантувати, що вона не пропустить жодного символу $\TMstroke$ і жодного не подвоїть двічі. Після того як машина зітре весь вхід, на стрічці залишиться $2n$ символів $\TMstroke$. Діаграму станів побудованої машини Тюрінга наведено на \refcase{l}\olref{fig:doubler}.
+  \begin{figure}
+\[
+\begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=2.8cm,
+                    semithick]
+  \tikzstyle{every state}=[fill=none,draw=black,text=black]
+
+  \node[initial,state] (1)              {$q_0$};
+  \node[state]         (2) [right of=1] {$q_1$};
+  \node[state]         (3) [right of=2] {$q_2$};
+  \node[state]         (4) [below of=3] {$q_3$};
+  \node[state]         (5) [left of=4]  {$q_4$};
+  \node[state]         (6) [left of=5]  {$q_5$};
+
+  \path (1) edge node {\TMtrans{\TMstroke}{\TMblank}{\TMright}} (2)
+    (2) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (2)
+      edge node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (3)
+    (3) edge [loop above] node {\TMtrans{\TMstroke}{\TMstroke}{\TMright}} (3)
+        edge node {\TMtrans{\TMblank}{\TMstroke}{\TMright}} (4)
+    (4) edge [loop below] node {\TMtrans{\TMblank}{\TMstroke}{\TMleft}} (4)
+        edge node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+    (5) edge [loop below]  node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (5)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMleft}} (6)
+    (6) edge [loop below] node {\TMtrans{\TMstroke}{\TMstroke}{\TMleft}} (6)
+        edge              node {\TMtrans{\TMblank}{\TMblank}{\TMright}} (1);
+\end{tikzpicture}
+\]
+\caption{Машина-подвоювач}
+\ollabel{fig:doubler}
+\end{figure}
+\end{ex}
+
+\begin{prob}
+Виберіть довільний вхід і простежте, як змінюються конфігурації машини-подвоювача з \refcase{g}\olref[tur][mac][rep]{ex:doubler}.
+\end{prob}
+
+\begin{prob}
+Побудуйте машину Тюрінга з алфавітом $\{\TMendtape,\TMblank, A, B\}$, яка приймає кожне слово із символів $A$ і $B$ (тобто зупиняється на ньому), якщо в ньому кількість символів $A$ дорівнює кількості символів $B$ \emph{і} всі символи $A$ передують усім символам $B$, і відхиляє кожне слово (тобто не зупиняється на ньому), якщо кількість символів $A$ не дорівнює кількості символів~$B$ або символи $A$ не передують усім символам~$B$. (Наприклад, машина має приймати слова $AABB$ і $AAABBB$, але відхиляти як $AAB$, так і $AABBAABB$.)
+\end{prob}
+
+\begin{prob}
+Побудуйте машину Тюрінга з алфавітом $\{\TMendtape,\TMblank, A, B\}$, яка отримує на вході довільне слово $\alpha$ із символів $A$ і $B$ та подвоює його, видаючи слово вигляду $\alpha\alpha$. (Наприклад, на вході $ABBA$ вона має видати $ABBAABBA$.)
+\end{prob}
+
+\begin{prob}
+\emph{За алфавітом?} Побудуйте машину Тюрінга з алфавітом $\{\TMendtape,\TMblank, A, B\}$, яка отримує на вході скінченну послідовність символів $A$ і $B$ та перевіряє, чи всі символи $A$ стоять ліворуч від усіх символів $B$. Машина має залишити вхідне слово на стрічці й або зупинитися, якщо слово «в алфавітному порядку», або працювати нескінченно, якщо ні.
+\end{prob}
+
+\begin{prob}
+\emph{Упорядник за алфавітом:} побудуйте машину Тюрінга з алфавітом $\{\TMendtape,\TMblank, A, B\}$, яка отримує на вході скінченну послідовність символів $A$ і $B$ та переставляє їх так, щоб усі символи $A$ стояли ліворуч від усіх символів~$B$. (Наприклад, послідовність $BABAA$ має перетворитися на послідовність $AAABB$, а послідовність $ABBABB$~--- на послідовність $AABBBB$.)
+\end{prob}
+
+\end{document}

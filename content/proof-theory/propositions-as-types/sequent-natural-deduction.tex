@@ -1,0 +1,128 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: sequent-natural-deduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{pty}{snd}
+
+\olsection{Секвенційне природне виведення}
+
+Пишемо $\Gamma \Sequent !A$, якщо є природне виведення з незнятими
+припущеннями $\Gamma$ і висновком $!A$; якщо ж множина $\Gamma$ порожня,
+то пишемо $\Sequent !A$.
+
+Вираз $\Gamma, !A_1, \dots, !A_n$ пишемо замість $\Gamma \cup \{!A_1, \dots,
+!A_n\}$, а $\Gamma, \Delta$~--- замість $\Gamma \cup \Delta$.
+
+Зауважте: якщо маємо $\Gamma \Sequent !A \land !A$, тобто виведення з
+незнятими припущеннями $\Gamma$ і кінцевою формулою $!A \land !A$, то,
+застосувавши внизу правило $\Elim{\land}$, можемо дістати виведення
+з тими самими незнятими припущеннями й висновком $!A$. Інакше кажучи,
+якщо $\Gamma
+\Sequent !A \land !B$, то $\Gamma \Sequent !A$.
+\begin{prooftree}
+  \Axiom$\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}$}
+  \UnaryInf$\Gamma \fCenter !A$
+  \DisplayProof\qquad\bottomAlignProof
+  \Axiom$\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}$}
+  \UnaryInf$\Gamma \fCenter !B$
+\end{prooftree}
+Мітка $\Elim{\land}$ підказує, що цей крок пов’язаний з однойменним
+правилом природного виведення.
+
+Так само припустімо, що маємо $\Gamma, !A \Sequent !B$, тобто виведення з
+незнятими припущеннями $\Gamma, !A$ і кінцевою формулою~$!B$. Якщо
+застосуємо правило $\Intro{\lif}$, то дістанемо виведення з незнятими
+припущеннями $\Gamma$ і кінцевою формулою $!A
+\lif !B$, тобто $\Gamma \Sequent !A \lif
+!B$. Зверніть увагу: у такому записі виразніше видно, як ми знімаємо
+припущення.
+\begin{prooftree}
+  \Axiom $\Gamma, !A \fCenter !B$
+  \RightLabel{$\Intro{\lif}$}
+  \UnaryInf $\Gamma \fCenter !A \lif !B$
+\end{prooftree}
+
+З інших правил можемо так само дістати висновки. Ось як це виглядає
+в записі:
+\begin{gather*}
+  \Axiom $\Gamma \fCenter !A$
+  \Axiom $\Delta \fCenter !B$
+  \RightLabel{$\Intro{\land}$}
+  \BinaryInf $\Gamma,\Delta \fCenter !A \land !B$
+  \DisplayProof\\
+  \Axiom $\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}_1$}
+  \UnaryInf $\Gamma \fCenter !A$
+  \DisplayProof
+  \qquad
+  \Axiom $\Gamma \fCenter !A \land !B$
+  \RightLabel{$\Elim{\land}_2$}
+  \UnaryInf $\Gamma \fCenter !B$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma \fCenter !A$
+  \RightLabel{$\Intro{\lor}_1$}
+  \UnaryInf $\Gamma \fCenter !A \lor !B$
+  \DisplayProof\qquad
+  \Axiom $\Gamma \fCenter !B$
+  \RightLabel{$\Intro{\lor}_2$}
+  \UnaryInf $\Gamma \fCenter !A \lor !B$
+  \DisplayProof\\
+  \Axiom $\Gamma \fCenter !A \lor !B$
+  \Axiom $\Delta, !A \fCenter !C$
+  \Axiom $\Delta', !B \fCenter !C$
+  \RightLabel{$\Elim{\lor}$}
+  \TrinaryInf $\Gamma, \Delta, \Delta' \fCenter !C$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma, !A \fCenter !B$
+  \RightLabel{$\Intro{\lif}$}
+  \UnaryInf $\Gamma \fCenter !A \lif !B$
+  \DisplayProof
+  \qquad
+  \Axiom $\Delta \fCenter !A \lif !B$
+  \Axiom $\Gamma \fCenter !A$
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInf $\Gamma, \Delta \fCenter !B$
+  \DisplayProof
+  \\
+  \Axiom $\Gamma \fCenter \lfalse$
+  \RightLabel{$\FalseInt$}
+  \UnaryInf $\Gamma \fCenter !A$
+  \DisplayProof
+\end{gather*}
+
+Кожне припущення саме по собі є виведенням формули $!A$ із~$!A$,
+тобто завжди маємо $!A \Sequent !A$.
+
+\begin{prooftree}
+  \AxiomC{$ $}
+  \UnaryInfC{$!A \fCenter !A$}
+\end{prooftree}
+
+Усі ці правила разом можна розглядати як числення, що описує, які
+виведення існують у системі природного виведення. А можна розглядати їх як
+інший спосіб записувати природне виведення: на кожному кроці
+записуємо не лише виведену формулу, а й незняті припущення, з яких
+її виведено.
+
+\begin{prooftree}
+  \Axiom$!A \fCenter !A$
+  \UnaryInf $!A \fCenter !A \lor (!A \lif \lfalse)$
+  \Axiom $!B \fCenter !B$
+  \BinaryInf$!A, !B\lif \fCenter \lfalse$
+  \UnaryInf$(!B \fCenter !A \lif \lfalse$
+  \UnaryInf$( !B \fCenter !A \lor (!A \lif \lfalse)$
+  \Axiom$(!B \fCenter !B$
+  \BinaryInf$(!B \fCenter \lfalse$
+  \UnaryInf$\fCenter !B \lif \lfalse$
+\end{prooftree}
+де $!B$~--- скорочений запис для $(!A \lor (!A \lif \lfalse))\lif \lfalse$.
+
+\end{document}

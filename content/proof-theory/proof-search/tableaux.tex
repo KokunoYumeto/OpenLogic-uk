@@ -1,0 +1,207 @@
+% Part: proof-theory
+% Chapter: proof-search
+% Section: tableaux
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{ps}{tab}
+
+\olsection{Аналітичні таблиці}
+
+Системи аналітичних таблиць~--- це системи виведення, тісно споріднені
+із секвенційними численнями й особливо зручні для пошуку виведення
+як вручну, так і за допомогою програм. У таблицях не будуємо дерев
+секвенцій: виведення тут~--- це дерево формул. Проте, на відміну від
+правил природного виведення, правила таблиць віддзеркалюють правила
+секвенційного числення. Виведення в таблиці, по суті, є явним пошуком
+моделі. Тому їх іноді називають \emph{семантичними} таблицями
+(semantic tableau). Є й інша назва~--- \emph{дерева істинності} (truth tree).
+
+Аналітична таблиця \emph{зі знаками} (signed tableau)~--- це дерево
+формул зі знаком. Формула зі знаком (signed formula) може мати вигляд
+$\sFmla{\True}{!A}$ або $\sFmla{\False}{!A}$. Дерева ростуть униз.
+Починаємо з формул, які вказують, що ми хочемо вивести. Наприклад,
+щоб вивести секвенцію $!A, !B \Sequent !C, !D$, ми почали б із формул
+$\sFmla{\True}{!A}, \sFmla{\True}{!B},
+\sFmla{\False}{!C}, \sFmla{\False}{!D}$. Структура, у якій формули
+$!A$ і~$!B$ істинні, а формули $!C$ і~$!D$ хибні, показує, що
+секвенція $!A, !B \Sequent !C, !D$ не є загальнозначущою.
+
+Від листка (leaf), тобто від найнижчого вузла таблиці, можна
+продовжити гілку. Для цього є правила продовження гілки (branch extension rule):
+вони додають нові вузли до тієї самої гілки або додають під листком
+два дочірні вузли, розділяючи гілку на дві нові. Правила можна
+застосовувати до будь-якої формули зі знаком, що стоїть вище від
+листка на тій самій гілці. Правила продовження гілки для класичної
+системи аналітичних таблиць \Log{Tc} наведено в \refcase{l}\olref{tab:Tc}.
+
+\subfile{rules-Tc}
+
+Як бачите, це просто перевернуті правила числення \Log{G3c}, а знаки
+$\True$ і $\False$ показують, де формула є головною~--- відповідно
+в лівій чи правій частині секвенції.
+
+Гілку аналітичної таблиці називаємо \emph{замкненою} (closed), якщо
+вона містить і формулу $\sFmla{\True}{!A}$, і формулу $\sFmla{\False}{!A}$
+або якщо вона містить формулу $\sFmla{\True}{\lfalse}$. Якщо кожна гілка
+замкнена, то кажемо, що замкнена вся таблиця. Ось, наприклад, замкнена
+таблиця для секвенції $!A \lor (!B \land !C) \Sequent (!A \lor !B) \land
+(!A \lor !C)$, тобто таблиця, що починається з формул $\sFmla{\True}{!A \lor (!B \land
+!C)}$ та $\sFmla{\False}{(!A \lor !B) \land (!A \lor !C)}$:
+\begin{maxwidth}
+\begin{tableau}{}
+  [\sFmla{\True}{\formula{A} \lor (\formula{B} \land \formula{C})},
+    just=\TAss, checked
+    [\sFmla{\False}{(\formula{A} \lor \formula{B}) \land
+        (\formula{A} \lor \formula{C})}, just=\TAss, checked
+      [\sFmla{\True}{\formula{A}}, just={\TRule{\True}{\lor}[1]}
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{B}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\False}{\formula{A}},
+            just={\TRule{\False}{\lor}[4]}
+            [\sFmla{\False}{\formula{C}},
+              just={\TRule{\False}{\lor}[4]}, close]
+          ]
+        ]
+      ]
+      [\sFmla{\True}{\formula{B} \land \formula{C}},
+        just={\TRule{\True}{\lor}[1]}, checked
+        [\sFmla{\False}{\formula{A} \lor \formula{B}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\True}{\formula{B}},
+            just={\TRule{\True}{\land}[3]}, move by=2
+            [\sFmla{\True}{\formula{C}},
+              just={\TRule{\True}{\land}[3]}
+              [\sFmla{\False}{\formula{A}},
+                just={\TRule{\False}{\lor}[4]}
+                [\sFmla{\False}{\formula{B}},
+                  just={\TRule{\False}{\lor}[4]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+        [\sFmla{\False}{\formula{A} \lor \formula{C}},
+          just={\TRule{\False}{\land}[2]}, checked
+          [\sFmla{\True}{\formula{B}},
+            just={\TRule{\True}{\land}[3]}, move by=2
+              [\sFmla{\True}{\formula{C}},
+                just={\TRule{\True}{\land}[3]}
+                [\sFmla{\False}{\formula{A}},
+                  just={\TRule{\False}{\lor}[4]}
+                  [\sFmla{\False}{\formula{C}},
+                  just={\TRule{\False}{\lor}[4]},close
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+\end{tableau}
+\end{maxwidth}
+
+Галочки показують, що відповідне правило застосовано до формули на
+всіх гілках, які йдуть від цієї формули вниз. Символ $\otimes$ показує,
+що гілка замкнена. Номери рядків після позначень правил указують,
+до яких формул зі знаком застосовано правило (а саме до формули
+в зазначеному рядку тієї самої гілки).
+
+У таблицях виведення шукати легко. Будуємо таблицю поетапно. На
+етапі $0$ просто запишіть угорі вихідні формули. На етапі $n+1$
+для кожного листка зробіть ось що: знайдіть першу (найвищу)
+неатомарну формулу зі знаком, яку ще не позначено галочкою і яка
+не має ні вигляду $\sFmla{\True}{\lforall}$, ні вигляду $\sFmla{\False}{\lexists}$.
+Застосуйте до цієї формули правило продовження гілки. Щойно застосуєте
+правило на кожній гілці, що містить цю формулу зі знаком, позначте
+формулу галочкою. (Таблицю в прикладі вище побудовано за цим алгоритмом.)
+
+Формули зі знаком, що мають вигляд $\sFmla{\True}{\lforall}$
+та $\sFmla{\False}{\lexists}$, ніколи не позначаємо галочкою, тож їх
+треба розглядати окремо. Якщо такі формули є, то мусимо подбати, щоб
+зрештою застосувати правила $\TRule{\True}{\forall}$ і $\TRule{\False}{\lexists}$
+для всіх термів, які тут можна використати. Цього можна досягти,
+наприклад, застосовуючи ці правила на кожному етапі до всіх таких
+формул на кожній гілці (після того як опрацюємо найвищу формулу
+зі знаком, що не має такого вигляду). Потрібний терм $t$~--- це
+перший терм~$t$, який можна утворити із символів констант, що вже
+трапляються на гілці (або із символу $\Obj
+c_0$, якщо на гілці немає жодного символу константи), та з функціональних
+символів, що входять у вихідні формули, і для якого на гілці ще
+немає відповідної формули зі знаком $\sFmla{\True}{!B(t)}$
+або~$\sFmla{\False}{!B(t)}$.
+
+Якщо цей пошук виведення не дає замкненої таблиці, то в таблиці є
+скінченна незамкнена гілка, на якій усі неатомарні формули позначено
+галочкою, крім формул вигляду $\sFmla{\True}{\lforall}$
+і $\sFmla{\False}{\lexists}$, які застосовано до кожного наявного
+терма, або пошук породжує нескінченне, скінченно розгалужене дерево,
+яке неодмінно містить нескінченну гілку. Так само, як
+у \refcase{l}\olref[cpl]{sec}, можемо означити таку структуру~$\Struct{M}$,
+що якщо на гілці є формула $\sFmla{\True}{!A}$, то $\Sat{M}{!A}$,
+а якщо є формула $\sFmla{\False}{!A}$, то $\Sat/{M}{!A}$.
+(Візьмімо $\Theta =
+\Setabs{!A}{\sFmla{\True}{!A} \text{ на гілці}}$ та $\Xi =
+\Setabs{!A}{\sFmla{\False}{!A} \text{ на гілці}}$.)
+
+Таблиці, які будуємо цим методом пошуку виведення, легко перетворити
+на виведення в численні \Log{G3c}, поставивши кожному вузлові
+у відповідність секвенцію. Якщо вихідні формули відповідають
+секвенції $\Gamma \Sequent
+\Delta$, то дайте кожній вихідній формулі мітку $\Gamma \Sequent
+\Delta$. Якщо гілку продовжуємо, застосовуючи правило продовження
+гілки до формули зі знаком $\sFmla{\True}{!A}$, то листок має мітку
+$!A, \Pi \Sequent \Lambda$, а якщо застосовуємо правило до формули
+зі знаком $\sFmla{\False}{!A}$, то листок має мітку $\Pi \Sequent
+\Lambda, !A$. Там, де в таблиці застосовано правило \TRule{\True}{\star},
+застосуйте до секвенції правило \LeftR{\star} (з головною формулою
+$!A$); там, де застосовано правило \TRule{\False}{\star}, застосуйте
+правило \RightR{\star}. Засновками правила є секвенції, якими
+позначено відповідні вузли, додані до таблиці. Щойно таблиця
+замкнеться на формулах $\sFmla{\True}{!A}$ і $\sFmla{\False}{!A}$,
+міткою останнього листка буде секвенція вигляду $!A, \Pi \Sequent \Lambda,
+!A$. Деякі вузли, що йдуть у таблиці один за одним, матимуть за
+мітку ту саму секвенцію; вилучіть повтори. Наприклад, із таблиці
+вище дістаємо таке виведення:
+
+\begin{maxwidth}
+$
+\Axiom$!A \fCenter !A, !B$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!A \fCenter !A \lor !B$
+\Axiom$!A \fCenter !A, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!A \fCenter !A \lor !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!A \fCenter (!A \lor !B) \land (!A \lor !C)$
+\Axiom$!B, !C \fCenter !A, !B$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!B, !C \fCenter !A \lor !B$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C \fCenter !A \lor !B$
+\Axiom$!B, !C \fCenter !A, !C$
+\RightLabel{\RightR{\lor}}
+\UnaryInf$!B, !C \fCenter !A \lor !C$
+\RightLabel{\LeftR{\land}}
+\UnaryInf$!B \land !C \fCenter !A \lor !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$!B \land !C \fCenter (!A \lor !B) \land
+(!A \lor !C)$
+\RightLabel{\LeftR{\lor}}
+\BinaryInf$!A \lor (!B \land !C) \fCenter (!A \lor !B) \land
+(!A \lor !C)$
+\DisplayProof$
+\end{maxwidth}
+
+\end{document}

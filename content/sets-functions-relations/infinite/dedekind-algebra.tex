@@ -1,0 +1,92 @@
+% Part: sets-functions-relations
+% Chapter: infinite
+% Section: dedekind
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sfr}{infinite}{dedekind}
+\olsection{Алгебри Дедекінда}
+
+Нам потрібно не просто нескінченно багато натуральних чисел. Ми хочемо, щоб вони мали певні (алгебричні) властивості: числа мають поводитися як слід, коли їх додаємо, множимо тощо.
+
+Дедекінд запропонував узяти за основу поняття \emph{функції наступника} (successor function), а тоді охарактеризувати числа за такими властивостями:
+\begin{enumerate}
+	\item Існує число $0$, яке не є наступником жодного числа
+	\\тобто $0 \notin \ran{s}$
+	\\тобто $\forall x\ s(x) \neq 0$
+	\item Різні числа мають різних наступників
+	\\тобто функція $s$ є ін’єкцією
+	\\тобто $\forall x \forall y (s(x) = s(y) \lif x = y)$
+	\item\ollabel{repeatedapplication} Кожне число дістаємо з числа $0$, повторно застосовуючи функцію наступника.
+\end{enumerate}
+Перші дві умови легко виразити в логіці першого порядку (див. вище). А от умову з пункту~\olref{repeatedapplication} самими засобами логіки першого порядку не виразити. Прорив Дедекінда полягав у тому, що він дав умові з пункту~\olref{repeatedapplication} таке теоретико-множинне формулювання:
+\begin{enumerate}
+	\item[3$'$.] Натуральні числа утворюють найменшу множину, \emph{замкнену відносно функції наступника} (closed under), тобто якщо застосувати функцію $s$ до будь-якого елемента цієї множини, то знову дістанемо елемент цієї множини.
+\end{enumerate}
+Але нам треба пояснити це крок за кроком.
+
+\begin{defn}\ollabel{Closure}
+	Для будь-якої функції $f$ множина $X$ є \emph{замкненою} відносно $f$ {тоді й лише тоді, коли} $(\forall x \in X)f(x) \in X$. Тепер для будь-якого $o$ означмо:
+	$$\closureofunder{f}{o} = \bigcap\Setabs{X}{o \in X\text{ і }X
+\text{ є замкненою відносно $f$}}$$
+\end{defn}
+
+Отже, $\closureofunder{f}{o}$~--- це перетин усіх множин, замкнених відносно $f$, які містять елемент $o$. Тож інтуїція підказує, що $\closureofunder{f}{o}$~--- це \emph{найменша} множина, замкнена відносно $f$, яка містить елемент $o$. Ось результат, який надає цій інтуїтивній думці точного змісту:
+\begin{lem}\ollabel{closureproperties}
+	Для будь-якої функції $f$ та будь-якого елемента $o \in A$:
+	\begin{enumerate}
+		\item\ollabel{closurehaselem} $o \in \closureofunder{f}{o}$; і
+		\item\ollabel{closureclosed} $\closureofunder{f}{o}$ є замкненою відносно $f$; і
+		\item\ollabel{closuresmallest} якщо множина $X$ є замкненою відносно $f$ і $o \in
+		X$, то $\closureofunder{f}{o} \subseteq X$
+	\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Зауважте, що є принаймні одна множина, замкнена відносно $f$, яка містить елемент $o$, а саме $\ran{f}\cup
+\{o\}$. Тож перетин \emph{усіх} таких множин, $\closureofunder{f}{o}$, існує. Тепер треба перевірити пункти~\olref{closurehaselem}--\olref{closuresmallest}.
+
+Щодо пункту~\olref{closurehaselem}: маємо $o \in \closureofunder{f}{o}$, бо $\closureofunder{f}{o}$ є перетином множин, кожна з яких містить елемент $o$.
+
+Щодо пункту~\olref{closureclosed}: припустімо, що $x \in \closureofunder{f}{o}$. Отже, якщо $o \in X$ і множина $X$ є замкненою відносно $f$, то $x \in X$, а звідси й $f(x) \in X$, бо множина $X$ є замкненою відносно $f$. Тож $f(x) \in \closureofunder{f}{o}$.
+
+Щодо пункту~\olref{closuresmallest}: у загальному випадку, якщо $X
+\in C$, то $\bigcap C \subseteq X$.
+\end{proof}
+
+Спираючись на цей результат, можемо дати таке означення:
+
+\begin{defn}
+\emph{Алгебра Дедекінда} (Dedekind algebra)~--- це множина $A$ разом із функцією $f
+\colon A \to A$ та деяким елементом $o \in A$, для яких справджуються такі умови:
+	\begin{enumerate}
+		\item \ollabel{ded:proper} $o \notin \ran{f}$
+		\item \ollabel{ded:injection} функція $f$ є ін’єкцією
+		\item \ollabel{ded:closure} $A = \closureofunder{f}{o}$
+	\end{enumerate}
+\end{defn}
+
+Оскільки $A = \closureofunder{f}{o}$, то з попереднього результату випливає, що $A$ є найменшою множиною, замкненою відносно $f$, яка містить елемент $o$. Ясно, що алгебра Дедекінда є нескінченною за Дедекіндом: досить поглянути на пункти~\olref{ded:proper} і \olref{ded:injection} означення. Але цікавіше те, що будь-яку множину, нескінченну за Дедекіндом, можна перетворити на алгебру Дедекінда.
+
+\begin{thm}\ollabel{thm:DedekindInfiniteAlgebra}
+Якщо існує множина, нескінченна за Дедекіндом, то існує й алгебра Дедекінда.
+\end{thm}
+
+\begin{proof}
+Нехай множина $D$ є нескінченною за Дедекіндом. Тож існують ін’єкція $g \colon D \to
+D$ та елемент $o  \in D \setminus \ran{g}$. Нехай тепер $A =
+\closureofunder{g}{o}$; за \refcase{i}\olref{closureproperties} множина $A$ існує й $o \in A$. Нехай $f =
+\funrestrictionto{g}{A}$. Покажемо, що $A, f, o$ утворюють алгебру Дедекінда.
+
+Щодо пункту~\olref{ded:proper}: $o \notin \ran{g}$ і $\ran{f}
+\subseteq \ran{g}$, тож $o\notin \ran{f}$.
+
+Щодо пункту~\olref{ded:injection}: функція $g$ є ін’єкцією на множині $D$; тож з огляду на $f
+\subseteq g$ функція $f$ теж мусить бути ін’єкцією.
+
+Щодо пункту~\olref{ded:closure}: за \refcase{i}\olref{closureproperties} множина $A$ є замкненою відносно $g$, а тим паче відносно $f$. Тож за \refcase{i}\olref{closureproperties} маємо $\closureofunder{f}{o} \subseteq A$. Оскільки $\closureofunder{f}{o}$ також є замкненою відносно $f$ і $f = \funrestrictionto{g}{A}$, то звідси випливає, що $\closureofunder{f}{o}$ є замкненою відносно $g$. Тож за \refcase{i}\olref{closureproperties} маємо $A \subseteq \closureofunder{f}{o}$.
+\end{proof}
+
+\end{document}

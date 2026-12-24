@@ -1,0 +1,160 @@
+% part: intuitionistic-logic
+% chapter: propositions-as-types
+% section: reduction
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{pty}{red}
+
+\olsection{Редукція}
+
+У природному виведенні правило введення, за яким іде правило усунення, утворює обхід, який можна «редукувати». Наприклад, крок $\Intro{\land}$ і крок $\Elim{\land}$ за ним «взаємно скасовуються»: висновок кроку $\Elim{\land}$ завжди є одним із членів кон’юнкції, яку дає \Intro{\land}, а засновками кроку $\Intro{\land}$ є обидва члени кон’юнкції. Отже, якщо нам потрібне виведення одного з членів кон’юнкції, то можна просто скористатися цим виведенням, не вводячи кон’юнкцію, щоб потім її усунути. Маємо
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!A_1$}
+  \AxiomC{}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!A_2$}
+  \RightLabel{$\Intro{\land}$}
+  \BinaryInfC{$!A_1 \land !A_2$}
+  \RightLabel{$\Elim{\land}_i$}
+  \UnaryInfC{$!A_i$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta_i$}
+  \DeduceC{$!A_i$}
+  \DisplayProof
+\end{gather*}
+
+Це спрощення підказує подібне відношення редукції (reduction) для відповідних термів доведення. Якщо $N_1$~--- терм доведення для~$\delta_1$, а $N_2$~--- для~$\delta_2$, то можемо сказати, що терм доведення для виведення ліворуч редукується (за один крок) до терма доведення для виведення праворуч:
+\[
+  \proj{i}{\pair{N_1}{N_2}} \redone[\beta] N_i
+\]
+У типізованому лямбда-численні це правило \emph{бета-редукції} (beta reduction) для типу-добутку.
+
+У природному виведенні пару кроків на зразок \Intro{\land} з наступним \Elim{\land}, тобто пару, до якої можна застосувати редукцію, називаємо \emph{перерізом} (cut). У типізованому лямбда-численні терм ліворуч від $\redone$ називаємо \emph{редексом} (redex). Терм праворуч називаємо \emph{редуктом} (reductum). На відміну від безтипового лямбда-числення, у якому редексом вважають лише терм вигляду $(\lambd[x][N])Q$, у типізованому лямбда-численні синтаксис розширено термами зі складниками $\pair{N}{M}$, $\proj{i}{N}$, $\inj{i}{!A}{N}$, $\dcase{N}{x_1}{M_1}{x_2}{M_2}$ і $\abort{!A}{N}$ та відповідними редексами.
+
+Так само маємо редукцію для диз’юнкції:
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\delta_i$}
+  \DeduceC{$!C$}
+  \DisplayProof
+\end{gather*}
+Їй відповідає редукція термів доведення:
+\begin{gather*}
+  \dcase{\inj[!A_i]{i}{M}}{x_1}{N_1}{x_2}{N_2} \redone \Subst{N_i}{M}{x_i}
+\end{gather*}
+Тут $M$~--- терм доведення для~$\delta$, а $N_i$~--- терм доведення для~$\delta_i$. Це правило бета-редукції для типів-сум. Тут $\Subst{M}{N_i}{x}$ означає заміну всіх вільних входжень змінної~$x$ у термі $M$ на~$N_i$.
+
+Редукція для функціонального типу відповідає усуненню обходу, у якому за кроком $\Intro\lif$ іде крок $\Elim\lif$.
+\begin{gather*}
+  \bottomAlignProof
+  \AxiomC{$\Discharge{!A}{x}$}
+  \RightLabel{$\delta$}
+  \DeduceC{$!B$}
+  \DischargeRule{$\Intro{\lif}$}{x}
+  \UnaryInfC{$!A \lif !B$}
+  \AxiomC{}
+  \RightLabel{$\delta'$}
+  \DeduceC{$!A$}
+  \RightLabel{$\Elim{\lif}$}
+  \BinaryInfC{$!B$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \quad
+  \AxiomC{}
+  \RightLabel{$\delta'$}
+  \DeduceC{$!A$}
+  \RightLabel{$\delta$}
+  \DeduceC{$!B$}
+  \DisplayProof
+\end{gather*}
+Для термів доведення це звичайна бета-редукція:
+\begin{gather*}
+  (\lambd[\typeof{x}{!A}][N]M)
+  \redone \Subst{N}{M}{x}
+\end{gather*}
+
+Крім конверсій обходу у виведеннях, можна розглянути й перестановні конверсії. Їх застосовуємо до (під)виведень, які закінчуються кроком \Elim{\lor}, за яким іде інше правило усунення, наприклад:
+\begin{multline*}
+  \bottomAlignProof
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \DisplayProof\bottomAlignProof
+  \quad
+  \redone
+  \\
+  \AxiomC{}
+  \RightLabel{$\delta$}
+  \DeduceC{$!A_i$}
+  \RightLabel{$\Intro{\lor}$}
+  \UnaryInfC{$!A_1 \lor !A_2$}
+  \AxiomC{$\Discharge{!A_1}{x_1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \AxiomC{$\Discharge{!A_2}{x_2}$}
+  \RightLabel{$\delta_2$}
+  \DeduceC{$!C_1 \land !C_2$}
+  \RightLabel{\Elim{\land}[i]}
+  \UnaryInfC{$!C_i$}
+  \DischargeRule{$\Elim{\lor}$}{x_1,x_2}
+  \TrinaryInfC{$!C_i$}
+  \DisplayProof
+\end{multline*}
+Якщо терми доведення для $\delta$, $\delta_1$ і $\delta_2$~--- це відповідно $M$, $N_1$ і $N_2$, то відповідне правило редукції для термів доведення, тобто $\lambd$-термів, має вигляд:
+\[
+  \proj{i}{\dcase{M}{x_1}{N_1}{x_2}{N_2}} \redone 
+\dcase{M}{x_1}{\proj{i}{N_1}}{x_2}{\proj{i}{N_2}}
+\]
+
+Звісно, обходи можна усувати не лише в кінці виведень, а й усередині них, застосовуючи конверсію обходу до підвиведення, яке закінчується обходом. Так само $\beta$-редукцію можна застосовувати до підтермів $\lambd$-термів. Якщо $N$ є підтермом терма $M$ і $N \redone
+N'$, то можемо замінити підтерм $N$ у~$M$ на $N'$ й отримати терм $M'$. У цьому випадку теж пишемо $M \redone M'$. Якщо існує послідовність $M = M_1
+\redone M_2 \redone M_2 \redone \dots \redone M_k = M'$ (зокрема й за $k=1$, тобто якщо $M = M'$), то пишемо $M \red M'$.
+
+Виведення називаємо \emph{нормальним} (normal), якщо до жодного його підвиведення не можна застосувати конверсії. Так само $\lambd$-терм називаємо \emph{нормальним}, якщо до нього не можна застосувати конверсії (до жодного його підтерма). Нормальний $\lambd$-терм називаємо також \emph{нормальною формою} (normal form).
+
+\end{document}

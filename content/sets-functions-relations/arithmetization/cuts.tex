@@ -1,0 +1,83 @@
+% Part: sets-functions-relations
+% Chapter: arithmetization
+% Section: cuts
+%
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sfr}{arith}{cuts}
+\olsection{Від $\Rat$ до $\Real$}
+
+По суті, властивість повноти показує, що будь-яка точка $\alpha$ дійсної прямої бездоганно ділить її на дві половини: для однієї з них $\alpha$ є найменшою верхньою межею, для другої точка $\alpha$ є найбільшою нижньою межею. Щоб \emph{побудувати} дійсні числа з раціональних, Дедекінд запропонував просто вважати дійсні числа \emph{перерізами} (cut), які розбивають множину раціональних чисел. Тобто ототожнюємо число $\sqrt{2}$ з \emph{перерізом}, який відділяє раціональні числа
+$< \sqrt{2}$ від раціональних чисел $> \sqrt{2}$.
+
+Уточнімо цю думку. Якщо розітнемо множину раціональних чисел навпіл, то зможемо однозначно відновити це розбиття, розглянувши лише його \emph{нижню} половину. Отже, дамо точне означення:
+
+\begin{defn}[Переріз]
+\emph{Перерізом} $\alpha$ називаємо будь-який непорожній власний початковий відрізок множини раціональних чисел без найбільшого елемента. Тобто $\alpha$ є перерізом тоді й лише тоді, коли:
+\begin{enumerate}
+	\item \emph{непорожній, власний}: $\emptyset \neq \alpha \subsetneq \Rat$
+	\item \emph{початковий}: для всіх $p,q \in \Rat$: якщо $p < q \in \alpha$, то $p \in \alpha$
+	\item \emph{без максимуму}: для всіх $p \in \alpha$ існує таке $q \in \alpha$, що $p < q$
+\end{enumerate}
+Тоді $\Real$~--- множина перерізів.
+\end{defn}
+
+Отже, тепер можна сказати, що $\sqrt{2} = \Setabs{p \in \Rat}{p^2 < 2\text{
+або }p < 0}$. Звісно, треба перевірити, що це \emph{справді} переріз, але цю перевірку відкладемо до \refcase{g}\olref[check]{sec}.
+
+Як і раніше, означивши об’єкти, маємо тепер означити основні функції та відношення на них. Почнімо з простого відношення:
+\begin{align*}
+	\alpha \leq \beta \text{ тоді й лише тоді, коли }\alpha \subseteq \beta
+\end{align*}
+Це означення порядку дає змогу \emph{сформулювати} головний результат: множина перерізів має властивість повноти. Повністю це твердження звучить так. Якщо $S$~--- непорожня множина перерізів із верхньою межею, то множина $S$ має найменшу верхню межу. Докладніше: існує переріз $\lambda$, який є верхньою межею множини $S$, тобто $(\forall \alpha \in S)\alpha \subseteq
+\lambda$, і $\lambda$~--- найменший такий переріз, тобто $(\forall \beta \in \Real)((\forall \alpha \in S)\alpha \subseteq \beta \lif \lambda \subseteq \beta)$. А ось доведення цього результату:
+
+\begin{thm}\ollabel{realcompleteness}
+Множина перерізів має властивість повноти.
+\end{thm}
+
+\begin{proof}
+Нехай $S$~--- довільна непорожня множина перерізів із верхньою межею. Нехай $\lambda
+= \bigcup S$.
+Спершу покажемо, що $\lambda$ є перерізом:
+\begin{enumerate}
+\item Оскільки множина $S$ непорожня, то до множини $S$ належить принаймні один переріз, тож $\emptyset \neq \lambda$. Оскільки $S$~--- множина перерізів, то $\lambda
+\subseteq \Rat$. Оскільки множина $S$ має верхню межу, то деяке число $p \in \Rat$ не належить жодному перерізові $\alpha \in S$. Тож $p\notin \lambda$, а отже,
+$\lambda \subsetneq \Rat$.
+\item Припустімо, що $p < q \in \lambda$. Тож існує такий переріз $\alpha \in S$,
+що $q \in \alpha$. Оскільки $\alpha$ є перерізом, то $p \in \alpha$. Тож
+$p \in \lambda$.
+\item Припустімо, що $p \in \lambda$. Тож існує такий переріз $\alpha \in S$,
+що $p \in \alpha$. Оскільки $\alpha$ є перерізом, то існує таке число $q \in
+\alpha$, що $p < q$. Тож $q \in \lambda$.
+\end{enumerate}
+Це й доводить наше твердження. Крім того, ясно, що $(\forall \alpha \in S)\alpha
+\subseteq \bigcup S = \lambda$, тобто переріз $\lambda$ є верхньою межею множини $S$. Припустімо тепер, що $\beta \in \mathbb{R}$~--- також верхня межа, тобто $(\forall \alpha \in S)\alpha \subseteq \beta$. Для будь-якого $p \in \Rat$: якщо $p \in \lambda$, то існує такий переріз $\alpha \in S$, що $p \in \alpha$, а отже, $p \in \beta$. Узагальнюючи, дістаємо $\lambda \subseteq \beta$. Тож переріз $\lambda$ є \emph{найменшою} верхньою межею множини $S$.
+\end{proof}
+
+Отже, маємо сукупність об’єктів із властивістю повноти. І це можна висловити так: у наших перерізах немає «прогалин». (Тож подальші «перерізи» дійсних, а не раціональних чисел не дали б цікавих нових об’єктів.)
+
+Далі треба означити кілька операцій на дійсних числах. Почнемо з того, що вкладемо раціональні числа в дійсні: домовимося, що $p_\Real =
+\Setabs{q \in \Rat}{q < p}$ для кожного $p \in \Rat$. Потім означимо:
+\begin{align*}
+	\alpha + \beta &= \Setabs{p + q}{p \in \alpha \land q \in \beta}\\
+	\alpha \times \beta &= 
+	\Setabs{p \times q}{0 \leq p \in \alpha \land 0 \leq q \in \beta} \cup 0^\mathbb{R} & \text{якщо }\alpha, \beta \geq 0_\Real
+\end{align*}
+Щоб розглянути решту випадків множення, спершу покладімо: %
+\begin{align*}
+	-\alpha &= \Setabs{p - q}{p < 0 \land q \notin \alpha}
+\end{align*}
+а тоді домовмося:
+\begin{align*}
+	\alpha \times \beta &\defis 
+	\begin{cases}
+		\mathord{-}\alpha \times \mathord{-}\beta &\text{якщо }\alpha < 0_\Real\text{ і }\beta < 0_\Real\\
+		\mathord{-}(\mathord{-}\alpha \times \beta) &\text{якщо }\alpha < 0_\Real \text{ і }\beta > 0_\Real\\
+		\mathord{-}(\alpha \times \mathord{-}\beta) &\text{якщо }\alpha > 0_\Real \text{ і }\beta < 0_\Real
+	\end{cases}
+\end{align*}
+Тепер треба перевірити, що кожне з цих означень завжди дає переріз. І нарешті треба провести просте (але довге) доведення, що так означені перерізи поводяться саме так, як треба. Та все це відкладемо до \refcase{g}\olref[check]{sec}.
+\end{document}

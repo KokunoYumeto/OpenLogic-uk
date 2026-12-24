@@ -1,0 +1,428 @@
+% Part: proof-theory
+% Chapter: sequent-calculus
+% Section: invertibility
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{pt}{seq}{inv}
+
+\olsection{Оборотність правил}
+
+\begin{defn}
+Правило~$R$
+\[
+\AxiomC{$S_1$}
+\AxiomC{$\dots$}
+\AxiomC{$S_n$}
+\RightLabel{$R$}
+\TrinaryInfC{$S$}
+\DisplayProof
+\]
+називаємо \emph{оборотним} (invertible) у системі, якщо з
+$\Proves S$ випливає $\Proves[h_i] S_i$ для $i = 1$, \dots,~$n$.
+Правило називаємо \emph{оборотним зі збереженням висоти}
+(height-preserving invertible, або \emph{hp-invertible}) у системі,
+якщо з $\Proves_n S$ випливає $\Proves[n] S_i$ для $i =
+1$, \dots,~$n$.
+\end{defn}
+
+\begin{lem}\ollabel{lem:G3c-invert}
+Правила \Log{G3c} для зв’язок $\lnot$, $\land$, $\lor$ і $\lif$
+оборотні зі збереженням висоти, тобто:
+\begin{enumerate}
+  \item \RightR{\lnot}: Якщо $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, \lnot !A$, то $\Log{G3c} \Proves[n] !A, \Gamma \Sequent
+  \Delta$.
+  \item \LeftR{\lnot}: Якщо $\Log{G3c} \Proves[n] \Gamma, \lnot !A
+  \Sequent \Delta$, то $\Log{G3c} \Proves[n] \Gamma \Sequent \Delta,
+  !A$.
+  \item \RightR{\land}: Якщо $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A \land !B$, то $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A$ і $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !B$.
+  \item \LeftR{\land}: Якщо $\Log{G3c} \Proves[n] \Gamma, !A \land !B
+  \Sequent \Delta$, то $\Log{G3c} \Proves[n] !A, !B, \Gamma \Sequent
+  \Delta$.
+  \item \RightR{\lor}: Якщо $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A \lor !B$, то $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A, !B$.
+  \item \LeftR{\lor}: Якщо $\Log{G3c} \Proves[n] !A \lor !B, \Gamma \Sequent
+  \Delta$, то $\Log{G3c} \Proves[n] !A, \Gamma \Sequent
+  \Delta$ і $\Log{G3c} \Proves[n] !B, \Gamma \Sequent
+  \Delta$.
+  \item \RightR{\lif}: Якщо $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A \lif !B$, то $\Log{G3c} \Proves[n] !A, \Gamma \Sequent
+  \Delta, !B$.
+  \item \LeftR{\lif}: Якщо $\Log{G3c} \Proves[n] !A \lif !B, \Gamma
+  \Sequent \Delta$, то $\Log{G3c} \Proves[n] \Gamma \Sequent \Delta,
+  !A$ і $\Log{G3c} \Proves[n] !B, \Gamma \Sequent \Delta$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Треба показати, що для будь-якого правила~$R$ числення~\Log{G3c},
+якщо існує виведення~$\pi$ висновку~$S$ правила~$R$, то існують
+також виведення~$\pi_i$ засновків $S_i$ правила~$R$, для яких
+$\pheight{\pi_i}
+\le \pheight{\pi}$. Розгляньмо правило \LeftR{\land}: припустімо,
+що існує виведення~$\pi$ з кінцевою секвенцією вигляду
+$!A \land !B, \Gamma
+\Sequent \Delta$. Треба показати, що існує виведення $\pi'$ секвенції
+$!A, !B, \Gamma \Sequent \Delta$, для якого $\pheight{\pi'} \le
+\pheight{\pi}$. Доведемо це індукцією за $n = \pheight{\pi}$.
+
+Якщо $n = 0$, то виведення $\pi$ складається лише з аксіоми:
+$!A \land !B, \Gamma
+\Sequent \Delta$. У \Log{G3c} аксіоми мають вигляд $!C, \Gamma
+\Sequent \Delta, !C$, де $!C$~--- атомарна формула. Інакше кажучи,
+формула $!C$ не може бути формулою $!A \land !B$. Якщо
+$!A \land !B, \Gamma \Sequent \Delta$~--- аксіома, то деяка атомарна
+формула $!C$ мусить належати і до $\Gamma$, і до~$\Delta$. Але
+тоді $!A, !B, \Gamma \Sequent \Delta$~--- теж аксіома, тож ми
+знайшли потрібне виведення~$\pi'$ (воно також має висоту~$0$).
+
+Якщо $n>0$, то виведення закінчується кроком виведення. Треба
+довести твердження для~$n$, але можна припустити, що воно
+справджується для кожного виведення висоти~$<n$, навіть якщо
+контекст інший. Інакше кажучи, для будь-якого $k<n$ і будь-яких
+мультимножин $\Pi$ й $\Lambda$, якщо секвенція
+$!A \land !B, \Pi \Sequent \Lambda$ має виведення висоти~$k$,
+то секвенція $!A, !B, \Pi \Sequent \Lambda$ має виведення
+висоти~$\le k$.
+
+Маємо два випадки: або формула $!A \land
+!B$ ліворуч є головною, або ні. Якщо формула головна, то останній
+крок~--- \LeftR{\land}, а безпосереднє підвиведення~$\pi_1$
+закінчується секвенцією $!A, !B, \Gamma \Sequent \Delta$.
+У цьому випадку результат справджується, бо
+$\pheight{\pi_1} < \pheight{\pi}$.
+
+Якщо формула $!A \land !B$ не головна, то головна деяка інша
+формула, а $!A
+\land !B$ належить до контексту останнього кроку. Тоді до
+безпосередніх підвиведень останнього кроку за правилом~$R$
+можна застосувати індуктивне припущення. Дістаємо одне
+виведення~$\pi_1'$ або два виведення~$\pi_1'$ і~$\pi_2'$,
+висоти яких не перевищують висот відповідних безпосередніх
+підвиведень~$\pi$. Кінцеві секвенції виведень $\pi_1'$ і
+$\pi_2'$ містять у контексті ліворуч формули $!A, !B$ замість
+формули $!A \land !B$. Застосуймо правило~$R$, щоб дістати
+виведення~$\pi'$. Наприклад, припустімо, що $\pi$ закінчується
+кроком~\LeftR{\lif}:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$!A \land !B, \Gamma' \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$!A \land !B, \Gamma', !D \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!A \land !B, \Gamma', !C \lif !D \fCenter \Delta$
+\DisplayProof
+\]
+Тут головна формула~--- $!C \lif !D$ ліворуч, а контекст
+ліворуч~--- $!A \land !B, \Gamma'$ (тобто $\Gamma = \Gamma', !C \lif !D$).
+За індуктивним припущенням дістаємо виведення $\pi_1'$ і $\pi_2'$
+секвенцій $!A \land !B, \Gamma' \Sequent \Delta, !C$ та
+$!A \land !B, \Gamma',
+!D \Sequent \Delta$ відповідно. Ці дві секвенції знову можуть
+бути засновками правила \LeftR{\lif}, за яким дістаємо~$\pi'$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$!A, !B, \Gamma' \fCenter \Delta, !C$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$!A, !B, \Gamma', !D \fCenter \Delta$
+\RightLabel{\LeftR{\lif}}
+\BinaryInf$!A, !B, \Gamma', !C \lif !D \fCenter \Delta$
+\DisplayProof
+\]
+Маємо
+\begin{align*}
+\pheight{\pi} & = \max(\pheight{\pi_1}, \pheight{\pi_2}) + 1\\
+\pheight{\pi'} & = \max(\pheight{\pi_1'}, \pheight{\pi_2'}) + 1
+\intertext{за означенням, а}
+\pheight{\pi_1'} & \le \pheight{\pi_1}\\
+\pheight{\pi_2'} & \le \pheight{\pi_2}
+\intertext{за індуктивним припущенням. Тож}
+\pheight{\pi'} & \le \pheight{\pi}.
+\end{align*}
+\end{proof}
+
+\begin{prob}
+Доведіть \refcase{a}\olref{lem:G3c-invert} для правила \RightR{\lif}.
+\end{prob}
+
+\begin{lem}\ollabel{lem:invert-quant}
+Правила \RightR{\lforall} та \LeftR{\lexists} оборотні зі
+збереженням висоти в такому розумінні:
+\begin{enumerate}
+  \item Якщо $\Log{G3c} \Proves[n] \Gamma \Sequent \Delta,
+  \lforall[x][!A(x)]$, то $\Log{G3c} \Proves[n] \Gamma \Sequent
+  \Delta, !A(c)$.
+  \item Якщо $\Log{G3c} \Proves[n] \lexists[x][!A(x)], \Gamma \Sequent
+  \Delta$, то $\Log{G3c} \Proves[n] !A(c), \Gamma \Sequent \Delta$.
+\end{enumerate}
+Це справджується для будь-якого символу $c$, який не входить
+ні в $\Gamma$, ні в $\Delta$, ні у відповідну формулу~---
+$\lforall[x][!A(x)]$ або $\lexists[x][!A(x)]$.
+\end{lem}
+
+\begin{proof}
+  Покажемо (1), а (2) залишимо як вправу. Міркування схоже на
+  доведення \refcase{g}\olref{lem:G3c-invert}. У кроці індукції
+  знову маємо два випадки. Випадок, де формула
+  $\lforall[x][!A(x)]$ головна, знову розбираємо швидко: засновок
+  останнього кроку $\RightR{\lforall}$ має потрібний вигляд
+  $\Gamma
+  \Sequent \Delta, !A(a)$, а безпосереднє підвиведення~$\pi_1$,
+  яке закінчується цим засновком, має висоту
+  $\pheight{\pi_1} < \pheight{\pi}$. До того ж за умовою на
+  власну змінну символ $a$ не входить ні в $\Gamma$, ні в $\Delta$,
+  ні у формулу $\lforall[x][!A(x)]$. Оскільки можна вважати
+  виведення $\pi_1$ регулярним, то за
+  \refcase{i}\olref[qua]{lem:subst-regular} $\Subst{\pi_1}{c}{a}$~---
+  виведення секвенції $\Gamma \Sequent \Delta, !A(c)$ тієї самої
+  висоти.
+
+  У другому випадку формула $\lforall[x][!A(x)]$ не головна в
+  останньому кроці; головна деяка інша формула. Знову розглянемо
+  один випадок для прикладу. Припустімо, що останній крок~---
+  \RightR{\land}. Деяка формула в $\Delta$ має вигляд~$!B \land !C$
+  і є головною. Виведення~$\pi$ закінчується так:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', \lforall[x][!A(x)], !B$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma \fCenter \Delta', \lforall[x][!A(x)], !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', \lforall[x][!A(x)], !B \land !C$
+\DisplayProof
+\]
+  де $\Delta = \Delta', !B \land !C$. Нехай $c$~--- символ
+  константи, який не входить у $\Delta$. Тоді ясно, що він не
+  входить і в $\Delta', !B$ чи в $\Delta', !C$. Тож можемо
+  застосувати індуктивне припущення до виведень $\pi_1$ і~$\pi_2$.
+  Маємо виведення~$\pi_1'$ і $\pi_2'$, для яких
+  $\pheight{\pi_1'} \le \pheight{\pi_1}$ і $\pheight{\pi_2'} \le
+  \pheight{\pi_2}$. Ось потрібне виведення~$\pi'$ секвенції
+  $\Gamma \Sequent
+\Delta, !A(c)$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !A(c), !B$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta', !A(c), !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', !A(c), !B \land !C$
+\DisplayProof
+\]
+  причому $\pheight{\pi'} = \max(\pheight{\pi_1'}, \pheight{\pi_2'})+1 \le \pheight{\pi}$.
+\end{proof}
+
+\Olref{lem:G3c-invert} відіграє важливу роль у доведенні теореми
+про усунення перерізів. Але за нею можна довести й таке твердження:
+
+\begin{prop}\ollabel{prop:G3c-cont-adm}
+Правила скорочення \LeftR{\Contraction} й \RightR{\Contraction}
+числення~\Log{G1c} допустимі зі збереженням висоти в~\Log{G3c}.
+\end{prop}
+
+\begin{proof}
+Наведемо одне міркування для обох правил, \RightR{\Contraction}
+і \LeftR{\Contraction}. Припустімо, що $\pi$~--- виведення
+секвенції $\Gamma \Sequent \Delta, !A, !A$ або секвенції
+$!A, !A, \Gamma \Sequent
+\Delta$ у~\Log{G3c}. Треба показати, що в \Log{G3c} є також
+виведення~$\pi'$ секвенції $\Gamma \Sequent \Delta, !A$ або
+$!A,
+\Gamma \Sequent \Delta$ відповідно, причому $\pheight{\pi'} \le
+\pheight{\pi}$. Доведемо це індукцією за $n = \pheight{\pi}$.
+
+Якщо $n=0$, то $\pi$~--- просто аксіома. Але якщо
+$\Gamma \Sequent \Delta, !A,
+!A$~--- аксіома \Log{G3c}, то і $\Gamma \Sequent \Delta, !A$~---
+аксіома: або деяка атомарна формула~$!C$ належить і $\Gamma$, і~$\Delta$,
+або $!A$ є атомарною формулою і належить~$\Gamma$. Те саме
+міркування придатне, якщо кінцева секвенція має вигляд
+$!A, !A, \Gamma \Sequent
+\Delta$.
+
+Якщо $n>0$, то виведення $\pi$ закінчується кроком за деяким
+правилом~$R$. Якщо формула $!A$ не головна в цьому останньому
+кроці, то можна дістати виведення~$\pi'$ так само, як у
+доведенні \refcase{g}\olref{lem:G3c-invert}: застосувати
+індуктивне припущення до безпосередніх підвиведень~$\pi$,
+а до отриманих одного чи двох виведень застосувати те саме
+правило~$R$. За індуктивним припущенням, якщо є виведення
+висоти~$k<n$ секвенції $\Pi \Sequent \Lambda, !D,
+!D$ або $!D, !D, \Pi \Sequent \Lambda$, то є виведення
+висоти~$\le k$ секвенції $\Pi \Sequent \Lambda, !D$ або
+$!D, \Pi \Sequent
+\Lambda$ відповідно. (Зауважте, що індуктивне припущення
+можна застосувати й тоді, коли контексти чи формула, яку
+скорочуємо, відрізняються від $\Gamma$, $\Delta$ чи~$!A$!)
+
+Наприклад, припустімо, що правило $R$~--- це $\RightR{\land}$,
+а виведення $\pi$ закінчується так:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta', !B, !A, !A$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma \fCenter \Delta', !C, !A, !A$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A, !A$
+\DisplayProof
+\]
+де $\Delta = \Delta', !B \land !C$. За індуктивним припущенням
+дістаємо виведення $\pi_1'$ і $\pi_2'$ секвенцій
+$\Gamma \fCenter \Delta', !B, !A$ і
+$\Gamma \fCenter \Delta', !C, !A$ відповідно, причому
+$\pheight{\pi_1'} \le  \pheight{\pi_1}$ і $\pheight{\pi_2'} \le
+\pheight{\pi_2}$. Ось виведення~$\pi'$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta', !B, !A$
+\AxiomC{}
+\RightLabel{$\pi_2'$}
+\Deduce$\Gamma \fCenter \Delta', !C, !A$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta', !B \land !C, !A$
+\DisplayProof
+\]
+
+Якщо формула $!A$ головна в останньому кроці, то до безпосередніх
+підвиведень~$\pi$ застосовуємо лему про оборотність
+(\olref{lem:G3c-invert}), потім індуктивне припущення, а тоді
+знову правило~$R$. Наприклад, припустімо, що $\pi$~--- виведення
+секвенції $\Gamma \Sequent \Delta, !A, !A$, а $!A
+\ident (!B \land !C)$ і ця формула головна в останньому кроці.
+Тоді $\pi$ має такий вигляд:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !B$
+\AxiomC{}
+\RightLabel{$\pi_2$}
+\Deduce$\Gamma \fCenter \Delta, !B \land !C, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C, !B \land !C$
+\DisplayProof
+\]
+Застосуймо \refcase{a}\olref{lem:G3c-invert} до виведення $\pi_1$,
+щоб дістати виведення~$\pi_1'$ секвенції $\Gamma \Sequent \Delta, !B, !B$.
+(Дістанемо також виведення секвенції $\Gamma \Sequent \Delta, !C, !B$,
+але воно нам не потрібне.) Так само, застосувавши
+\refcase{a}\olref{lem:G3c-invert} до виведення~$\pi_2$, дістанемо
+виведення~$\pi_2'$ секвенції $\Gamma \Sequent \Delta, !C, !C$.
+Оскільки правило \RightR{\land} оборотне зі збереженням висоти,
+то $\pheight{\pi_1'} \le  \pheight{\pi_1} < \pheight{\pi}$ і
+$\pheight{\pi_2'} \le  \pheight{\pi_2} < \pheight{\pi}$.
+Отже, можна застосувати індуктивне припущення до виведень
+$\pi_1'$ і $\pi_2'$: існують виведення~$\pi_1''$ і $\pi_2''$
+секвенцій $\Gamma \Sequent \Delta, !B$ та
+$\Gamma \Sequent \Delta, !C$ відповідно, причому $\pheight{\pi_1''}
+\le \pheight{\pi_1'} \le \pheight{\pi_1}$ і $\pheight{\pi_2''} \le
+\pheight{\pi_2'} \le \pheight{\pi_2}$. Тоді виведення~$\pi'$
+має такий вигляд:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B$
+\AxiomC{}
+\RightLabel{$\pi_2''$}
+\Deduce$\Gamma \fCenter \Delta, !C$
+\RightLabel{\RightR{\land}}
+\BinaryInf$\Gamma \fCenter \Delta, !B \land !C$
+\DisplayProof
+\]
+причому $\pheight{\pi'} \le \pheight{\pi}$.
+
+Якщо формула головна, то з правилами для кванторів треба бути
+особливо обережними.
+
+Припустімо, що $!A \ident \lforall[x][!B(x)]$~--- головна формула
+праворуч. Тоді виведення $\pi$ закінчується так:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, \lforall[x][!B(x)], !B(a)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)], \lforall[x][!B(x)]$
+\DisplayProof
+\]
+За \refcase{i}\olref{lem:invert-quant} існує виведення~$\pi_1'$
+висоти $\le \pheight{\pi_1}$ секвенції $\Gamma \fCenter \Delta, !B(c),
+!B(a)$ для будь-якого символу~$c$, який не входить у секвенцію
+$\Gamma \fCenter \Delta,
+\lforall[x][!B(x)], !B(a)$. Можна вважати, що $\pi_1'$~---
+регулярне виведення, тож за \refcase{i}\olref[qua]{lem:subst-regular}
+$\Subst{\pi_1'}{a}{c}$~--- виведення секвенції
+$\Gamma \fCenter \Delta, !B(a),
+!B(a)$ також висоти $\le \pheight{\pi_1}$. Тепер можна
+застосувати індуктивне припущення й дістати виведення~$\pi_1''$
+секвенції $\Gamma
+\fCenter \Delta, !B(a)$. Застосуймо правило \RightR{\lforall},
+щоб дістати виведення~$\pi'$:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1''$}
+\Deduce$\Gamma \fCenter \Delta, !B(a)$
+\RightLabel{\RightR{\lforall}}
+\UnaryInf$\Gamma \fCenter \Delta, \lforall[x][!B(x)]$
+\DisplayProof
+\]
+причому $\pheight{\pi'} \le \pheight{\pi}$.
+
+Тепер припустімо, що $!A \ident \lexists[x][!B(x)]$~--- головна
+формула праворуч. Тоді виведення $\pi$ має такий вигляд:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1$}
+\Deduce$\Gamma \fCenter \Delta, \lexists[x][!B(x)], \lexists[x][!B(x)], !B(t)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!B(x)], \lexists[x][!B(x)]$
+\DisplayProof
+\]
+До виведення~$\pi_1$ можна застосувати індуктивне припущення,
+тож існує виведення~$\pi_1'$ секвенції
+$\Gamma \Sequent \Delta, \lexists[x][!B(x)],
+!B(t)$. (Зауважте, що тут лема про оборотність не потрібна!)
+Тоді виведення~$\pi'$ має такий вигляд:
+\[
+\AxiomC{}
+\RightLabel{$\pi_1'$}
+\Deduce$\Gamma \fCenter \Delta,  \lexists[x][!B(x)], !B(t)$
+\RightLabel{\RightR{\lexists}}
+\UnaryInf$\Gamma \fCenter \Delta, \lexists[x][!B(x)]$
+\DisplayProof
+\]
+причому $\pheight{\pi'} \le \pheight{\pi}$.
+\end{proof}
+
+\begin{prob}
+Окресліть доведення \refcase{g}\olref{prop:G3c-cont-adm} для
+правила \LeftR{\Contraction}. Опишіть випадки, де
+$!A \ident (!B \land !C)$ і $!A \ident (!B
+\lif !C)$.
+\end{prob}
+
+\begin{prob}
+Окресліть доведення \refcase{g}\olref{prop:G3c-cont-adm} для
+правила \LeftR{\Contraction} у решті випадків із кванторами,
+тобто там, де $!A \ident
+\lforall[x][!B(x)]$ і $!A \ident \lexists[x][!B(x)]$.
+\end{prob}
+
+
+\end{document}

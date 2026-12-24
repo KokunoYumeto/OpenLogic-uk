@@ -1,0 +1,49 @@
+% Part: incompleteness
+% Chapter: theories-computability
+% Section: inseparability
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{inc}{tcp}{ins}
+
+\olsection{Речення, довідні й спростовні в $\Th{Q}$, обчислювано нероздільні}
+
+
+Нехай $\Th{\bar Q}$~--- множина речень, чиї {\em заперечення} довідні
+в $\Th{Q}$, тобто $\Th{\bar Q} = \Setabs{!A}{\Th{Q} \Proves
+  \lnot !A}$. Нагадаємо, що неперетинні множини $A$ і $B$ називаємо
+обчислювано нероздільними (computably inseparable), якщо не існує
+обчислюваної множини $C$ такої, що $A
+\subseteq C$ і $B \subseteq \Complement{C}$.
+
+\begin{lem}
+Множини $\Th{Q}$ і $\Th{\bar Q}$ обчислювано нероздільні.
+\end{lem}
+
+\begin{proof}
+Припустімо, що $C$~--- обчислювана множина, для якої $\Th{Q} \subseteq C$
+і $\Th{\bar Q} \subseteq \Complement{C}$. Нехай $R(x,y)$~--- таке відношення:
+\begin{quote}
+Число $x$ кодує формулу $!D(u)$, а формула $!D(\num y)$ належить до $C$.
+\end{quote}
+Покажемо, що $R(x,y)$ є універсальним обчислюваним відношенням,
+і дістанемо суперечність.
+
+Припустімо, що $S(y)$~--- обчислюване відношення, яке в $\Th{Q}$
+зображує формула $!D_S(u)$. Тоді
+\begin{eqnarray*}
+S(\num n) & \lif & \Th{Q} \Proves !D_S(\num n) \\
+& \lif & !D_S(\num n) \in C
+\end{eqnarray*}
+і
+\begin{eqnarray*}
+\lnot S(\num n) & \lif & \Th{Q} \Proves \lnot !D_S(\num n) \\
+& \lif & !D_S(\num n) \in \Th{\bar Q} \\
+& \lif & !D_S(\num n) \not\in C
+\end{eqnarray*}
+Отже, відношення $S(y)$ еквівалентне відношенню $R(\#(!D_S(\num u)),y)$.
+\end{proof}
+
+\end{document}

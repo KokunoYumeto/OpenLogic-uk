@@ -1,0 +1,154 @@
+% Part: first-order-logic
+% Chapter: axiomatic-deduction
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{axd}{sou}}
+      {\olfileid[uk]{pl}{axd}{sou}}
+
+\olsection{Коректність}
+
+\begin{explain}
+Система виведення, скажімо аксіоматична, \emph{коректна} (sound),
+якщо нею не можна вивести нічого, що насправді не справджується.
+Отже, коректність~--- це властивість, що дає системі виведення
+своєрідну гарантію безпеки. Залежно від того, про яку властивість із
+теорії доведення йдеться, ми хотіли б знати, наприклад, що
+\begin{enumerate}
+\item кожна вивідна формула~$!A$ загальнозначуща;
+\item якщо формула $!A$ вивідна з деяких інших формул~$\Gamma$, то
+  вона є і їхнім логічним наслідком;
+\item якщо множина формул~$\Gamma$ суперечлива, то вона невиконувана.
+\end{enumerate}
+Це важливі властивості системи виведення. Якщо хоча б одна з них не
+справджується, то із системою виведення щось негаразд~--- вона
+виводила б забагато. Тому вкрай важливо встановити, що система
+виведення коректна.
+\end{explain}
+
+\begin{prop}
+  Якщо формула $!A$ є аксіомою, то
+  \iftag{FOL}
+    {$\Sat{M}{!A}[s]$ для кожної структури~$\Struct{M}$ і кожного присвоєння~$s$.}
+    {$\pSat{v}{!A}$ для кожної оцінки~$\pAssign{v}$.}
+\end{prop}
+
+\begin{proof}
+\iftag{FOL}{Треба перевірити, що всі аксіоми загальнозначущі.
+  Ось, наприклад, як це зробити для \refcase{g}\olref[qua]{ax:q1}:
+  припустімо, що терм $t$ вільний для змінної $x$ у формулі $!A$
+  і що $\Sat{M}{\lforall[x][!A]}[s]$. За означенням виконання
+  для кожного присвоєння $\varAssign{s'}{s}{x}$ маємо також
+  $\Sat{M}{!A}[s']$, зокрема й якщо $s'(x) = \Value{t}{M}[s]$.
+  За \refcase{i}\olref[syn][ext]{prop:ext-formulas} маємо
+  $\Sat{M}{\Subst{!A}{t}{x}}[s]$. Це показує, що
+  $\Sat{M}{(\lforall[x][!A] \lif \Subst{!A}{t}{x})}[s]$.}{Побудуйте
+  таблиці істинності для кожної аксіоми й перевірте, що всі
+  аксіоми~--- тавтології.}
+\end{proof}
+
+\begin{thm}[Коректність]
+\ollabel{thm:soundness}
+Якщо $\Gamma \Proves !A$, то $\Gamma \Entails !A$.
+\end{thm}
+
+\begin{proof}
+Доводимо індукцією за довжиною виведення формули $!A$ з
+множини $\Gamma$. Якщо у виведенні немає кроків, обґрунтованих
+правилами виведення, то всі формули у виведенні є окремими випадками
+аксіом або належать до~$\Gamma$. За попереднім твердженням, усі
+аксіоми \iftag{FOL}{загальнозначущі}{є тавтологіями}, тож якщо
+формула $!A$ є аксіомою, то $\Gamma \Entails !A$. Якщо
+$!A \in \Gamma$, то твердження $\Gamma
+\Entails !A$ тривіальне.
+
+Якщо останній крок виведення формули~$!A$ обґрунтовано правилом
+modus ponens, то у виведенні є формули $!B$ і $!B \lif !A$.
+Індуктивне припущення можна застосувати до частин виведення, які
+закінчуються цими формулами (бо кроків, обґрунтованих правилами
+виведення, у кожній із цих частин принаймні на один менше).
+Тож за індуктивним припущенням маємо $\Gamma \Entails !B$ і
+$\Gamma \Entails !B \lif
+!A$. Звідси маємо $\Gamma \Entails !A$ за
+\iftag{FOL}
+      {\refcase{i}\olref[syn][sem]{thm:sem-deduction}}
+      {\refcase{i}\olref[pl][syn][sem]{thm:sem-deduction}}.
+
+\iftag{FOL}{Тепер припустімо, що останній крок обґрунтовано правилом
+\QR. Отже, цей крок має вигляд $!C \lif \lforall[x][!B(x)]$, а перед
+ним є крок $!C \lif !B(c)$, де символ $c$ не входить ні до множини
+$\Gamma$, ні до формули $!C$, ні до формули $\lforall[x][!B(x)]$.
+За індуктивним припущенням маємо $\Gamma
+\Entails !C \lif !B(c)$. За
+\refcase{i}\olref[syn][sem]{thm:sem-deduction} маємо $\Gamma \cup \{!C\} \Entails
+!B(c)$.
+
+Розгляньмо таку структуру~$\Struct{M}$, що $\Sat{M}{\Gamma \cup
+  \{!C\}}$. Треба показати, що $\Sat{M}{\lforall[x][!B(x)]}$.
+Оскільки формула $\lforall[x][!B(x)]$ є реченням, то треба показати,
+що для кожного присвоєння~$s$ маємо $\Sat{M}{!B(x)}[s]$
+(\olref[syn][ass]{prop:sat-quant}). Оскільки множина
+$\Gamma \cup \{!C\}$ складається лише з речень, то за
+\refcase{i}\olref[syn][ass]{defn:sat} і
+\refcase{i}\olref[syn][ass]{defn:satisfaction} маємо $\Sat{M}{!D}[s]$
+для всіх $!D \in
+\Gamma$. Нехай структура $\Struct{M'}$ відрізняється від
+структури $\Struct{M}$ лише тим, що $\Assign{c}{M'} = s(x)$.
+Оскільки символ $c$ не входить ні до множини~$\Gamma$, ні до
+формули~$!C$, то за \refcase{i}\olref[syn][ext]{cor:extensionality-sent}
+маємо $\Sat{M'}{\Gamma \cup \{!C\}}$. Оскільки
+$\Gamma \cup \{!C\}
+\Entails !B(c)$, то $\Sat{M'}{!B(c)}$. Оскільки формула $!B(c)$
+є реченням, то за \refcase{i}\olref[syn][ass]{prop:sentence-sat-true}
+маємо $\Sat{M'}{!B(c)}[s]$. За
+\refcase{i}\olref[syn][ext]{prop:ext-formulas} маємо:
+$\Sat{M'}{!B(x)}[s]$ тоді й лише тоді, коли $\Sat{M'}{!B(c)}[s]$
+(нагадаємо, що $!B(c)$~--- це просто $\Subst{!B(x)}{c}{x}$).
+Тож $\Sat{M'}{!B(x)}[s]$. Оскільки символ $c$ не входить до
+формули~$!B(x)$, то за \refcase{i}\olref[syn][ext]{prop:extensionality}
+маємо $\Sat{M}{!B(x)}[s]$. Але ми взяли довільне присвоєння $s$,
+тож $\Sat{M}{\lforall[x][!B(x)]}$. Отже, $\Gamma \cup \{!C\} \Entails
+\lforall[x][!B(x)]$. За \refcase{i}\olref[syn][sem]{thm:sem-deduction} маємо
+$\Gamma
+\Entails !C \lif \lforall[x][!B(x)]$.
+
+Випадок, у якому формулу $!A$ обґрунтовано правилом \QR, але вона
+має вигляд $\lexists[x][!B(x)] \lif !C$, залишаємо як вправу.}{}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[fol][axd][sou]{thm:soundness}.
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+Якщо $\Proves !A$, то формула $!A$ \iftag{FOL}{загальнозначуща}{є тавтологією}.
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+Якщо множина $\Gamma$ виконувана, то вона несуперечлива.
+\end{cor}
+
+\begin{proof}
+Доведемо контрапозицію. Припустімо, що множина $\Gamma$ не є
+несуперечливою. Отже, $\Gamma \Proves \lfalse$, тобто існує
+виведення формули $\lfalse$ з~$\Gamma$. За
+\refcase{i}\olref{thm:soundness}, будь-яка
+\iftag{FOL}{структура~$\Struct{M}$}{оцінка~$\pAssign{v}$}, що
+задовольняє множину $\Gamma$, має задовольняти й формулу~$\lfalse$.
+Оскільки \iftag{FOL}{$\Sat/{M}{\lfalse}$ для кожної
+  структури~$\Struct{M}$}{$\pSat/{v}{\lfalse}$ для кожної
+  оцінки~$\pAssign{v}$}, то жодна
+\iftag{FOL}{структура $\Struct{M}$}{оцінка $\pAssign{v}$} не може
+задовольняти множину $\Gamma$, тобто множина $\Gamma$ невиконувана.
+\end{proof}
+
+
+\end{document}

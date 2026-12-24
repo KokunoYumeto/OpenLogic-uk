@@ -1,0 +1,131 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: provability-consistency
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{ntd}{prv}}
+      {\olfileid[uk]{pl}{ntd}{prv}}
+
+\olsection{Вивідність і несуперечливість}
+
+Тепер встановимо низку властивостей відношення вивідності. Вони цікаві
+самі по собі, але кожна з них також знадобиться в доведенні теореми
+про повноту.
+
+\begin{prop}\ollabel{prop:provability-contr}
+  Якщо $\Gamma \Proves !A$ і множина $\Gamma \cup \{!A\}$ суперечлива,
+  то множина $\Gamma$ суперечлива.
+\end{prop}
+
+\begin{proof}
+Позначмо виведення речення~$!A$ з множини~$\Gamma$ через~$\delta_1$,
+а виведення формули~$\lfalse$ з множини $\Gamma \cup \{!A\}$~---
+через~$\delta_2$. Тепер можемо вивести:
+\begin{prooftree}
+\AxiomC{$\Gamma, \Discharge{!A}{1}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot !A$}
+\AxiomC{$\Gamma$}
+\RightLabel{$\delta_1$}
+\DeduceC{$!A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\end{prooftree}
+У новому виведенні припущення~$!A$ знято, тож це виведення з~$\Gamma$.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:prov-incons}
+$\Gamma \Proves !A$ тоді й лише тоді, коли множина
+$\Gamma \cup \{\lnot !A\}$ суперечлива.
+\end{prop}
+
+\begin{proof}
+Спершу припустімо, що $\Gamma \Proves !A$, тобто існує
+виведення~$\delta_0$ речення~$!A$ з незнятих припущень~$\Gamma$.
+Виведення формули $\lfalse$ з множини $\Gamma \cup \{\lnot !A\}$
+дістаємо так:
+\begin{prooftree}
+  \AxiomC{$\lnot !A$}
+  \AxiomC{$\Gamma$}
+  \RightLabel{$\delta_0$}
+  \DeduceC{$!A$}
+  \RightLabel{\Elim{\lnot}}
+  \BinaryInfC{$\lfalse$}
+\end{prooftree}
+
+Тепер припустімо, що множина $\Gamma \cup \{\lnot !A\}$ суперечлива.
+Нехай $\delta_1$~--- відповідне виведення формули~$\lfalse$ з незнятих
+припущень, що належать множині~$\Gamma \cup \{\lnot !A\}$.
+За правилом~$\FalseCl$ дістаємо виведення речення~$!A$ лише з~$\Gamma$:
+\begin{prooftree}
+  \AxiomC{$\Gamma, \Discharge{\lnot !A}{1}$}
+  \RightLabel{$\delta_1$}
+  \DeduceC{$\lfalse$}
+  \RightLabel{\FalseCl}
+  \DischargeRule{\FalseCl}{1}
+  \UnaryInfC{$!A$}
+\end{prooftree}
+\end{proof}
+
+\begin{prob}
+Доведіть, що $\Gamma \Proves \lnot !A$ тоді й лише тоді, коли множина
+$\Gamma \cup \{!A\}$ суперечлива.
+\end{prob}
+
+\begin{prop}\ollabel{prop:explicit-inc}
+  Якщо $\Gamma \Proves !A$ і $\lnot !A \in \Gamma$, то множина $\Gamma$
+  суперечлива.
+\end{prop}
+
+\begin{proof}
+  Припустімо, що $\Gamma \Proves !A$ і $\lnot !A \in \Gamma$. Отже,
+  існує виведення~$\delta$ речення~$!A$ із~$\Gamma$. Розгляньмо
+  це просте застосування правила $\Elim{\lnot}$:
+\begin{prooftree}
+    \AxiomC{$\lnot !A$}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta$}
+    \DeduceC{$!A$}
+    \RightLabel{\Elim{\lnot}}
+    \BinaryInfC{$\lfalse$}
+  \end{prooftree}
+  Оскільки $\lnot !A \in \Gamma$, то всі незняті припущення належать
+  множині~$\Gamma$. Це показує, що $\Gamma \Proves \lfalse$.
+\end{proof}
+
+\begin{prop}\ollabel{prop:provability-exhaustive}
+  Якщо обидві множини, $\Gamma \cup \{!A\}$ і $\Gamma \cup \{\lnot !A\}$,
+  суперечливі, то множина $\Gamma$ суперечлива.
+\end{prop}
+
+\begin{proof}
+Існують виведення $\delta_1$ і $\delta_2$: перше виводить~$\lfalse$
+з множини $\Gamma \cup \{ !A \}$, а друге виводить $\lfalse$ з множини
+$\Gamma \cup \{ \lnot !A
+  \}$. Тепер можемо вивести:
+\begin{prooftree}
+\AxiomC{$\Gamma, \Discharge{\lnot !A}{2}$}
+\RightLabel{$\delta_2$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{2}
+\UnaryInfC{$\lnot \lnot !A$}
+\AxiomC{$\Gamma, \Discharge{!A}{1}$}
+\RightLabel{$\delta_1$}
+\DeduceC{$\lfalse$}
+\DischargeRule{\Intro{\lnot}}{1}
+\UnaryInfC{$\lnot !A$}
+\RightLabel{\Elim{\lnot}}
+\BinaryInfC{$\lfalse$}
+\end{prooftree}
+Оскільки припущення $!A$ і $\lnot !A$ знято, то це виведення
+формули~$\lfalse$ лише з~$\Gamma$. Отже, множина $\Gamma$ суперечлива.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,71 @@
+% Part: sets-functions-relations
+% Chapter: functions
+% Section: composition
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sfr}{fun}{cmp}
+\olsection{Композиція функцій}
+
+\begin{explain}
+\oliflabeldef{sfr:fun:inv:sec}{У~\refcase{l}\olref[inv]{sec} ми бачили,
+що обернена~$f^{-1}$ до бієкції~$f$ сама є функцією. Ще одна
+операція над функціями~--- композиція: м}{М}и можемо означити нову
+функцію, утворивши композицію двох функцій, $f$ і~$g$, тобто
+застосувавши спершу функцію $f$, а потім~$g$. Звісно, це можливо
+лише якщо області значень та області визначення узгоджено, тобто
+область значень функції~$f$ має бути підмножиною області
+визначення функції~$g$. \oliflabeldef{sfr:rel:ops:sec}{Ця операція
+над функціями відповідає операції відносного добутку відношень
+із~\refcase{g}\olref[rel][ops]{sec}.}{}
+
+Зрозуміти, що таке композиція, може допомогти діаграма.
+На~\refcase{l}\olref{fig:composition} зображено дві функції
+$f \colon A \to B$ та $g \colon B \to C$ і їхню
+композицію~$(\comp{f}{g})$. Функція $(\comp{f}{g}) \colon A \to C$
+ставить кожному елементу множини~$A$ у відповідність елемент
+множини~$C$. Який саме елемент множини~$C$ відповідає елементу
+множини $A$, визначаємо так: маючи на вході $x \in
+A$, спершу застосовуємо функцію $f$ до~$x$ й дістаємо деяке
+$f(x)
+= y \in B$, а потім застосовуємо функцію $g$ до~$y$ й дістаємо
+деяке $g(f(x)) = g(y) = z \in C$.
+\begin{figure}
+  \olasset[2\olphotowidth]{assets/diagrams/composition.tikz}
+  \caption{Композиція $g \circ f$ двох функцій $f$ та~$g$.}
+  \ollabel{fig:composition}
+\end{figure}
+\end{explain}
+
+\begin{defn}[Композиція]
+Нехай $f\colon A \to B$ і $g\colon B \to C$~--- функції.
+\emph{Композицією} (composition) функції $f$ з функцією~$g$ називаємо
+функцію $\comp{f}{g} \colon A \to C$, де $(\comp{f}{g})(x) = g(f(x))$.
+\end{defn}
+
+\begin{ex}
+Розгляньмо функції $f(x) = x + 1$ та $g(x) = 2x$. Оскільки
+$(\comp{f}{g})(x) = g(f(x))$, то для кожного входу~$x$ треба
+спершу взяти його наступника, а потім помножити результат на два.
+Тож їхню композицію задано рівністю $(\comp{f}{g})(x) = 2(x+1)$.
+\end{ex}
+
+\begin{prob}
+Покажіть, що коли функції $f \colon A \to B$ та $g \colon B \to C$
+обидві ін’єктивні, то функція $\comp{f}{g}\colon A \to C$ ін’єктивна.
+\end{prob}
+
+\begin{prob}
+Покажіть, що коли функції $f \colon A \to B$ та $g \colon B \to C$
+обидві сюр’єктивні, то функція $\comp{f}{g}\colon A \to C$ сюр’єктивна.
+\end{prob}
+
+\begin{prob}
+Нехай задано функції $f \colon A \to B$ та $g \colon B \to C$.
+Покажіть, що графік функції $\comp{f}{g}$~--- це відносний добуток
+$R_f \mid R_g$.
+\end{prob}
+
+\end{document}

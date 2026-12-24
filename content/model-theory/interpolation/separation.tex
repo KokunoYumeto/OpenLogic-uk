@@ -1,0 +1,122 @@
+% Part: model-theory
+% Chapter: interpolation
+% Section: separation
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mod}{int}{sep}
+
+\olsection{Розділення речень}
+
+Перш ніж перейти до доведення теореми про інтерполяцію, треба трохи
+підготувати ґрунт. Інтерполянт для речень $!A$ і $!B$~--- це
+речення~$!C$, для якого $!A \Entails !C$ і $!C \Entails !B$.
+За контрапозицією друге твердження істинне тоді й лише тоді, коли
+$\lnot !B \Entails \lnot
+!C$. Кажемо, що речення~$!C$ із цією властивістю \emph{розділяє} (separate)
+речення $!A$ і $\lnot !B$. Тож знайти інтерполянт для речень $!A$ і $!B$~---
+це знайти речення, що розділяє $!A$ і $\lnot !B$. Як це часто буває, варто
+розглянути узагальнення: речення, що розділяє дві \emph{множини} речень.
+
+\begin{defn}
+Речення $!C$ \emph{розділяє} множини речень $\Gamma$ і $\Delta$
+тоді й лише тоді, коли $\Gamma \Entails !C$ і $\Delta \Entails
+\lnot !C$. Якщо такого речення не існує, то множини $\Gamma$ і $\Delta$
+\emph{нероздільні} (inseparable).
+\end{defn}
+
+Нижче показано відношення включення між класами моделей для множин
+$\Gamma$ і $\Delta$ та речення $!C$:
+\begin{figure}[h]
+  \centering
+\begin{tikzpicture}[node distance=2cm, auto, thick]
+    \draw [rounded corners] (0,0) -- (6,0) -- (6,3) -- (0,3) --  cycle;
+    \draw (1.5,1.5) circle (0.9cm);
+    \draw (4.5,1.5) circle (0.9cm);
+    \path node at (1.5,1.5) {\Large $\Gamma$}; 
+    \path node at (4.5,1.5) {\Large $\Delta$}; 
+    \path node at (0.4,2.6) {\Large $\formula{C}$};
+    \path node at (3.4,0.4) {\Large $\lnot \formula{C}$};
+    \draw (2.5,0) .. controls (2.5,1.5) and (3.5,1.5) .. (3.5,3);
+  \end{tikzpicture}
+  \caption{Речення $!C$ розділяє множини $\Gamma$ і $\Delta$}
+  \ollabel{fig:sep}
+\end{figure}
+
+
+\begin{lem}\ollabel{lem:sep1}
+Припустімо, що $\Lang{L}_0$~--- мова, яка містить кожен символ константи,
+кожен функціональний і кожен предикатний символ (крім $\doteq$), що входить
+у \emph{обидві} множини, $\Gamma$ і $\Delta$. Нехай мову $\Lang{L}'_0$
+отримано додаванням нескінченної кількості нових символів констант
+$\Obj c_n$ для $n
+\ge 0$. Якщо множини $\Gamma$ і $\Delta$ нероздільні в мові $\Lang{L}_0$,
+то вони нероздільні й у мові $\Lang{L}'_0$.
+\end{lem}
+
+\begin{proof}
+Доведемо від супротивного: припустімо, що множини $\Gamma$ і $\Delta$
+роздільні в мові $\Lang{L}'_0$. Тоді $\Gamma \Entails
+\Subst{!C}{c}{x}$ і $\Delta \Entails \lnot \Subst{!C}{c}{x}$ для деякого $!C \in
+\Lang{L}_0$ (де $c$~--- новий символ константи; випадок, коли формула $!C$
+містить більше ніж один такий новий символ константи, розглядаємо так само).
+За компактністю існують \emph{скінченні} підмножини $\Gamma_0$ множини
+$\Gamma$ і $\Delta_0$ множини $\Delta$, для яких
+$\Gamma_0 \Entails \Subst{!C}{c}{x}$ і $\Delta_0 \Entails \lnot \Subst{!C}{c}{x}$.
+Нехай $!G$~--- кон’юнкція всіх формул множини $\Gamma_0$, а $!H$~---
+кон’юнкція всіх формул множини $\Delta_0$. Тоді маємо
+\begin{align*}
+  !G & \Entails \Subst{!C}{c}{x}, & !H  \Entails \lnot \Subst{!C}{c}{x}.
+\end{align*}
+З першого твердження за узагальненням маємо $!G \Entails
+\lforall[x][!C]$, а з другого за контрапозицією маємо
+$\Subst{!C}{c}{x} \Entails \lnot !H$, звідки також $\lforall[x][!C]
+\Entails \lnot \delta$. Ще раз застосувавши контрапозицію, дістаємо
+$!H \Entails
+\lnot \lforall[x][!C]$. За монотонністю маємо
+\begin{align*}
+  \Gamma &\Entails \lforall[x][!C], & 
+  \Delta & \Entails \lnot \lforall[x][!C],
+\end{align*}
+тож речення $\lforall[x][!C]$ розділяє множини $\Gamma$ і $\Delta$
+в мові $\Lang{L}_0$.
+\end{proof}
+
+\begin{lem}\ollabel{lem:sep2}
+Припустімо, що множини $\Gamma \cup \{ \lexists[x][!S] \}$ і $\Delta$
+нероздільні, а $c$~--- новий символ константи, що не входить ні в $\Gamma$,
+ні в $\Delta$, ні у формулу $!S$. Тоді множини
+$\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ і $\Delta$
+також нероздільні.
+\end{lem}
+
+\begin{proof}
+Припустімо супротивне: речення $!C$ розділяє множини $\Gamma \cup \{
+\lexists[x][!S], \Subst{!S}{c}{x}\}$ і $\Delta$, а водночас множини
+$\Gamma \cup \{\lexists[x][!S] \}$ і $\Delta$ нероздільні. Розгляньмо два
+випадки:
+\begin{enumerate}
+\item Символ $c$ не входить у речення $!C$: у цьому випадку множина $\Gamma \cup
+  \{\lexists[x][!S], \lnot!C \}$ виконувана (інакше речення $!C$ розділяло б
+  множини $\Gamma \cup \{\lexists[x][!S] \}$ і $\Delta$). Якщо додати
+  формулу $\Subst{!S}{c}{x}$, то множина залишиться виконуваною, тож
+  речення $!C$ усе-таки не розділяє множини
+  $\Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x} \}$ і $\Delta$.
+\item Символ $c$ входить у речення $!C$, тож речення $!C$ має вигляд
+  $\Subst{!C}{c}{x}$. Тоді маємо
+\[
+  \Gamma \cup \{ \lexists[x][!S], \Subst{!S}{c}{x}\} \Entails \Subst{!C}{c}{x},
+  \]
+  звідки за теоремою дедукції та узагальненням дістаємо
+  $\Gamma, \lexists[x][!S] \Entails \lforall[x][(!S \lif !C)]$, а зрештою й
+  $\Gamma
+  \cup \{ \lexists[x][!S] \} \Entails \lexists[x][!C]$. З іншого боку,
+  $\Delta \Entails \lnot \Subst{!C}{c}{x}$, а отже, за узагальненням
+  $\Delta \Entails \lnot \lexists[x][!C]$. Тож множини $\Gamma
+  \cup \{\lexists[x][!S] \}$ і $\Delta$ роздільні, а це суперечність.
+\end{enumerate}
+\end{proof}
+
+\end{document}

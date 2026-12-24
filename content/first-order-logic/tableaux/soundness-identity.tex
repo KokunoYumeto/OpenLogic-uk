@@ -1,0 +1,45 @@
+% Part: first-order-logic
+% Chapter: tableaux
+% Section: soundness-identity
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{tab}{sid}
+
+\olsection{Коректність системи з рівністю}
+
+\begin{prop}
+Таблиці з правилами для рівності коректні: якщо множина формул зі
+знаком~$\Gamma$ має замкнену таблицю, то множина $\Gamma$ невиконувана.
+\end{prop}
+
+\begin{proof}
+Як і раніше, досить показати: якщо в таблиці є виконувана гілка,
+то гілка, яку дістанемо, застосувавши до неї одне з правил для~$\eq$,
+теж виконувана. Нехай $\Gamma$~--- множина формул зі знаком на
+цій гілці, а $\Struct{M}$~--- структура, у якій виконується множина~$\Gamma$.
+
+Припустімо, що розширюємо гілку за правилом~$\eq$, тобто додаємо
+формулу зі знаком~$\sFmla{\True}{\eq[t][t]}$. Тривіально, що
+$\Sat{M}{\eq[t][t]}$, тож структура $\Struct{M}$ задовольняє також множину $\Gamma \cup
+\{\sFmla{\True}{\eq[t][t]}\}$.
+
+Якщо розширюємо гілку за правилом $\TRule{\True}{\eq}$, то додаємо
+формулу зі знаком~$\sFmla{\True}{!A(t_2)}$, але множина $\Gamma$
+містить обидві формули зі знаком: і~$\sFmla{\True}{\eq[t_1][t_2]}$,
+і $\sFmla{\True}{!A(t_1)}$. Отже, маємо $\Sat{M}{\eq[t_1][t_2]}$
+і $\Sat{M}{!A(t_1)}$. Нехай $s$~--- присвоєння, для якого
+$s(x) = \Value{t_1}{M}$. За \refcase{i}\olref[syn][ass]{prop:sentence-sat-true}
+маємо $\Sat{M}{!A(t_1)}[s]$. Оскільки $\varAssign{s}{s}{x}$, то за
+\refcase{i}\olref[syn][ext]{prop:ext-formulas} маємо $\Sat{M}{!A(x)}[s]$.
+Оскільки $\Sat{M}{\eq[t_1][t_2]}$, то маємо
+$\Value{t_1}{M} = \Value{t_2}{M}$, а отже, $s(x) = \Value{t_2}{M}$.
+Застосувавши ще раз \refcase{a}\olref[syn][ext]{prop:ext-formulas},
+маємо також $\Sat{M}{!A(t_2)}[s]$. За \refcase{i}\olref[syn][ass]{prop:sentence-sat-true}
+маємо $\Sat{M}{!A(t_2)}$. Випадок правила $\TRule{\False}{\eq}$
+розглядаємо так само.
+\end{proof}
+
+\end{document}

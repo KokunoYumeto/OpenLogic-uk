@@ -1,0 +1,53 @@
+% Part: first-order-logic
+% Chapter: sequent-calculus
+% Section: provability-quantifiers
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{fol}{seq}{qpr}
+\olsection{Вивідність і квантори}
+
+\begin{explain}
+  Для теореми про повноту потрібно також, щоб із правил секвенційного числення випливали факти про відношення~$\Proves$, які встановимо в цьому параграфі.
+\end{explain}
+
+\begin{thm}
+\ollabel{thm:strong-generalization} Якщо $c$~--- константа, яка не входить ні в речення множини $\Gamma$, ні у формулу $!A(x)$, і $\Gamma \Proves !A(c)$, то $\Gamma
+\Proves \lforall[x][!A(x)]$.
+\end{thm}
+
+\begin{proof}
+Нехай $\pi_0$~--- виведення в $\Log{LK}$ секвенції $\Gamma_0 \Sequent !A(c)$ для деякої скінченної підмножини $\Gamma_0 \subseteq \Gamma$. Додавши крок за правилом $\RightR{\lforall}$, дістаємо виведення секвенції $\Gamma_0 \Sequent
+\lforall[x][!A(x)]$, оскільки константа $c$ не входить ні в речення множини $\Gamma$, ні у формулу $!A(x)$, а отже, умову на власну змінну виконано.
+\end{proof}
+
+\begin{prop}
+\ollabel{prop:provability-quantifiers}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{$!A(t) \Proves \lexists[x][!A(x)]$.}{}
+\tagitem{prvAll}{$\lforall[x][!A(x)] \Proves !A(t)$.}{}
+\end{tagenumerate}
+\end{prop}
+
+\begin{proof}
+\begin{tagenumerate}{prvEx,prvAll}
+\tagitem{prvEx}{Секвенція $!A(t) \Sequent \lexists[x][!A(x)]$ вивідна:
+\begin{prooftree}
+    \Axiom$!A(t) \fCenter !A(t)$
+    \RightLabel{\RightR{\lexists}}
+    \UnaryInf$!A(t) \fCenter \lexists[x][!A(x)]$
+    \end{prooftree}
+}{}
+\tagitem{prvAll}{Секвенція $\lforall[x][!A(x)] \Sequent !A(t)$ вивідна:
+\begin{prooftree}
+    \Axiom$!A(t) \fCenter !A(t)$
+    \RightLabel{\LeftR{\lforall}}
+    \UnaryInf$\lforall[x][!A(x)] \fCenter !A(t)$
+    \end{prooftree}
+}{}
+\end{tagenumerate}
+\end{proof}
+
+\end{document}

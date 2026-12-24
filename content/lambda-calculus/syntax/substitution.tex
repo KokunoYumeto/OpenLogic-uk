@@ -1,0 +1,184 @@
+% Part: lambda-calculus
+% Chapter: syntax
+% Section: substitution
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{lam}{syn}{sub}
+\olsection{Підстановка}
+
+\begin{explain}
+Вільні змінні~--- це посилання на змінні середовища, тож на місце
+вільної змінної можна й справді поставити конкретне значення.
+Наприклад, ми можемо захотіти замінити $f$ у $\lambd[x][f x]$
+конкретним термом, як-от тотожною функцією $\lambd[y][y]$.
+Дістанемо $\lambd[x][(\lambd[y][y]) x]$. Заміну вільних змінних
+лямбда-термами називаємо підстановкою.
+\end{explain}
+
+\begin{defn}[Підстановка] \ollabel{defn:substitution}
+  \emph{Підстановку} (substitution) терма $N$ замість змінної $x$
+  у терм $M$, тобто $\Subst{M}{N}{x}$, означаємо індуктивно так:
+  \begin{enumerate}
+    \item $\Subst{x}{N}{x} = N$. \ollabel{defn:substitution-1}
+    \item $\Subst{y}{N}{x}  = y$, якщо $x \neq y$. \ollabel{defn:substitution-2}
+    \item $\Subst{PQ}{N}{x}  = (\Subst{P}{N}{x}) (\Subst{Q}{N}{x})$.
+      \ollabel{def:substitution-3}
+    \item $\Subst{(\lambd[y][P])}{N}{x} = \lambd[y][\Subst{P}{N}{x}]$,
+      якщо $x \neq y$ і $y \notin \FV{N}$, а в іншому разі
+      підстановку не визначено.
+      \ollabel{defn:substitution-4}
+  \end{enumerate}
+\end{defn}
+
+\begin{explain}
+У пункті~\olref{defn:substitution-4} \refcase{g}\olref{defn:substitution}
+ми вимагаємо, щоб $x
+\neq y$, бо не хочемо замінювати \emph{зв’язані} (bound) входження
+змінної~$x$ у~$M$ термом~$N$. Наприклад, якщо обчислити
+підстановку $\Subst{\lambd[x][x]}{y}{x}$, то результатом має бути
+не $\lambd[x][y]$, а просто $\lambd[x][x]$.
+
+Підставляючи $N$ замість~$x$ у $\lambd[y][P]$, вимагаємо також, щоб
+$y \notin \FV{N}$. Наприклад, не можна підставити $y$ замість $x$
+у $\lambd[y][x]$, тобто виконати підстановку
+$\Subst{\lambd[y][x]}{y}{x}$, бо дістали б $\lambd[y][y]$~---
+терм, що позначає функцію, яка приймає аргумент і одразу його
+видає. Але терм $\lambd[y][x]$ позначає функцію, яка завжди видає
+терм~$x$ (або те, на що $x$ посилається). Тож насправді ми
+хочемо дістати функцію, яка приймає аргумент, відкидає його й
+видає змінну середовища~$y$. Щоб зробити це як слід, спершу
+довелося б «перейменувати» зв’язану змінну~$y$.
+\end{explain}
+
+\begin{prob}
+  Який результат дає кожна з таких підстановок?
+  \begin{enumerate}
+  \item $\Subst{\lambd[y][x(\lambd[w][vwx])]}{(uv)}{x}$
+  \item $\Subst{\lambd[y][x(\lambd[x][x])]}{(\lambd[y][xy])}{x}$
+  \item $\Subst{y(\lambd[v][xv])}{(\lambd[y][vy])}{x}$
+  \end{enumerate}
+\end{prob}
+
+\begin{thm} \ollabel{thm:notinfv}
+  Якщо $x \notin \FV{M}$, то $\FV{\Subst{M}{N}{x}} = \FV{M}$,
+  якщо ліву частину визначено.
+\end{thm}
+
+\begin{proof}
+  Індукцією за побудовою $M$.
+  \begin{enumerate}
+  \item Терм $M$~--- змінна: вправа.
+  \item Терм $M$ має вигляд $(PQ)$: вправа.
+  \item Терм $M$ має вигляд $\lambd[y][P]$. Оскільки підстановку
+    $\Subst{\lambd[y][P]}{N}{x}$ визначено, то її результатом
+    неодмінно є $\lambd[y][\Subst{P}{N}{x}]$. Тож підстановку
+    $\Subst{P}{N}{x}$ теж має бути визначено; крім того,
+    $x \neq y$ і $x \notin \FV{Q}$. Маємо:
+\begin{multline*}
+      \FV{\Subst{\lambd[y][P]}{N}{x}} \\
+    \begin{aligned}
+      & = \FV{\lambd[y][\Subst{P}{N}{x}]} &&
+      \text{за пунктом~\olref{defn:substitution-4}}\\
+      & = \FV{\Subst{P}{N}{x}} \setminus \{y\} &&
+      \text{за пунктом~\olref[fv]{def:fv2} \refcase{g}\olref[fv]{def:fv}}\\
+      & = \FV{P} \setminus \{y\} && \text{за індуктивним припущенням} \\
+      & = \FV{\lambd[y][P]} && \text{за пунктом~\olref[fv]{def:fv2} \refcase{g}\olref[fv]{def:fv}}
+    \end{aligned}
+    \end{multline*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[lam][syn][sub]{thm:notinfv}.
+\end{prob}
+
+\begin{thm} \ollabel{thm:infv}
+  Якщо $x \in \FV{M}$, то $\FV{\Subst{M}{N}{x}} = (\FV{M} \setminus
+  \{x\}) \cup \FV{N}$ за умови, що ліву частину визначено.
+\end{thm}
+
+\begin{proof}
+  Індукцією за побудовою $M$.
+  \begin{enumerate}
+  \item Терм $M$~--- змінна: вправа.
+  \item Терм $M$ має вигляд $PQ$. Оскільки підстановку
+    $\Subst{(PQ)}{N}{y}$ визначено, то її результатом неодмінно
+    є $(\Subst{P}{N}{x})(\Subst{Q}{N}{x})$, причому обидві
+    підстановки визначено. Крім того, оскільки $x \in \FV{PQ}$,
+    то $x \in \FV{P}$ або $x \in \FV{Q}$, або справджуються обидві
+    умови. Решту залишаємо як вправу.
+  \item Терм $M$ має вигляд $\lambd[y][P]$. Оскільки підстановку
+    $\Subst{\lambd[y][P]}{N}{x}$ визначено, то її результатом
+    неодмінно є $\lambd[y][\Subst{P}{N}{x}]$, причому підстановку
+    $\Subst{P}{N}{x}$ визначено, $x \neq y$ і $y \notin \FV{N}$.
+    Крім того, оскільки $y \in
+    \FV{\lambd[x][P]}$, то маємо також $y \in \FV{P}$. Тепер:
+\begin{multline*}
+      \FV{\Subst{(\lambd[y][P])}{N}{x}} \\
+      \begin{aligned}
+      & = \FV{\lambd[y][\Subst{P}{N}{x}]} \\
+      & = \FV{\Subst{P}{N}{x}} \setminus \{y\} \\
+      & = ((\FV{P} \setminus \{y\}) \cup (\FV{N} \setminus \{x\})
+       && \text{за індуктивним припущенням} \\
+      & = (\FV{P} \setminus \{x, y\}) \cup \FV{N}
+       && x \notin \FV{N} \\
+      & = (\FV{\lambd[y][P]} \setminus \{x\}) \cup \FV{N}
+      \end{aligned}
+      \end{multline*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[lam][syn][sub]{thm:infv}.
+\end{prob}
+
+\begin{thm}\ollabel{thm:clr}
+  Маємо $x \notin \FV{\Subst{M}{N}{x}}$, якщо праву частину
+  визначено й $x \notin \FV{N}$.
+\end{thm}
+
+\begin{proof}
+  Вправа.
+\end{proof}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[lam][syn][sub]{thm:clr}.
+\end{prob}
+
+
+\begin{thm}\ollabel{thm:inv}
+  Якщо підстановку $\Subst{M}{y}{x}$ визначено й $y \notin \FV{M}$,
+  то $\Subst{\Subst{M}{y}{x}}{x}{y} = M$.
+\end{thm}
+
+\begin{proof}
+  Індукцією за побудовою $M$.
+  \begin{enumerate}
+  \item Терм $M$~--- змінна $z$: вправа.
+  \item Терм $M$ має вигляд $(PQ)$. Маємо:
+\begin{align*}
+      \Subst{\Subst{(PQ)}{y}{x}}{x}{y}
+      &=\Subst{((\Subst{P}{y}{x})(\Subst{Q}{y}{x}))}{x}{y} \\
+      &= (\Subst{\Subst{P}{y}{x}}{x}{y})(\Subst{\Subst{Q}{y}{x}}{x}{y}) \\
+      &= (PQ) \text{ за індуктивним припущенням}
+    \end{align*}
+  \item Терм $M$ має вигляд $\lambd[z][N]$. Оскільки підстановку
+    $\Subst{\lambd[z][N]}{y}{x}$ визначено, то знаємо, що $z \neq y$.
+    Тож:
+\begin{align*}
+      \Subst{\Subst{(\lambd[z][N])}{y}{x}}{x}{y}\\
+      & = \Subst{(\lambd[z][\Subst{N}{y}{x}])}{x}{y} \\
+      & = \lambd[z][\Subst{\Subst{N}{y}{x}}{x}{y}] \\
+      &= \lambd[z][N] \text{ за індуктивним припущенням} 
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+\begin{prob}
+  Завершіть доведення \refcase{g}\olref[lam][syn][sub]{thm:inv}.
+\end{prob}
+
+\end{document}

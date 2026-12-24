@@ -1,0 +1,71 @@
+% part: intuitionistic-logic
+% chapter: soundness-completeness
+% section: truth-lemma
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{int}{sc}{tru}
+
+\olsection{Лема про істинність}
+
+Ось лема, яка пов’язує виконання в канонічній моделі з тим,
+які формули є елементами простої множини $\Delta$.
+
+\begin{lem}\ollabel{lem:truth}
+  Якщо множина $\Delta$ проста, то $\mSat{M(\Delta)}{!A}[\sigma]$
+  тоді й лише тоді, коли $\Delta(\sigma) \Proves !A$.
+\end{lem}
+
+\begin{proof}
+  Індукцією за побудовою формули~$!A$.
+  \begin{enumerate}
+    \item \indcase{!A}{\lfalse}{Оскільки множина $\Delta(\sigma)$ проста,
+      то вона несуперечлива, тож $\Delta(\sigma) \Proves/ \indfrm$.
+      За означенням $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}
+      \item \indcase{!A}{p}{За означенням відношення $\mSat{{}}{}$ маємо
+        $\mSat{M(\Delta)}{\indfrm}[\sigma]$ тоді й лише тоді, коли
+        $\sigma \in V(p)$, тобто $\Delta(\sigma) \Proves \indfrm$.}
+      \item \indcase!{!A}{\lnot !B}{}
+      \item \indcase{!A}{!B \land
+        !C}{$\mSat{M(\Delta)}{\indfrm}[\sigma]$ тоді й лише тоді, коли
+        $\mSat{M(\Delta)}{!B}[\sigma]$ і
+        $\mSat{M(\Delta)}{!C}[\sigma]$. За індуктивним припущенням
+        $\mSat{M(\Delta)}{!B}[\sigma]$ тоді й лише тоді, коли $\Delta(\sigma) \Proves
+        !B$, і так само для формули~$!C$. Але $\Delta(\sigma) \Proves !B$
+        і $\Delta(\sigma) \Proves !C$ тоді й лише тоді, коли $\Delta(\sigma)
+        \Proves \indfrm$.}
+      \item \indcase{!A}{!B \lor
+        !C}{$\mSat{M(\Delta)}{\indfrm}[\sigma]$ тоді й лише тоді, коли
+        $\mSat{M(\Delta)}{!B}[\sigma]$ або
+        $\mSat{M(\Delta)}{!C}[\sigma]$. За індуктивним припущенням
+        ця умова справджується тоді й лише тоді, коли $\Delta(\sigma) \Proves !B$
+        або $\Delta(\sigma) \Proves !C$. Треба показати, що остання умова,
+        своєю чергою, справджується тоді й лише тоді, коли $\Delta(\sigma) \Proves \indfrm$.
+        У напрямі зліва направо все ясно. У напрямі справа наліво
+        твердження випливає з того, що множина $\Delta(\sigma)$ проста.}
+      \item \indcase{!A}{!B \lif !C}{Спершу доведемо контрапозицію
+        для напряму зліва направо. Припустімо, що $\Delta(\sigma) \Proves/ !B
+        \lif !C$. Звідси й $\Delta(\sigma) \cup \{!B\} \Proves/
+        !C$. Оскільки пара $\tuple{!B, !C}$ є парою $\tuple{!B_n, !C_n}$
+        для деякого~$n$, то маємо $\Delta(\sigma.n) = (\Delta(\sigma) \cup
+        \{!B\})^*$, причому $\Delta(\sigma.n) \Proves !B$, але $\Delta(\sigma.n) \Proves/
+        !C$. За індуктивним припущенням $\mSat{M(\Delta)}{!B}[\sigma.n]$
+        і $\mSat/{M(\Delta)}{!C}[\sigma.n]$. Оскільки
+        $R\sigma(\sigma.n)$, то $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.
+
+        Тепер припустімо, що $\Delta(\sigma) \Proves !B \lif !C$,
+        і нехай $R\sigma\sigma'$. Оскільки $\Delta(\sigma) \subseteq
+        \Delta(\sigma')$, то маємо: якщо $\Delta(\sigma') \Proves
+        !B$, то $\Delta(\sigma') \Proves !C$. Інакше кажучи, для
+        кожної послідовності $\sigma'$, для якої $R\sigma\sigma'$,
+        маємо $\Delta(\sigma') \Proves/ !B$ або $\Delta(\sigma') \Proves
+        !C$. За індуктивним припущенням це означає, що щоразу, коли
+        $R\sigma\sigma'$, маємо $\mSat/{M(\Delta)}{!B}[\sigma']$ або
+        $\mSat{M(\Delta)}{!C}[\sigma']$, тобто
+        $\mSat{M(\Delta)}{\indfrm}[\sigma]$.}
+  \end{enumerate}
+\end{proof}
+
+\end{document}

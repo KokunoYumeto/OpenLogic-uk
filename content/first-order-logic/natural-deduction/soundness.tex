@@ -1,0 +1,322 @@
+% Part: first-order-logic
+% Chapter: natural-deduction
+% Section: soundness
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\iftag{FOL}
+      {\olfileid[uk]{fol}{ntd}{sou}}
+      {\olfileid[uk]{pl}{ntd}{sou}}
+
+\olsection{Коректність}
+
+\begin{explain}
+Система виведення, як-от природне виведення, \emph{коректна} (sound),
+якщо в ній не можна вивести того, що насправді не випливає з припущень.
+Отже, коректність~--- це свого роду гарантія безпеки систем виведення.
+Залежно від того, про яку властивість із теорії доведення йдеться,
+ми, наприклад, хотіли б знати, що
+\begin{enumerate}
+\item кожне вивідне речення є \iftag{FOL}{загальнозначущим}{тавтологією};
+\item якщо речення вивідне з деяких інших речень, то воно також є
+  їхнім логічним наслідком;
+\item якщо множина речень суперечлива, то вона невиконувана.
+\end{enumerate}
+Це важливі властивості системи виведення. Якщо хоча б одна з них
+не справджується, то система виведення має ваду~--- вона виводить
+забагато. Тому встановити коректність системи виведення надзвичайно
+важливо.
+\end{explain}
+
+\begin{thm}[Коректність]
+\ollabel{thm:soundness}
+Якщо речення $!A$ вивідне з незнятих припущень $\Gamma$, то
+$\Gamma \Entails !A$.
+\end{thm}
+
+\begin{proof}
+Нехай $\delta$~--- виведення речення $!A$. Доведемо твердження
+індукцією за кількістю кроків виведення в~$\delta$.
+
+Для бази індукції покажемо, що твердження справджується, якщо
+кількість кроків виведення дорівнює~$0$. У цьому випадку виведення
+$\delta$ складається лише з одного речення~$!A$, тобто з припущення.
+Це припущення незняте, оскільки зняти припущення можна лише на кроці
+виведення, а тут кроків немає. Тож
+\iftag{FOL}{у кожній структурі~$\Struct{M}$, у якій}{за кожної оцінки~$\pAssign{v}$, за якої}
+виконуються всі незняті припущення виведення, виконується й
+речення~$!A$.
+
+Тепер крок індукції. Припустімо, що виведення $\delta$ містить~$n$
+кроків виведення. Засновок або засновки найнижчого кроку виводимо
+в підвиведеннях, кожне з яких містить менше ніж~$n$ кроків виведення.
+Приймімо індуктивне припущення: засновки найнижчого кроку є логічними
+наслідками незнятих припущень тих підвиведень, що закінчуються цими
+засновками. Треба показати, що висновок~$!A$ є логічним наслідком
+незнятих припущень усього виведення.
+
+Розрізнятимемо випадки за тим, яке правило застосовано на найнижчому
+кроці виведення. Спершу розгляньмо можливі кроки лише з одним засновком.
+
+\begin{enumerate}
+\item Припустімо, що останній крок зроблено за правилом \Intro{\lnot}.
+  Виведення має вигляд:
+\begin{prooftree}
+    \AxiomC{$\Gamma, \Discharge{!A}{n}$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$\lfalse$}
+    \DischargeRule{\Intro{\lnot}}{n}
+    \UnaryInfC{$\lnot !A$}
+  \end{prooftree}
+  За індуктивним припущенням $\lfalse$ є логічним наслідком незнятих
+  припущень $\Gamma \cup \{!A\}$ підвиведення~$\delta_1$. Розгляньмо
+  \iftag{FOL}{структуру~$\Struct{M}$}{оцінку~$\pAssign{v}$}. Треба
+  показати, що якщо $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, то
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$. Припустімо супротивне:
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, але
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lnot !A}$, тобто
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Це означало б, що
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma \cup \{!A\}}$.
+  А це суперечить індуктивному припущенню. Отже,
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\lnot !A}$.
+
+\item Останній крок зроблено за правилом \Elim{\land}. Є два варіанти:
+  із засновку $!A \land !B$ можна вивести $!A$ або $!B$. Розгляньмо
+  перший випадок. Виведення~$\delta$ має такий вигляд:
+\begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A \land !B$}
+    \RightLabel{\Elim{\land}}
+    \UnaryInfC{$!A$}
+  \end{prooftree}
+  За індуктивним припущенням $!A \land !B$ є логічним наслідком
+  незнятих припущень~$\Gamma$ підвиведення~$\delta_1$. Розгляньмо
+  \iftag{FOL}{структуру~$\Struct{M}$}{оцінку~$\pAssign{v}$}. Треба
+  показати, що якщо $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, то
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Припустімо, що
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$. За індуктивним припущенням
+  ($\Gamma \Entails !A \land !B$) знаємо, що
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$. За означенням
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$ тоді й лише тоді, коли
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ і
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. (Випадок, у якому $!B$
+  виводимо з $!A \land !B$, розглядаємо так само.)
+
+\item Останній крок зроблено за правилом \Intro{\lor}. Є два варіанти:
+  $!A
+  \lor !B$ можна вивести із засновку~$!A$ або із засновку~$!B$.
+  Розгляньмо перший випадок. Виведення має вигляд:
+\begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    \RightLabel{\Intro{\lor}}
+    \UnaryInfC{$!A \lor !B$}
+  \end{prooftree}
+  За індуктивним припущенням $!A$ є логічним наслідком незнятих
+  припущень~$\Gamma$ підвиведення~$\delta_1$. Розгляньмо
+  \iftag{FOL}{структуру~$\Struct{M}$}{оцінку~$\pAssign{v}$}. Треба
+  показати, що якщо $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, то
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$. Припустімо, що
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$. Маємо
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, оскільки $\Gamma \Entails !A$
+  (індуктивне припущення). Отже, має також справджуватися
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lor !B}$. (Випадок, у якому $!A
+  \lor !B$ виводимо з~$!B$, розглядаємо так само.)
+
+\item Останній крок зроблено за правилом \Intro{\lif}: імплікацію
+  $!A \lif !B$ виводимо з підвиведення, у якому припущення~$!A$, а
+  висновок~$!B$, тобто маємо:
+\begin{prooftree}
+    \AxiomC{$\Gamma, \Discharge{!A}{n}$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!B$}
+    \DischargeRule{\Intro{\lif}}{n}
+    \UnaryInfC{$!A \lif !B$}
+  \end{prooftree}
+  За індуктивним припущенням речення $!B$ є логічним наслідком незнятих
+  припущень підвиведення~$\delta_1$, тобто $\Gamma \cup \{!A\} \Entails
+  !B$. Розгляньмо
+  \iftag{FOL}{структуру~$\Struct{M}$}{оцінку~$\pAssign{v}$}.
+  Незняті припущення виведення~$\delta$~--- це лише $\Gamma$, оскільки
+  припущення $!A$ знято на останньому кроці. Тож треба показати, що
+  $\Gamma \Entails !A \lif !B$. Припустімо супротивне: для деякої
+  \iftag{FOL}{структури~$\Struct{M}$}{оцінки~$\pAssign{v}$}
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$, але
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$. Отже,
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ і
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$. Проте за припущенням
+  $!B$ є логічним наслідком множини $\Gamma \cup \{!A\}$, тобто
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, а це суперечність. Отже,
+  $\Gamma \Entails !A \lif !B$.
+
+\item Останній крок зроблено за правилом \FalseInt{}: тут виведення
+  $\delta$ закінчується так:
+\begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$\lfalse$}
+    \RightLabel{\FalseInt}
+    \UnaryInfC{$!A$}
+  \end{prooftree}
+  За індуктивним припущенням $\Gamma \Entails \lfalse$. Треба показати,
+  що $\Gamma \Entails !A$. Припустімо супротивне: для
+  деякої~$\iftag{FOL}{\Struct{M}}{\pAssign{v}}$ маємо
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma}$ і
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A}$. Але завжди
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$, тож це означало б,
+  що $\Gamma \Entails/ \lfalse$, усупереч індуктивному припущенню.
+
+\item Останній крок зроблено за правилом \FalseCl{}: вправа.
+
+\iftag{FOL}{
+\item Останній крок зроблено за правилом \Intro{\lforall}.
+  Виведення $\delta$ має вигляд:
+\begin{prooftree}
+    \AxiomC{$\Gamma$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A(a)$}
+    \RightLabel{\Intro{\lforall}}
+    \UnaryInfC{$\lforall[x][!A(x)]$}
+  \end{prooftree}
+  За індуктивним припущенням засновок $!A(a)$ є логічним наслідком
+  незнятих припущень $\Gamma$. Розгляньмо деяку структуру $\Struct{M}$,
+  для якої $\Sat{M}{\Gamma}$. Треба показати, що
+  $\Sat{M}{\lforall[x][!A(x)]}$. Оскільки $\lforall[x][!A(x)]$ є
+  реченням, то треба показати, що для кожного присвоєння значень
+  змінним~$s$ справджується $\Sat{M}{!A(x)}[s]$
+  (\olref[syn][ass]{prop:sat-quant}). Оскільки множина $\Gamma$
+  складається лише з речень, то $\Sat{M}{!B}[s]$ для всіх $!B \in \Gamma$
+  за \refcase{i}\olref[syn][ass]{defn:sat} та
+  \refcase{i}\olref[syn][ass]{defn:satisfaction}. Нехай структура
+  $\Struct{M'}$ відрізняється від структури $\Struct{M}$ лише тим, що
+  $\Assign{a}{M'} = s(x)$. Оскільки символ $a$ не входить у~$\Gamma$,
+  то $\Sat{M'}{\Gamma}$ за
+  \refcase{i}\olref[syn][ext]{cor:extensionality-sent}. Оскільки
+  $\Gamma \Entails
+  !A(a)$, то $\Sat{M'}{!A(a)}$. Оскільки $!A(a)$ є реченням, то
+  $\Sat{M'}{!A(a)}[s]$ за
+  \refcase{i}\olref[syn][ass]{prop:sentence-sat-true}.
+  За \refcase{i}\olref[syn][ext]{prop:ext-formulas} маємо:
+$\Sat{M'}{!A(x)}[s]$ тоді й лише тоді, коли $\Sat{M'}{!A(a)}$
+  (нагадаємо, що $!A(a)$~--- це просто $\Subst{!A(x)}{a}{x}$).
+  Отже, $\Sat{M'}{!A(x)}[s]$. Оскільки символ $a$ не входить у
+  формулу~$!A(x)$, то за \refcase{i}\olref[syn][ext]{prop:extensionality}
+  маємо $\Sat{M}{!A(x)}[s]$. Але $s$ було довільним присвоєнням значень
+  змінним, тож $\Sat{M}{\lforall[x][!A(x)]}$.
+
+\item Останній крок зроблено за правилом \Intro{\lexists}: вправа.
+
+\item Останній крок зроблено за правилом \Elim{\forall}: вправа.
+}{}
+\end{enumerate}
+
+Тепер розгляньмо можливі кроки виведення з кількома засновками:
+\Elim{\lor}, \Intro{\land}, \Elim{\lnot}\iftag{FOL}{, \Elim{\lif} та
+  \Elim{\lexists}}{ та \Elim{\lif}}.
+\begin{enumerate}
+
+\item Останній крок зроблено за правилом \Intro{\land}. Речення
+  $!A \land !B$ виводимо із засновків $!A$ і $!B$, а виведення
+  $\delta$ має вигляд:
+\begin{prooftree}
+    \AxiomC{$\Gamma_1$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A$}
+    \AxiomC{$\Gamma_2$}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!B$}
+    \RightLabel{\Intro{\land}}
+    \BinaryInfC{$!A \land !B$}
+  \end{prooftree}
+  За індуктивним припущенням $!A$ є логічним наслідком незнятих
+  припущень~$\Gamma_1$ підвиведення~$\delta_1$, а $!B$ є логічним
+  наслідком незнятих припущень~$\Gamma_2$ підвиведення~$\delta_2$.
+  Незняті припущення виведення~$\delta$~--- це $\Gamma_1 \cup
+  \Gamma_2$, тож треба показати, що $\Gamma_1 \cup \Gamma_2 \Entails
+  !A \land !B$. Розгляньмо
+  \iftag{FOL}{структуру~$\Struct{M}$}{оцінку~$\pAssign{v}$}, для якої
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$. Оскільки
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1}$, то має справджуватися
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$, адже $\Gamma_1 \Entails !A$.
+  А оскільки $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_2}$, то
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$, адже $\Gamma_2 \Entails
+  !B$. Разом це дає $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \land !B}$.
+
+\item Останній крок зроблено за правилом \Elim{\lor}: вправа.
+
+\item Останній крок зроблено за правилом \Elim{\lif}. Речення $!B$
+  виводимо із засновків $!A \lif !B$ і~$!A$. Виведення~$\delta$ має
+  такий вигляд:
+\begin{prooftree}
+    \AxiomC{$\Gamma_1$}
+    \RightLabel{$\delta_1$}
+    \DeduceC{$!A \lif !B$}
+    \AxiomC{$\Gamma_2$}
+    \RightLabel{$\delta_2$}
+    \DeduceC{$!A$}
+    \RightLabel{\Elim{\lif}}
+    \BinaryInfC{$!B$}
+  \end{prooftree}
+  За індуктивним припущенням $!A \lif !B$ є логічним наслідком
+  незнятих припущень~$\Gamma_1$ підвиведення~$\delta_1$, а $!A$ є
+  логічним наслідком незнятих припущень~$\Gamma_2$ підвиведення~$\delta_2$.
+  Розгляньмо \iftag{FOL}{структуру~$\Struct{M}$}{оцінку~$\pAssign{v}$}.
+  Треба показати, що якщо $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup
+    \Gamma_2}$, то $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. Припустімо,
+  що $\iftag{FOL}{\Sat{M}}{\pSat{v}}{\Gamma_1 \cup \Gamma_2}$. Оскільки
+  $\Gamma_1 \Entails !A \lif !B$, то $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A
+    \lif !B}$. Оскільки $\Gamma_2 \Entails !A$, то маємо
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$. Це означає, що
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!B}$. (Справді, якщо
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!B}$, то з огляду на
+  $\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A}$ мали б
+  $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{!A \lif !B}$, а це
+  суперечить~$\iftag{FOL}{\Sat{M}}{\pSat{v}}{!A \lif !B}$.)
+  
+\item Останній крок зроблено за правилом \Elim{\lnot}: вправа.
+
+\tagitem{FOL}{Останній крок зроблено за правилом \Elim{\lexists}: вправа.}{}
+\end{enumerate}
+\end{proof}
+
+\tagprob{FOL}
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[fol][ntd][sou]{thm:soundness}.
+\end{prob}
+\tagendprob
+
+\tagprob{notFOL}
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[pl][ntd][sou]{thm:soundness}.
+\end{prob}
+\tagendprob
+
+\begin{cor}
+\ollabel{cor:weak-soundness}
+Якщо $\Proves !A$, то речення $!A$ є \iftag{FOL}{загальнозначущим}{тавтологією}.
+\end{cor}
+
+\begin{cor}
+\ollabel{cor:consistency-soundness}
+Якщо множина $\Gamma$ виконувана, то вона несуперечлива.
+\end{cor}
+
+\begin{proof}
+Доведемо контрапозицію. Припустімо, що множина $\Gamma$ не є
+несуперечливою. Отже, $\Gamma \Proves \lfalse$, тобто існує виведення
+формули $\lfalse$ з незнятих припущень, що належать~$\Gamma$.
+За \refcase{i}\olref{thm:soundness}
+\iftag{FOL}{у кожній структурі~$\Struct{M}$, у якій}{за кожної оцінки~$\pAssign{v}$, за якої}
+виконуються всі речення множини $\Gamma$, має виконуватися й формула
+$\lfalse$. Оскільки $\iftag{FOL}{\Sat/{M}}{\pSat/{v}}{\lfalse}$ для
+кожної \iftag{FOL}{структури~$\Struct{M}$}{оцінки~$\pAssign{v}$}, то
+\iftag{FOL}{у жодній структурі $\Struct{M}$}{за жодної оцінки $\pAssign{v}$}
+не виконуються всі речення множини $\Gamma$, тобто множина $\Gamma$
+невиконувана.
+\end{proof}
+
+\end{document}

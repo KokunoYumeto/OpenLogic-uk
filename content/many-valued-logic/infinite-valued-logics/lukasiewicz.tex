@@ -1,0 +1,110 @@
+% Part: many-valued-logic
+% Chapter: infinite-valued-logics
+% Section: lukasiewicz
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mvl}{inf}{luk}
+
+\olsection{Логіка Лукасевича}
+
+\begin{editorial}
+  Це коротка «заготовка» параграфа про нескінченнозначну логіку
+  Лукасевича.
+\end{editorial}
+
+\begin{defn}\ollabel{def:lukasiewicz}
+Нескінченнозначну логіку Лукасевича (infinite-valued Łukasiewicz logic)~$\LogLuk[\infty]$
+означаємо за допомогою такої матриці:
+\begin{enumerate}
+  \item Стандартна мова логіки висловлень $\Lang L_0$ з логічними
+  зв’язками $\lnot$, $\land$, $\lor$ і $\lif$.
+  \item Множина значень істинності $V_\infty$.
+  \item Число $1$~--- єдине виділене значення, тобто $V^+ = \{1\}$.
+  \item Функції істинності задаємо так:
+\begin{align*}
+    \tf{\lnot}[\LogLuk](x) & = 1 - x\\
+    \tf{\land}[\LogLuk](x,y) & = \min(x,y)\\
+    \tf{\lor}[\LogLuk](x,y) & = \max(x,y)\\
+    \tf{\lif}[\LogLuk](x,y) & = \min(1,1-(x-y)) = \begin{cases}
+      1 & \text{якщо } x \le y\\
+      1-(x-y) & \text{в іншому разі.}
+    \end{cases}
+    \end{align*}
+\end{enumerate}
+$m$-значну логіку Лукасевича (m-valued Łukasiewicz logic) означаємо
+так само, тільки тепер $V = V_m$.
+\end{defn}
+
+\begin{prop}
+  Логіка $\LogLuk[3]$ за \refcase{i}\olref[thr][luk]{def:lukasiewicz}~---
+  та сама, що й логіка $\LogLuk[3]$ за \refcase{i}\olref{def:lukasiewicz}.
+\end{prop}
+
+\begin{proof}
+  Щоб це побачити, зіставмо таблиці істинності для логічних зв’язок
+  із \refcase{g}\olref[thr][luk]{def:lukasiewicz} з таблицями
+  істинності, які дістаємо з рівнянь у \refcase{l}\olref{def:lukasiewicz}:
+  \begin{center}
+\begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $1$ & $0$ \\ 
+      $1/2$ & $1/2$ \\
+      $0$ & $1$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1/2$ & $1/2$ & $0$\\ 
+      $0$ & $0$ & $0$ & $0$ 
+    \end{tabular}
+    \\[2ex]
+\begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1$ & $1$ \\ 
+      $1/2$ & $1$ & $1/2$ & $1/2$ \\
+      $0$ & $1$ & $1/2$ & $0$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogLuk[3]]$ & $1$ & $1/2$ & $0$ \\ 
+      \hline 
+      $1$ & $1$ & $1/2$ & $0$ \\ 
+      $1/2$ & $1$ & $1$ & $1/2$  \\ 
+      $0$ & $1$ & $1$ & $1$ 
+    \end{tabular}
+  \end{center}
+\end{proof}
+
+\begin{prop}\ollabel{prop:luk-infty-m}
+  Якщо $\Gamma \Entails[\LogLuk[\infty]] !B$, то $\Gamma
+  \Entails[\LogLuk[m]] !B$ для всіх~$m \ge 2$.
+\end{prop}
+
+\begin{proof}
+  Вправа.
+\end{proof}
+
+\begin{prob}
+  Доведіть \refcase{a}\olref[mvl][inf][luk]{prop:luk-infty-m}.
+\end{prob}
+
+Насправді й обернене твердження правильне.
+
+Нескінченнозначна логіка Лукасевича~--- найпопулярніша нечітка
+логіка. У працях із нечіткої логіки імплікацію часто означують як
+$\lnot !A \lor !B$. Так дістали б нескінченнозначну сильну логіку
+Кліні.
+
+\begin{prob}
+  Покажіть, що формула $(p \lif q) \lor (q \lif p)$ є
+  тавтологією~$\LogLuk[\infty]$.
+\end{prob}
+
+\end{document}

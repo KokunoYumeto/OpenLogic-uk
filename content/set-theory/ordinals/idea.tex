@@ -1,0 +1,56 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{ordinals}{idea}
+\olsection{Загальне поняття ординала}
+
+Розгляньмо натуральні числа в їхньому звичному порядку:
+\begin{center}
+\begin{tikzpicture}
+	\foreach \x/\xtext in {0, 1, 2, 3, 4, 5}
+	{
+		\node (\x a) at (\x, 1) {\small{$\x$}};
+		\node (\x a) at (\x.5, 1) {\small{$<$}};
+	}
+	\node (ldots) at (6, 1) {\small{$\ldots$}};
+	\end{tikzpicture}
+\end{center}
+Фаховою мовою це називаємо $\omega$-послідовністю ($\omega$-sequence). І справді, цей загальний порядок відображено в нашій початковій побудові етапів ієрархії множин. А тепер припустімо, що переносимо число $0$ у кінець цієї послідовності, щоб воно йшло після всіх інших чисел:
+\begin{center}
+\begin{tikzpicture}
+	\foreach \x/\xtext in {1, 2, 3, 4, 5}
+	{
+		\node (\x a) at (\x, 1) {\small{$\x$}};
+		\node (\x a) at (\x.5, 1) {\small{$<$}};
+	}
+	\node (ldots) at (6, 1) {\small{$\ldots$}};
+	\node (bea) at (6.5, 1) {\small{$<$}};
+	\node (noa) at (7, 1) {\small{$0$}};
+	\end{tikzpicture}
+\end{center}
+Об’єкти тут ті самі, але впорядковані зовсім інакше: перший порядок не мав останнього елемента, а новий має. Справді, новий порядок складається з $\omega$-послідовності об’єктів ($1, 2, 3, 4, 5, \ldots$), за якою йде ще один об’єкт. Це буде $\omega+1$-послідовність.
+
+Можна побудувати ще більше видів порядку, маючи лише ці самі об’єкти. Наприклад, розгляньмо всі парні числа (у їхньому природному порядку), а за ними~--- усі непарні (у їхньому природному порядку):
+\begin{center}
+\begin{tikzpicture}
+	\node(a1) at (1,1) {\small{$0$}};
+	\node(a2) at (1.5,1) {\small{$<$}};
+	\node(a3) at (2,1) {\small{$2$}};
+	\node(a4) at (2.5,1) {\small{$<$}};
+	\node(a5) at (3,1) {\small{$4$}};
+	\node(a6) at (3.5,1) {\small{$<$}};
+	\node(dots) at (4,1) {\small{$\ldots$}};
+	\node(aaoe) at (4.5,1) {\small{$<$}};
+	\node(b1) at (5,1) {\small{$1$}};
+	\node(b2) at (5.5,1) {\small{$<$}};
+	\node(b3) at (6,1) {\small{$3$}};
+	\node(b4) at (6.5,1) {\small{$<$}};
+	\node(b5) at (7,1) {\small{$\ldots$}};
+	\end{tikzpicture}
+\end{center}
+Тут за однією $\omega$-послідовністю йде ще одна $\omega$-послідовність: маємо $\omega+\omega$-послідовність.
+
+Що ж, можна йти далі. Але нам хотілося б загалом зрозуміти, що ми маємо на увазі, коли говоримо про \emph{порядки}. 
+
+\end{document}

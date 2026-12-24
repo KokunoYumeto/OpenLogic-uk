@@ -1,0 +1,89 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{ord-arithmetic}{mult}
+
+\olsection{Множення ординалів}
+
+Тепер перейдімо до множення ординалів: підійдемо до нього майже так само, як до додавання. Отже, припустімо, що хочемо помножити ординал $\alpha$ на~$\beta$. Для цього можна уявити прямокутну сітку завширшки $\alpha$ й заввишки $\beta$; добуток ординалів $\alpha$ і $\beta$ дістанемо, проходячи рядок за рядком, щоразу переходячи до наступного\ldots доки не пройдемо всю сітку. Інакше кажучи, добуток ординалів $\alpha$ і $\beta$ утворюємо, замінивши \emph{кожен} елемент ординала $\beta$ копією ординала $\alpha$.
+
+Щоб це формалізувати, просто візьмімо обернений лексикографічний порядок на декартовому добутку ординалів $\alpha$ і $\beta$:
+
+\begin{defn}
+Для будь-яких ординалів $\alpha, \beta$ їхній добуток~--- це $\alpha \ordtimes \beta = \ordtype{\alpha \times \beta, \rlexless}$.
+\end{defn}
+\noindent
+Знову мусимо переконатися, що означення коректне:
+
+\begin{lem}\ollabel{ordtimeslessiswo}
+Пара $\tuple{\alpha \times \beta, \rlexless}$ є цілковим порядком для будь-яких ординалів $\alpha$ і $\beta$.
+\end{lem}
+
+\begin{proof}
+Достоту як у доведенні \refcase{g}\olref[add]{ordsumlessiswo}.
+\end{proof}
+\noindent
+І неважко довести, що множення поводиться так:
+
+\begin{lem}\ollabel{ordtimesrecursion}
+Для будь-яких ординалів $\alpha, \beta$:
+\begin{align*}
+	\alpha \ordtimes 0 &= 0\\
+	\alpha \ordtimes (\beta \ordplus 1) &= 
+		(\alpha \ordtimes \beta) \ordplus \alpha\\
+	\alpha  \ordtimes \beta &= 
+		\supstrict_{\delta < \beta}(\alpha \ordtimes \delta) && 
+		\text{якщо $\beta$ є граничним ординалом}.
+\end{align*}
+\end{lem}
+
+\begin{proof}
+Залишаємо як вправу.
+\end{proof}
+
+Справді, як і у випадку додавання, можна було б означити множення ординалів за допомогою цих рекурсивних рівнянь, а не давати пряме означення. І так само, як у додаванні, деякі властивості нам уже знайомі:
+
+\begin{lem}\ollabel{ordinalmultiplicationisnice}
+Якщо $\alpha, \beta, \gamma$~--- ординали, то:
+\begin{enumerate}
+	\item\ollabel{ordtimes1} якщо $\alpha \neq 0$ і $\beta < \gamma$, то $\alpha \ordtimes \beta < \alpha \ordtimes \gamma$;
+	\item\ollabel{ordtimes2} якщо $\alpha \neq 0$ і $\alpha \ordtimes
+	\beta = \alpha\ordtimes\gamma$, то $\beta = \gamma$;
+	\item\ollabel{ordtimes3} $\alpha \ordtimes (\beta \ordtimes
+	\gamma) = (\alpha \ordtimes \beta) \ordtimes \gamma$;
+	\item\ollabel{ordtimes4} якщо $\alpha \leq \beta$, то $\alpha
+	\ordtimes \gamma \leq \beta \ordtimes \gamma$;
+	\item\ollabel{ordtimes5} $\alpha \ordtimes (\beta \ordplus
+	\gamma) = (\alpha \ordtimes \beta )\ordplus (\alpha\ordtimes
+	\gamma)$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Залишаємо як вправу.
+\end{proof}
+
+Можете доводити (або відшукувати в книжках) інші результати, скільки душа забажає. Але з огляду на \refcase{a}\olref[ord-arithmetic][add]{ordsumnotcommute} таке твердження не мало б дивувати:
+
+\begin{prop}
+Множення ординалів не комутативне: $2 \ordtimes \omega  =
+\omega < \omega \ordtimes 2$.
+\end{prop}
+
+\begin{proof}
+$2 \ordtimes \omega = \supstrict_{n < \omega}(2\ordtimes  n) = \omega \in \supstrict_{n < \omega}(\omega \ordplus n) = \omega \ordplus \omega = \omega \ordtimes 2$.
+\end{proof}
+\noindent
+І тут інтуїтивне пояснення доволі просте. Щоб обчислити $2
+\ordtimes \omega$, замініть кожне натуральне число двома об’єктами. Той самий порядковий тип ви дістали б, просто вставивши між натуральними числами всі «половинні» числа, тобто розглянувши звичайний порядок на множині $\Setabs{\nicefrac{n}{2}}{n \in \omega}$. А в такому викладі ясно, що порядковий тип той самий, що й у самого ординала $\omega$. Натомість, щоб обчислити $\omega \ordtimes 2$, поставте дві копії ординала $\omega$ одну за одною.
+
+\begin{prob}
+Доведіть
+\refcase{a}\olref[sth][ord-arithmetic][mult]{ordtimeslessiswo},
+\refcase{a}\olref[sth][ord-arithmetic][mult]{ordtimesrecursion}
+і
+\refcase{a}\olref[sth][ord-arithmetic][mult]{ordinalmultiplicationisnice}.
+\end{prob}
+
+\end{document}

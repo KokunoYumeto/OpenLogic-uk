@@ -1,0 +1,202 @@
+% Part: many-valued-logic
+% Chapter: three-valued-logics
+% Section: kleene
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{mvl}{thr}{skl}
+
+\olsection{Логіки Кліні}
+
+Стівен Кліні запровадив дві тризначні логіки. Його спонукала до
+цього ідея логіки, у якій значення істинності розуміють як результати
+обчислювальних процедур: процедура може видати $\True$ або $\False$,
+але може й не завершитися. У цьому випадку відповідне значення
+істинності невизначене, і його зображує значення істинності~$\Undef$.
+
+Щоб обчислити заперечення висловлення~$!A$, ви спершу обчислили б
+значення~$!A$, а потім видали б значення, протилежне до здобутого.
+Якщо обчислення значення $!A$ не завершується, то й уся процедура
+не завершується: тож заперечення значення $\Undef$~--- це $\Undef$.
+
+Щоб обчислити значення кон’юнкції $!A \land !B$, можна діяти двома
+способами: можна спершу обчислити значення~$!A$, потім значення $!B$,
+і результатом буде $\True$, якщо обидва обчислення дають~$\True$,
+а в іншому разі~--- $\False$. Якщо хоча б одне обчислення не
+зупиняється, то й уся процедура не зупиняється. Тож у цьому випадку,
+якщо один член кон’юнкції невизначений, то й кон’юнкція невизначена.
+Те саме й для диз’юнкції.
+
+Проте якщо можемо обчислювати значення $!A$ і $!B$ паралельно, то
+можна діяти краще. Якщо одна з двох процедур зупиниться й видасть
+$\False$, то можемо на цьому зупинитися, бо відповідь неодмінно
+хибна. Тож у цьому випадку кон’юнкція з одним хибним членом хибна,
+навіть якщо другий член кон’юнкції невизначений. Так само, обчислюючи
+диз’юнкцію паралельно, можна зупинитися, щойно процедура для одного
+з двох членів диз’юнкції видасть істинне значення: диз’юнкція тоді
+неодмінно істинна. Тож у цьому випадку можемо знати результат для
+складеного твердження, навіть якщо одна зі складових невизначена.
+За такої інтерпретації $\Undef$ можна читати як «невідоме», а не
+«невизначене».
+
+З цих двох інтерпретацій постають сильна й слабка логіки Кліні.
+Імплікацію означаємо як рівносильну формулі $\lnot !A \lor !B$.
+
+\begin{defn}
+\emph{Сильну логіку Кліні} (strong Kleene logic)~$\LogKs$ означаємо
+за допомогою матриці:
+\begin{enumerate}
+  \item Стандартна пропозиційна мова $\Lang L_0$ зі зв’язками
+  $\lnot$, $\land$, $\lor$, $\lif$.
+  \item Множина значень істинності $V = \{\True, \Undef, \False\}$.
+  \item Єдине виділене значення~--- $\True$, тобто $V^+ = \{\True\}$.
+  \item Функції істинності задають такі таблиці:
+  \begin{center}
+\begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\False$\\ 
+      $\False$ & $\False$ & $\False$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+\begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\True$ & $\True$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogKs]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\True$ & $\Undef$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\True$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+\begin{defn}
+\emph{Слабку логіку Кліні} (weak Kleene logic)~$\LogKw$ означаємо
+за допомогою матриці:
+\begin{enumerate}
+  \item Стандартна пропозиційна мова $\Lang L_0$ зі зв’язками
+  $\lnot$, $\land$, $\lor$, $\lif$.
+  \item Множина значень істинності $V = \{\True, \Undef, \False\}$.
+  \item Єдине виділене значення~--- $\True$, тобто $V^+ = \{\True\}$.
+  \item Функції істинності задають такі таблиці:
+  \begin{center}
+\begin{tabular}{c|c} 
+      $\tf{\lnot}$ & \\ 
+      \hline  
+      $\True$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\land}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$\\ 
+      $\False$ & $\False$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \\[2ex]
+\begin{tabular}{c|ccc} 
+      $\tf{\lor}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\True$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$ \\
+      $\False$ & $\True$ & $\Undef$ & $\False$ 
+    \end{tabular}
+    \quad
+\begin{tabular}{c|ccc} 
+      $\tf{\lif}[\LogKw]$ & $\True$ & $\Undef$ & $\False$ \\ 
+      \hline 
+      $\True$ & $\True$ & $\Undef$ & $\False$ \\ 
+      $\Undef$ & $\Undef$ & $\Undef$ & $\Undef$  \\ 
+      $\False$ & $\True$ & $\Undef$ & $\True$ 
+    \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{defn}
+
+\begin{prop}
+  Ні логіка $\LogKs$, ні логіка $\LogKw$ не має тавтологій.
+\end{prop}
+
+\begin{proof}
+  Якщо $\pAssign v(p) = \Undef$ для всіх пропозиційних змінних~$p$,
+  то будь-яка формула~$!A$ матиме значення істинності~$\pValue v(!A) =
+  \Undef$, оскільки
+\[
+    \tf{\lnot}(\Undef) = \tf{\lor}(\Undef, \Undef) = \tf{\land}(\Undef,
+  \Undef) = \tf{\lif}(\Undef, \Undef) = \Undef
+  \]
+  в обох логіках. Оскільки $\Undef \notin V^+$ як у логіці $\LogKs$,
+  так і в логіці $\LogKw$, то за цієї оцінки формула $!A$ не набуває
+  виділеного значення.
+\end{proof}
+
+Хоча ні слабка, ні сильна логіка Кліні не має тавтологій, відношення
+логічного наслідку в них нетривіальні.
+
+\begin{prob}
+  Які з наведених відношень справджуються в (а) сильній і (б) слабкій
+  логіці Кліні? Для кожного наведіть таблицю істинності.
+  \begin{enumerate}
+    \item $p, p \lif q \Entails q$
+    \item $p \lor q, \lnot p \Entails q$
+    \item $p \land q \Entails p$
+    \item $p \Entails p \land p$
+    \item $p \Entails p \lor q$
+  \end{enumerate}
+\end{prob}
+
+Дмитро Бочвар тлумачив $\Undef$ як «позбавлене смислу» й намагався
+за допомогою цього значення розв’язати парадокси на кшталт парадоксу
+брехуна. Для цього він установив, що парадоксальні речення набувають
+значення~$\Undef$. Він запровадив логіку, яка, по суті, є слабкою
+логікою Кліні з додатковими зв’язками. Дві з них~--- «зовнішнє
+заперечення» та оператор «є невизначеним»:
+\begin{center}
+\begin{tabular}{c|c} 
+    $\tf{\sim}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\True$ 
+  \end{tabular}
+\quad
+\begin{tabular}{c|c} 
+    $\tf{+}$ & \\ 
+    \hline  
+    $\True$ & $\False$ \\ 
+    $\Undef$ & $\True$ \\
+    $\False$ & $\False$ 
+  \end{tabular}
+\end{center}
+
+\begin{prob}
+  Чи можете ви означити $\sim$ у логіці Бочвара через $\lnot$ і~$+$,
+  тобто знайти формулу лише з однією пропозиційною змінною~$p$, яка
+  не містить $\sim$ і завжди набуває того самого значення істинності,
+  що й формула~$\mathord{\sim}p$? Наведіть таблицю істинності, щоб
+  підтвердити свою відповідь.
+\end{prob}
+
+
+\end{document}

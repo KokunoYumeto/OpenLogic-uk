@@ -1,0 +1,112 @@
+% Part: incompleteness
+% Chapter: representability-in-q
+% Section: representable-comp
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{inc}{req}{rpc}
+\olsection{Зображувані в $\Th{Q}$ функції обчислювані}
+
+Доведемо, що кожна функція, зображувана в~$\Th{Q}$, обчислювана.
+Спочатку треба довести одну лему про функції, зображувані в~$\Th{Q}$.
+
+\begin{lem}\ollabel{lem:rep-q}
+Якщо функція $f(x_0,
+  \dots, x_k)$ зображувана в~$\Th{Q}$, то існує така
+формула~$!A(x_0, \dots, x_k, y)$, що
+\[
+  \Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{m})
+  \quad\text{тоді й лише тоді, коли}\quad m = f(n_0, \dots, n_k).
+  \]
+\end{lem}
+
+\begin{proof}
+Частина «якщо»~--- це пункт~\olref[int]{defn:rep:a}
+\refcase{g}\olref[int]{defn:representable-fn}. Частину «лише якщо»
+доводимо так. Припустімо, що $\Th{Q} \Proves !A_f(\num{n_0},
+\dots, \num{n_k}, \num{m})$, але $m \neq f(n_0, \dots, n_k)$.
+Нехай $l =
+f(n_0, \dots, n_k)$. За пунктом~\olref[int]{defn:rep:a}
+\refcase{g}\olref[int]{defn:representable-fn} маємо $\Th{Q}
+\Proves !A_f(\num{n_0}, \dots, \num{n_k}, \num{l})$. За
+пунктом~\olref[int]{defn:rep:b} \refcase{g}\olref[int]{defn:representable-fn}
+маємо $\lforall[y][(!A_f(\num{n_0}, \dots, \num{n_k}, y) \lif \num{l} =
+y)]$. Застосувавши правила логіки й скориставшись припущенням, що
+$\Th{Q} \Proves
+!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})$, дістаємо, що $\Th{Q}
+\Proves \eq[\num{l}][\num{m}]$. З іншого боку, за
+\refcase{i}\olref[bre]{lem:q-proves-neq} маємо $\Th{Q} \Proves
+\eq/[\num{l}][\num{m}]$. Тож теорія $\Th{Q}$ суперечлива. Але це
+неможливо, бо $\Th{Q}$ виконується в стандартній моделі (див.
+\refcase{a}\olref[int][def]{def:standard-model}), $\Sat{N}{\Th{Q}}$,
+а за теоремою про коректність виконувані теорії завжди несуперечливі
+(\tagrefs{prfAX/{fol:axd:sou:cor:consistency-soundness},
+prfSC/{fol:seq:sou:cor:consistency-soundness},
+prfND/{fol:ntd:sou:cor:consistency-soundness},
+prfTab/{fol:tab:sou:cor:consistency-soundness}}).
+\end{proof}
+
+\begin{lem}
+Кожна функція, зображувана в $\Th{Q}$, обчислювана.
+\end{lem}
+
+\begin{proof}
+Спершу пояснімо інтуїтивно, чому це так. Щоб обчислити~$f$, зробимо
+ось що. Перелічімо всі можливі виведення~$\delta$ в мові арифметики.
+Зробити це можна механічно. Для кожного перевірмо, чи це виведення
+формули вигляду~$!A_f(\num{n_0}, \dots,
+\num{n_k}, \num{m})$ (формула, що зображує функцію $f$ в~$\Th{Q}$
+за \refcase{i}\olref{lem:rep-q}). Якщо так, то за
+\refcase{i}\olref{lem:rep-q} маємо $m = f(n_0, \dots, n_k)$, і значення
+функції~$f$ знайдено. Пошук завершиться, бо $\Th{Q} \Proves !A_f(\num{n_0}, \dots, \num{n_k},
+\num{f(n_0, \dots, n_k)})$, тож рано чи пізно ми знайдемо потрібне
+виведення $\delta$.
+
+Це не зовсім точно: наша процедура працює з виведеннями й формулами,
+а не просто з числами, і ми не пояснили, чому саме можна механічно
+«перелічити всі можливі виведення». Але, як ми бачили, терми, формули
+й виведення можна кодувати ґеделевими номерами. До того ж ми ввели
+точну модель обчислення~--- загальнорекурсивні функції. І ми вже бачили,
+що відношення $\Prf[\Th{Q}](d,y)$, яке справджується тоді й лише тоді,
+коли $d$~--- ґеделів номер виведення формули з ґеделевим номером~$y$
+з аксіом~$\Th{Q}$, є (примітивно) рекурсивним. Нам знадобляться ще
+дві примітивно рекурсивні функції: $\fn{num}$
+(\olref[art][trm]{prop:num-primrec}) і $\fn{Subst}$
+(\olref[art][sub]{prop:subst-primrec}). За їх допомогою можна
+означити~$f$ мінімізацією; отже, функція $f$ рекурсивна.
+
+Спочатку означмо:
+\begin{multline*}
+  A(n_0, \dots, n_k, m) = \\
+  \fn{Subst}(\fn{Subst}(\dots\fn{Subst}(\Gn{!A_f}, \fn{num}(n_0), \Gn{x_0}),\\ \dots),
+  \fn{num}(n_k),  \Gn{x_k}), \fn{num}(m), \Gn{y})
+\end{multline*}
+Запис виглядає складним, але це просто функція $A(n_0, \dots, n_k,
+m) = \Gn{!A_f(\num{n_0}, \dots, \num{n_k}, \num{m})}$.
+
+Тепер розгляньмо відношення~$R(n_0, \dots, n_k, s)$, яке справджується,
+якщо $(s)_0$~--- ґеделів номер виведення з~$\Th{Q}$ формули
+$!A_f(\num{n_0}, \dots, \num{n_k}, \num{(s)_1})$:
+\[
+R(n_0, \dots, n_k, s) \quad\text{тоді й лише тоді, коли}\quad \Prf[\Th{Q}]((s)_0, A(n_0,
+\dots, n_k, (s)_1))
+\]
+Якщо знайдемо таке~$s$, що відношення $R(n_0, \dots, n_k, s)$
+справджується, то матимемо пару чисел~--- $(s)_0$ і~$(s)_1$, де
+$(s)_0$~--- ґеделів номер виведення формули~$A_f(\num{n_0}, \dots,
+\num{n_k}, (s)_1)$. Тож шукати~$s$~--- це все одно що шукати пару
+чисел $d$ і $m$ в неформальному доведенні. А обчислювану функцію, яка
+«шукає» таке $s$, можна означити за допомогою регулярної мінімізації.
+Зауважте, що відношення $R$ регулярне: для кожного набору $n_0$,
+\dots, $n_k$ існує виведення~$\delta$ твердження $\Th{Q} \Proves !A_f(\num{n_0}, \dots,
+\num{n_k}, \num{f(n_0, \dots, n_k)})$, тож відношення
+$R(n_0, \dots, n_k, s)$ справджується для $s = \tuple{\Gn{\delta}, f(n_0, \dots, n_k)}$.
+Отже, функцію $f$ можна записати так:
+\[
+f(n_0,\dots,n_{k}) = (\umin{s}{R(n_0, \dots, n_k, s)})_1.
+\]
+\end{proof}
+
+\end{document}

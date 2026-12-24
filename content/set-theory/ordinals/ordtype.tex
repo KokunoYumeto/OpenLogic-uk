@@ -1,0 +1,59 @@
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sth}{ordinals}{ordtype}
+\olsection{Ординали як порядкові типи}
+
+Тепер, озброївшись схемою заміни, ми працюємо в $\ZFminus$ і можемо нарешті довести результат, до якого йшли:
+
+\begin{thm}\ollabel{thmOrdinalRepresentation}
+Кожен цілковий порядок ізоморфний єдиному ординалові.
+\end{thm}
+
+\begin{proof}
+Нехай $\tuple{A, <}$~--- цілковий порядок. За \refcase{i}\olref[basic]{ordisoidentity} він ізоморфний щонайбільше одному ординалові. Тож припустімо супротивне: цілковий порядок $\tuple{A, <}$ не ізоморфний \emph{жодному} ординалові. Спершу «зменшимо порядок $\tuple{A, <}$ настільки, наскільки можна». А саме: якщо деякий власний початковий відрізок $\tuple{A_a,
+<_a}$ не ізоморфний жодному ординалові, то є найменший елемент $a \in A$ із цією властивістю. У такому разі покладемо $B = A_a$ і $\mathord{\lessdot} =
+\mathord{<_a}$. Інакше покладемо $B = A$ і $\mathord{\lessdot} =
+\mathord{<}$.
+
+За означенням кожен власний початковий відрізок множини $B$ ізоморфний деякому ординалові, і цей ординал єдиний, як ми вже бачили. Тож за схемою заміни існує така множина, і вона є функцією:
+\[
+	f = \Setabs{\tuple{\beta, b}}{b \in B\text{ і }\ordeq{\beta}{\tuple{B_b, \lessdot_b}}}
+\]
+Щоб завершити доведення від супротивного, покажемо, що функція $f$~--- ізоморфізм $\alpha \to B$ для деякого ординала $\alpha$.
+
+Очевидно, що $\ran{f}
+= B$. А за \refcase{i}\olref[iso]{lemordsegments} функція $f$ зберігає порядок, тобто $\gamma \in \beta$ тоді й лише тоді, коли $f(\gamma) \lessdot f(\beta)$. Щоб показати, що $\dom{f}$ є ординалом, за \refcase{i}\olref[basic]{corordtransitiveord} досить показати, що множина $\dom{f}$ транзитивна. Тож зафіксуймо $\beta \in \dom{f}$, тобто $\ordeq{\beta}{\tuple{B_b, \lessdot_b}}$ для деякого елемента $b$. Якщо $\gamma \in
+\beta$, то $\gamma \in \dom{f}$ за \refcase{i}\olref[iso]{wellordinitialsegment}; узагальнюючи, маємо $\beta \subseteq
+\dom{f}$.
+\end{proof}
+
+Цей результат дає підставу для означення, яке ми хотіли дати ще від \refcase{g}\olref[vn]{sec}:
+
+\begin{defn}
+Якщо $\tuple{A, <}$~--- цілковий порядок, то його порядковий тип (order type), $\ordtype{A, <}$,~--- це єдиний ординал $\alpha$, для якого $\ordeq{\tuple{A, < }}{\alpha}$.
+\end{defn}
+
+До того ж із цього означення випливають два гарні принципи:
+
+\begin{cor}\ollabel{ordtypesworklikeyouwant}
+Для цілкових порядків $\tuple{A, <}$ і $\tuple{B, \lessdot}$ маємо:
+\begin{align*}
+	\ordtype{A, <} = \ordtype{B, \lessdot}&\text{ тоді й лише тоді, коли }\ordeq{\tuple{A, <}}{\tuple{B, \lessdot}}\\
+	\ordtype{A, <} \in \ordtype{B, \lessdot}&\text{ тоді й лише тоді, коли }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ для деякого }b \in B
+\end{align*}
+\end{cor}
+
+\begin{proof}
+Рівність справджується за \refcase{i}\olref[basic]{ordisoidentity}. Щоб довести друге твердження, нехай $\ordtype{A, <} = \alpha$ і $\ordtype{B,
+\lessdot} = \beta$, а $f \colon \beta \to \tuple {B, \lessdot}$~--- наш ізоморфізм. Маємо:
+\begin{align*}
+	\alpha \in \beta&\text{ тоді й лише тоді, коли }\funrestrictionto{f}{\alpha} \colon \alpha \to B_{f(\alpha)}\text{ є ізоморфізмом}\\
+	&\text{ тоді й лише тоді, коли }\ordeq{\tuple{A, <}}{\tuple{B_{f(\alpha)}, \lessdot_{f(\alpha)}}}\\
+	&\text{ тоді й лише тоді, коли }\ordeq{\tuple{A, <}}{\tuple{B_b, \lessdot_b}}\text{ для деякого $b \in B$}
+\end{align*}
+за \refcase{i}\olref[iso]{ordisounique}, \refcase{i}\olref[iso]{wellordinitialsegment} та \refcase{i}\olref[basic]{ordissetofsmallerord}.
+\end{proof}
+
+\end{document}

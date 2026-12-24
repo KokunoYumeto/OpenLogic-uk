@@ -1,0 +1,140 @@
+% Part: second-order-logic
+% Chapter: metatheory
+% Section: second-order-arithmetic
+
+\documentclass[../../../include/open-logic-section]{subfiles}
+
+\begin{document}
+
+\olfileid[uk]{sol}{met}{spa}
+
+\olsection{Арифметика другого порядку}
+
+Нагадаємо, що теорія $\Th{PA}$, арифметика Пеано, містить вісім
+аксіом~$\Th{Q}$:
+\begin{align*}
+& \lforall[x][\eq/[x'][\Obj 0]]\\
+& \lforall[x][\lforall[y][(\eq[x'][y'] \lif \eq[x][y])]]\\
+& \lforall[x][(\eq[x][\Obj 0] \lor \lexists[y][\eq[x][y']])]\\ 
+& \lforall[x][\eq[(x + \Obj 0)][x]]\\
+& \lforall[x][\lforall[y][\eq[(x + y')][(x + y)']]]\\
+& \lforall[x][\eq[(x \times \Obj 0)][\Obj 0]]\\
+& \lforall[x][\lforall[y][\eq[(x \times y')][((x \times y) + x)]]]\\
+& \lforall[x][\lforall[y][(x < y \liff \lexists[z][\eq[(z' + x)][y]])]]\\
+\intertext{а також усі речення вигляду}
+& (!A(\Obj 0) \land \lforall[x][(!A(x) \lif !A(x'))]) \lif \lforall[x][!A(x)].
+\end{align*}
+Остання формула~--- це «схема», тобто зразок, який породжує
+нескінченно багато речень мови арифметики, по одному для кожної
+формули~$!A(x)$. Цю схему називаємо \emph{схемою аксіом індукції}
+(axiom schema of induction) першого порядку.
+В арифметиці Пеано \emph{другого порядку}~$\Th{PA^2}$ індукцію
+можна сформулювати одним реченням. Теорія $\Th{PA^2}$
+складається з перших восьми аксіом, наведених вище, та
+\emph{аксіоми індукції} другого порядку (second-order induction axiom):
+\[
+\lforall[X][((X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]) \lif \lforall[x][X(x)])].
+\]
+Ця аксіома каже: якщо підмножина~$X$ носія містить~$\Assign{\Obj{0}}{M}$
+і разом із кожним~$x \in \Domain{M}$ містить також
+$\Assign{\prime}{M}(x)$ (тобто вона «замкнена відносно наступника»),
+то вона містить усі елементи носія (тобто $X =
+\Domain{M}$).
+
+Аксіома індукції гарантує, що кожна структура, у якій ця аксіома
+виконується, містить у своєму носії~$\Domain{M}$ лише ті елементи,
+яких вимагають аксіоми, тобто значення нумералів~$\num{n}$ для
+$n \in \Nat$. Модель теорії $\Th{PA^2}$ не містить нестандартних
+чисел.
+
+\begin{thm}
+\ollabel{thm:sol-pa-standard}
+Якщо $\Sat{M}{\Th{PA^2}}$, то $\Domain{M} =
+\Setabs{\Value{\num{n}}{M}}{n \in \Nat}$.
+\end{thm}
+
+\begin{proof}
+Нехай $N = \Setabs{\Value{\num{n}}{M}}{n \in \Nat}$ і припустімо,
+що $\Sat{M}{\Th{PA^2}}$. Звісно, для кожного $n \in \Nat$ маємо
+$\Value{\num{n}}{M} \in \Domain{M}$, тож $N \subseteq \Domain{M}$.
+
+Тепер покажемо включення в обернений бік. Розгляньмо присвоєння
+$s$, для якого $s(X) = N$. За припущенням маємо:
+\begin{align*}
+\Sat{M}{\lforall[X][((X(\Obj 0) \land \lforall[x][(X(x)
+      \lif X(x'))]) \lif \lforall[x][X(x)])]}, & \text{ отже,}\\
+\Sat{M}{(X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]) \lif
+  \lforall[x][X(x)]}[s]. & 
+\end{align*}
+Розгляньмо антецедент цієї імплікації. Маємо $\Value{\Obj{0}}{M} \in
+N$, а отже, $\Sat{M}{X(\Obj{0})}[s]$. Другий член кон’юнкції,
+$\lforall[x][(X(x) \lif X(x'))]$, теж виконується. Справді,
+припустімо, що $x \in
+N$. За означенням множини~$N$ маємо $x = \Value{\num{n}}{M}$
+для деякого~$n$. Звідси дістаємо
+$\Assign{\prime}{M}(x) = \Value{\num{n+1}}{M} \in N$.
+Отже, $\Assign{\prime}{M}(x) \in N$.
+
+Маємо $\Sat{M}{X(\Obj 0) \land \lforall[x][(X(x) \lif X(x'))]}[s]$.
+Тому $\Sat{M}{\lforall[x][X(x)]}[s]$. Але це означає, що для
+кожного $x \in \Domain{M}$ маємо $x \in s(X) = N$. Тож
+$\Domain{M}
+\subseteq N$.
+\end{proof}
+
+\begin{cor}
+\ollabel{cor:sol-pa-categorical}
+Будь-які дві моделі теорії~$\Th{PA^2}$ ізоморфні.
+\end{cor}
+
+\begin{proof}
+За \refcase{i}\olref{thm:sol-pa-standard} носій будь-якої моделі
+теорії $\Th{PA^2}$ вичерпується значеннями $\Value{\num{n}}{M}$.
+Кожна така модель є також моделлю~$\Th{Q}$. За
+\refcase{i}\olref[mod][mar][stm]{prop:thq-standard} кожна така
+модель стандартна, тобто ізоморфна~$\Struct{N}$.
+\end{proof}
+
+Вище ми означили $\Th{PA^2}$ як теорію, що містить перші вісім
+арифметичних аксіом та аксіому індукції другого порядку.
+Насправді завдяки виразній силі логіки другого порядку для
+арифметики Пеано другого порядку досить лише \emph{перших двох}
+арифметичних аксіом та індукції.
+
+\begin{prop}\ollabel{prop:sol-pa-definable}
+Нехай $\Th{PA^{2\dagger}}$~--- теорія другого порядку, що містить
+перші дві арифметичні аксіоми (аксіоми наступника) й аксіому
+індукції другого порядку. Тоді $\le$, $+$ і $\times$ означувані
+в $\Th{PA^{2\dagger}}$.
+\end{prop}
+
+\begin{proof}
+Щоб показати, що $\le$ означуване, треба знайти формулу~$!A_\le(x, y)$
+таку, що $\Sat{N}{!A_\le(\num n, \num m)}$ тоді й лише тоді,
+коли $n \le m$. Розгляньмо формулу
+\[
+!B(x, Y) \ident Y(x) \land \lforall[y][(Y(y) \lif Y(y'))]
+\]
+Якщо формула $!B(\num n, Y)$ виконується для множини $Y \subseteq \Nat$,
+то $\Setabs{m}{n \le m} \subseteq Y$. Сам цей хвіст теж
+задовольняє формулу $!B(\num n, Y)$, тож можна взяти
+$!A_\le(x, y) \ident
+\lforall[Y][(!B(x, Y) \lif Y(y))]$.
+
+Щоб побачити, що додавання означуване, зауважте: $k+l=m$ тоді й
+лише тоді, коли існує функція $u$ така, що $u(0)=k$,
+$u(n')=u(n)'$ для всіх $n$ і $m = u(l)$. За цією рівносильністю
+можна означити додавання в $\Th{PA^{2\dagger}}$ такою формулою:
+\[
+!A_+(x,y,z) \ident \lexists[u][(u(\Obj 0)=x \land \lforall[w][u(w')=u
+ (w)'] \land u(y)=z)]
+\]
+Має бути ясно, що $\Sat{N}{!A_+(\num k, \num l, \num m)}$
+тоді й лише тоді, коли $k+l=m$.
+\end{proof}
+
+\begin{prob}
+Завершіть доведення \refcase{g}\olref[sol][met][spa]{prop:sol-pa-definable}.
+\end{prob}
+
+\end{document}
