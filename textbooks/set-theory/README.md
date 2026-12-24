@@ -8,6 +8,7 @@
 
 - [Для читання з екрана (PDF)](https://github.com/KokunoYumeto/OpenLogic-uk/releases/latest/download/settheory-screen-uk.pdf)
 - [Для друку (PDF)](https://github.com/KokunoYumeto/OpenLogic-uk/releases/latest/download/settheory-print-uk.pdf) і [обкладинка до неї (PDF)](https://github.com/KokunoYumeto/OpenLogic-uk/releases/latest/download/settheory-print-cover-uk.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-uk/releases/latest/download/settheory-uk.epub)
 
 У цій теці лежать лише файли самої книжки. Розділи беруться з [українського тексту Open Logic](https://github.com/KokunoYumeto/OpenLogic-uk).
 

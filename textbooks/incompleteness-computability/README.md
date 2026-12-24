@@ -8,6 +8,7 @@
 
 - [Для читання з екрана (PDF)](https://github.com/KokunoYumeto/OpenLogic-uk/releases/latest/download/ic-screen-uk.pdf)
 - [Для друку (PDF)](https://github.com/KokunoYumeto/OpenLogic-uk/releases/latest/download/ic-print-uk.pdf) і [обкладинка до неї (PDF)](https://github.com/KokunoYumeto/OpenLogic-uk/releases/latest/download/ic-print-cover-uk.pdf)
+- [EPUB](https://github.com/KokunoYumeto/OpenLogic-uk/releases/latest/download/ic-uk.epub)
 
 У цій теці лежать лише файли самої книжки. Розділи беруться з [українського тексту Open Logic](https://github.com/KokunoYumeto/OpenLogic-uk).
 
