@@ -4,7 +4,7 @@
 
 Тут увесь текст: кожне означення, кожна теорема, кожне доведення, кожен приклад і кожна задача, з тими самими формулами.
 
-**[Завантажити весь текст (PDF)](https://github.com/KokunoYumeto/OpenLogic-uk/releases/latest/download/open-logic-complete-uk.pdf)** (1 175 сторінок)
+**[Завантажити весь текст (PDF)](https://github.com/KokunoYumeto/OpenLogic-uk/releases/latest/download/open-logic-complete-uk.pdf)** (1 209 сторінок)
 
 ## Сім підручників
 
