@@ -8,7 +8,6 @@
 
 - [Для читання з екрана (PDF)](https://github.com/KokunoYumeto/OpenLogic-uk/releases/latest/download/slc-screen-uk.pdf)
 - [Для друку (PDF)](https://github.com/KokunoYumeto/OpenLogic-uk/releases/latest/download/slc-print-uk.pdf) і [обкладинка до неї (PDF)](https://github.com/KokunoYumeto/OpenLogic-uk/releases/latest/download/slc-print-cover-uk.pdf)
-- [EPUB](https://github.com/KokunoYumeto/OpenLogic-uk/releases/latest/download/slc-uk.epub)
 
 У цій теці лежать лише файли самої книжки. Розділи беруться з [українського тексту Open Logic](https://github.com/KokunoYumeto/OpenLogic-uk).
 
