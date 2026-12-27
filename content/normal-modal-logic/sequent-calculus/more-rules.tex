@@ -159,21 +159,21 @@
       \hline
       Логіка & $R$ є \dots & Правила\\
       \hline
-      $\Log{T} = \Log{KT}$ & рефлексивним & $\Box$,
+      $\Log{T} = \Log{KT}$ & рефлексивним & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}
       \\ \hline
-      $\Log{D} = \Log{KD}$ & серійним & $\Box$,
+      $\Log{D} = \Log{KD}$ & серійним & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{%
         \iftag{prvDiamond}{D}{D$\Box$}}{D$\Diamond$}
       \\ \hline
-      $\Log{K4}$ & транзитивним & $\Box$,
+      $\Log{K4}$ & транзитивним & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{4$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
-      $\Log{B} = \Log{KTB}$ & рефлексивним, & $\Box$,
+      $\Log{B} = \Log{KTB}$ & рефлексивним, & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -182,7 +182,7 @@
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{B$\Diamond$}{}
       \\ \hline
-      $\Log{S4} = \Log{KT4}$ & рефлексивним, & $\Box$,
+      $\Log{S4} = \Log{KT4}$ & рефлексивним, & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -191,7 +191,7 @@
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{4$\Diamond$}{}
       \\ \hline
-      $\Log{S5} = \Log{KT5}$ & рефлексивним, & $\Box$,
+      $\Log{S5} = \Log{KT5}$ & рефлексивним, & \iftag{prvBox}{$\Box$}{}\iftag{notprvBox,notprvDiamond}{}{, }\iftag{prvDiamond}{$\Diamond$}{},
       \iftag{prvBox}{T$\Box$}{}%
       \iftag{notprvBox,notprvDiamond}{}{, }%
       \iftag{prvDiamond}{T$\Diamond$}{}\\
@@ -255,6 +255,8 @@
     \UnaryInf$\fCenter \Box\lnot!A, \lnot\Box\lnot!A$
     \RightLabel{5$\Box$}
     \UnaryInf$ \fCenter \Box\lnot!A, \Box\lnot\Box\lnot!A$
+    \RightLabel{\RightR{\Exchange}}
+    \UnaryInf$ \fCenter \Box\lnot\Box\lnot!A, \Box\lnot!A$
     \RightLabel{\LeftR{\lnot}}
     \UnaryInf$\lnot\Box\lnot!A \fCenter \Box\lnot\Box\lnot!A$
     \RightLabel{\RightR{\lif}}
@@ -282,7 +284,8 @@
 Секвенційне числення для \Log{S5} без правила \Cut{} не повне.
 Наприклад, формула \iftag{prvBox}{$\Diamond\Box !A \lif !A$}{$!A \lif
 \Box\Diamond !A$} загальнозначуща в~$\Log{S5}$, але не має виведення
-без правила~\Cut. Ось виведення із застосуванням правила~\Cut:
+без правила~\Cut, якщо $!A$~--- пропозиційна змінна. Ось виведення
+для довільної формули~$!A$ із застосуванням правила~\Cut:
 \begin{prooftree}
 \iftag{prvBox}{\iftag{prvDiamond}{%
 \Axiom$\Box !A \fCenter \Box!A$
@@ -310,6 +313,8 @@
 \UnaryInf$\Box!A \fCenter !A$
 \RightLabel{\Cut}
 \BinaryInf$ \fCenter \Box\lnot\Box!A, !A$
+\RightLabel{\RightR{\Exchange}}
+\UnaryInf$ \fCenter !A, \Box\lnot\Box!A$
 \RightLabel{\LeftR{\lnot}}
 \UnaryInf$\lnot\Box\lnot\Box!A \fCenter !A$
 \RightLabel{\RightR{\lif}}
@@ -324,11 +329,13 @@
 \UnaryInf$\lnot\Diamond!A , \Diamond!A \fCenter$
 \RightLabel{5$\Diamond$}
 \UnaryInf$\Diamond\lnot\Diamond!A , \Diamond!A\fCenter$
-\RightLabel{\RightR{\Exchange}}
+\RightLabel{\LeftR{\Exchange}}
 \UnaryInf$\Diamond!A, \Diamond\lnot\Diamond!A\fCenter $
 
 \RightLabel{\Cut}
-\BinaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
+\BinaryInf$!A, \Diamond\lnot\Diamond!A\fCenter $
+\RightLabel{\LeftR{\Exchange}}
+\UnaryInf$\Diamond\lnot\Diamond!A, !A\fCenter $
 \RightLabel{\RightR{\lnot}}
 \UnaryInf$!A \fCenter \lnot\Diamond\lnot\Diamond!A$
 \RightLabel{\RightR{\lif}}

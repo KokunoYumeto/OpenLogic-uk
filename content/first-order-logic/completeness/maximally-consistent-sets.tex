@@ -133,11 +133,10 @@ $(!A \lor !B) \in \Gamma$ тоді й лише тоді, коли $!A \in \Gamma
 
 Прямий напрям доведімо за контрапозицією: припустімо, що $!A
 \notin \Gamma$ і $!B \notin \Gamma$. Хочемо показати, що $(!A \lor
-!B) \notin \Gamma$. Оскільки множина $\Gamma$ максимально несуперечлива,
-то $\Gamma
-\cup \{!A\} \Proves \lfalse$ і $\Gamma \cup \{!B\} \Proves \lfalse$.
+!B) \notin \Gamma$. За \refcase{i}\olref{prop:mcs-either-or} маємо $\lnot !A \in
+\Gamma$ і $\lnot !B \in \Gamma$.
 За
-\refcase{i}\tagrefs{prfSC/{fol:seq:prv:prop:provability-lor-left},prfND/{fol:ntd:prv:prop:provability-lor-left}}
+\refcase{i}\tagrefs{prfSC/{fol:seq:ppr:prop:provability-lor},prfND/{fol:ntd:ppr:prop:provability-lor}}
 множина $\Gamma \cup \{(!A \lor !B)\}$ суперечлива. Отже, $(!A \lor !B)
 \notin \Gamma$, як і треба.
 

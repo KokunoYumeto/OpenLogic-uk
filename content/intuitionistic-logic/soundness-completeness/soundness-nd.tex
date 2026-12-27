@@ -36,7 +36,7 @@
       припущень~$\Delta$ показують, що $\Gamma \Proves
       !B$ і $\Delta \Proves !C$. За індуктивним припущенням маємо
       $\Gamma \Entails !B$ і $\Delta \Entails !C$. Треба показати,
-      що $\Gamma \cup \Delta \Entails !A \land !B$, оскільки незняті
+      що $\Gamma \cup \Delta \Entails !B \land !C$, оскільки незняті
       припущення всього виведення~--- це $\Gamma$ разом із $\Delta$.
       Тож припустімо, що $\mSat{M}{\Gamma
         \cup \Delta}[w]$. Тоді маємо й $\mSat{M}{\Gamma}[w]$.
@@ -88,7 +88,7 @@
     $\mSat{M}{\Delta_1 \cup \{!B\}}[w]$. Оскільки
     $\Delta_1 \cup \{!B\} \Entails !D$, то маємо $\mSat{M}{!D}[w]$.
     (б)~$\mSat{M}{!C}[w]$. Тоді $\mSat{M}{\Delta_2 \cup \{!C\}}[w]$.
-    Оскільки $\Delta_2 \cup !C \Entails !D$, то маємо
+    Оскільки $\Delta_2 \cup \{!C\} \Entails !D$, то маємо
     $\mSat{M}{!D}[w]$. Тож в обох випадках $\mSat{M}{!D}[w]$,
     що й треба було довести.}
 

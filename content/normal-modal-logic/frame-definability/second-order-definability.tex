@@ -24,10 +24,11 @@
 
 \begin{defn}
   \emph{Стандартний переклад} (standard translation)~$\ST_x(!A)$
-  означаємо індуктивно так:
+  означаємо індуктивно так. У пунктах для модальних операторів
+  вибираємо нову змінну $y$, за потреби перейменовуючи зв’язані змінні:
   \begin{enumerate}
   \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \lfalse$.}}{}
-  \tagitem{prvTrue}{\indcase{!A}{\lfalse}{$\ST_x(\indfrm) = \ltrue$.}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\ST_x(\indfrm) = \ltrue$.}}{}
   \item \indcase{!A}{\Obj p_i}{$\ST_x(\indfrm) = \Atom{P_i}{x}$.}
   \tagitem{prvNot}{\indcase{!A}{\lnot !B}{$\ST_x(\indfrm) = \lnot \ST_x(!B)$.}}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{$\ST_x(\indfrm) = (\ST_x(!B)
@@ -90,8 +91,9 @@
 \end{prop}
 
 \begin{proof}
-  $\Sat{F'}{!A'}$ тоді й лише тоді, коли для кожної структури~$\mModel{M'}$,
-  де $\Assign{P_i}{M'} \subseteq W$ для $i = 1$, \dots,~$n$, і для
+  $\Sat{F'}{!A'}$ тоді й лише тоді, коли для кожного збагачення~$\Struct{M'}$
+  структури $\Struct{F'}$, у якому $\Domain{M'}=W$ і $\Assign{Q}{M'}=R$,
+  а $\Assign{P_i}{M'} \subseteq W$ для $i = 1$, \dots,~$n$, і для
   кожного присвоєння $s$, для якого $s(x) \in W$, маємо
   $\Sat{M'}{\ST_x(!A)}[s]$. За \refcase{i}\olref{prop:st} це
   справджується тоді й лише тоді, коли для всіх моделей~$\mModel{M}$
@@ -103,7 +105,7 @@
   Клас~$\mClass{F}$ фреймів \emph{означуваний у логіці другого порядку}
   (second-order definable), якщо існує речення~$!A$ в мові другого
   порядку з одним двомісним предикатним символом~$P$ і кванторами
-  лише за монадичними змінними для множин таке, що
+  другого порядку лише за монадичними змінними для множин таке, що
   $\mModel{F} = \tuple{W, R} \in \mClass{F}$ тоді й лише тоді, коли
   $\Sat{M}{!A}$ у структурі~$\Struct{M}$, де $\Domain{M} = W$ і
   $\Assign{P}{M} = R$.
@@ -136,8 +138,8 @@ $x$ і $X$ зв’язані кванторами загальності, то �
 наприклад для множини $\Setabs{z}{Rxz}$, де $R =
 \Assign{Q}{M}$. Тож для будь-якого присвоєння~$s$, для якого
 $s(x) \in W$ і $s(X) =
-\Setabs{z}{Rxz}$, маємо $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
-    \Atom{X}{y})] \lif \Atom{X}{x}}$. Але за нашим вибором множини
+\Setabs{z}{R s(x) z}$, маємо $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
+    \Atom{X}{y})] \lif \Atom{X}{x}}[s]$. Але за нашим вибором множини
 $s(X)$ це означає $\Sat{M}{\lforall[y][(\Atom{Q}{x,y} \lif
     \Atom{Q}{x,y})] \lif \Atom{Q}{x,x}}[s]$. Ця імплікація
 рівносильна формулі $\Atom{Q}{x,x}$, оскільки антецедент

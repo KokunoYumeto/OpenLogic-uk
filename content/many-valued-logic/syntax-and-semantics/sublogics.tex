@@ -35,9 +35,10 @@ $\{\True,\False\}$, то дістанемо саме класичні функц
     якщо $x, y \in \{\True, \False\}$.
   \end{enumerate}
   За цих умов для будь-якої оцінки $\pAssign v$ зі значеннями в
-  множині~$V$, для якої $\pAssign
-  v(p) \in \{\True,\False\}$, маємо $\pValue v[\Log L](!A) = \pValue
-  v[\LogCL](!A)$.
+  множині~$V$, такої, що для кожної пропозиційної змінної~$p$
+  виконується умова $\pAssign v(p) \in \{\True,\False\}$, маємо
+  $\pValue v[\Log L](!A) = \pValue v[\LogCL](!A)$ для кожної формули~$!A$,
+  побудованої з пропозиційних змінних за допомогою лише цих зв’язок.
 \end{prop}
 
 \begin{proof}
@@ -89,8 +90,7 @@ $\{\True,\False\}$, то дістанемо саме класичні функц
   $\pValue v[\Log L](!A) =
   \True$ для всіх формул $!A \in \Gamma$, а $\pValue v[\Log L](!B) = \False$.
   Оскільки $\True \in V^+$ і $\False \notin V^+$, то це означає, що
-  $\pAssign v
-  \Entails[\Log L] \Gamma$ і $\pAssign v \Entails/[\Log L] !B$,
+  $\pSat{v}{\Gamma}[\Log L]$ і $\pSat/{v}{!B}[\Log L]$,
   тобто $\Gamma \Entails/[\Log L] !B$.
 \end{proof}
 \end{document}

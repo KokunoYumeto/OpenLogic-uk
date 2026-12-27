@@ -65,9 +65,10 @@ latexmk -r ../../../latexmkrc completeness
 - Увесь переклад звірено з англійським текстом і виправлено (764 файли, понад 400 виправлень), грудень 2026: Claude Opus 5.6 (Anthropic, effort extra high).
 - Настанови для перекладу, збирання всіх частин в одну книжку, верстка й перевірки: Claude Opus 5.6 (Anthropic, effort max).
 - Файли верстки взято з видань мовою гінді: GPT-5.6 Sol (OpenAI, reasoning effort ultra), Claude Opus 5.5 і Claude Opus 5.6 (Anthropic, effort max).
+- Виправлення, які Richard Zach вніс до англійського тексту 25 грудня 2026 року: переклад — GPT-6.2 Sol (OpenAI, reasoning effort high), звірка з англійським текстом — Claude Opus 5.6 (Anthropic, effort medium).
 - Координація: Floris Alderliefste.
 
-Переклад відповідає редакції `1e06e297` англійського тексту.
+Переклад відповідає редакції `b7816c38` англійського тексту.
 
 Ліцензія: [Creative Commons Із зазначенням авторства 4.0 Міжнародна](https://creativecommons.org/licenses/by/4.0/deed.uk). [Фотографії](https://github.com/OpenLogicProject/photos) мають власні умови, їх наведено наприкінці кожної книжки. Шрифти поширюються за SIL Open Font License (`fonts/OFL.txt`).
 

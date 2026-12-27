@@ -32,12 +32,12 @@
 \begin{defn}[Початкова конфігурація]
 \emph{Початкова конфігурація} (initial configuration) машини $M$ на вході $I \in \Sigma^*$~--- це
 \[
-\tuple{\TMendtape \frown I, 1, q_0}.
+\tuple{\TMendtape \frown I \frown \TMblank, 1, q_0}.
 \]
 \end{defn}
 
 \begin{explain}
-Символ~$\frown$ позначає \emph{конкатенацію} (concatenation)~--- вхідне слово починається відразу біля маркера лівого краю.
+Символ~$\frown$ позначає \emph{конкатенацію} (concatenation)~--- вхідне слово починається відразу праворуч від маркера лівого краю. Завершальний символ~$\TMblank$ гарантує, що клітинка~$1$ існує, навіть якщо вхід порожній.
 \end{explain}
 
 \begin{defn}

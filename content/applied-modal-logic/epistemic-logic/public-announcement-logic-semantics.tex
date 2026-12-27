@@ -115,11 +115,16 @@ p}[w_1]$. Але про результат оголошення можна ви�
 оголосити формули, які перестануть бути істинними, щойно їх оголосять.
 Наприклад, розгляньмо, до чого приводить оголошення $p \land \lnot \Knows_b p$
 у світі~$w_1$ моделі на \refcase{l}\olref{fig:announcement-example}.
-Справді, $\mModel M \mid p$ і
-$\mModel M \mid (p \land \lnot \Knows_b p)$~--- та сама модель.
-Проте, як ми вже зауважили, $\mSat{M \mid p}{\Knows_b
-p}[w'_1]$. Тому $\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot
-(p \land \lnot \Knows_b p)}[w'_1]$, тож ця формула стає хибною,
-щойно її оголосять. 
+Оскільки $\mSat{M}{\Knows_b p}[w_3]$, модель
+$\mModel M \mid (p \land \lnot \Knows_b p)$~--- це модель
+$\mModel M \mid p$ без світу~$w'_3$.
+В обох моделях світ $w'_1$~--- єдиний світ, досяжний зі світу~$w'_1$
+для агента $b$, тож маємо не лише $\mSat{M \mid p}{\Knows_b p}[w'_1]$,
+а й $\mSat{M \mid (p \land \lnot \Knows_b p)}{\Knows_b p}[w'_1]$.
+Тому
+\[
+\mSat{M \mid (p \land \lnot \Knows_b p)}{\lnot (p \land \lnot \Knows_b p)}[w'_1],
+\]
+тож ця формула стає хибною, щойно її оголосять. 
 
 \end{document}

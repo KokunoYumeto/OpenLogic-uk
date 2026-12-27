@@ -21,8 +21,8 @@
 \emph{Логіку парадоксу} (logic of paradox)~$\LogLP$ означаємо за
 допомогою такої матриці:
 \begin{enumerate}
-  \item Стандартна мова логіки висловлень $\Lang L_0$ з логічними
-  зв’язками $\lnot$, $\land$, $\lor$ і $\lif$.
+  \item Підмова мови $\Lang L_0$, що містить лише логічні
+  зв’язки $\lnot$, $\land$, $\lor$ і $\lif$.
   \item Множина значень істинності $V = \{\True, \Undef, \False\}$.
   \item Значення $\True$ та $\Undef$ виділені, тобто $V^+ = \{\True, \Undef\}$.
   \item Функції істинності ті самі, що й у сильній логіці Кліні.
@@ -33,8 +33,9 @@
 \emph{Логіку нісенітниці} (logic of nonsense) Галльдена~$\LogHal$
 означаємо за допомогою такої матриці:
 \begin{enumerate}
-  \item Стандартна мова логіки висловлень $\Lang L_0$ з логічними
-  зв’язками $\lnot$, $\land$, $\lor$, $\lif$ і $1$-місною зв’язкою~$+$.
+  \item Підмова мови $\Lang L_0$, що містить лише логічні
+  зв’язки $\lnot$, $\land$, $\lor$ і $\lif$, розширена
+  $1$-місною зв’язкою~$+$.
   \item Множина значень істинності $V = \{\True, \Undef, \False\}$.
   \item Значення $\True$ та $\Undef$ виділені, тобто $V^+ = \{\True, \Undef\}$.
   \item Функції істинності ті самі, що й у слабкій логіці Кліні; до них
@@ -90,8 +91,10 @@
   \begin{enumerate}
     \item База індукції: $!A \ident p$. За
     \refcase{i}\olref[syn][val]{defn:pValue} маємо $\pValue v(!A)[\LogKs]
-    = \pAssign v(p) = \pValue {v'}(!A)[\LogCL]$, звідки випливають
-    обидва твердження, (a) й~(b).
+    = \pAssign v(p)$ і $\pValue {v'}(!A)[\LogCL] = \pAssign {v'}(p)$.
+    Якщо $\pAssign v(p) \in \{\True, \False\}$, то
+    $\pAssign {v'}(p) = \pAssign v(p)$. Звідси випливають обидва
+    твердження, (a) й~(b).
 
     Для кроку індукції розгляньмо такі випадки:
     \item $!A \ident \lnot !B$.
@@ -110,13 +113,13 @@
     \begin{enumerate}
       \item Припустімо, що $\pValue v(!B \land !C)[\LogKs] = \False$.
       За означенням функції $\tf{\land}[\LogKs]$ маємо $\pValue v(!B)[\LogKs]  =
-      \False$ або $\pValue v(!B)[\LogKs]  = \False$. Із випадку~(a)
+      \False$ або $\pValue v(!C)[\LogKs]  = \False$. Із випадку~(a)
       індуктивного припущення дістаємо $\pValue {v'}(!B)[\LogCL]  = \False$
       або $\pValue {v'}(!C)[\LogCL]  = \False$, тож $\pValue {v'}(!B \land
       !C)[\LogCL] = \False$.
       \item Припустімо, що $\pValue v(!B \land !C)[\LogKs] = \True$.
       За означенням функції $\tf{\land}[\LogKs]$ маємо $\pValue v(!B)[\LogKs]  =
-      \True$ і $\pValue v(!B)[\LogKs]  = \True$. Із випадку~(b)
+      \True$ і $\pValue v(!C)[\LogKs]  = \True$. Із випадку~(b)
       індуктивного припущення дістаємо $\pValue {v'}(!B)[\LogCL]  = \True$
       і $\pValue {v'}(!C)[\LogCL]  = \True$, тож $\pValue {v'}(!B \land
       !C)[\LogCL] = \True$.
@@ -163,7 +166,7 @@ $!B$~--- тавтологія.)
   \end{enumerate}
 \end{prob}
 
-А що, якщо в $\LogLuk[3]$ зробити значення $\Undef$ виділеним?
+Є й інші цікаві логіки, у яких $\Undef$ є виділеним значенням, як-от~$\LogRM[3]$.
 
 \begin{defn}
   \emph{3-значну логіку R-Mingle} (3-valued R-Mingle)~$\LogRM[3]$
@@ -173,7 +176,18 @@ $!B$~--- тавтологія.)
     зв’язками $\lfalse$, $\lnot$, $\land$, $\lor$ і $\lif$.
     \item Множина значень істинності $V = \{\True, \Undef, \False\}$.
     \item Значення $\True$ та $\Undef$ виділені, тобто $V^+ = \{\True, \Undef\}$.
-    \item Функції істинності ті самі, що й у логіці Лукасевича~$\LogLuk[3]$.
+    \item Функцію істинності для зв’язки~$\lif$ задано таблицею
+    \[
+    \begin{array}{c|ccc}
+      \tf{\lif} & \True & \Undef & \False\\
+      \hline
+      \True & \True & \False & \False\\
+      \Undef & \True & \Undef & \False\\
+      \False & \True & \True & \True
+    \end{array}
+    \]
+    а решта функцій істинності ті самі, що й у логіці
+    Лукасевича~$\LogLuk[3]$ (при цьому $\tf{\lfalse} = \False$).
   \end{enumerate}
 \end{defn}
 

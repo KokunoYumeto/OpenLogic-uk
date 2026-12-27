@@ -145,6 +145,8 @@ $!A^N$ як «інтуїціоністський» переклад класич
 (!A \land !B)^N & \ident (!A^N \land !B^N) \\
 (!A \lor !B)^N & \ident  \lnot\lnot (!A^N \lor !B^N) \\
 (!A \lif !B)^N & \ident (!A^N \lif !B^N) \\
+(\lnot !A)^N & \ident \lnot !A^N \\
+(!A \liff !B)^N & \ident ((!A^N \lif !B^N) \land (!B^N \lif !A^N)) \\
 (\lforall[x][!A])^N & \ident \lforall[x][!A^N] \\
 (\lexists[x][!A])^N & \ident \lnot\lnot\lexists[x][!A^N]
 \end{align*}
@@ -228,6 +230,8 @@ u$ зображує «можливий майбутній стан» для~$u$,
   що $w' \geq w$ і $\mSat{M}{!A}[w']$, завжди випливає, що
   $\mSat{M}{!B}[w']$.
 \end{enumerate}
+(Замість $\lnot !A$, $\ltrue$ і $!A \liff !B$ читайте відповідно
+$!A \lif \lfalse$, $\lfalse \lif \lfalse$ і $(!A \lif !B) \land (!B \lif !A)$.)
 Добра вправа~--- спробувати показати, що формула $\lnot (p \land q) \lif
 (\lnot p \lor \lnot q)$ не є загальнозначущою в інтуїціоністській
 логіці: змайструйте структуру Кріпке, яка дала б контрприклад.

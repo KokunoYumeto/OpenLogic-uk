@@ -10,7 +10,7 @@
 
 \olsection{Фільтрації евклідових моделей}
 
-Підхід із \refcase{g}\olref[acc]{sec} не працює для евклідових моделей або моделей, які водночас серійні й евклідові. Розгляньмо модель угорі на \refcase{l}\olref{fig:ser-eucl}: вона і евклідова, і серійна. Нехай $\Gamma = \{p, \Box p \}$. У фільтрації через множину $\Gamma$ маємо $[w_1] = [w_3]$, бо $w_1$ і $w_3$~--- єдині світи, у яких істинні ті самі формули з множини~$\Gamma$. У будь-якій фільтрації буде й стрілка, успадкована від моделі $\mModel{M}$, як показано на \refcase{l}\olref{fig:ser-eucl2}. Ця модель не евклідова. До того ж ми не можемо додати до неї стрілки так, щоб зробити її евклідовою. Довелося б додати стрілки в обох напрямах між світами $[w_2]$ і $[w_4]$, а потім і між світами $w_2$ та~$w_5$. Але формула $\Box
+Підхід із \refcase{g}\olref[acc]{sec} не працює для евклідових моделей або моделей, які водночас серійні й евклідові. Розгляньмо модель угорі на \refcase{l}\olref{fig:ser-eucl}: вона і евклідова, і серійна. Нехай \iftag{prvBox}{$\Gamma = \{p, \Box p \}$}{$\Gamma = \{p, \lnot p, \Diamond\lnot p, \Box p\}$}. У фільтрації через множину $\Gamma$ маємо $[w_1] = [w_3]$, бо $w_1$ і $w_3$~--- єдині світи, у яких істинні ті самі формули з множини~$\Gamma$. У будь-якій фільтрації буде й стрілка, успадкована від моделі $\mModel{M}$, як показано на \refcase{l}\olref{fig:ser-eucl2}. Ця модель не евклідова. До того ж ми не можемо додати до неї стрілки так, щоб зробити її евклідовою. Довелося б додати стрілки в обох напрямах між світами $[w_2]$ і $[w_4]$, а потім і між світами $[w_2]$ та~$[w_5]$. Але формула $\Box
 p$ має бути істинною у світі~$w_2$, тоді як змінна $p$ хибна у світі~$w_5$.
 
 \begin{figure}[htpb]
@@ -53,25 +53,26 @@ p$ має бути істинною у світі~$w_2$, тоді як змін�
     \node[world] (w1)
           [label={left: \mFalse{p}},
             label={right:$[w_1]=[w_3]$},
-            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$}; 
+            label={below: $\mSat{{}}{\Box p}$}] {$[w_1]$};
     \node[world] (w2)
          [label={right: \mTrue{p}},
            label = {below: $\mSat{{}}{\Box p}$},
-           right=of w1, yshift=1.5cm] {$[w_2]$}; 
+           right=of w1, yshift=1.5cm] {$[w_2]$};
+    \draw[reflexive above] (w2) to (w2);
     \draw[->] (w1) to (w2);
     \node[world] (w4)
          [label={right:\mTrue{p}},
            label={below: $\mSat/{{}}{\Box p}$},
            right=of w1,yshift=-1.5cm] {$[w_4]$};
     \draw[->] (w1) to (w4);
-    \draw[reflexive above] (w4) to (w4);     
+    \draw[reflexive above] (w4) to (w4);
     \node[world] (w5)
          [label={right: \mFalse{p}},
              label=below:$\mSat/{{}}{\Box p}$,
-             right=of w4] {$[w_5]$}; 
+             right=of w4] {$[w_5]$};
     \draw[->, bend left] (w4) to (w5);
     \draw[->, bend left] (w5) to (w4);
-    \draw[reflexive above] (w5) to (w5);     
+    \draw[reflexive above] (w5) to (w5);
   \end{tikzpicture}
   \caption{Фільтрація моделі, зображеної на \refcase{l}\olref{fig:ser-eucl}.}
   \ollabel{fig:ser-eucl2}

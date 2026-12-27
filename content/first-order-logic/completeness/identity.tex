@@ -89,11 +89,12 @@ $\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}$
 \begin{defn}
 Припустімо, що $\Gamma^*$~--- несуперечлива й повна множина
 в мові~$\Lang L$, терм $t$ замкнений, а відношення $\approx$
-задано попереднім означенням. Маємо:
+задано попереднім означенням. Нехай $T_0$~--- множина замкнених
+термів мови~$\Lang L$. Маємо:
 \[
-\equivrep{t}{\approx} = \Setabs{t'}{t'\in \Trm[L], t \approx t'}
+\equivrep{t}{\approx} = \Setabs{t'}{t'\in T_0, t \approx t'}
 \]
-і $\equivclass{\Trm[L]}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in \Trm[L]}$.
+і $\equivclass{T_0}{\approx} = \Setabs{\equivrep{t}{\approx}}{t \in T_0}$.
 \end{defn}
 
 \begin{defn}
@@ -102,7 +103,7 @@ $\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}$
 для множини~$\Gamma^*$ з \refcase{g}\olref[mod]{defn:termmodel}.
 Структуру $\Struct{\equivclass{M}{\approx}}$ означимо так:
 \begin{enumerate}
-\item $\Domain{\equivclass{M}{\approx}} = \equivclass{\Trm[L]}{\approx}$.
+\item $\Domain{\equivclass{M}{\approx}} = \equivclass{T_0}{\approx}$.
 \item $\Assign{c}{\equivclass{M}{\approx}} = \equivrep{c}{\approx}$
 \item $\Assign{f}{\equivclass{M}{\approx}}(\equivrep{t_1}{\approx}, \dots,
   \equivrep{t_n}{\approx}) = \equivrep{\Atom{f}{t_1,\dots, t_n}}{\approx}$
@@ -117,7 +118,7 @@ $\Gamma^* \Proves \Atom{R}{t_1,\dots,t_{i-1},t',t_{i+1},\dots,t_n}$
 \begin{explain}
 Зауважте, що ми означили $\Assign{f}{\equivclass{M}{\approx}}$
 і $\Assign{R}{\equivclass{M}{\approx}}$ для елементів множини
-$\equivclass{\Trm[L]}{\approx}$, записуючи їх як
+$\equivclass{T_0}{\approx}$, записуючи їх як
 $\equivrep{t}{\approx}$, тобто через \emph{представників}
 (representative)~$t \in
 \equivrep{t}{\approx}$. Треба перевірити, що ці означення не

@@ -54,7 +54,7 @@ $!A \in \Delta$, треба, щоб ця рівносильність справ
   говорить, що якщо $!A \in \Delta'$, то $\Diamond!A \in \Delta$
   для довільної формули $!A$ й довільної множини $\Delta'$, для якої
   $R^\Sigma\Delta\Delta'$. Якщо встановимо, що $R^\Sigma\Delta\Delta'$
-  справджується щоразу, коли $\Diamond!A \in \Delta$ для всіх
+  справджується тоді й лише тоді, коли $\Diamond!A \in \Delta$ для всіх
   формул з умовою $!A \in \Delta'$, то цей напрям справджуватиметься.
   Умову праворуч від «тоді й лише тоді, коли» можна записати стисліше:
   $\Setabs{\Diamond!A}{!A \in \Delta'} \subseteq \Delta$.}
@@ -100,9 +100,9 @@ $!A \in \Delta$, треба, щоб ця рівносильність справ
 \begin{proof}
   Якщо $\Gamma \Proves[\Sigma] !A$, то існують формули $!B_1$, \dots, $!B_k
   \in \Gamma$, для яких $\Sigma \Proves !B_1 \lif (!B_2 \lif \cdots
-  (!B_n \lif !A)\cdots)$. Оскільки $\Sigma$~--- нормальна модальна
+  (!B_k \lif !A)\cdots)$. Оскільки $\Sigma$~--- нормальна модальна
   логіка, то за правилом \RK{} маємо
-  $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_n \lif
+  $\Sigma \Proves \Box!B_1 \lif (\Box!B_2 \lif \cdots (\Box!B_k \lif
   \Box!A)\cdots)$, де, очевидно, $\Box!B_1$, \dots, $\Box!B_k \in
   \Box\Gamma$. Отже, за означенням $\Box\Gamma \Proves[\Sigma] \Box
   !A$.

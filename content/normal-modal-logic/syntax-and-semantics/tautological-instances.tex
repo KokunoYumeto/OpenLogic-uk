@@ -70,7 +70,7 @@ $\Box$ і~$\Diamond$, поняття тавтології не означено.
         \Leftrightarrow {} &
         \mSat{M}{\SSubst{\lnot !B}{\subst{!D_1}{p_1}, \dots,
           \subst{!D_n}{p_n}}}[w]\\
-        &\qquad \text{за означенням $\pSat{v}{}$}.
+        &\qquad \text{за означенням $\mSat{M}{}[w]$}.
       \end{align*}
   }}{}
   \tagitem{prvAnd}{\indcase{!A}{(!B \land !C)}{%
@@ -125,7 +125,7 @@ $\Box$ і~$\Diamond$, поняття тавтології не означено.
   }}{}
   \tagitem{prvIff}{\indcase{!A}{(!B \liff !C)}{%
 \begin{align*}
-        \pSat{v}{!B \lif !C} \Leftrightarrow {} &
+        \pSat{v}{!B \liff !C} \Leftrightarrow {} &
         \text{або } \pSat{v}{!B} \text{ і } \pSat{v}{!C},\\
         & \text{або } \pSat/{v}{!B} \text{ і } \pSat/{v}{!C}\\
         &\qquad \text{за означенням $\pSat{v}{}$}\\

@@ -138,6 +138,15 @@ $\Gamma^*$ несуперечлива (чи, зрештою, повна або �
 замінити посилання на \refcase{a}\olref[ccs]{prop:ccs}\iftag{FOL}{ і
 \refcase{a}\olref[hen]{prop:saturated-instances}}{} посиланнями на
 \refcase{a}\olref{prop:fsat-ccs}\iftag{FOL}{ і \refcase{a}\olref{prop:fsat-instances} відповідно}{}.
+\iftag{FOL}{Якщо в реченнях множини $\Gamma$ трапляється символ~$\eq$,
+натомість беремо структуру $\Struct{\equivclass{M}{\approx}}$
+з \refcase{g}\olref[ide]{defn:term-model-factor} і застосовуємо
+\refcase{a}\olref[ide]{lem:truth}. \olref[ide]{prop:approx-equiv}
+справджується і для повної скінченно виконуваної множини~$\Gamma^*$:
+якби якась із перелічених там властивостей не справджувалася,
+то множина $\Gamma^*$ мала б скінченну невиконувану підмножину,
+наприклад $\{\eq[t][t'], \eq[t'][t''], \eq/[t][t'']\}$, якби
+відношення $\approx$ не було транзитивним.}{}
 \end{proof}
 
 \tagprob{FOL}

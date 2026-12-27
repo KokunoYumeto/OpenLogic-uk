@@ -45,24 +45,24 @@
 
 \begin{explain}
 Наприклад, якщо завершена гілка містить формулу $\sFmla{\True}{!B
-  \land !C}$, то вона містить і формули $\sFmla{\True}{!B}[\sigma]$
+  \land !C}[\sigma]$, то вона містить і формули $\sFmla{\True}{!B}[\sigma]$
 та $\sFmla{\True}{!C}[\sigma]$. Якщо гілка містить формулу
 $\sFmla{\True}{!B \lor !C}[\sigma]$, то вона містить принаймні одну
-з формул $\sFmla{\False}{!B}[\sigma]$ та $\sFmla{\True}{!C}[\sigma]$.
+з формул $\sFmla{\True}{!B}[\sigma]$ та $\sFmla{\True}{!C}[\sigma]$.
 Якщо гілка містить формулу \iftag{prvBox}
-{$\sFmla{\False}{\Box}[\sigma]$} {$\sFmla{\True}{\Diamond}[\sigma]$},
-то вона містить і формулу \iftag{prvBox} {$\sFmla{\False}{\Box}[\sigma.n]$}
-{$\sFmla{\True}{\Diamond}[\sigma.n]$} принаймні для одного~$n$. А якщо
-гілка містить формулу \iftag{prvBox} {$\sFmla{\True}{\Box}[\sigma]$}
-{$\sFmla{\False}{\Diamond}[\sigma]$}, то вона містить і формулу \iftag{prvBox}
-{$\sFmla{\True}{\Box}[\sigma.n]$}
-{$\sFmla{\False}{\Diamond}[\sigma.n]$} для кожного~$n$, для якого
+{$\sFmla{\False}{\Box !B}[\sigma]$} {$\sFmla{\True}{\Diamond !B}[\sigma]$},
+то вона містить і формулу \iftag{prvBox} {$\sFmla{\False}{!B}[\sigma.n]$}
+{$\sFmla{\True}{!B}[\sigma.n]$} принаймні для одного~$n$. А якщо
+гілка містить формулу \iftag{prvBox} {$\sFmla{\True}{\Box !B}[\sigma]$}
+{$\sFmla{\False}{\Diamond !B}[\sigma]$}, то вона містить і формулу \iftag{prvBox}
+{$\sFmla{\True}{!B}[\sigma.n]$}
+{$\sFmla{\False}{!B}[\sigma.n]$} для кожного~$n$, для якого
 префікс $\sigma.n$ використано на гілці.
 \end{explain}
 
 \begin{prop}\ollabel{prop:complete-tableau}
   Для кожної скінченної множини $\Gamma$ існує аналітична таблиця,
-  у якій кожна гілка завершена.
+  у якій кожна гілка замкнена або завершена.
 \end{prop}
 
 \begin{proof}
@@ -77,19 +77,19 @@ $\sFmla{\True}{!B \lor !C}[\sigma]$, то вона містить принайм
   із префіксом, і використаних на гілці префіксів скінченно багато,
   то зрештою ця процедура дає гілки (можливо, їх буде багато),
   що продовжують початкову гілку. Застосуймо процедуру до кожної
-  з них і повторюймо далі. Але за побудовою кожна гілка замкнена.
+  з них і повторюймо далі. За побудовою кожна гілка, що лишається незамкненою, є завершеною.
 \end{proof}
 
 \begin{thm}[Повнота]
   \ollabel{thm:tableau-completeness}
-  Якщо для множини $\Gamma$ немає замкненої аналітичної таблиці,
-  то множина $\Gamma$ виконувана.
+  Якщо множина $\Gamma$ скінченна й для неї немає замкненої
+  аналітичної таблиці, то множина $\Gamma$ виконувана.
 \end{thm}
 
 \begin{proof}
 За твердженням, для множини $\Gamma$ є таблиця, у якій кожна гілка
-завершена. Оскільки для цієї множини немає замкненої таблиці, то
-для неї є таблиця, у якій принаймні одна гілка незамкнена й завершена.
+замкнена або завершена. Оскільки для цієї множини немає замкненої
+таблиці, то принаймні одна гілка отриманої таблиці незамкнена й завершена.
 Нехай $\Delta$~--- множина формул із префіксом на цій гілці,
 а $P(\Delta)$~--- множина префіксів, що входять до цих формул.
 
@@ -111,6 +111,12 @@ $\sFmla{\False}{!A}[\sigma] \in \Delta$, то
 $\mSat/{M(\Delta)}{!A}[\sigma]$.
 
 \begin{enumerate}
+  \tagitem{prvFalse}{\indcase{!A}{\lfalse}{$\sFmla{\True}{\indfrm}[\sigma] \notin \Delta$,
+      бо інакше гілка була б замкнена. За означенням маємо
+      $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}{}
+  \tagitem{prvTrue}{\indcase{!A}{\ltrue}{$\sFmla{\False}{\indfrm}[\sigma] \notin \Delta$,
+      бо інакше гілка була б замкнена. За означенням маємо
+      $\mSat{M(\Delta)}{\indfrm}[\sigma]$.}}{}
   \item \indcase{!A}{p}{Якщо $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$,
     то $\sigma \in V(p)$ (за означенням оцінки~$V$), а отже,
     $\mSat{M(\Delta)}{\indfrm}[\sigma]$.
@@ -145,7 +151,7 @@ $\mSat{M(\Delta)}{!B}[\sigma]$, а отже,
       $\sFmla{\False}{!C}[\sigma] \in \Delta$, оскільки гілка
       завершена. За індуктивним припущенням маємо
 $\mSat/{M(\Delta)}{!B}[\sigma]$ або
-      $\mSat/{M(\Delta)}{!B}[\sigma]$. Отже,
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Отже,
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{!B \lor !C}{\iftag{probOr}{Вправа.}{Якщо
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, то
@@ -161,7 +167,7 @@ $\mSat{M(\Delta)}{!B}[\sigma]$ або
       $\sFmla{\False}{!C}[\sigma] \in \Delta$, оскільки гілка
       завершена. За індуктивним припущенням, маємо і
       $\mSat/{M(\Delta)}{!B}[\sigma]$, і
-      $\mSat/{M(\Delta)}{!B}[\sigma]$. Отже,
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Отже,
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{!B \lif !C}{\iftag{probIf}{Вправа.}{Якщо
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, то
@@ -177,7 +183,7 @@ $\mSat/{M(\Delta)}{!B}[\sigma]$ або
       $\sFmla{\False}{!C}[\sigma] \in \Delta$, оскільки гілка
       завершена. За індуктивним припущенням, маємо і
       $\mSat{M(\Delta)}{!B}[\sigma]$, і
-      $\mSat/{M(\Delta)}{!B}[\sigma]$. Отже,
+      $\mSat/{M(\Delta)}{!C}[\sigma]$. Отже,
       $\mSat/{M(\Delta)}{\indfrm}[\sigma]$.}}
   \item \indcase{!A}{\Box !B}{\iftag{probBox}{Вправа.}{Якщо
       $\sFmla{\True}{\indfrm}[\sigma] \in \Delta$, то, оскільки гілка
@@ -223,7 +229,7 @@ $\mSat{M(\Delta)}{!B}[\sigma.n]$. Оскільки $R\sigma(\sigma.n)$,
 
 \begin{cor}
 \ollabel{cor:entailment-completeness}
-Якщо $\Gamma \Entails !A$, то $\Gamma \Proves !A$.
+Якщо множина $\Gamma$ скінченна й $\Gamma \Entails !A$, то $\Gamma \Proves !A$.
 \end{cor}
 
 \begin{cor}

@@ -36,8 +36,8 @@
   таки зупиняється на вході~$w$, то ми можемо так само побудувати
   скінченну модель~$\Struct M'$. Припустімо, що машина~$M$, запущена
   на вході~$w$, зупиняється після~$k$ кроків. За носій~$\Domain{M'}$
-  візьмімо множину $\{0, \dots, n\}$, де $n$~--- більше з двох чисел:
-  числа~$k$ й довжини слова~$w$. Нехай
+  візьмімо множину $\{0, \dots, n\}$, де $n$ дорівнює більшому з двох чисел
+  (числа~$k$ й довжини слова~$w$), збільшеному на~$1$. Нехай
   \[
     \Assign{\prime}{M'}(x) = 
     \begin{cases}
@@ -72,9 +72,9 @@
 
   \begin{prob}
     Нехай $M$~--- машина Тюрінга, що має лише один стан~$q_0$ і лише
-    одну команду $\delta(q_0,\TMblank) = \tuple{q,\TMblank,\TMstay}$.
+    одну команду $\delta(q_0,\TMblank) = \tuple{q_0,\TMblank,\TMstay}$.
     Нехай $\Domain{M''} = \{0, 1, 2\}$; нехай також $\Assign{\prime}{M''}(0) =
-    \Assign{\prime}{M'}(1) = 1$ і $\Assign{\prime}{M''}(2) = 2$, а
+    \Assign{\prime}{M''}(1) = 1$ і $\Assign{\prime}{M''}(2) = 2$, а
     $\Assign{<}{M''} = \{\tuple{0,1}, \tuple{1,1}, \tuple{2,2}\}$.
     Означте $\Assign{\Obj Q_{q_0}}{M''}$ і $\Assign{\Obj
     S_{\TMblank}}{M''}$, а також $\Assign{\Obj S_{\TMendtape}}{M''}$
@@ -84,7 +84,7 @@
     формули
     \begin{align*}
     & \Obj Q_{q_0}(\num{1}, \num{n}) \land \Obj S_{\TMendtape}(\num{0}, \num{n})
-      \land 
+      \land
       \lforall[x][(\num{0} < x \lif \Obj S_\TMblank(x, \num{n}))] \text{\quad для всіх $n \in \Nat$}\\
     & \lexists[y][(\Obj Q_{q_0}(\num{0}, y) \land \Obj S_{\TMendtape}(\num{0}, y))]
     \end{align*}
@@ -121,7 +121,7 @@ $w = \sigma_{i_1}\dots\sigma_{i_k}$:
 & \lforall[x][\lforall[y][
     ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
-!A(x, y))) \land {}\\
+!A(x', y) \land !B(y'))) \land {}\\
 & \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
 & \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},
@@ -155,21 +155,21 @@ $!B(y')$. Завдяки формулі $!B(y')$ номер $y'$ «наступ�
   \refcase{g}\olref[ver]{lem:halt-if-valid}, за винятком того, що
   \begin{align*}
     \Domain{M'} & = \{0, \dots, n\},\\
-    \Assign{\prime}{M'}(x) & = 
+    \Assign{\prime}{M'}(x) & =
     \begin{cases}
       x + 1 &\text{якщо $x < n$}\\
       n &\text{в іншому разі,}
     \end{cases} \\
     \tuple{x,y} \in \Assign{<}{M'} &\text{тоді й лише тоді, коли $x < y$ або $x = y = n$,}
   \end{align*}
-  де $n = \max(k,\len{w})$, а $k$~--- найменше число, для якого
+  де $n = \max(k,\len{w}) + 1$, а $k$~--- найменше число, для якого
   машина~$M$, запущена на вході~$w$, після~$k$ кроків уже зупинилася.
   Перевірити, що $\Sat{M'}{!T'(M,w) \land !E(M,w)}$, залишаємо як вправу.
 \end{proof}
 
 \begin{prob}
   Завершіть доведення \refcase{g}\olref[tur][und][tra]{lem:halts-sat}:
-  доведіть, що $\Sat{M'}{!T(M,w) \land E(M,w)}$.
+  доведіть, що $\Sat{M'}{!T'(M,w) \land !E(M,w)}$.
 \end{prob}
 
 \begin{lem}\ollabel{lem:sat-halts}
@@ -181,15 +181,15 @@ $!B(y')$. Завдяки формулі $!B(y')$ номер $y'$ «наступ�
   Доведемо контрапозицію. Припустімо, що машина~$M$, запущена на
   вході~$w$, не зупиняється. Якщо речення $!T'(M,w) \land !E(M,w)$
   не має жодної моделі, то все доведено. Тож припустімо, що
-  структура~$\Struct{M}$ є моделлю речення~$!T(M,w) \land !E(M, w)$.
+  структура~$\Struct{M}$ є моделлю речення~$!T'(M,w) \land !E(M, w)$.
   Треба показати, що ця модель не може бути скінченною.
 
   Можемо довести, як і в~\refcase{l}\olref[ver]{lem:config}, що якщо
   машина~$M$, запущена на вході~$w$, після~$n$ кроків іще не
-  зупинилася, то $!T'(M,w)
-  \Entails !C(M, w, n) \land !B(\num{n})$. Оскільки машина~$M$,
+  зупинилася, то $!T'(M,w) \Entails !C(M, w, n)$, а якщо $n > 0$,
+  то ще й $!T'(M,w) \Entails !B(\num{n})$. Оскільки машина~$M$,
   запущена на вході~$w$, не зупиняється, то $!T'(M,w) \Entails !C(M, w, n) \land
-  !B(\num{n})$ для всіх~$n \in \Nat$. Зауважте, що
+  !B(\num{n})$ для всіх~$n > 0$. Зауважте, що
   за~\refcase{i}\olref[rep]{prop:mlessk} маємо
   $!T'(M,w) \Entails \num{k} < \num{n}$ для всіх~$k < n$. Крім того,
   $!B(\num{n}) \Entails \num{k} < \num{n} \lif
@@ -203,7 +203,7 @@ $!B(y')$. Завдяки формулі $!B(y')$ номер $y'$ «наступ�
 \begin{prob}
   Завершіть доведення \refcase{g}\olref[tur][und][tra]{lem:sat-halts}:
   доведіть, що якщо машина~$M$, запущена на вході~$w$, після~$n$
-  кроків іще не зупинилася, то $!T'(M,w) \Entails !B(\num{n})$.
+  кроків іще не зупинилася й $n > 0$, то $!T'(M,w) \Entails !B(\num{n})$.
 \end{prob}
 
 \begin{thm}[Теорема Трахтенброта]

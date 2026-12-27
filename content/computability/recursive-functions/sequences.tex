@@ -147,7 +147,11 @@ $k$ простих множників, кожен із яких не перев�
 піднесений до степеня з показником щонайбільше $x+1$. Інакше кажучи,
 якщо означимо
 \[
-\fn{sequenceBound}(x,k) = p_{k-1}^{k \cdot (x+1)},
+\fn{sequenceBound}(x,k) =
+\begin{cases}
+1 & \text{якщо $k=0$},\\
+p_{k-1}^{k \cdot (x+1)} & \text{якщо $k>0$},
+\end{cases}
 \]
 то числовий код описаної вище послідовності~$s$ не
 перевищує значення $\fn{sequenceBound}(x,k)$.
@@ -162,8 +166,9 @@ $k$ простих множників, кожен із яких не перев�
   \fn{concat}(s,t) = {} & \bmin{v < \fn{sequenceBound}(s+t,\len{s} +
     \len{t})}{} \\
   & \quad(\len{v} = \len{s} + \len{t} \land {}\\
-    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i) \land {} \\
-      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})}
+    & \qquad \bforall{i < \len{v}}{(p_i \mid v)} \land {} \\
+    & \qquad \bforall{i < \len{s}}{((v)_i = (s)_i)} \land {} \\
+      & \qquad \bforall{j < \len{t}}{((v)_{\len{s}+j} = (t)_j)})
 \end{align*}
 
 \begin{prob}
@@ -187,7 +192,7 @@ $k$ простих множників, кожен із яких не перев�
   \ollabel{prop:subseq}
   Функція $\fn{subseq}(s, i, n)$, яка видає підпослідовність
   послідовності $s$ завдовжки~$n$, починаючи з $i$-го елемента,
-  примітивно рекурсивна.
+  або $0$, якщо такої підпослідовності немає, примітивно рекурсивна.
 \end{prop}
 
 \begin{proof}

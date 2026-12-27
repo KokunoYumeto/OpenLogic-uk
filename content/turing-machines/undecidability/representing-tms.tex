@@ -78,7 +78,7 @@ w)$, тобто речення, які разом описують поведі�
 \end{enumerate}
 \item Аксіоми, що описують перехід від однієї конфігурації до наступної:
 
-Далі позначатимемо через $!A(x, y)$ кон’юнкцію всіх речень вигляду
+Далі позначатимемо через $!A(x, y)$ кон’юнкцію всіх формул вигляду
 \[
 \lforall[z][
   (((z < x \lor x < z) \land \Obj S_\sigma(z, y))
@@ -102,7 +102,7 @@ w)$, тобто речення, які разом описують поведі�
 & \lforall[x][\lforall[y][
     ((\Obj Q_{q_i}(x', y) \land \Obj S_{\sigma}(x', y)) \lif {}]]\\
 & \qquad   (\Obj Q_{q_j}(x, y') \land \Obj S_{\sigma'}(x', y') \land
-!A(x, y))) \land {}\\
+!A(x', y))) \land {}\\
 & \lforall[y][((\Obj Q_{q_i}(\num{0}, y) \land \Obj S_{\sigma}(\num{0},
     y)) \lif {}]\\
 & \qquad (\Obj Q_{q_j}(\num{0}, y') \land \Obj S_{\sigma'}(\num{0},

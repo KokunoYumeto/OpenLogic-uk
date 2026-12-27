@@ -127,9 +127,9 @@
 \begin{tagenumerate}{prvBox,prvDiamond}
 \tagitem{prvBox}{Розширюємо гілку, застосувавши правило 4r$\Box$ до формули $\sFmla{\True}{\Box !B}[\sigma.n] \in \Gamma$:
   \iftag{probBox}{Вправа.}{На гілці з’являється нова формула зі знаком~$\sFmla{\True}{\Box!B}[\sigma]$. Припустімо, що $\mSat{M}{\Gamma}[f]$, зокрема $\mSat{M}{\Box
-      !B}[f(\sigma.n)]$. Оскільки $f$ є інтерпретацією префіксів гілки в моделі~$\mModel{M}$, то знаємо, що $Rf(\sigma)f(\sigma.n)$. Тепер нехай $w$~--- довільний світ, для якого $Rf(\sigma)w$. Оскільки відношення $R$ евклідове, то $Rf(\sigma.n)w$. Оскільки $\mSat{M}{\Box !B}[f(\sigma).n]$, то $\mSat{M}{!B}[w]$. Отже, $\mSat{M}{\Box !B}[f(\sigma)]$, і пара $\mModel{M}, f$ задовольняє формулу $\sFmla{\True}{\Box !B}[\sigma]$.}}{}
+      !B}[f(\sigma.n)]$. Оскільки $f$ є інтерпретацією префіксів гілки в моделі~$\mModel{M}$, то знаємо, що $Rf(\sigma)f(\sigma.n)$. Тепер нехай $w$~--- довільний світ, для якого $Rf(\sigma)w$. Оскільки відношення $R$ евклідове, то $Rf(\sigma.n)w$. Оскільки $\mSat{M}{\Box !B}[f(\sigma.n)]$, то $\mSat{M}{!B}[w]$. Отже, $\mSat{M}{\Box !B}[f(\sigma)]$, і пара $\mModel{M}, f$ задовольняє формулу $\sFmla{\True}{\Box !B}[\sigma]$.}}{}
 \tagitem{prvDiamond}{Розширюємо гілку, застосувавши правило 4r$\Diamond$ до формули $\sFmla{\False}{\Diamond !B}[\sigma.n] \in \Gamma$:
-  \iftag{probDiamond}{Вправа.}{На гілці з’являється нова формула зі знаком~$\sFmla{\True}{\Box!B}[\sigma]$. Припустімо, що $\mSat{M}{\Gamma}[f]$, зокрема $\mSat/{M}{\Diamond
+  \iftag{probDiamond}{Вправа.}{На гілці з’являється нова формула зі знаком~$\sFmla{\False}{\Diamond !B}[\sigma]$. Припустімо, що $\mSat{M}{\Gamma}[f]$, зокрема $\mSat/{M}{\Diamond
       !B}[f(\sigma.n)]$. Оскільки $f$ є інтерпретацією префіксів гілки в моделі~$\mModel{M}$, то знаємо, що $Rf(\sigma)f(\sigma.n)$. Тепер нехай $w$~--- довільний світ, для якого $Rf(\sigma)w$. Оскільки відношення $R$ евклідове, то $Rf(\sigma.n)w$. Оскільки $\mSat/{M}{\Diamond !B}[f(\sigma.n)]$, то $\mSat/{M}{!B}[w]$. Отже, $\mSat/{M}{\Diamond !B}[f(\sigma)]$, і пара $\mModel{M}, f$ задовольняє формулу $\sFmla{\False}{\Diamond !B}[\sigma]$.}}{}
 \end{tagenumerate}
 \end{proof}
