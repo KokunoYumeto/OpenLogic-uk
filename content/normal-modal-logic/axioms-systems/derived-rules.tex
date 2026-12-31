@@ -66,9 +66,12 @@
 \end{prop}
 
 \begin{proof}
+  Строго кажучи, наведене нижче не є виведенням, оскільки в ньому
+  використано похідні правила. Ми вказуємо на це, ставлячи
+  $\Log{K} \Proves$ на початку рядка.
 \begin{derivation}
-    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\
-    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\
+    1. & $\Log{K} \Proves !A \lif (!B \lif (!A \land !B))$ & \Taut \\*
+    2. & $\Log{K} \Proves \Box!A \lif (\Box !B \lif \Box(!A \land !B))$ & \RK, 1\\*
     3. & $\Log{K} \Proves (\Box!A \land \Box!B) \lif \Box(!A \land !B)$ & \PL, 2
   \end{derivation}
 \end{proof}
@@ -95,8 +98,8 @@
 формулу~$!C(!B)$ замість формули~$!C(!A)$. Інакше кажучи,
 «$!B$ замість $!A$»~--- скорочений запис для такого виведення:
 \begin{derivation}
-    & $\Proves !C(!A)$ \\
-    & $\Proves !A \liff !B$\\
+    & $\Proves !C(!A)$ \\*
+    & $\Proves !A \liff !B$\\*
     & $\Proves !C(!B)$ & за \refcase{i}\olref{prop:rewriting}
   \end{derivation}
 Наприклад:
@@ -106,16 +109,17 @@
 \end{prop}
 
 \begin{proof}
+  Знову скористаємося похідними правилами:
   \iftag{prvDiamond}{%
 \begin{derivation}
     1. & $\Log{K} \Proves \Diamond \lnot p \liff \lnot\Box\lnot\lnot p$ &
-    \Dual\\
-    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\
+    \Dual\\*
+    2. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \PL, 1\\*
     3. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ замість $\lnot\lnot p$\\
   \end{derivation}
   }{%
 \begin{derivation}
-    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\
+    1. & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot p$ & \Taut\\*
     2. & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & $p$ замість $\lnot\lnot p$\\
   \end{derivation}
   Формула в рядку~$1$ є окремим випадком формули $\lnot q \lif \lnot q$,
@@ -128,8 +132,8 @@
 скорочений запис для такого виведення:
 \begin{derivation}
     & $\Log{K} \Proves \lnot \Box \lnot\lnot p \lif \Diamond \lnot
-    p$\\
-    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\
+    p$\\*
+    & $\Log{K} \Proves \lnot\lnot p \liff p$ & \Taut\\*
     & $\Log{K} \Proves \lnot\Box p \lif \Diamond \lnot p$ & за \refcase{i}\olref{prop:rewriting}
   \end{derivation}
 Ролі формул $!C(q)$, $!A$ і $!B$ з \refcase{g}\olref{prop:rewriting}

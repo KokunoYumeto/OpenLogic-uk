@@ -67,9 +67,10 @@ latexmk -r ../../../latexmkrc completeness
 - Файли верстки взято з видань мовою гінді: GPT-5.6 Sol (OpenAI, reasoning effort ultra), Claude Opus 5.5 і Claude Opus 5.6 (Anthropic, effort max).
 - Виправлення, які Richard Zach вніс до англійського тексту 25 грудня 2026 року: переклад — GPT-6.2 Sol (OpenAI, reasoning effort high), звірка з англійським текстом — Claude Opus 5.6 (Anthropic, effort medium).
 - Зміни в англійському тексті від 28 і 29 грудня 2026 року: переклад — GPT-6.2 Sol (OpenAI, reasoning effort max), внесення й перевірка — GPT-6.3 Astra (OpenAI, reasoning effort max), звірка з англійським текстом — Claude Opus 5.6 (Anthropic, effort max).
+- Зміни в англійському тексті від 31 грудня 2026 року: переклад і друге читання — Gemini 4 Carbon (Google, effort high), внесення, перевірка та звірка з англійським текстом — Claude Opus 5.6 (Anthropic, effort max).
 - Координація: Floris Alderliefste.
 
-Переклад відповідає редакції `f7981a64` англійського тексту.
+Переклад відповідає редакції `38dc3088` англійського тексту.
 
 Ліцензія: [Creative Commons Із зазначенням авторства 4.0 Міжнародна](https://creativecommons.org/licenses/by/4.0/deed.uk). [Фотографії](https://github.com/OpenLogicProject/photos) мають власні умови, їх наведено наприкінці кожної книжки. Шрифти поширюються за SIL Open Font License (`fonts/OFL.txt`).
 
